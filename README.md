@@ -1,5 +1,7 @@
 # JS Libraries for Salesforce Commerce Cloud B2C #
 
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-ffdd00?logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/taurgis)
+
 This repository contains libraries converted and tested to work with the latest version of Salesforce Commerce Cloud B2C (Formerly Demandware).
 
 The libraries converted/tested here are to enhance the developer experience in the back-end and to speed up development.
@@ -127,3 +129,9 @@ If you yourself are unable to convert a library and want met to have a look, fee
 
 If you want to contribute code feel free to read the
 [contributing](./CONTRIBUTING.md) readme.
+
+# Support
+
+If these libraries help you out, you can buy me a coffee.
+
+[![Buy Me a Coffee](https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png)](https://buymeacoffee.com/taurgis)
