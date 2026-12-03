@@ -171,4 +171,10 @@ server.get('Test', function () {
     response.writer.print(doc.output());
 });
 
+/** Fixed-input checks for the core API and the image, link, and cell plugins. */
+server.get('Assert', function (req, res, next) {
+    res.json(require('../scripts/jsPdfCases/run').run().body);
+    next();
+});
+
 module.exports = server.exports();

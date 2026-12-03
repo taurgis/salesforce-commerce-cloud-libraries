@@ -62,9 +62,9 @@ var templateSettings = {
      * @type {Function}
      */
         _: { escape: escape },
-        each: require('./each'),
-        template: require('./template')
+        each: require('./each')
     }
 };
 
 module.exports = templateSettings;
+templateSettings.imports.template = require('./template');
