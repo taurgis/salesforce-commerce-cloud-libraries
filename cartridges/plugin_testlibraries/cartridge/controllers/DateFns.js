@@ -53,6 +53,17 @@ server.get('Test', function (req, res, next) {
             new Date(1995, 6, 2),
             new Date(1990, 0, 1)
         ]),
+        areIntervalsOverlapping: timeFunction(require('date-fns/areIntervalsOverlapping'), {
+            start: new Date(2014, 0, 1),
+            end: new Date(2014, 0, 10)
+        }, {
+            start: new Date(2014, 0, 8),
+            end: new Date(2014, 0, 15)
+        }),
+        eachDayOfInterval: timeFunction(require('date-fns/eachDayOfInterval'), {
+            start: new Date(2014, 8, 1),
+            end: new Date(2014, 8, 3)
+        }),
         isWithinInterval: timeFunction(require('date-fns/isWithinInterval'), new Date(2014, 0, 3), {
             start: new Date(2014, 0, 1),
             end: new Date(2014, 0, 7)

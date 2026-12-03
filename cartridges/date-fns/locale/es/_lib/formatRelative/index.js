@@ -1,14 +1,17 @@
 'use strict';
 
+Object.defineProperty(exports, '__esModule', {
+    value: true
+});
+exports.default = undefined;
 var formatRelativeLocale = {
-    lastWeek: "'el' eeee 'pasado a la' LT",
+    lastWeek: "'el' eeee 'pasado a la' p",
     yesterday: "'ayer a la' p",
     today: "'hoy a la' p",
     tomorrow: "'mañana a la' p",
     nextWeek: "eeee 'a la' p",
     other: 'P'
 };
-
 var formatRelativeLocalePlural = {
     lastWeek: "'el' eeee 'pasado a las' p",
     yesterday: "'ayer a las' p",
@@ -17,10 +20,12 @@ var formatRelativeLocalePlural = {
     nextWeek: "eeee 'a las' p",
     other: 'P'
 };
-
-module.exports = function formatRelative(token, date, _baseDate, _options) {
+var formatRelative = function formatRelative(token, date, _baseDate, _options) {
     if (date.getUTCHours() !== 1) {
         return formatRelativeLocalePlural[token];
     }
     return formatRelativeLocale[token];
 };
+var _default = formatRelative;
+exports.default = _default;
+module.exports = exports.default;

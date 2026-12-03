@@ -1,7 +1,12 @@
 'use strict';
 
-var assign = require('../assign/index');
-
-module.exports = function cloneObject(dirtyObject) {
-    return assign({}, dirtyObject);
-};
+var _interopRequireDefault = require('../../_babel/interopRequireDefault').default;
+Object.defineProperty(exports, '__esModule', {
+    value: true
+});
+exports.default = cloneObject;
+var _index = _interopRequireDefault(require('../assign/index.js'));
+function cloneObject(object) {
+    return (0, _index.default)({}, object);
+}
+module.exports = exports.default;

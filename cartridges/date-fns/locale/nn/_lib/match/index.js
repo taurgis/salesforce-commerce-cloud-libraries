@@ -1,11 +1,14 @@
 'use strict';
 
-var buildMatchPatternFn = require('../../../_lib/buildMatchPatternFn/index');
-var buildMatchFn = require('../../../_lib/buildMatchFn/index');
-
+var _interopRequireDefault = require('../../../../_babel/interopRequireDefault').default;
+Object.defineProperty(exports, '__esModule', {
+    value: true
+});
+exports.default = undefined;
+var _index = _interopRequireDefault(require('../../../_lib/buildMatchFn/index.js'));
+var _index2 = _interopRequireDefault(require('../../../_lib/buildMatchPatternFn/index.js'));
 var matchOrdinalNumberPattern = /^(\d+)\.?/i;
 var parseOrdinalNumberPattern = /\d+/i;
-
 var matchEraPatterns = {
     narrow: /^(f\.? ?Kr\.?|fvt\.?|e\.? ?Kr\.?|evt\.?)/i,
     abbreviated: /^(f\.? ?Kr\.?|fvt\.?|e\.? ?Kr\.?|evt\.?)/i,
@@ -14,7 +17,6 @@ var matchEraPatterns = {
 var parseEraPatterns = {
     any: [/^f/i, /^e/i]
 };
-
 var matchQuarterPatterns = {
     narrow: /^[1234]/i,
     abbreviated: /^q[1234]/i,
@@ -23,43 +25,15 @@ var matchQuarterPatterns = {
 var parseQuarterPatterns = {
     any: [/1/i, /2/i, /3/i, /4/i]
 };
-
 var matchMonthPatterns = {
     narrow: /^[jfmasond]/i,
-    abbreviated: /^(jan|feb|mar|apr|mai|jun|jul|aug|sep|okt|nov|des)\.?/i,
+    abbreviated: /^(jan|feb|mars?|apr|mai|juni?|juli?|aug|sep|okt|nov|des)\.?/i,
     wide: /^(januar|februar|mars|april|mai|juni|juli|august|september|oktober|november|desember)/i
 };
 var parseMonthPatterns = {
-    narrow: [
-        /^j/i,
-        /^f/i,
-        /^m/i,
-        /^a/i,
-        /^m/i,
-        /^j/i,
-        /^j/i,
-        /^a/i,
-        /^s/i,
-        /^o/i,
-        /^n/i,
-        /^d/i
-    ],
-    any: [
-        /^ja/i,
-        /^f/i,
-        /^mar/i,
-        /^ap/i,
-        /^mai/i,
-        /^jun/i,
-        /^jul/i,
-        /^aug/i,
-        /^s/i,
-        /^o/i,
-        /^n/i,
-        /^d/i
-    ]
+    narrow: [/^j/i, /^f/i, /^m/i, /^a/i, /^m/i, /^j/i, /^j/i, /^a/i, /^s/i, /^o/i, /^n/i, /^d/i],
+    any: [/^ja/i, /^f/i, /^mar/i, /^ap/i, /^mai/i, /^jun/i, /^jul/i, /^aug/i, /^s/i, /^o/i, /^n/i, /^d/i]
 };
-
 var matchDayPatterns = {
     narrow: /^[smtofl]/i,
     short: /^(su|må|ty|on|to|fr|la)/i,
@@ -69,7 +43,6 @@ var matchDayPatterns = {
 var parseDayPatterns = {
     any: [/^s/i, /^m/i, /^ty/i, /^o/i, /^to/i, /^f/i, /^l/i]
 };
-
 var matchDayPeriodPatterns = {
     narrow: /^(midnatt|middag|(på) (morgonen|ettermiddagen|kvelden|natta)|[ap])/i,
     any: /^([ap]\.?\s?m\.?|midnatt|middag|(på) (morgonen|ettermiddagen|kvelden|natta))/i
@@ -86,53 +59,48 @@ var parseDayPeriodPatterns = {
         night: /natt/i
     }
 };
-
 var match = {
-    ordinalNumber: buildMatchPatternFn({
+    ordinalNumber: (0, _index2.default)({
         matchPattern: matchOrdinalNumberPattern,
         parsePattern: parseOrdinalNumberPattern,
-        valueCallback: function (value) {
+        valueCallback: function valueCallback(value) {
             return parseInt(value, 10);
         }
     }),
-
-    era: buildMatchFn({
+    era: (0, _index.default)({
         matchPatterns: matchEraPatterns,
         defaultMatchWidth: 'wide',
         parsePatterns: parseEraPatterns,
         defaultParseWidth: 'any'
     }),
-
-    quarter: buildMatchFn({
+    quarter: (0, _index.default)({
         matchPatterns: matchQuarterPatterns,
         defaultMatchWidth: 'wide',
         parsePatterns: parseQuarterPatterns,
         defaultParseWidth: 'any',
-        valueCallback: function (index) {
+        valueCallback: function valueCallback(index) {
             return index + 1;
         }
     }),
-
-    month: buildMatchFn({
+    month: (0, _index.default)({
         matchPatterns: matchMonthPatterns,
         defaultMatchWidth: 'wide',
         parsePatterns: parseMonthPatterns,
         defaultParseWidth: 'any'
     }),
-
-    day: buildMatchFn({
+    day: (0, _index.default)({
         matchPatterns: matchDayPatterns,
         defaultMatchWidth: 'wide',
         parsePatterns: parseDayPatterns,
         defaultParseWidth: 'any'
     }),
-
-    dayPeriod: buildMatchFn({
+    dayPeriod: (0, _index.default)({
         matchPatterns: matchDayPeriodPatterns,
         defaultMatchWidth: 'any',
         parsePatterns: parseDayPeriodPatterns,
         defaultParseWidth: 'any'
     })
 };
-
-module.exports = match;
+var _default = match;
+exports.default = _default;
+module.exports = exports.default;

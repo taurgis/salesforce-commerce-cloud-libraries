@@ -1,32 +1,32 @@
 'use strict';
 
-var buildLocalizeFn = require('../../../_lib/buildLocalizeFn/index');
-
+var _interopRequireDefault = require('../../../../_babel/interopRequireDefault').default;
+Object.defineProperty(exports, '__esModule', {
+    value: true
+});
+exports.default = undefined;
+var _index = _interopRequireDefault(require('../../../_lib/buildLocalizeFn/index.js'));
 var eraValues = {
     narrow: ['B', 'คศ'],
     abbreviated: ['BC', 'ค.ศ.'],
     wide: ['ปีก่อนคริสตกาล', 'คริสต์ศักราช']
 };
-
 var quarterValues = {
     narrow: ['1', '2', '3', '4'],
     abbreviated: ['Q1', 'Q2', 'Q3', 'Q4'],
     wide: ['ไตรมาสแรก', 'ไตรมาสที่สอง', 'ไตรมาสที่สาม', 'ไตรมาสที่สี่']
 };
-
 var dayValues = {
     narrow: ['อา.', 'จ.', 'อ.', 'พ.', 'พฤ.', 'ศ.', 'ส.'],
     short: ['อา.', 'จ.', 'อ.', 'พ.', 'พฤ.', 'ศ.', 'ส.'],
     abbreviated: ['อา.', 'จ.', 'อ.', 'พ.', 'พฤ.', 'ศ.', 'ส.'],
     wide: ['อาทิตย์', 'จันทร์', 'อังคาร', 'พุธ', 'พฤหัสบดี', 'ศุกร์', 'เสาร์']
 };
-
 var monthValues = {
     narrow: ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'],
     abbreviated: ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'],
     wide: ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม']
 };
-
 var dayPeriodValues = {
     narrow: {
         am: 'ก่อนเที่ยง',
@@ -59,7 +59,6 @@ var dayPeriodValues = {
         night: 'กลางคืน'
     }
 };
-
 var formattingDayPeriodValues = {
     narrow: {
         am: 'ก่อนเที่ยง',
@@ -92,44 +91,37 @@ var formattingDayPeriodValues = {
         night: 'ตอนกลางคืน'
     }
 };
-
-function ordinalNumber(dirtyNumber) {
-    var number = Number(dirtyNumber);
-    return number;
-}
-
+var ordinalNumber = function ordinalNumber(dirtyNumber, _options) {
+    return String(dirtyNumber);
+};
 var localize = {
     ordinalNumber: ordinalNumber,
-
-    era: buildLocalizeFn({
+    era: (0, _index.default)({
         values: eraValues,
         defaultWidth: 'wide'
     }),
-
-    quarter: buildLocalizeFn({
+    quarter: (0, _index.default)({
         values: quarterValues,
         defaultWidth: 'wide',
-        argumentCallback: function (quarter) {
-            return Number(quarter) - 1;
+        argumentCallback: function argumentCallback(quarter) {
+            return quarter - 1;
         }
     }),
-
-    month: buildLocalizeFn({
+    month: (0, _index.default)({
         values: monthValues,
         defaultWidth: 'wide'
     }),
-
-    day: buildLocalizeFn({
+    day: (0, _index.default)({
         values: dayValues,
         defaultWidth: 'wide'
     }),
-
-    dayPeriod: buildLocalizeFn({
+    dayPeriod: (0, _index.default)({
         values: dayPeriodValues,
         defaultWidth: 'wide',
         formattingValues: formattingDayPeriodValues,
         defaultFormattingWidth: 'wide'
     })
 };
-
-module.exports = localize;
+var _default = localize;
+exports.default = _default;
+module.exports = exports.default;

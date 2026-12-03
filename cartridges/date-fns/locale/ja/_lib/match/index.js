@@ -1,11 +1,14 @@
 'use strict';
 
-var buildMatchPatternFn = require('../../../_lib/buildMatchPatternFn/index');
-var buildMatchFn = require('../../../_lib/buildMatchFn/index');
-
-var matchOrdinalNumberPattern = /^第?\d+/i;
+var _interopRequireDefault = require('../../../../_babel/interopRequireDefault').default;
+Object.defineProperty(exports, '__esModule', {
+    value: true
+});
+exports.default = undefined;
+var _index = _interopRequireDefault(require('../../../_lib/buildMatchPatternFn/index.js'));
+var _index2 = _interopRequireDefault(require('../../../_lib/buildMatchFn/index.js'));
+var matchOrdinalNumberPattern = /^第?\d+(年|四半期|月|週|日|時|分|秒)?/i;
 var parseOrdinalNumberPattern = /\d+/i;
-
 var matchEraPatterns = {
     narrow: /^(B\.?C\.?|A\.?D\.?)/i,
     abbreviated: /^(紀元[前後]|西暦)/i,
@@ -15,7 +18,6 @@ var parseEraPatterns = {
     narrow: [/^B/i, /^A/i],
     any: [/^(紀元前)/i, /^(西暦|紀元後)/i]
 };
-
 var matchQuarterPatterns = {
     narrow: /^[1234]/i,
     abbreviated: /^Q[1234]/i,
@@ -24,16 +26,14 @@ var matchQuarterPatterns = {
 var parseQuarterPatterns = {
     any: [/(1|一|１)/i, /(2|二|２)/i, /(3|三|３)/i, /(4|四|４)/i]
 };
-
 var matchMonthPatterns = {
     narrow: /^([123456789]|1[012])/,
     abbreviated: /^([123456789]|1[012])月/i,
     wide: /^([123456789]|1[012])月/i
 };
 var parseMonthPatterns = {
-    any: [/^1/, /^2/, /^3/, /^4/, /^5/, /^6/, /^7/, /^8/, /^9/, /^10/, /^11/, /^12/]
+    any: [/^1\D/, /^2/, /^3/, /^4/, /^5/, /^6/, /^7/, /^8/, /^9/, /^10/, /^11/, /^12/]
 };
-
 var matchDayPatterns = {
     narrow: /^[日月火水木金土]/,
     short: /^[日月火水木金土]/,
@@ -43,7 +43,6 @@ var matchDayPatterns = {
 var parseDayPatterns = {
     any: [/^日/, /^月/, /^火/, /^水/, /^木/, /^金/, /^土/]
 };
-
 var matchDayPeriodPatterns = {
     any: /^(AM|PM|午前|午後|正午|深夜|真夜中|夜|朝)/i
 };
@@ -59,53 +58,48 @@ var parseDayPeriodPatterns = {
         night: /^深夜/i
     }
 };
-
 var match = {
-    ordinalNumber: buildMatchPatternFn({
+    ordinalNumber: (0, _index.default)({
         matchPattern: matchOrdinalNumberPattern,
         parsePattern: parseOrdinalNumberPattern,
-        valueCallback: function (value) {
+        valueCallback: function valueCallback(value) {
             return parseInt(value, 10);
         }
     }),
-
-    era: buildMatchFn({
+    era: (0, _index2.default)({
         matchPatterns: matchEraPatterns,
         defaultMatchWidth: 'wide',
         parsePatterns: parseEraPatterns,
         defaultParseWidth: 'any'
     }),
-
-    quarter: buildMatchFn({
+    quarter: (0, _index2.default)({
         matchPatterns: matchQuarterPatterns,
         defaultMatchWidth: 'wide',
         parsePatterns: parseQuarterPatterns,
         defaultParseWidth: 'any',
-        valueCallback: function (index) {
+        valueCallback: function valueCallback(index) {
             return index + 1;
         }
     }),
-
-    month: buildMatchFn({
+    month: (0, _index2.default)({
         matchPatterns: matchMonthPatterns,
         defaultMatchWidth: 'wide',
         parsePatterns: parseMonthPatterns,
         defaultParseWidth: 'any'
     }),
-
-    day: buildMatchFn({
+    day: (0, _index2.default)({
         matchPatterns: matchDayPatterns,
         defaultMatchWidth: 'wide',
         parsePatterns: parseDayPatterns,
         defaultParseWidth: 'any'
     }),
-
-    dayPeriod: buildMatchFn({
+    dayPeriod: (0, _index2.default)({
         matchPatterns: matchDayPeriodPatterns,
         defaultMatchWidth: 'any',
         parsePatterns: parseDayPeriodPatterns,
         defaultParseWidth: 'any'
     })
 };
-
-module.exports = match;
+var _default = match;
+exports.default = _default;
+module.exports = exports.default;

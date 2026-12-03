@@ -1,118 +1,93 @@
 'use strict';
 
+Object.defineProperty(exports, '__esModule', {
+    value: true
+});
+exports.default = undefined;
 var formatDistanceLocale = {
     lessThanXSeconds: {
-        singular: 'mindre enn eitt sekund',
-        plural: 'mindre enn {{count}} sekund'
+        one: 'mindre enn eitt sekund',
+        other: 'mindre enn {{count}} sekund'
     },
-
     xSeconds: {
-        singular: 'eitt sekund',
-        plural: '{{count}} sekund'
+        one: 'eitt sekund',
+        other: '{{count}} sekund'
     },
-
     halfAMinute: 'eit halvt minutt',
-
     lessThanXMinutes: {
-        singular: 'mindre enn eitt minutt',
-        plural: 'mindre enn {{count}} minutt'
+        one: 'mindre enn eitt minutt',
+        other: 'mindre enn {{count}} minutt'
     },
-
     xMinutes: {
-        singular: 'eitt minutt',
-        plural: '{{count}} minutt'
+        one: 'eitt minutt',
+        other: '{{count}} minutt'
     },
-
     aboutXHours: {
-        singular: 'omtrent ein time',
-        plural: 'omtrent {{count}} timar'
+        one: 'omtrent ein time',
+        other: 'omtrent {{count}} timar'
     },
-
     xHours: {
-        singular: 'ein time',
-        plural: '{{count}} timar'
+        one: 'ein time',
+        other: '{{count}} timar'
     },
-
     xDays: {
-        singular: 'ein dag',
-        plural: '{{count}} dagar'
+        one: 'ein dag',
+        other: '{{count}} dagar'
     },
-
+    aboutXWeeks: {
+        one: 'omtrent ei veke',
+        other: 'omtrent {{count}} veker'
+    },
+    xWeeks: {
+        one: 'ei veke',
+        other: '{{count}} veker'
+    },
     aboutXMonths: {
-        singular: 'omtrent ein månad',
-        plural: 'omtrent {{count}} månader'
+        one: 'omtrent ein månad',
+        other: 'omtrent {{count}} månader'
     },
-
     xMonths: {
-        singular: 'ein månad',
-        plural: '{{count}} månader'
+        one: 'ein månad',
+        other: '{{count}} månader'
     },
-
     aboutXYears: {
-        singular: 'omtrent eitt år',
-        plural: 'omtrent {{count}} år'
+        one: 'omtrent eitt år',
+        other: 'omtrent {{count}} år'
     },
-
     xYears: {
-        singular: 'eitt år',
-        plural: '{{count}} år'
+        one: 'eitt år',
+        other: '{{count}} år'
     },
-
     overXYears: {
-        singular: 'over eitt år',
-        plural: 'over {{count}} år'
+        one: 'over eitt år',
+        other: 'over {{count}} år'
     },
-
     almostXYears: {
-        singular: 'nesten eitt år',
-        plural: 'nesten {{count}} år'
+        one: 'nesten eitt år',
+        other: 'nesten {{count}} år'
     }
 };
-
-var wordMapping = [
-    'null',
-    'ein',
-    'to',
-    'tre',
-    'fire',
-    'fem',
-    'seks',
-    'sju',
-    'åtte',
-    'ni',
-    'ti',
-    'elleve',
-    'tolv'
-];
-
-module.exports = function formatDistance(token, count, options) {
-    options = options || {
-        onlyNumeric: false
-    };
-
-    var translation = formatDistanceLocale[token];
+var wordMapping = ['null', 'ein', 'to', 'tre', 'fire', 'fem', 'seks', 'sju', 'åtte', 'ni', 'ti', 'elleve', 'tolv'];
+var formatDistance = function formatDistance(token, count, options) {
     var result;
-    if (typeof translation === 'string') {
-        result = translation;
-    } else if (count === 0 || count > 1) {
-        if (options.onlyNumeric) {
-            result = translation.plural.replace('{{count}}', count);
-        } else {
-            result = translation.plural.replace(
-                '{{count}}',
-                count < 13 ? wordMapping[count] : count
-            );
-        }
+    var tokenValue = formatDistanceLocale[token];
+    if (typeof tokenValue === 'string') {
+        result = tokenValue;
+    } else if (count === 1) {
+        result = tokenValue.one;
+    } else if (options && options.onlyNumeric) {
+        result = tokenValue.other.replace('{{count}}', String(count));
     } else {
-        result = translation.singular;
+        result = tokenValue.other.replace('{{count}}', count < 13 ? wordMapping[count] : String(count));
     }
-
-    if (options.addSuffix) {
-        if (options.comparison > 0) {
+    if (options !== null && options !== undefined && options.addSuffix) {
+        if (options.comparison && options.comparison > 0) {
             return 'om ' + result;
         }
         return result + ' sidan';
     }
-
     return result;
 };
+var _default = formatDistance;
+exports.default = _default;
+module.exports = exports.default;

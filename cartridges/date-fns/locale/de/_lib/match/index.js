@@ -1,11 +1,14 @@
 'use strict';
 
-var buildMatchPatternFn = require('../../../_lib/buildMatchPatternFn/index');
-var buildMatchFn = require('../../../_lib/buildMatchFn/index');
-
+var _interopRequireDefault = require('../../../../_babel/interopRequireDefault').default;
+Object.defineProperty(exports, '__esModule', {
+    value: true
+});
+exports.default = undefined;
+var _index = _interopRequireDefault(require('../../../_lib/buildMatchFn/index.js'));
+var _index2 = _interopRequireDefault(require('../../../_lib/buildMatchPatternFn/index.js'));
 var matchOrdinalNumberPattern = /^(\d+)(\.)?/i;
 var parseOrdinalNumberPattern = /\d+/i;
-
 var matchEraPatterns = {
     narrow: /^(v\.? ?Chr\.?|n\.? ?Chr\.?)/i,
     abbreviated: /^(v\.? ?Chr\.?|n\.? ?Chr\.?)/i,
@@ -14,7 +17,6 @@ var matchEraPatterns = {
 var parseEraPatterns = {
     any: [/^v/i, /^n/i]
 };
-
 var matchQuarterPatterns = {
     narrow: /^[1234]/i,
     abbreviated: /^q[1234]/i,
@@ -23,17 +25,15 @@ var matchQuarterPatterns = {
 var parseQuarterPatterns = {
     any: [/1/i, /2/i, /3/i, /4/i]
 };
-
 var matchMonthPatterns = {
     narrow: /^[jfmasond]/i,
-    abbreviated: /^(jan|feb|mär|apr|mai|jun|jul|aug|sep|okt|nov|dez)/i,
+    abbreviated: /^(j[aä]n|feb|mär[z]?|apr|mai|jun[i]?|jul[i]?|aug|sep|okt|nov|dez)\.?/i,
     wide: /^(januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember)/i
 };
 var parseMonthPatterns = {
     narrow: [/^j/i, /^f/i, /^m/i, /^a/i, /^m/i, /^j/i, /^j/i, /^a/i, /^s/i, /^o/i, /^n/i, /^d/i],
-    any: [/^ja/i, /^f/i, /^mär/i, /^ap/i, /^mai/i, /^jun/i, /^jul/i, /^au/i, /^s/i, /^o/i, /^n/i, /^d/i]
+    any: [/^j[aä]/i, /^f/i, /^mär/i, /^ap/i, /^mai/i, /^jun/i, /^jul/i, /^au/i, /^s/i, /^o/i, /^n/i, /^d/i]
 };
-
 var matchDayPatterns = {
     narrow: /^[smdmf]/i,
     short: /^(so|mo|di|mi|do|fr|sa)/i,
@@ -43,7 +43,6 @@ var matchDayPatterns = {
 var parseDayPatterns = {
     any: [/^so/i, /^mo/i, /^di/i, /^mi/i, /^do/i, /^f/i, /^sa/i]
 };
-
 var matchDayPeriodPatterns = {
     narrow: /^(vm\.?|nm\.?|Mitternacht|Mittag|morgens|nachm\.?|abends|nachts)/i,
     abbreviated: /^(vorm\.?|nachm\.?|Mitternacht|Mittag|morgens|nachm\.?|abends|nachts)/i,
@@ -56,58 +55,55 @@ var parseDayPeriodPatterns = {
         midnight: /^Mitte/i,
         noon: /^Mitta/i,
         morning: /morgens/i,
-        afternoon: /nachmittags/i, // will never be matched. Afternoon is matched by `pm`
+        afternoon: /nachmittags/i,
+        // will never be matched. Afternoon is matched by `pm`
         evening: /abends/i,
         night: /nachts/i // will never be matched. Night is matched by `pm`
     }
 };
 
 var match = {
-    ordinalNumber: buildMatchPatternFn({
+    ordinalNumber: (0, _index2.default)({
         matchPattern: matchOrdinalNumberPattern,
         parsePattern: parseOrdinalNumberPattern,
-        valueCallback: function (value) {
-            return parseInt(value, 10);
+        valueCallback: function valueCallback(value) {
+            return parseInt(value);
         }
     }),
-
-    era: buildMatchFn({
+    era: (0, _index.default)({
         matchPatterns: matchEraPatterns,
         defaultMatchWidth: 'wide',
         parsePatterns: parseEraPatterns,
         defaultParseWidth: 'any'
     }),
-
-    quarter: buildMatchFn({
+    quarter: (0, _index.default)({
         matchPatterns: matchQuarterPatterns,
         defaultMatchWidth: 'wide',
         parsePatterns: parseQuarterPatterns,
         defaultParseWidth: 'any',
-        valueCallback: function (index) {
+        valueCallback: function valueCallback(index) {
             return index + 1;
         }
     }),
-
-    month: buildMatchFn({
+    month: (0, _index.default)({
         matchPatterns: matchMonthPatterns,
         defaultMatchWidth: 'wide',
         parsePatterns: parseMonthPatterns,
         defaultParseWidth: 'any'
     }),
-
-    day: buildMatchFn({
+    day: (0, _index.default)({
         matchPatterns: matchDayPatterns,
         defaultMatchWidth: 'wide',
         parsePatterns: parseDayPatterns,
         defaultParseWidth: 'any'
     }),
-
-    dayPeriod: buildMatchFn({
+    dayPeriod: (0, _index.default)({
         matchPatterns: matchDayPeriodPatterns,
         defaultMatchWidth: 'wide',
         parsePatterns: parseDayPeriodPatterns,
         defaultParseWidth: 'any'
     })
 };
-
-module.exports = match;
+var _default = match;
+exports.default = _default;
+module.exports = exports.default;

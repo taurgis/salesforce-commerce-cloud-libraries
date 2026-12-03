@@ -1,13 +1,16 @@
 'use strict';
 
-var buildLocalizeFn = require('../../../_lib/buildLocalizeFn/index');
-
+var _interopRequireDefault = require('../../../../_babel/interopRequireDefault').default;
+Object.defineProperty(exports, '__esModule', {
+    value: true
+});
+exports.default = undefined;
+var _index = _interopRequireDefault(require('../../../_lib/buildLocalizeFn/index.js'));
 var eraValues = {
     narrow: ['ჩ.წ-მდე', 'ჩ.წ'],
     abbreviated: ['ჩვ.წ-მდე', 'ჩვ.წ'],
     wide: ['ჩვენს წელთაღრიცხვამდე', 'ჩვენი წელთაღრიცხვით']
 };
-
 var quarterValues = {
     narrow: ['1', '2', '3', '4'],
     abbreviated: ['1-ლი კვ', '2-ე კვ', '3-ე კვ', '4-ე კვ'],
@@ -19,65 +22,16 @@ var quarterValues = {
 // Generally, formatted dates should look like they are in the middle of a sentence,
 // e.g. in Spanish language the weekdays and months should be in the lowercase.
 var monthValues = {
-    narrow: [
-        'ია',
-        'თე',
-        'მა',
-        'აპ',
-        'მს',
-        'ვნ',
-        'ვლ',
-        'აგ',
-        'სე',
-        'ოქ',
-        'ნო',
-        'დე'
-    ],
-    abbreviated: [
-        'იან',
-        'თებ',
-        'მარ',
-        'აპრ',
-        'მაი',
-        'ივნ',
-        'ივლ',
-        'აგვ',
-        'სექ',
-        'ოქტ',
-        'ნოე',
-        'დეკ'
-    ],
-    wide: [
-        'იანვარი',
-        'თებერვალი',
-        'მარტი',
-        'აპრილი',
-        'მაისი',
-        'ივნისი',
-        'ივლისი',
-        'აგვისტო',
-        'სექტემბერი',
-        'ოქტომბერი',
-        'ნოემბერი',
-        'დეკემბერი'
-    ]
+    narrow: ['ია', 'თე', 'მა', 'აპ', 'მს', 'ვნ', 'ვლ', 'აგ', 'სე', 'ოქ', 'ნო', 'დე'],
+    abbreviated: ['იან', 'თებ', 'მარ', 'აპრ', 'მაი', 'ივნ', 'ივლ', 'აგვ', 'სექ', 'ოქტ', 'ნოე', 'დეკ'],
+    wide: ['იანვარი', 'თებერვალი', 'მარტი', 'აპრილი', 'მაისი', 'ივნისი', 'ივლისი', 'აგვისტო', 'სექტემბერი', 'ოქტომბერი', 'ნოემბერი', 'დეკემბერი']
 };
-
 var dayValues = {
     narrow: ['კვ', 'ორ', 'სა', 'ოთ', 'ხუ', 'პა', 'შა'],
     short: ['კვი', 'ორშ', 'სამ', 'ოთხ', 'ხუთ', 'პარ', 'შაბ'],
     abbreviated: ['კვი', 'ორშ', 'სამ', 'ოთხ', 'ხუთ', 'პარ', 'შაბ'],
-    wide: [
-        'კვირა',
-        'ორშაბათი',
-        'სამშაბათი',
-        'ოთხშაბათი',
-        'ხუთშაბათი',
-        'პარასკევი',
-        'შაბათი'
-    ]
+    wide: ['კვირა', 'ორშაბათი', 'სამშაბათი', 'ოთხშაბათი', 'ხუთშაბათი', 'პარასკევი', 'შაბათი']
 };
-
 var dayPeriodValues = {
     narrow: {
         am: 'a',
@@ -142,59 +96,41 @@ var formattingDayPeriodValues = {
         night: 'ღამით'
     }
 };
-
-function ordinalNumber(dirtyNumber, _dirtyOptions) {
+var ordinalNumber = function ordinalNumber(dirtyNumber) {
     var number = Number(dirtyNumber);
-
-    // If ordinal numbers depend on context, for example,
-    // if they are different for different grammatical genders,
-    // use `options.unit`:
-    //
-    //   var options = dirtyOptions || {}
-    //   var unit = String(options.unit)
-    //
-    // where `unit` can be 'year', 'quarter', 'month', 'week', 'date', 'dayOfYear',
-    // 'day', 'hour', 'minute', 'second'
-
     if (number === 1) {
         return number + '-ლი';
     }
-
     return number + '-ე';
-}
-
+};
 var localize = {
     ordinalNumber: ordinalNumber,
-
-    era: buildLocalizeFn({
+    era: (0, _index.default)({
         values: eraValues,
         defaultWidth: 'wide'
     }),
-
-    quarter: buildLocalizeFn({
+    quarter: (0, _index.default)({
         values: quarterValues,
         defaultWidth: 'wide',
-        argumentCallback: function (quarter) {
-            return Number(quarter) - 1;
+        argumentCallback: function argumentCallback(quarter) {
+            return quarter - 1;
         }
     }),
-
-    month: buildLocalizeFn({
+    month: (0, _index.default)({
         values: monthValues,
         defaultWidth: 'wide'
     }),
-
-    day: buildLocalizeFn({
+    day: (0, _index.default)({
         values: dayValues,
         defaultWidth: 'wide'
     }),
-
-    dayPeriod: buildLocalizeFn({
+    dayPeriod: (0, _index.default)({
         values: dayPeriodValues,
         defaultWidth: 'wide',
         formattingValues: formattingDayPeriodValues,
         defaultFormattingWidth: 'wide'
     })
 };
-
-module.exports = localize;
+var _default = localize;
+exports.default = _default;
+module.exports = exports.default;

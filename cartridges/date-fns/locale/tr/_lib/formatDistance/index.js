@@ -1,92 +1,90 @@
 'use strict';
 
+Object.defineProperty(exports, '__esModule', {
+    value: true
+});
+exports.default = undefined;
 var formatDistanceLocale = {
     lessThanXSeconds: {
         one: 'bir saniyeden az',
         other: '{{count}} saniyeden az'
     },
-
     xSeconds: {
         one: '1 saniye',
         other: '{{count}} saniye'
     },
-
     halfAMinute: 'yarım dakika',
-
     lessThanXMinutes: {
         one: 'bir dakikadan az',
         other: '{{count}} dakikadan az'
     },
-
     xMinutes: {
         one: '1 dakika',
         other: '{{count}} dakika'
     },
-
     aboutXHours: {
         one: 'yaklaşık 1 saat',
         other: 'yaklaşık {{count}} saat'
     },
-
     xHours: {
         one: '1 saat',
         other: '{{count}} saat'
     },
-
     xDays: {
         one: '1 gün',
         other: '{{count}} gün'
     },
-
+    aboutXWeeks: {
+        one: 'yaklaşık 1 hafta',
+        other: 'yaklaşık {{count}} hafta'
+    },
+    xWeeks: {
+        one: '1 hafta',
+        other: '{{count}} hafta'
+    },
     aboutXMonths: {
         one: 'yaklaşık 1 ay',
         other: 'yaklaşık {{count}} ay'
     },
-
     xMonths: {
         one: '1 ay',
         other: '{{count}} ay'
     },
-
     aboutXYears: {
         one: 'yaklaşık 1 yıl',
         other: 'yaklaşık {{count}} yıl'
     },
-
     xYears: {
         one: '1 yıl',
         other: '{{count}} yıl'
     },
-
     overXYears: {
         one: '1 yıldan fazla',
         other: '{{count}} yıldan fazla'
     },
-
     almostXYears: {
         one: 'neredeyse 1 yıl',
         other: 'neredeyse {{count}} yıl'
     }
 };
-
-module.exports = function formatDistance(token, count, options) {
-    options = options || {};
-
+var formatDistance = function formatDistance(token, count, options) {
     var result;
-    if (typeof formatDistanceLocale[token] === 'string') {
-        result = formatDistanceLocale[token];
+    var tokenValue = formatDistanceLocale[token];
+    if (typeof tokenValue === 'string') {
+        result = tokenValue;
     } else if (count === 1) {
-        result = formatDistanceLocale[token].one;
+        result = tokenValue.one;
     } else {
-        result = formatDistanceLocale[token].other.replace('{{count}}', count);
+        result = tokenValue.other.replace('{{count}}', count.toString());
     }
-
-    if (options.addSuffix) {
-        if (options.comparison > 0) {
+    if (options !== null && options !== undefined && options.addSuffix) {
+        if (options.comparison && options.comparison > 0) {
             return result + ' sonra';
         }
         return result + ' önce';
     }
-
     return result;
 };
+var _default = formatDistance;
+exports.default = _default;
+module.exports = exports.default;

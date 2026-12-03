@@ -1,19 +1,18 @@
 'use strict';
 
-module.exports = function assign(target, dirtyObject) {
+Object.defineProperty(exports, '__esModule', {
+    value: true
+});
+exports.default = assign;
+function assign(target, object) {
     if (target == null) {
-        throw new TypeError(
-            'assign requires that input parameter not be null or undefined'
-        );
+        throw new TypeError('assign requires that input parameter not be null or undefined');
     }
-
-    dirtyObject = dirtyObject || {};
-
-    for (var property in dirtyObject) {
-        if (dirtyObject.hasOwnProperty(property)) {
-            target[property] = dirtyObject[property];
+    for (var property in object) {
+        if (Object.prototype.hasOwnProperty.call(object, property)) {
+            target[property] = object[property];
         }
     }
-
     return target;
-};
+}
+module.exports = exports.default;

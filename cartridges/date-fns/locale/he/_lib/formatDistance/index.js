@@ -1,120 +1,114 @@
 'use strict';
 
+Object.defineProperty(exports, '__esModule', {
+    value: true
+});
+exports.default = undefined;
 var formatDistanceLocale = {
     lessThanXSeconds: {
         one: 'פחות משנייה',
         two: 'פחות משתי שניות',
         other: 'פחות מ־{{count}} שניות'
     },
-
     xSeconds: {
         one: 'שנייה',
         two: 'שתי שניות',
         other: '{{count}} שניות'
     },
-
     halfAMinute: 'חצי דקה',
-
     lessThanXMinutes: {
         one: 'פחות מדקה',
         two: 'פחות משתי דקות',
         other: 'פחות מ־{{count}} דקות'
     },
-
     xMinutes: {
         one: 'דקה',
         two: 'שתי דקות',
         other: '{{count}} דקות'
     },
-
     aboutXHours: {
-        one: 'בערך שעה',
-        two: 'בערך שעתיים',
-        other: 'בערך {{count}} שעות'
+        one: 'כשעה',
+        two: 'כשעתיים',
+        other: 'כ־{{count}} שעות'
     },
-
     xHours: {
         one: 'שעה',
         two: 'שעתיים',
         other: '{{count}} שעות'
     },
-
     xDays: {
         one: 'יום',
         two: 'יומיים',
         other: '{{count}} ימים'
     },
-
-    aboutXMonths: {
-        one: 'בערך חודש',
-        two: 'בערך חודשיים',
-        other: 'בערך {{count}} חודשים'
+    aboutXWeeks: {
+        one: 'כשבוע',
+        two: 'כשבועיים',
+        other: 'כ־{{count}} שבועות'
     },
-
+    xWeeks: {
+        one: 'שבוע',
+        two: 'שבועיים',
+        other: '{{count}} שבועות'
+    },
+    aboutXMonths: {
+        one: 'כחודש',
+        two: 'כחודשיים',
+        other: 'כ־{{count}} חודשים'
+    },
     xMonths: {
         one: 'חודש',
         two: 'חודשיים',
         other: '{{count}} חודשים'
     },
-
     aboutXYears: {
-        one: 'בערך שנה',
-        two: 'בערך שנתיים',
-        other: 'בערך {{count}} שנים'
+        one: 'כשנה',
+        two: 'כשנתיים',
+        other: 'כ־{{count}} שנים'
     },
-
     xYears: {
         one: 'שנה',
         two: 'שנתיים',
         other: '{{count}} שנים'
     },
-
     overXYears: {
         one: 'יותר משנה',
         two: 'יותר משנתיים',
         other: 'יותר מ־{{count}} שנים'
     },
-
     almostXYears: {
         one: 'כמעט שנה',
         two: 'כמעט שנתיים',
         other: 'כמעט {{count}} שנים'
     }
 };
-
-module.exports = function formatDistance(token, count, options) {
-    options = options || {};
-
+var formatDistance = function formatDistance(token, count, options) {
     // Return word instead of `in one day` or `one day ago`
-    if (token === 'xDays' && options.addSuffix && count <= 2) {
-        var past = {
-            1: 'אתמול',
-            2: 'שלשום'
-        };
-        var future = {
-            1: 'מחר',
-            2: 'מחרתיים'
-        };
-        return options.comparison > 0 ? future[count] : past[count];
+    if (token === 'xDays' && options !== null && options !== undefined && options.addSuffix && count <= 2) {
+        if (options.comparison && options.comparison > 0) {
+            return count === 1 ? 'מחר' : 'מחרתיים';
+        }
+        return count === 1 ? 'אתמול' : 'שלשום';
     }
-
     var result;
-    if (typeof formatDistanceLocale[token] === 'string') {
-        result = formatDistanceLocale[token];
+    var tokenValue = formatDistanceLocale[token];
+    if (typeof tokenValue === 'string') {
+        result = tokenValue;
     } else if (count === 1) {
-        result = formatDistanceLocale[token].one;
+        result = tokenValue.one;
     } else if (count === 2) {
-        result = formatDistanceLocale[token].two;
+        result = tokenValue.two;
     } else {
-        result = formatDistanceLocale[token].other.replace('{{count}}', count);
+        result = tokenValue.other.replace('{{count}}', String(count));
     }
-
-    if (options.addSuffix) {
-        if (options.comparison > 0) {
+    if (options !== null && options !== undefined && options.addSuffix) {
+        if (options.comparison && options.comparison > 0) {
             return 'בעוד ' + result;
         }
         return 'לפני ' + result;
     }
-
     return result;
 };
+var _default = formatDistance;
+exports.default = _default;
+module.exports = exports.default;

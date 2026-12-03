@@ -1,33 +1,28 @@
 'use strict';
 
-var accusativeWeekdays = [
-    'neděli',
-    'pondělí',
-    'úterý',
-    'středu',
-    'čtvrtek',
-    'pátek',
-    'sobotu'
-];
-
+Object.defineProperty(exports, '__esModule', {
+    value: true
+});
+exports.default = undefined;
+var accusativeWeekdays = ['neděli', 'pondělí', 'úterý', 'středu', 'čtvrtek', 'pátek', 'sobotu'];
 var formatRelativeLocale = {
     lastWeek: "'poslední' eeee 've' p",
     yesterday: "'včera v' p",
     today: "'dnes v' p",
     tomorrow: "'zítra v' p",
-    nextWeek: function (date, _baseDate, _options) {
+    nextWeek: function nextWeek(date) {
         var day = date.getUTCDay();
         return "'v " + accusativeWeekdays[day] + " o' p";
     },
     other: 'P'
 };
-
-module.exports = function formatRelative(token, date, baseDate, options) {
+var formatRelative = function formatRelative(token, date) {
     var format = formatRelativeLocale[token];
-
     if (typeof format === 'function') {
-        return format(date, baseDate, options);
+        return format(date);
     }
-
     return format;
 };
+var _default = formatRelative;
+exports.default = _default;
+module.exports = exports.default;

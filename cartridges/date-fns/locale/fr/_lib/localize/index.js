@@ -1,32 +1,32 @@
 'use strict';
 
-var buildLocalizeFn = require('../../../_lib/buildLocalizeFn/index');
-
+var _interopRequireDefault = require('../../../../_babel/interopRequireDefault').default;
+Object.defineProperty(exports, '__esModule', {
+    value: true
+});
+exports.default = undefined;
+var _index = _interopRequireDefault(require('../../../_lib/buildLocalizeFn/index.js'));
 var eraValues = {
     narrow: ['av. J.-C', 'ap. J.-C'],
     abbreviated: ['av. J.-C', 'ap. J.-C'],
     wide: ['avant Jésus-Christ', 'après Jésus-Christ']
 };
-
 var quarterValues = {
     narrow: ['T1', 'T2', 'T3', 'T4'],
     abbreviated: ['1er trim.', '2ème trim.', '3ème trim.', '4ème trim.'],
     wide: ['1er trimestre', '2ème trimestre', '3ème trimestre', '4ème trimestre']
 };
-
 var monthValues = {
     narrow: ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'],
     abbreviated: ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'],
     wide: ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre']
 };
-
 var dayValues = {
     narrow: ['D', 'L', 'M', 'M', 'J', 'V', 'S'],
     short: ['di', 'lu', 'ma', 'me', 'je', 've', 'sa'],
     abbreviated: ['dim.', 'lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.'],
     wide: ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi']
 };
-
 var dayPeriodValues = {
     narrow: {
         am: 'AM',
@@ -59,63 +59,45 @@ var dayPeriodValues = {
         night: 'du matin'
     }
 };
-
-function ordinalNumber(dirtyNumber, dirtyOptions) {
+var ordinalNumber = function ordinalNumber(dirtyNumber, options) {
     var number = Number(dirtyNumber);
-
-    var options = dirtyOptions || {};
-    var unit = String(options.unit);
+    var unit = options === null || options === undefined ? undefined : options.unit;
+    if (number === 0) return '0';
+    var feminineUnits = ['year', 'week', 'hour', 'minute', 'second'];
     var suffix;
-
-    if (number === 0) {
-        return number;
-    }
-
-    if (unit === 'year' || unit === 'hour' || unit === 'week') {
-        if (number === 1) {
-            suffix = 'ère';
-        } else {
-            suffix = 'ème';
-        }
-    } else if (number === 1) {
-        suffix = 'er';
+    if (number === 1) {
+        suffix = unit && feminineUnits.includes(unit) ? 'ère' : 'er';
     } else {
         suffix = 'ème';
     }
-
     return number + suffix;
-}
-
+};
 var localize = {
     ordinalNumber: ordinalNumber,
-
-    era: buildLocalizeFn({
+    era: (0, _index.default)({
         values: eraValues,
         defaultWidth: 'wide'
     }),
-
-    quarter: buildLocalizeFn({
+    quarter: (0, _index.default)({
         values: quarterValues,
         defaultWidth: 'wide',
-        argumentCallback: function (quarter) {
-            return Number(quarter) - 1;
+        argumentCallback: function argumentCallback(quarter) {
+            return quarter - 1;
         }
     }),
-
-    month: buildLocalizeFn({
+    month: (0, _index.default)({
         values: monthValues,
         defaultWidth: 'wide'
     }),
-
-    day: buildLocalizeFn({
+    day: (0, _index.default)({
         values: dayValues,
         defaultWidth: 'wide'
     }),
-
-    dayPeriod: buildLocalizeFn({
+    dayPeriod: (0, _index.default)({
         values: dayPeriodValues,
         defaultWidth: 'wide'
     })
 };
-
-module.exports = localize;
+var _default = localize;
+exports.default = _default;
+module.exports = exports.default;

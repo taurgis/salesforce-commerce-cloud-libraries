@@ -1,7 +1,12 @@
 'use strict';
 
-var buildLocalizeFn = require('../../../_lib/buildLocalizeFn/index');
-
+var _interopRequireDefault = require('../../../../_babel/interopRequireDefault').default;
+Object.defineProperty(exports, '__esModule', {
+    value: true
+});
+exports.default = undefined;
+exports.numberToLocale = numberToLocale;
+var _index = _interopRequireDefault(require('../../../_lib/buildLocalizeFn/index.js'));
 var numberValues = {
     locale: {
         1: '১',
@@ -28,32 +33,27 @@ var numberValues = {
         '০': '0'
     }
 };
-
 var eraValues = {
     narrow: ['খ্রিঃপূঃ', 'খ্রিঃ'],
     abbreviated: ['খ্রিঃপূর্ব', 'খ্রিঃ'],
     wide: ['খ্রিস্টপূর্ব', 'খ্রিস্টাব্দ']
 };
-
 var quarterValues = {
     narrow: ['১', '২', '৩', '৪'],
     abbreviated: ['১ত্রৈ', '২ত্রৈ', '৩ত্রৈ', '৪ত্রৈ'],
     wide: ['১ম ত্রৈমাসিক', '২য় ত্রৈমাসিক', '৩য় ত্রৈমাসিক', '৪র্থ ত্রৈমাসিক']
 };
-
 var monthValues = {
     narrow: ['জানু', 'ফেব্রু', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্ট', 'অক্টো', 'নভে', 'ডিসে'],
     abbreviated: ['জানু', 'ফেব্রু', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্ট', 'অক্টো', 'নভে', 'ডিসে'],
     wide: ['জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর']
 };
-
 var dayValues = {
     narrow: ['র', 'সো', 'ম', 'বু', 'বৃ', 'শু', 'শ'],
     short: ['রবি', 'সোম', 'মঙ্গল', 'বুধ', 'বৃহ', 'শুক্র', 'শনি'],
     abbreviated: ['রবি', 'সোম', 'মঙ্গল', 'বুধ', 'বৃহ', 'শুক্র', 'শনি'],
     wide: ['রবিবার', 'সোমবার', 'মঙ্গলবার', 'বুধবার', 'বৃহস্পতিবার ', 'শুক্রবার', 'শনিবার']
 };
-
 var dayPeriodValues = {
     narrow: {
         am: 'পূ',
@@ -118,7 +118,6 @@ var formattingDayPeriodValues = {
         night: 'রাত'
     }
 };
-
 function dateOrdinalNumber(number, localeNumber) {
     if (number > 18 && number <= 31) {
         return localeNumber + 'শে';
@@ -135,17 +134,14 @@ function dateOrdinalNumber(number, localeNumber) {
             return localeNumber + 'ই';
     }
 }
-
-function ordinalNumber(dirtyNumber, dirtyOptions) {
-    var number = localize.localeToNumber(dirtyNumber);
-    var localeNumber = localize.numberToLocale(number);
-    var unit = dirtyOptions.unit;
-
+var ordinalNumber = function ordinalNumber(dirtyNumber, options) {
+    var number = Number(dirtyNumber);
+    var localeNumber = numberToLocale(number);
+    var unit = options === null || options === undefined ? undefined : options.unit;
     if (unit === 'date') {
         return dateOrdinalNumber(number, localeNumber);
     }
     if (number > 10 || number === 0) return localeNumber + 'তম';
-
     var rem10 = number % 10;
     switch (rem10) {
         case 2:
@@ -155,65 +151,50 @@ function ordinalNumber(dirtyNumber, dirtyOptions) {
             return localeNumber + 'র্থ';
         case 6:
             return localeNumber + 'ষ্ঠ';
-        case 1:
-        case 5:
-        case 7:
-        case 8:
-        case 9:
-        case 0:
+        default:
             return localeNumber + 'ম';
     }
-}
+};
 
-function localeToNumber(locale) {
-    var number = locale.toString().replace(/[১২৩৪৫৬৭৮৯০]/g, function (match) {
-        return numberValues.number[match];
-    });
-    return Number(number);
-}
+// function localeToNumber(locale: string): number {
+//   const enNumber = locale.toString().replace(/[১২৩৪৫৬৭৮৯০]/g, function (match) {
+//     return numberValues.number[match as keyof typeof numberValues.number]
+//   })
+//   return Number(enNumber)
+// }
 
-function numberToLocale(number) {
-    return number.toString().replace(/\d/g, function (match) {
+function numberToLocale(enNumber) {
+    return enNumber.toString().replace(/\d/g, function (match) {
         return numberValues.locale[match];
     });
 }
-
 var localize = {
-    localeToNumber: localeToNumber,
-
-    numberToLocale: numberToLocale,
-
     ordinalNumber: ordinalNumber,
-
-    era: buildLocalizeFn({
+    era: (0, _index.default)({
         values: eraValues,
         defaultWidth: 'wide'
     }),
-
-    quarter: buildLocalizeFn({
+    quarter: (0, _index.default)({
         values: quarterValues,
         defaultWidth: 'wide',
-        argumentCallback: function (quarter) {
-            return Number(quarter) - 1;
+        argumentCallback: function argumentCallback(quarter) {
+            return quarter - 1;
         }
     }),
-
-    month: buildLocalizeFn({
+    month: (0, _index.default)({
         values: monthValues,
         defaultWidth: 'wide'
     }),
-
-    day: buildLocalizeFn({
+    day: (0, _index.default)({
         values: dayValues,
         defaultWidth: 'wide'
     }),
-
-    dayPeriod: buildLocalizeFn({
+    dayPeriod: (0, _index.default)({
         values: dayPeriodValues,
         defaultWidth: 'wide',
         formattingValues: formattingDayPeriodValues,
         defaultFormattingWidth: 'wide'
     })
 };
-
-module.exports = localize;
+var _default = localize;
+exports.default = _default;

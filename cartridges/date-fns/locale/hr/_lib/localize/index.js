@@ -1,129 +1,37 @@
 'use strict';
 
-var buildLocalizeFn = require('../../../_lib/buildLocalizeFn/index');
-
-function ordinalNumber(dirtyNumber) {
-    var number = Number(dirtyNumber);
-    return String(number).concat('.');
-}
-
+var _interopRequireDefault = require('../../../../_babel/interopRequireDefault').default;
+Object.defineProperty(exports, '__esModule', {
+    value: true
+});
+exports.default = undefined;
+var _index = _interopRequireDefault(require('../../../_lib/buildLocalizeFn/index.js'));
 var eraValues = {
     narrow: ['pr.n.e.', 'AD'],
     abbreviated: ['pr. Kr.', 'po. Kr.'],
     wide: ['Prije Krista', 'Poslije Krista']
 };
-
-var monthValues = {
-    narrow: [
-        '1.',
-        '2.',
-        '3.',
-        '4.',
-        '5.',
-        '6.',
-        '7.',
-        '8.',
-        '9.',
-        '10.',
-        '11.',
-        '12.'
-    ],
-    abbreviated: [
-        'sij',
-        'velj',
-        'ožu',
-        'tra',
-        'svi',
-        'lip',
-        'srp',
-        'kol',
-        'ruj',
-        'lis',
-        'stu',
-        'pro'
-    ],
-    wide: [
-        'siječanj',
-        'veljača',
-        'ožujak',
-        'travanj',
-        'svibanj',
-        'lipanj',
-        'srpanj',
-        'kolovoz',
-        'rujan',
-        'listopad',
-        'studeni',
-        'prosinac'
-    ]
-};
-
-var formattingMonthValues = {
-    narrow: [
-        '1.',
-        '2.',
-        '3.',
-        '4.',
-        '5.',
-        '6.',
-        '7.',
-        '8.',
-        '9.',
-        '10.',
-        '11.',
-        '12.'
-    ],
-    abbreviated: [
-        'sij',
-        'velj',
-        'ožu',
-        'tra',
-        'svi',
-        'lip',
-        'srp',
-        'kol',
-        'ruj',
-        'lis',
-        'stu',
-        'pro'
-    ],
-    wide: [
-        'siječnja',
-        'veljače',
-        'ožujka',
-        'travnja',
-        'svibnja',
-        'lipnja',
-        'srpnja',
-        'kolovoza',
-        'rujna',
-        'listopada',
-        'studenog',
-        'prosinca'
-    ]
-};
-
 var quarterValues = {
     narrow: ['1.', '2.', '3.', '4.'],
     abbreviated: ['1. kv.', '2. kv.', '3. kv.', '4. kv.'],
     wide: ['1. kvartal', '2. kvartal', '3. kvartal', '4. kvartal']
 };
-
+var monthValues = {
+    narrow: ['1.', '2.', '3.', '4.', '5.', '6.', '7.', '8.', '9.', '10.', '11.', '12.'],
+    abbreviated: ['sij', 'velj', 'ožu', 'tra', 'svi', 'lip', 'srp', 'kol', 'ruj', 'lis', 'stu', 'pro'],
+    wide: ['siječanj', 'veljača', 'ožujak', 'travanj', 'svibanj', 'lipanj', 'srpanj', 'kolovoz', 'rujan', 'listopad', 'studeni', 'prosinac']
+};
+var formattingMonthValues = {
+    narrow: ['1.', '2.', '3.', '4.', '5.', '6.', '7.', '8.', '9.', '10.', '11.', '12.'],
+    abbreviated: ['sij', 'velj', 'ožu', 'tra', 'svi', 'lip', 'srp', 'kol', 'ruj', 'lis', 'stu', 'pro'],
+    wide: ['siječnja', 'veljače', 'ožujka', 'travnja', 'svibnja', 'lipnja', 'srpnja', 'kolovoza', 'rujna', 'listopada', 'studenog', 'prosinca']
+};
 var dayValues = {
     narrow: ['N', 'P', 'U', 'S', 'Č', 'P', 'S'],
     short: ['ned', 'pon', 'uto', 'sri', 'čet', 'pet', 'sub'],
     abbreviated: ['ned', 'pon', 'uto', 'sri', 'čet', 'pet', 'sub'],
-    wide: [
-        'nedjelja',
-        'ponedjeljak',
-        'utorak',
-        'srijeda',
-        'četvrtak',
-        'petak',
-        'subota'
-    ]
+    wide: ['nedjelja', 'ponedjeljak', 'utorak', 'srijeda', 'četvrtak', 'petak', 'subota']
 };
-
 var formattingDayPeriodValues = {
     narrow: {
         am: 'AM',
@@ -156,7 +64,6 @@ var formattingDayPeriodValues = {
         night: 'noću'
     }
 };
-
 var dayPeriodValues = {
     narrow: {
         am: 'AM',
@@ -189,36 +96,40 @@ var dayPeriodValues = {
         night: 'noću'
     }
 };
-
+var ordinalNumber = function ordinalNumber(dirtyNumber, _options) {
+    var number = Number(dirtyNumber);
+    return number + '.';
+};
 var localize = {
     ordinalNumber: ordinalNumber,
-    era: buildLocalizeFn({
+    era: (0, _index.default)({
         values: eraValues,
         defaultWidth: 'wide'
     }),
-    quarter: buildLocalizeFn({
+    quarter: (0, _index.default)({
         values: quarterValues,
         defaultWidth: 'wide',
-        argumentCallback: function (quarter) {
-            return Number(quarter) - 1;
+        argumentCallback: function argumentCallback(quarter) {
+            return quarter - 1;
         }
     }),
-    month: buildLocalizeFn({
+    month: (0, _index.default)({
         values: monthValues,
         defaultWidth: 'wide',
         formattingValues: formattingMonthValues,
         defaultFormattingWidth: 'wide'
     }),
-    day: buildLocalizeFn({
+    day: (0, _index.default)({
         values: dayValues,
         defaultWidth: 'wide'
     }),
-    dayPeriod: buildLocalizeFn({
+    dayPeriod: (0, _index.default)({
         values: dayPeriodValues,
         defaultWidth: 'wide',
         formattingValues: formattingDayPeriodValues,
         defaultFormattingWidth: 'wide'
     })
 };
-
-module.exports = localize;
+var _default = localize;
+exports.default = _default;
+module.exports = exports.default;

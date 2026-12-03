@@ -1,14 +1,15 @@
 'use strict';
 
-// Same as nl
-// import formatDistance from '../nl/_lib/formatDistance/index.js'
-// import formatRelative from '../nl/_lib/formatRelative/index.js'
-// import localize from '../nl/_lib/localize/index.js'
-// import match from '../nl/_lib/match/index.js'
-
-// Unique for nl-BE
-// var formatLong = require('./_lib/formatLong/index');
-
+var _interopRequireDefault = require('../../_babel/interopRequireDefault').default;
+Object.defineProperty(exports, '__esModule', {
+    value: true
+});
+exports.default = undefined;
+var _index = _interopRequireDefault(require('./_lib/formatDistance/index.js'));
+var _index2 = _interopRequireDefault(require('./_lib/formatLong/index.js'));
+var _index3 = _interopRequireDefault(require('./_lib/formatRelative/index.js'));
+var _index4 = _interopRequireDefault(require('./_lib/localize/index.js'));
+var _index5 = _interopRequireDefault(require('./_lib/match/index.js'));
 /**
  * @type {Locale}
  * @category Locales
@@ -18,19 +19,20 @@
  * @author Jorik Tangelder [@jtangelder]{@link https://github.com/jtangelder}
  * @author Ruben Stolk [@rubenstolk]{@link https://github.com/rubenstolk}
  * @author Lode Vanhove [@bitcrumb]{@link https://github.com/bitcrumb}
+ * @author Alex Hoeing [@dcbn]{@link https://github.com/dcbn}
  */
-// var locale = {
-//   formatDistance: formatDistance,
-//   formatLong: formatLong,
-//   formatRelative: formatRelative,
-//   localize: localize,
-//   match: match,
-//   options: {
-//     weekStartsOn: 1 /* Monday */,
-//     firstWeekContainsDate: 4
-//   }
-// }
-
-// module.exports = locale
-
-throw new Error('nl-BE locale is currently unavailable. Please check the progress of converting this locale to v2.0.0 in this issue on Github: TBA');
+var locale = {
+    code: 'nl-BE',
+    formatDistance: _index.default,
+    formatLong: _index2.default,
+    formatRelative: _index3.default,
+    localize: _index4.default,
+    match: _index5.default,
+    options: {
+        weekStartsOn: 1 /* Monday */,
+        firstWeekContainsDate: 4
+    }
+};
+var _default = locale;
+exports.default = _default;
+module.exports = exports.default;

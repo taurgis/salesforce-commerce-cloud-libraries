@@ -1,22 +1,23 @@
 'use strict';
 
-var buildLocalizeFn = require('../../../_lib/buildLocalizeFn/index');
-
+var _interopRequireDefault = require('../../../../_babel/interopRequireDefault').default;
+Object.defineProperty(exports, '__esModule', {
+    value: true
+});
+exports.default = undefined;
+var _index = _interopRequireDefault(require('../../../_lib/buildLocalizeFn/index.js'));
 // Vietnamese locale reference: http://www.localeplanet.com/icu/vi-VN/index.html
 // Capitalization reference: http://hcmup.edu.vn/index.php?option=com_content&view=article&id=4106%3Avit-hoa-trong-vn-bn-hanh-chinh&catid=2345%3Atham-kho&Itemid=4103&lang=vi&site=134
-
 var eraValues = {
     narrow: ['TCN', 'SCN'],
     abbreviated: ['trước CN', 'sau CN'],
     wide: ['trước Công Nguyên', 'sau Công Nguyên']
 };
-
 var quarterValues = {
     narrow: ['1', '2', '3', '4'],
     abbreviated: ['Q1', 'Q2', 'Q3', 'Q4'],
     wide: ['Quý 1', 'Quý 2', 'Quý 3', 'Quý 4']
 };
-
 var formattingQuarterValues = {
     narrow: ['1', '2', '3', '4'],
     abbreviated: ['Q1', 'Q2', 'Q3', 'Q4'],
@@ -39,7 +40,6 @@ var formattingMonthValues = {
     abbreviated: ['thg 1', 'thg 2', 'thg 3', 'thg 4', 'thg 5', 'thg 6', 'thg 7', 'thg 8', 'thg 9', 'thg 10', 'thg 11', 'thg 12'],
     wide: ['tháng 01', 'tháng 02', 'tháng 03', 'tháng 04', 'tháng 05', 'tháng 06', 'tháng 07', 'tháng 08', 'tháng 09', 'tháng 10', 'tháng 11', 'tháng 12']
 };
-
 var dayValues = {
     narrow: ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'],
     short: ['CN', 'Th 2', 'Th 3', 'Th 4', 'Th 5', 'Th 6', 'Th 7'],
@@ -86,7 +86,6 @@ var dayPeriodValues = {
         night: 'đêm'
     }
 };
-
 var formattingDayPeriodValues = {
     narrow: {
         am: 'am',
@@ -119,40 +118,43 @@ var formattingDayPeriodValues = {
         night: 'vào ban đêm'
     }
 };
-
-// If ordinal numbers depend on context, for example,
-// if they are different for different grammatical genders,
-// use `options.unit`:
-//
-//   var options = dirtyOptions || {}
-//   var unit = String(options.unit)
-//
-// where `unit` can be 'month', 'quarter', 'week', 'isoWeek', 'dayOfYear',
-// 'dayOfMonth' or 'dayOfWeek'
-function ordinalNumber(dirtyNumber, dirtyOptions) {
-    var options = dirtyOptions || {};
-    var unit = String(options.unit);
-    var number = parseInt(dirtyNumber, 10);
-
+var ordinalNumber = function ordinalNumber(dirtyNumber, options) {
+    var number = Number(dirtyNumber);
+    var unit = options === null || options === undefined ? undefined : options.unit;
     if (unit === 'quarter') {
     // many news outlets use "quý I"...
         switch (number) {
-            case 1: return 'I';
-            case 2: return 'II';
-            case 3: return 'III';
-            case 4: return 'IV';
+            case 1:
+                return 'I';
+            case 2:
+                return 'II';
+            case 3:
+                return 'III';
+            case 4:
+                return 'IV';
         }
     } else if (unit === 'day') {
     // day of week in Vietnamese has ordinal number meaning,
     // so we should use them, else it'll sound weird
         switch (number) {
-            case 1: return 'thứ 2'; // meaning 2nd day but it's the first day of the week :D
-            case 2: return 'thứ 3'; // meaning 3rd day
-            case 3: return 'thứ 4'; // meaning 4th day and so on
-            case 4: return 'thứ 5';
-            case 5: return 'thứ 6';
-            case 6: return 'thứ 7';
-            case 7: return 'chủ nhật'; // meaning Sunday, there's no 8th day :D
+            case 1:
+                return 'thứ 2';
+                // meaning 2nd day but it's the first day of the week :D
+            case 2:
+                return 'thứ 3';
+                // meaning 3rd day
+            case 3:
+                return 'thứ 4';
+                // meaning 4th day and so on
+            case 4:
+                return 'thứ 5';
+            case 5:
+                return 'thứ 6';
+            case 6:
+                return 'thứ 7';
+            case 7:
+                return 'chủ nhật';
+      // meaning Sunday, there's no 8th day :D
         }
     } else if (unit === 'week') {
         if (number === 1) {
@@ -167,45 +169,40 @@ function ordinalNumber(dirtyNumber, dirtyOptions) {
     }
 
     // there are no different forms of ordinal numbers in Vietnamese
-    return number;
-}
-
+    return String(number);
+};
 var localize = {
     ordinalNumber: ordinalNumber,
-
-    era: buildLocalizeFn({
+    era: (0, _index.default)({
         values: eraValues,
         defaultWidth: 'wide'
     }),
-
-    quarter: buildLocalizeFn({
+    quarter: (0, _index.default)({
         values: quarterValues,
         defaultWidth: 'wide',
         formattingValues: formattingQuarterValues,
         defaultFormattingWidth: 'wide',
-        argumentCallback: function (quarter) {
-            return Number(quarter) - 1;
+        argumentCallback: function argumentCallback(quarter) {
+            return quarter - 1;
         }
     }),
-
-    month: buildLocalizeFn({
+    month: (0, _index.default)({
         values: monthValues,
         defaultWidth: 'wide',
         formattingValues: formattingMonthValues,
         defaultFormattingWidth: 'wide'
     }),
-
-    day: buildLocalizeFn({
+    day: (0, _index.default)({
         values: dayValues,
         defaultWidth: 'wide'
     }),
-
-    dayPeriod: buildLocalizeFn({
+    dayPeriod: (0, _index.default)({
         values: dayPeriodValues,
         defaultWidth: 'wide',
         formattingValues: formattingDayPeriodValues,
         defaultFormattingWidth: 'wide'
     })
 };
-
-module.exports = localize;
+var _default = localize;
+exports.default = _default;
+module.exports = exports.default;

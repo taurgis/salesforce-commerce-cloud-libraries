@@ -1,36 +1,37 @@
 'use strict';
 
-var util = require('./util');
+let util = require('./util');
 
-var convertToJson = function (node, options) {
-    var jObj = {};
+let convertToJson = function (node, options, parentTagName) {
+    let jObj = {};
 
     // when no child node or attr is present
-    if ((!node.child || util.isEmptyObject(node.child)) && (!node.attrsMap || util.isEmptyObject(node.attrsMap))) {
+    if (!options.alwaysCreateTextNode && (!node.child || util.isEmptyObject(node.child)) && (!node.attrsMap || util.isEmptyObject(node.attrsMap))) {
         return util.isExist(node.val) ? node.val : '';
     }
+
     // otherwise create a textnode if node has some text
-    if (util.isExist(node.val)) {
-        if (!(typeof node.val === 'string' && (node.val === '' || node.val === options.cdataPositionChar))) {
-            jObj[util.safeKey(options.textNodeName)] = node.val;
-        }
+    if (util.isExist(node.val) && !(typeof node.val === 'string' && (node.val === '' || node.val === options.cdataPositionChar))) {
+        let asArray = util.isTagNameInArrayMode(node.tagname, options.arrayMode, parentTagName);
+        jObj[util.safeKey(options.textNodeName)] = asArray ? [node.val] : node.val;
     }
 
-    util.merge(jObj, node.attrsMap);
+    util.merge(jObj, node.attrsMap, options.arrayMode);
 
-    var keys = Object.keys(node.child);
+    let keys = Object.keys(node.child);
     for (let index = 0; index < keys.length; index++) {
-        var sourceName = keys[index];
-        var tagname = util.safeKey(sourceName);
-        if (node.child[sourceName] && node.child[sourceName].length > 1) {
-            jObj[tagname] = [];
-            for (var tag in node.child[sourceName]) {
-                if (Object.prototype.hasOwnProperty.call(node.child[sourceName], tag)) {
-                    jObj[tagname].push(convertToJson(node.child[sourceName][tag], options));
+        let tagName = util.safeKey(keys[index]);
+        if (node.child[tagName] && node.child[tagName].length > 1) {
+            jObj[tagName] = [];
+            for (let tag in node.child[tagName]) {
+                if (node.child[tagName].hasOwnProperty(tag)) {
+                    jObj[tagName].push(convertToJson(node.child[tagName][tag], options, tagName));
                 }
             }
         } else {
-            jObj[tagname] = convertToJson(node.child[sourceName][0], options);
+            let result = convertToJson(node.child[tagName][0], options, tagName);
+            let childAsArray = (options.arrayMode === true && typeof result === 'object') || util.isTagNameInArrayMode(tagName, options.arrayMode, parentTagName);
+            jObj[tagName] = childAsArray ? [result] : result;
         }
     }
 

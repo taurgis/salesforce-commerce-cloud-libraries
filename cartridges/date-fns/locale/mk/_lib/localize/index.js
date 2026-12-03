@@ -1,26 +1,45 @@
 'use strict';
 
-var buildLocalizeFn = require('../../../_lib/buildLocalizeFn/index');
-var buildLocalizeArrayFn = require('../../../_lib/buildLocalizeArrayFn/index');
-
-var weekdayValues = {
-    narrow: ['не', 'по', 'вт', 'ср', 'че', 'пе', 'са'],
-    short: ['нед', 'пон', 'вто', 'сре', 'чет', 'пет', 'саб'],
-    long: ['недела', 'понеделник', 'вторник', 'среда', 'четврток', 'петок', 'сабота']
+var _interopRequireDefault = require('../../../../_babel/interopRequireDefault').default;
+Object.defineProperty(exports, '__esModule', {
+    value: true
+});
+exports.default = undefined;
+var _index = _interopRequireDefault(require('../../../_lib/buildLocalizeFn/index.js'));
+var eraValues = {
+    narrow: ['пр.н.е.', 'н.е.'],
+    abbreviated: ['пред н. е.', 'н. е.'],
+    wide: ['пред нашата ера', 'нашата ера']
 };
-
+var quarterValues = {
+    narrow: ['1', '2', '3', '4'],
+    abbreviated: ['1-ви кв.', '2-ри кв.', '3-ти кв.', '4-ти кв.'],
+    wide: ['1-ви квартал', '2-ри квартал', '3-ти квартал', '4-ти квартал']
+};
 var monthValues = {
-    short: ['јан', 'фев', 'мар', 'апр', 'мај', 'јун', 'јул', 'авг', 'сеп', 'окт', 'ное', 'дек'],
-    long: ['јануари', 'февруари', 'март', 'април', 'мај', 'јуни', 'јули', 'август', 'септември', 'октомври', 'ноември', 'декември']
+    abbreviated: ['јан', 'фев', 'мар', 'апр', 'мај', 'јун', 'јул', 'авг', 'септ', 'окт', 'ноем', 'дек'],
+    wide: ['јануари', 'февруари', 'март', 'април', 'мај', 'јуни', 'јули', 'август', 'септември', 'октомври', 'ноември', 'декември']
 };
-
-var timeOfDayValues = {
-    long: ['претпладне', 'попладне']
+var dayValues = {
+    narrow: ['Н', 'П', 'В', 'С', 'Ч', 'П', 'С'],
+    short: ['не', 'по', 'вт', 'ср', 'че', 'пе', 'са'],
+    abbreviated: ['нед', 'пон', 'вто', 'сре', 'чет', 'пет', 'саб'],
+    wide: ['недела', 'понеделник', 'вторник', 'среда', 'четврток', 'петок', 'сабота']
 };
-
-function ordinalNumber(dirtyNumber) {
+var dayPeriodValues = {
+    wide: {
+        am: 'претпладне',
+        pm: 'попладне',
+        midnight: 'полноќ',
+        noon: 'напладне',
+        morning: 'наутро',
+        afternoon: 'попладне',
+        evening: 'навечер',
+        night: 'ноќе'
+    }
+};
+var ordinalNumber = function ordinalNumber(dirtyNumber, _options) {
     var number = Number(dirtyNumber);
-
     var rem100 = number % 100;
     if (rem100 > 20 || rem100 < 10) {
         switch (rem100 % 10) {
@@ -34,18 +53,33 @@ function ordinalNumber(dirtyNumber) {
         }
     }
     return number + '-ти';
-}
-
+};
 var localize = {
     ordinalNumber: ordinalNumber,
-    weekday: buildLocalizeFn(weekdayValues, 'long'),
-    weekdays: buildLocalizeArrayFn(weekdayValues, 'long'),
-    month: buildLocalizeFn(monthValues, 'long'),
-    months: buildLocalizeArrayFn(monthValues, 'long'),
-    timeOfDay: buildLocalizeFn(timeOfDayValues, 'long', function (hours) {
-        return (hours / 12) >= 1 ? 1 : 0;
+    era: (0, _index.default)({
+        values: eraValues,
+        defaultWidth: 'wide'
     }),
-    timesOfDay: buildLocalizeArrayFn(timeOfDayValues, 'long')
+    quarter: (0, _index.default)({
+        values: quarterValues,
+        defaultWidth: 'wide',
+        argumentCallback: function argumentCallback(quarter) {
+            return quarter - 1;
+        }
+    }),
+    month: (0, _index.default)({
+        values: monthValues,
+        defaultWidth: 'wide'
+    }),
+    day: (0, _index.default)({
+        values: dayValues,
+        defaultWidth: 'wide'
+    }),
+    dayPeriod: (0, _index.default)({
+        values: dayPeriodValues,
+        defaultWidth: 'wide'
+    })
 };
-
-module.exports = localize;
+var _default = localize;
+exports.default = _default;
+module.exports = exports.default;

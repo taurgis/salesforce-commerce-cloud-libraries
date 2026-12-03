@@ -1,32 +1,32 @@
 'use strict';
 
-var buildLocalizeFn = require('../../../_lib/buildLocalizeFn/index');
-
+var _interopRequireDefault = require('../../../../_babel/interopRequireDefault').default;
+Object.defineProperty(exports, '__esModule', {
+    value: true
+});
+exports.default = undefined;
+var _index = _interopRequireDefault(require('../../../_lib/buildLocalizeFn/index.js'));
 var eraValues = {
     narrow: ['Î', 'D'],
     abbreviated: ['Î.d.C.', 'D.C.'],
     wide: ['Înainte de Cristos', 'După Cristos']
 };
-
 var quarterValues = {
     narrow: ['1', '2', '3', '4'],
     abbreviated: ['T1', 'T2', 'T3', 'T4'],
     wide: ['primul trimestru', 'al doilea trimestru', 'al treilea trimestru', 'al patrulea trimestru']
 };
-
 var monthValues = {
     narrow: ['I', 'F', 'M', 'A', 'M', 'I', 'I', 'A', 'S', 'O', 'N', 'D'],
     abbreviated: ['ian', 'feb', 'mar', 'apr', 'mai', 'iun', 'iul', 'aug', 'sep', 'oct', 'noi', 'dec'],
     wide: ['ianuarie', 'februarie', 'martie', 'aprilie', 'mai', 'iunie', 'iulie', 'august', 'septembrie', 'octombrie', 'noiembrie', 'decembrie']
 };
-
 var dayValues = {
     narrow: ['d', 'l', 'm', 'm', 'j', 'v', 's'],
     short: ['du', 'lu', 'ma', 'mi', 'jo', 'vi', 'sâ'],
     abbreviated: ['dum', 'lun', 'mar', 'mie', 'joi', 'vin', 'sâm'],
     wide: ['duminică', 'luni', 'marți', 'miercuri', 'joi', 'vineri', 'sâmbătă']
 };
-
 var dayPeriodValues = {
     narrow: {
         am: 'a',
@@ -59,7 +59,6 @@ var dayPeriodValues = {
         night: 'noapte'
     }
 };
-
 var formattingDayPeriodValues = {
     narrow: {
         am: 'a',
@@ -92,44 +91,37 @@ var formattingDayPeriodValues = {
         night: 'noapte'
     }
 };
-
-function ordinalNumber(dirtyNumber) {
-    var number = Number(dirtyNumber);
-    return String(number);
-}
-
+var ordinalNumber = function ordinalNumber(dirtyNumber, _options) {
+    return String(dirtyNumber);
+};
 var localize = {
     ordinalNumber: ordinalNumber,
-
-    era: buildLocalizeFn({
+    era: (0, _index.default)({
         values: eraValues,
         defaultWidth: 'wide'
     }),
-
-    quarter: buildLocalizeFn({
+    quarter: (0, _index.default)({
         values: quarterValues,
         defaultWidth: 'wide',
-        argumentCallback: function (quarter) {
-            return Number(quarter) - 1;
+        argumentCallback: function argumentCallback(quarter) {
+            return quarter - 1;
         }
     }),
-
-    month: buildLocalizeFn({
+    month: (0, _index.default)({
         values: monthValues,
         defaultWidth: 'wide'
     }),
-
-    day: buildLocalizeFn({
+    day: (0, _index.default)({
         values: dayValues,
         defaultWidth: 'wide'
     }),
-
-    dayPeriod: buildLocalizeFn({
+    dayPeriod: (0, _index.default)({
         values: dayPeriodValues,
         defaultWidth: 'wide',
         formattingValues: formattingDayPeriodValues,
         defaultFormattingWidth: 'wide'
     })
 };
-
-module.exports = localize;
+var _default = localize;
+exports.default = _default;
+module.exports = exports.default;

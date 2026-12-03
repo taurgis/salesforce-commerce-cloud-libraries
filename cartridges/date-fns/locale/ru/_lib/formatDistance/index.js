@@ -1,31 +1,33 @@
 'use strict';
 
+Object.defineProperty(exports, '__esModule', {
+    value: true
+});
+exports.default = undefined;
 function declension(scheme, count) {
     // scheme for count=1 exists
     if (scheme.one !== undefined && count === 1) {
         return scheme.one;
     }
-
     var rem10 = count % 10;
     var rem100 = count % 100;
 
     // 1, 21, 31, ...
     if (rem10 === 1 && rem100 !== 11) {
-        return scheme.singularNominative.replace('{{count}}', count);
+        return scheme.singularNominative.replace('{{count}}', String(count));
 
-        // 2, 3, 4, 22, 23, 24, 32 ...
-    } if ((rem10 >= 2 && rem10 <= 4) && (rem100 < 10 || rem100 > 20)) {
-        return scheme.singularGenitive.replace('{{count}}', count);
+    // 2, 3, 4, 22, 23, 24, 32 ...
+    } if (rem10 >= 2 && rem10 <= 4 && (rem100 < 10 || rem100 > 20)) {
+        return scheme.singularGenitive.replace('{{count}}', String(count));
 
-        // 5, 6, 7, 8, 9, 10, 11, ...
+    // 5, 6, 7, 8, 9, 10, 11, ...
     }
-    return scheme.pluralGenitive.replace('{{count}}', count);
+    return scheme.pluralGenitive.replace('{{count}}', String(count));
 }
-
 function buildLocalizeTokenFn(scheme) {
     return function (count, options) {
-        if (options.addSuffix) {
-            if (options.comparison > 0) {
+        if (options !== null && options !== undefined && options.addSuffix) {
+            if (options.comparison && options.comparison > 0) {
                 if (scheme.future) {
                     return declension(scheme.future, count);
                 }
@@ -39,7 +41,6 @@ function buildLocalizeTokenFn(scheme) {
         return declension(scheme.regular, count);
     };
 }
-
 var formatDistanceLocale = {
     lessThanXSeconds: buildLocalizeTokenFn({
         regular: {
@@ -55,7 +56,6 @@ var formatDistanceLocale = {
             pluralGenitive: 'меньше, чем через {{count}} секунд'
         }
     }),
-
     xSeconds: buildLocalizeTokenFn({
         regular: {
             singularNominative: '{{count}} секунда',
@@ -73,18 +73,15 @@ var formatDistanceLocale = {
             pluralGenitive: 'через {{count}} секунд'
         }
     }),
-
-    halfAMinute: function (_, options) {
-        if (options.addSuffix) {
-            if (options.comparison > 0) {
+    halfAMinute: function halfAMinute(_count, options) {
+        if (options !== null && options !== undefined && options.addSuffix) {
+            if (options.comparison && options.comparison > 0) {
                 return 'через полминуты';
             }
             return 'полминуты назад';
         }
-
         return 'полминуты';
     },
-
     lessThanXMinutes: buildLocalizeTokenFn({
         regular: {
             one: 'меньше минуты',
@@ -99,7 +96,6 @@ var formatDistanceLocale = {
             pluralGenitive: 'меньше, чем через {{count}} минут'
         }
     }),
-
     xMinutes: buildLocalizeTokenFn({
         regular: {
             singularNominative: '{{count}} минута',
@@ -117,7 +113,6 @@ var formatDistanceLocale = {
             pluralGenitive: 'через {{count}} минут'
         }
     }),
-
     aboutXHours: buildLocalizeTokenFn({
         regular: {
             singularNominative: 'около {{count}} часа',
@@ -130,7 +125,6 @@ var formatDistanceLocale = {
             pluralGenitive: 'приблизительно через {{count}} часов'
         }
     }),
-
     xHours: buildLocalizeTokenFn({
         regular: {
             singularNominative: '{{count}} час',
@@ -138,7 +132,6 @@ var formatDistanceLocale = {
             pluralGenitive: '{{count}} часов'
         }
     }),
-
     xDays: buildLocalizeTokenFn({
         regular: {
             singularNominative: '{{count}} день',
@@ -146,7 +139,25 @@ var formatDistanceLocale = {
             pluralGenitive: '{{count}} дней'
         }
     }),
-
+    aboutXWeeks: buildLocalizeTokenFn({
+        regular: {
+            singularNominative: 'около {{count}} недели',
+            singularGenitive: 'около {{count}} недель',
+            pluralGenitive: 'около {{count}} недель'
+        },
+        future: {
+            singularNominative: 'приблизительно через {{count}} неделю',
+            singularGenitive: 'приблизительно через {{count}} недели',
+            pluralGenitive: 'приблизительно через {{count}} недель'
+        }
+    }),
+    xWeeks: buildLocalizeTokenFn({
+        regular: {
+            singularNominative: '{{count}} неделя',
+            singularGenitive: '{{count}} недели',
+            pluralGenitive: '{{count}} недель'
+        }
+    }),
     aboutXMonths: buildLocalizeTokenFn({
         regular: {
             singularNominative: 'около {{count}} месяца',
@@ -159,7 +170,6 @@ var formatDistanceLocale = {
             pluralGenitive: 'приблизительно через {{count}} месяцев'
         }
     }),
-
     xMonths: buildLocalizeTokenFn({
         regular: {
             singularNominative: '{{count}} месяц',
@@ -167,7 +177,6 @@ var formatDistanceLocale = {
             pluralGenitive: '{{count}} месяцев'
         }
     }),
-
     aboutXYears: buildLocalizeTokenFn({
         regular: {
             singularNominative: 'около {{count}} года',
@@ -180,7 +189,6 @@ var formatDistanceLocale = {
             pluralGenitive: 'приблизительно через {{count}} лет'
         }
     }),
-
     xYears: buildLocalizeTokenFn({
         regular: {
             singularNominative: '{{count}} год',
@@ -188,7 +196,6 @@ var formatDistanceLocale = {
             pluralGenitive: '{{count}} лет'
         }
     }),
-
     overXYears: buildLocalizeTokenFn({
         regular: {
             singularNominative: 'больше {{count}} года',
@@ -201,7 +208,6 @@ var formatDistanceLocale = {
             pluralGenitive: 'больше, чем через {{count}} лет'
         }
     }),
-
     almostXYears: buildLocalizeTokenFn({
         regular: {
             singularNominative: 'почти {{count}} год',
@@ -215,8 +221,9 @@ var formatDistanceLocale = {
         }
     })
 };
-
-module.exports = function formatDistance(token, count, options) {
-    options = options || {};
+var formatDistance = function formatDistance(token, count, options) {
     return formatDistanceLocale[token](count, options);
 };
+var _default = formatDistance;
+exports.default = _default;
+module.exports = exports.default;

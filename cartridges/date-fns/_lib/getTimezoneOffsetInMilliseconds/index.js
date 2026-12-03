@@ -1,7 +1,9 @@
 'use strict';
 
-var MILLISECONDS_IN_MINUTE = 60000;
-
+Object.defineProperty(exports, '__esModule', {
+    value: true
+});
+exports.default = getTimezoneOffsetInMilliseconds;
 /**
  * Google Chrome as of 67.0.3396.87 introduced timezones with offset that includes seconds.
  * They usually appear for dates that denote time before the timezones were introduced
@@ -12,14 +14,12 @@ var MILLISECONDS_IN_MINUTE = 60000;
  * which would lead to incorrect calculations.
  *
  * This function returns the timezone offset in milliseconds that takes seconds in account.
- * @param  {Date} dirtyDate - The dirty date
- * @returns {int} - The offset
+ * @param {Date} date - the date whose offset is measured
+ * @returns {number} offset in milliseconds
  */
-module.exports = function getTimezoneOffsetInMilliseconds(dirtyDate) {
-    var date = new Date(dirtyDate.getTime());
-    var baseTimezoneOffset = date.getTimezoneOffset();
-    date.setSeconds(0, 0);
-    var millisecondsPartOfTimezoneOffset = date.getTime() % MILLISECONDS_IN_MINUTE;
-
-    return baseTimezoneOffset * MILLISECONDS_IN_MINUTE + millisecondsPartOfTimezoneOffset;
-};
+function getTimezoneOffsetInMilliseconds(date) {
+    var utcDate = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate(), date.getHours(), date.getMinutes(), date.getSeconds(), date.getMilliseconds()));
+    utcDate.setUTCFullYear(date.getFullYear());
+    return date.getTime() - utcDate.getTime();
+}
+module.exports = exports.default;

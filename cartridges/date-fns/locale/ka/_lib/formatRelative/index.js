@@ -1,14 +1,20 @@
 'use strict';
 
+Object.defineProperty(exports, '__esModule', {
+    value: true
+});
+exports.default = undefined;
 var formatRelativeLocale = {
-    lastWeek: "'წინა' eeee LT'-ზე'",
-    yesterday: "'გუშინ' LT'-ზე'",
-    today: "'დღეს' LT'-ზე'",
-    tomorrow: "'ხვალ' LT'-ზე'",
-    nextWeek: "'შემდეგი' eeee LT'-ზე'",
-    other: 'L'
+    lastWeek: "'წინა' eeee p'-ზე'",
+    yesterday: "'გუშინ' p'-ზე'",
+    today: "'დღეს' p'-ზე'",
+    tomorrow: "'ხვალ' p'-ზე'",
+    nextWeek: "'შემდეგი' eeee p'-ზე'",
+    other: 'P'
 };
-
-module.exports = function formatRelative(token, _date, _baseDate, _options) {
+var formatRelative = function formatRelative(token, _date, _baseDate, _options) {
     return formatRelativeLocale[token];
 };
+var _default = formatRelative;
+exports.default = _default;
+module.exports = exports.default;

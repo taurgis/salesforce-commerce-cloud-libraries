@@ -1,48 +1,104 @@
 'use strict';
 
-var buildMatchFn = require('../../../_lib/buildMatchFn/index');
-var buildParseFn = require('../../../_lib/buildParseFn/index');
-var buildMatchPatternFn = require('../../../_lib/buildMatchPatternFn/index');
-var parseDecimal = require('../../../_lib/parseDecimal/index');
-var matchOrdinalNumbersPattern = /^(\d+)(th|st|nd|rd)?/i;
-
-var matchWeekdaysPatterns = {
-    narrow: /^(su|mo|tu|we|th|fr|sa)/i,
-    short: /^(sun|mon|tue|wed|thu|fri|sat)/i,
-    long: /^(sunday|monday|tuesday|wednesday|thursday|friday|saturday)/i
+var _interopRequireDefault = require('../../../../_babel/interopRequireDefault').default;
+Object.defineProperty(exports, '__esModule', {
+    value: true
+});
+exports.default = undefined;
+var _index = _interopRequireDefault(require('../../../_lib/buildMatchFn/index.js'));
+var _index2 = _interopRequireDefault(require('../../../_lib/buildMatchPatternFn/index.js'));
+var matchOrdinalNumberPattern = /^(\d+)(-?[врмт][аи]|-?т?(ен|на)|-?(ев|ева))?/i;
+var parseOrdinalNumberPattern = /\d+/i;
+var matchEraPatterns = {
+    narrow: /^((пр)?н\.?\s?е\.?)/i,
+    abbreviated: /^((пр)?н\.?\s?е\.?)/i,
+    wide: /^(преди новата ера|новата ера|нова ера)/i
 };
-
-var parseWeekdayPatterns = {
-    any: [/^su/i, /^m/i, /^tu/i, /^w/i, /^th/i, /^f/i, /^sa/i]
+var parseEraPatterns = {
+    any: [/^п/i, /^н/i]
 };
-
-var matchMonthsPatterns = {
-    short: /^(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)/i,
-    long: /^(january|february|march|april|may|june|july|august|september|october|november|december)/i
+var matchQuarterPatterns = {
+    narrow: /^[1234]/i,
+    abbreviated: /^[1234](-?[врт]?o?)? тримес.?/i,
+    wide: /^[1234](-?[врт]?о?)? тримесечие/i
 };
-
+var parseQuarterPatterns = {
+    any: [/1/i, /2/i, /3/i, /4/i]
+};
+var matchDayPatterns = {
+    narrow: /^[нпвсч]/i,
+    short: /^(нд|пн|вт|ср|чт|пт|сб)/i,
+    abbreviated: /^(нед|пон|вто|сря|чет|пет|съб)/i,
+    wide: /^(неделя|понеделник|вторник|сряда|четвъртък|петък|събота)/i
+};
+var parseDayPatterns = {
+    narrow: [/^н/i, /^п/i, /^в/i, /^с/i, /^ч/i, /^п/i, /^с/i],
+    any: [/^н[ед]/i, /^п[он]/i, /^вт/i, /^ср/i, /^ч[ет]/i, /^п[ет]/i, /^с[ъб]/i]
+};
+var matchMonthPatterns = {
+    abbreviated: /^(яну|фев|мар|апр|май|юни|юли|авг|сеп|окт|ное|дек)/i,
+    wide: /^(януари|февруари|март|април|май|юни|юли|август|септември|октомври|ноември|декември)/i
+};
 var parseMonthPatterns = {
-    any: [/^ja/i, /^f/i, /^mar/i, /^ap/i, /^may/i, /^jun/i, /^jul/i, /^au/i, /^s/i, /^o/i, /^n/i, /^d/i]
+    any: [/^я/i, /^ф/i, /^мар/i, /^ап/i, /^май/i, /^юн/i, /^юл/i, /^ав/i, /^се/i, /^окт/i, /^но/i, /^де/i]
 };
-
-var matchTimesOfDayPatterns = {
-    short: /^(am|pm)/i,
-    long: /^([ap]\.?\s?m\.?)/i
+var matchDayPeriodPatterns = {
+    any: /^(преди о|след о|в по|на о|през|веч|сут|следо)/i
 };
-
-var parseTimeOfDayPatterns = {
-    any: [/^a/i, /^p/i]
+var parseDayPeriodPatterns = {
+    any: {
+        am: /^преди о/i,
+        pm: /^след о/i,
+        midnight: /^в пол/i,
+        noon: /^на об/i,
+        morning: /^сут/i,
+        afternoon: /^следо/i,
+        evening: /^веч/i,
+        night: /^през н/i
+    }
 };
-
 var match = {
-    ordinalNumbers: buildMatchPatternFn(matchOrdinalNumbersPattern),
-    ordinalNumber: parseDecimal,
-    weekdays: buildMatchFn(matchWeekdaysPatterns, 'long'),
-    weekday: buildParseFn(parseWeekdayPatterns, 'any'),
-    months: buildMatchFn(matchMonthsPatterns, 'long'),
-    month: buildParseFn(parseMonthPatterns, 'any'),
-    timesOfDay: buildMatchFn(matchTimesOfDayPatterns, 'long'),
-    timeOfDay: buildParseFn(parseTimeOfDayPatterns, 'any')
+    ordinalNumber: (0, _index2.default)({
+        matchPattern: matchOrdinalNumberPattern,
+        parsePattern: parseOrdinalNumberPattern,
+        valueCallback: function valueCallback(value) {
+            return parseInt(value, 10);
+        }
+    }),
+    era: (0, _index.default)({
+        matchPatterns: matchEraPatterns,
+        defaultMatchWidth: 'wide',
+        parsePatterns: parseEraPatterns,
+        defaultParseWidth: 'any'
+    }),
+    quarter: (0, _index.default)({
+        matchPatterns: matchQuarterPatterns,
+        defaultMatchWidth: 'wide',
+        parsePatterns: parseQuarterPatterns,
+        defaultParseWidth: 'any',
+        valueCallback: function valueCallback(index) {
+            return index + 1;
+        }
+    }),
+    month: (0, _index.default)({
+        matchPatterns: matchMonthPatterns,
+        defaultMatchWidth: 'wide',
+        parsePatterns: parseMonthPatterns,
+        defaultParseWidth: 'any'
+    }),
+    day: (0, _index.default)({
+        matchPatterns: matchDayPatterns,
+        defaultMatchWidth: 'wide',
+        parsePatterns: parseDayPatterns,
+        defaultParseWidth: 'any'
+    }),
+    dayPeriod: (0, _index.default)({
+        matchPatterns: matchDayPeriodPatterns,
+        defaultMatchWidth: 'any',
+        parsePatterns: parseDayPeriodPatterns,
+        defaultParseWidth: 'any'
+    })
 };
-
-module.exports = match;
+var _default = match;
+exports.default = _default;
+module.exports = exports.default;

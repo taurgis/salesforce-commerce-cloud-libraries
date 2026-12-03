@@ -1,7 +1,11 @@
 'use strict';
 
+Object.defineProperty(exports, '__esModule', {
+    value: true
+});
+exports.default = undefined;
 var formatRelativeLocale = {
-    lastWeek: function (date, _baseDate, _options) {
+    lastWeek: function lastWeek(date) {
         var weekday = date.getUTCDay();
         var last = weekday === 0 || weekday === 6 ? 'último' : 'última';
         return "'" + last + "' eeee 'às' p";
@@ -12,13 +16,13 @@ var formatRelativeLocale = {
     nextWeek: "eeee 'às' p",
     other: 'P'
 };
-
-module.exports = function formatRelative(token, date, baseDate, options) {
+var formatRelative = function formatRelative(token, date, _baseDate, _options) {
     var format = formatRelativeLocale[token];
-
     if (typeof format === 'function') {
-        return format(date, baseDate, options);
+        return format(date);
     }
-
     return format;
 };
+var _default = formatRelative;
+exports.default = _default;
+module.exports = exports.default;

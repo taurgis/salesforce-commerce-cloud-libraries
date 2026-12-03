@@ -1,5 +1,9 @@
 'use strict';
 
+Object.defineProperty(exports, '__esModule', {
+    value: true
+});
+exports.default = undefined;
 var formatDistanceLocale = {
     lessThanXSeconds: {
         one: {
@@ -10,7 +14,6 @@ var formatDistanceLocale = {
         dual: 'manje od {{count}} sekunde',
         other: 'manje od {{count}} sekundi'
     },
-
     xSeconds: {
         one: {
             standalone: '1 sekunda',
@@ -20,9 +23,7 @@ var formatDistanceLocale = {
         dual: '{{count}} sekunde',
         other: '{{count}} sekundi'
     },
-
     halfAMinute: 'pola minute',
-
     lessThanXMinutes: {
         one: {
             standalone: 'manje od 1 minute',
@@ -32,7 +33,6 @@ var formatDistanceLocale = {
         dual: 'manje od {{count}} minute',
         other: 'manje od {{count}} minuta'
     },
-
     xMinutes: {
         one: {
             standalone: '1 minuta',
@@ -42,7 +42,6 @@ var formatDistanceLocale = {
         dual: '{{count}} minute',
         other: '{{count}} minuta'
     },
-
     aboutXHours: {
         one: {
             standalone: 'oko 1 sat',
@@ -52,7 +51,6 @@ var formatDistanceLocale = {
         dual: 'oko {{count}} sata',
         other: 'oko {{count}} sati'
     },
-
     xHours: {
         one: {
             standalone: '1 sat',
@@ -62,7 +60,6 @@ var formatDistanceLocale = {
         dual: '{{count}} sata',
         other: '{{count}} sati'
     },
-
     xDays: {
         one: {
             standalone: '1 dan',
@@ -72,7 +69,24 @@ var formatDistanceLocale = {
         dual: '{{count}} dana',
         other: '{{count}} dana'
     },
-
+    aboutXWeeks: {
+        one: {
+            standalone: 'oko 1 tjedan',
+            withPrepositionAgo: 'oko 1 tjedan',
+            withPrepositionIn: 'oko 1 tjedan'
+        },
+        dual: 'oko {{count}} tjedna',
+        other: 'oko {{count}} tjedana'
+    },
+    xWeeks: {
+        one: {
+            standalone: '1 tjedan',
+            withPrepositionAgo: '1 tjedan',
+            withPrepositionIn: '1 tjedan'
+        },
+        dual: '{{count}} tjedna',
+        other: '{{count}} tjedana'
+    },
     aboutXMonths: {
         one: {
             standalone: 'oko 1 mjesec',
@@ -82,7 +96,6 @@ var formatDistanceLocale = {
         dual: 'oko {{count}} mjeseca',
         other: 'oko {{count}} mjeseci'
     },
-
     xMonths: {
         one: {
             standalone: '1 mjesec',
@@ -92,7 +105,6 @@ var formatDistanceLocale = {
         dual: '{{count}} mjeseca',
         other: '{{count}} mjeseci'
     },
-
     aboutXYears: {
         one: {
             standalone: 'oko 1 godinu',
@@ -102,7 +114,6 @@ var formatDistanceLocale = {
         dual: 'oko {{count}} godine',
         other: 'oko {{count}} godina'
     },
-
     xYears: {
         one: {
             standalone: '1 godina',
@@ -112,7 +123,6 @@ var formatDistanceLocale = {
         dual: '{{count}} godine',
         other: '{{count}} godina'
     },
-
     overXYears: {
         one: {
             standalone: 'preko 1 godinu',
@@ -122,7 +132,6 @@ var formatDistanceLocale = {
         dual: 'preko {{count}} godine',
         other: 'preko {{count}} godina'
     },
-
     almostXYears: {
         one: {
             standalone: 'gotovo 1 godinu',
@@ -133,39 +142,37 @@ var formatDistanceLocale = {
         other: 'gotovo {{count}} godina'
     }
 };
-
-module.exports = function formatDistance(token, count, options) {
-    options = options || {};
-
+var formatDistance = function formatDistance(token, count, options) {
     var result;
-
-    if (typeof formatDistanceLocale[token] === 'string') {
-        result = formatDistanceLocale[token];
+    var tokenValue = formatDistanceLocale[token];
+    if (typeof tokenValue === 'string') {
+        result = tokenValue;
     } else if (count === 1) {
-        if (options.addSuffix) {
-            if (options.comparison > 0) {
-                result = formatDistanceLocale[token].one.withPrepositionIn;
+        if (options !== null && options !== undefined && options.addSuffix) {
+            if (options.comparison && options.comparison > 0) {
+                result = tokenValue.one.withPrepositionIn;
             } else {
-                result = formatDistanceLocale[token].one.withPrepositionAgo;
+                result = tokenValue.one.withPrepositionAgo;
             }
         } else {
-            result = formatDistanceLocale[token].one.standalone;
+            result = tokenValue.one.standalone;
         }
-    } else if (
-        count % 10 > 1 && count % 10 < 5 // if last digit is between 2 and 4
-    && String(count).substr(-2, 1) !== '1' // unless the 2nd to last digit is "1"
+    } else if (count % 10 > 1 && count % 10 < 5
+  // if last digit is between 2 and 4
+  && String(count).substr(-2, 1) !== '1' // unless the 2nd to last digit is "1"
     ) {
-        result = formatDistanceLocale[token].dual.replace('{{count}}', count);
+        result = tokenValue.dual.replace('{{count}}', String(count));
     } else {
-        result = formatDistanceLocale[token].other.replace('{{count}}', count);
+        result = tokenValue.other.replace('{{count}}', String(count));
     }
-
-    if (options.addSuffix) {
-        if (options.comparison > 0) {
+    if (options !== null && options !== undefined && options.addSuffix) {
+        if (options.comparison && options.comparison > 0) {
             return 'za ' + result;
         }
         return 'prije ' + result;
     }
-
     return result;
 };
+var _default = formatDistance;
+exports.default = _default;
+module.exports = exports.default;

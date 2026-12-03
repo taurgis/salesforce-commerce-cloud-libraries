@@ -1,37 +1,42 @@
 'use strict';
 
-// var formatDistance = require('./_lib/formatDistance/index');
-// var formatLong = require('./_lib/formatLong/index');
-// var formatRelative = require('./_lib/formatRelative/index');
-// var localize = require('./_lib/localize/index');
-// var match = require('./_lib/match/index');
-// import formatters from './_lib/formatters/index.js'
-// import buildTokensRegExp from '../_lib/buildTokensRegExp/index.js'
+var _interopRequireDefault = require('../../_babel/interopRequireDefault').default;
+Object.defineProperty(exports, '__esModule', {
+    value: true
+});
+exports.default = undefined;
+var _index = _interopRequireDefault(require('../fr/_lib/formatDistance/index.js'));
+var _index2 = _interopRequireDefault(require('../fr/_lib/localize/index.js'));
+var _index3 = _interopRequireDefault(require('../fr/_lib/match/index.js'));
+var _index4 = _interopRequireDefault(require('./_lib/formatLong/index.js'));
+var _index5 = _interopRequireDefault(require('./_lib/formatRelative/index.js'));
+// Same as fr
+
+// Unique for fr-CH
 
 /**
  * @type {Locale}
  * @category Locales
- * @summary French locale.
+ * @summary French locale (Switzerland).
  * @language French
  * @iso-639-2 fra
  * @author Jean Dupouy [@izeau]{@link https://github.com/izeau}
  * @author François B [@fbonzon]{@link https://github.com/fbonzon}
  * @author Van Vuong Ngo [@vanvuongngo]{@link https://github.com/vanvuongngo}
+ * @author Alex Hoeing [@dcbn]{@link https://github.com/dcbn}
  */
-// var locale = {
-//   formatDistance: formatDistance,
-//   formatLong: formatLong,
-//   formatRelative: formatRelative,
-//   localize: localize,
-//   match: match,
-//   formatters: formatters,
-//   formattingTokensRegExp: buildTokensRegExp(formatters),
-//   options: {
-//     weekStartsOn: 1 /* Monday */,
-//     firstWeekContainsDate: 4
-//   }
-// }
-
-// module.exports = locale
-
-throw new Error('fr-CH locale is currently unavailable. Please check the progress of converting this locale to v2.0.0 in this issue on Github: TBA');
+var locale = {
+    code: 'fr-CH',
+    formatDistance: _index.default,
+    formatLong: _index4.default,
+    formatRelative: _index5.default,
+    localize: _index2.default,
+    match: _index3.default,
+    options: {
+        weekStartsOn: 1 /* Monday */,
+        firstWeekContainsDate: 4
+    }
+};
+var _default = locale;
+exports.default = _default;
+module.exports = exports.default;

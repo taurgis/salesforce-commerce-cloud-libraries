@@ -1,7 +1,11 @@
 'use strict';
 
-var buildLocalizeFn = require('../../../_lib/buildLocalizeFn/index');
-
+var _interopRequireDefault = require('../../../../_babel/interopRequireDefault').default;
+Object.defineProperty(exports, '__esModule', {
+    value: true
+});
+exports.default = undefined;
+var _index = _interopRequireDefault(require('../../../_lib/buildLocalizeFn/index.js'));
 // https://www.unicode.org/cldr/charts/32/summary/sk.html#1772
 var eraValues = {
     narrow: ['pred Kr.', 'po Kr.'],
@@ -19,65 +23,13 @@ var quarterValues = {
 // https://www.unicode.org/cldr/charts/32/summary/sk.html#1804
 var monthValues = {
     narrow: ['j', 'f', 'm', 'a', 'm', 'j', 'j', 'a', 's', 'o', 'n', 'd'],
-    abbreviated: [
-        'jan',
-        'feb',
-        'mar',
-        'apr',
-        'máj',
-        'jún',
-        'júl',
-        'aug',
-        'sep',
-        'okt',
-        'nov',
-        'dec'
-    ],
-    wide: [
-        'január',
-        'február',
-        'marec',
-        'apríl',
-        'máj',
-        'jún',
-        'júl',
-        'august',
-        'september',
-        'október',
-        'november',
-        'december'
-    ]
+    abbreviated: ['jan', 'feb', 'mar', 'apr', 'máj', 'jún', 'júl', 'aug', 'sep', 'okt', 'nov', 'dec'],
+    wide: ['január', 'február', 'marec', 'apríl', 'máj', 'jún', 'júl', 'august', 'september', 'október', 'november', 'december']
 };
 var formattingMonthValues = {
     narrow: ['j', 'f', 'm', 'a', 'm', 'j', 'j', 'a', 's', 'o', 'n', 'd'],
-    abbreviated: [
-        'jan',
-        'feb',
-        'mar',
-        'apr',
-        'máj',
-        'jún',
-        'júl',
-        'aug',
-        'sep',
-        'okt',
-        'nov',
-        'dec'
-    ],
-    wide: [
-        'januára',
-        'februára',
-        'marca',
-        'apríla',
-        'mája',
-        'júna',
-        'júla',
-        'augusta',
-        'septembra',
-        'októbra',
-        'novembra',
-        'decembra'
-    ]
+    abbreviated: ['jan', 'feb', 'mar', 'apr', 'máj', 'jún', 'júl', 'aug', 'sep', 'okt', 'nov', 'dec'],
+    wide: ['januára', 'februára', 'marca', 'apríla', 'mája', 'júna', 'júla', 'augusta', 'septembra', 'októbra', 'novembra', 'decembra']
 };
 
 // https://www.unicode.org/cldr/charts/32/summary/sk.html#1876
@@ -85,15 +37,7 @@ var dayValues = {
     narrow: ['n', 'p', 'u', 's', 'š', 'p', 's'],
     short: ['ne', 'po', 'ut', 'st', 'št', 'pi', 'so'],
     abbreviated: ['ne', 'po', 'ut', 'st', 'št', 'pi', 'so'],
-    wide: [
-        'nedeľa',
-        'pondelok',
-        'utorok',
-        'streda',
-        'štvrtok',
-        'piatok',
-        'sobota'
-    ]
+    wide: ['nedeľa', 'pondelok', 'utorok', 'streda', 'štvrtok', 'piatok', 'sobota']
 };
 
 // https://www.unicode.org/cldr/charts/32/summary/sk.html#1932
@@ -161,46 +105,40 @@ var formattingDayPeriodValues = {
         night: 'v noci'
     }
 };
-
-function ordinalNumber(dirtyNumber, _dirtyOptions) {
+var ordinalNumber = function ordinalNumber(dirtyNumber, _options) {
     var number = Number(dirtyNumber);
     return number + '.';
-}
-
+};
 var localize = {
     ordinalNumber: ordinalNumber,
-
-    era: buildLocalizeFn({
-        values: eraValues
-    // defaultWidth: 'wide'
+    era: (0, _index.default)({
+        values: eraValues,
+        defaultWidth: 'wide'
     }),
-
-    quarter: buildLocalizeFn({
+    quarter: (0, _index.default)({
         values: quarterValues,
         defaultWidth: 'wide',
-        argumentCallback: function (quarter) {
-            return Number(quarter) - 1;
+        argumentCallback: function argumentCallback(quarter) {
+            return quarter - 1;
         }
     }),
-
-    month: buildLocalizeFn({
+    month: (0, _index.default)({
         values: monthValues,
         defaultWidth: 'wide',
         formattingValues: formattingMonthValues,
         defaultFormattingWidth: 'wide'
     }),
-
-    day: buildLocalizeFn({
+    day: (0, _index.default)({
         values: dayValues,
         defaultWidth: 'wide'
     }),
-
-    dayPeriod: buildLocalizeFn({
+    dayPeriod: (0, _index.default)({
         values: dayPeriodValues,
         defaultWidth: 'wide',
         formattingValues: formattingDayPeriodValues,
         defaultFormattingWidth: 'wide'
     })
 };
-
-module.exports = localize;
+var _default = localize;
+exports.default = _default;
+module.exports = exports.default;

@@ -1,24 +1,25 @@
 'use strict';
 
-module.exports = function buildLocalizeFn(args) {
-    return function (dirtyIndex, dirtyOptions) {
-        var options = dirtyOptions || {};
-
-        var context = options.context ? String(options.context) : 'standalone';
-
+Object.defineProperty(exports, '__esModule', {
+    value: true
+});
+exports.default = buildLocalizeFn;
+function buildLocalizeFn(args) {
+    return function (dirtyIndex, options) {
+        var context = options !== null && options !== undefined && options.context ? String(options.context) : 'standalone';
         var valuesArray;
         if (context === 'formatting' && args.formattingValues) {
-            const defaultWidth = args.defaultFormattingWidth || args.defaultWidth;
-            const width = options.width ? String(options.width) : defaultWidth;
+            var defaultWidth = args.defaultFormattingWidth || args.defaultWidth;
+            var width = options !== null && options !== undefined && options.width ? String(options.width) : defaultWidth;
             valuesArray = args.formattingValues[width] || args.formattingValues[defaultWidth];
         } else {
-            const defaultWidthSecond = args.defaultWidth;
-            const widthSecond = options.width ? String(options.width) : args.defaultWidth;
-            valuesArray = args.values[widthSecond] || args.values[defaultWidthSecond];
+            var _defaultWidth = args.defaultWidth;
+            var _width = options !== null && options !== undefined && options.width ? String(options.width) : args.defaultWidth;
+            valuesArray = args.values[_width] || args.values[_defaultWidth];
         }
-        var index = args.argumentCallback
-            ? args.argumentCallback(dirtyIndex)
-            : dirtyIndex;
+        var index = args.argumentCallback ? args.argumentCallback(dirtyIndex) : dirtyIndex;
+        // @ts-ignore: For some reason TypeScript just don't want to match it, no matter how hard we try. I challenge you to try to remove it!
         return valuesArray[index];
     };
-};
+}
+module.exports = exports.default;

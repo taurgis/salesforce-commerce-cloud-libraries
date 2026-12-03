@@ -1,21 +1,20 @@
 'use strict';
 
-var getUTCISOWeekYear = require('../getUTCISOWeekYear/index');
-var startOfUTCISOWeek = require('../startOfUTCISOWeek/index');
-
-// This function will be a part of public API when UTC function will be implemented.
-// See issue: https://github.com/date-fns/date-fns/issues/376
-module.exports = function startOfUTCISOWeekYear(dirtyDate) {
-    if (arguments.length < 1) {
-        throw new TypeError(
-            '1 argument required, but only ' + arguments.length + ' present'
-        );
-    }
-
-    var year = getUTCISOWeekYear(dirtyDate);
+var _interopRequireDefault = require('../../_babel/interopRequireDefault').default;
+Object.defineProperty(exports, '__esModule', {
+    value: true
+});
+exports.default = startOfUTCISOWeekYear;
+var _index = _interopRequireDefault(require('../getUTCISOWeekYear/index.js'));
+var _index2 = _interopRequireDefault(require('../startOfUTCISOWeek/index.js'));
+var _index3 = _interopRequireDefault(require('../requiredArgs/index.js'));
+function startOfUTCISOWeekYear(dirtyDate) {
+    (0, _index3.default)(1, arguments);
+    var year = (0, _index.default)(dirtyDate);
     var fourthOfJanuary = new Date(0);
     fourthOfJanuary.setUTCFullYear(year, 0, 4);
     fourthOfJanuary.setUTCHours(0, 0, 0, 0);
-    var date = startOfUTCISOWeek(fourthOfJanuary);
+    var date = (0, _index2.default)(fourthOfJanuary);
     return date;
-};
+}
+module.exports = exports.default;

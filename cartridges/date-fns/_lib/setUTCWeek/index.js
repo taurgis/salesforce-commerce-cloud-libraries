@@ -1,21 +1,20 @@
 'use strict';
 
-var toInteger = require('../toInteger/index');
-var toDate = require('../../toDate');
-var getUTCWeek = require('../getUTCWeek/index');
-
-// This function will be a part of public API when UTC function will be implemented.
-// See issue: https://github.com/date-fns/date-fns/issues/376
-module.exports = function setUTCWeek(dirtyDate, dirtyWeek, options) {
-    if (arguments.length < 2) {
-        throw new TypeError(
-            '2 arguments required, but only ' + arguments.length + ' present'
-        );
-    }
-
-    var date = toDate(dirtyDate);
-    var week = toInteger(dirtyWeek);
-    var diff = getUTCWeek(date, options) - week;
+var _interopRequireDefault = require('../../_babel/interopRequireDefault').default;
+Object.defineProperty(exports, '__esModule', {
+    value: true
+});
+exports.default = setUTCWeek;
+var _index = _interopRequireDefault(require('../toInteger/index.js'));
+var _index2 = _interopRequireDefault(require('../../toDate/index.js'));
+var _index3 = _interopRequireDefault(require('../getUTCWeek/index.js'));
+var _index4 = _interopRequireDefault(require('../requiredArgs/index.js'));
+function setUTCWeek(dirtyDate, dirtyWeek, options) {
+    (0, _index4.default)(2, arguments);
+    var date = (0, _index2.default)(dirtyDate);
+    var week = (0, _index.default)(dirtyWeek);
+    var diff = (0, _index3.default)(date, options) - week;
     date.setUTCDate(date.getUTCDate() - diff * 7);
     return date;
-};
+}
+module.exports = exports.default;

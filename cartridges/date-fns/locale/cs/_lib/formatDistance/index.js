@@ -1,50 +1,52 @@
 'use strict';
 
+Object.defineProperty(exports, '__esModule', {
+    value: true
+});
+exports.default = undefined;
 var formatDistanceLocale = {
     lessThanXSeconds: {
         one: {
-            regular: 'méně než vteřina',
-            past: 'před méně než vteřinou',
-            future: 'za méně než vteřinu'
+            regular: 'méně než sekunda',
+            past: 'před méně než sekundou',
+            future: 'za méně než sekundu'
         },
         few: {
-            regular: 'méně než {{count}} vteřiny',
-            past: 'před méně než {{count}} vteřinami',
-            future: 'za méně než {{count}} vteřiny'
+            regular: 'méně než {{count}} sekundy',
+            past: 'před méně než {{count}} sekundami',
+            future: 'za méně než {{count}} sekundy'
         },
         many: {
-            regular: 'méně než {{count}} vteřin',
-            past: 'před méně než {{count}} vteřinami',
-            future: 'za méně než {{count}} vteřin'
+            regular: 'méně než {{count}} sekund',
+            past: 'před méně než {{count}} sekundami',
+            future: 'za méně než {{count}} sekund'
         }
     },
-
     xSeconds: {
         one: {
-            regular: 'vteřina',
-            past: 'před vteřinou',
-            future: 'za vteřinu'
+            regular: 'sekunda',
+            past: 'před sekundou',
+            future: 'za sekundu'
         },
         few: {
-            regular: '{{count}} vteřiny',
-            past: 'před {{count}} vteřinami',
-            future: 'za {{count}} vteřiny'
+            regular: '{{count}} sekundy',
+            past: 'před {{count}} sekundami',
+            future: 'za {{count}} sekundy'
         },
         many: {
-            regular: '{{count}} vteřin',
-            past: 'před {{count}} vteřinami',
-            future: 'za {{count}} vteřin'
+            regular: '{{count}} sekund',
+            past: 'před {{count}} sekundami',
+            future: 'za {{count}} sekund'
         }
     },
-
     halfAMinute: {
+        type: 'other',
         other: {
             regular: 'půl minuty',
             past: 'před půl minutou',
             future: 'za půl minuty'
         }
     },
-
     lessThanXMinutes: {
         one: {
             regular: 'méně než minuta',
@@ -62,7 +64,6 @@ var formatDistanceLocale = {
             future: 'za méně než {{count}} minut'
         }
     },
-
     xMinutes: {
         one: {
             regular: 'minuta',
@@ -80,7 +81,6 @@ var formatDistanceLocale = {
             future: 'za {{count}} minut'
         }
     },
-
     aboutXHours: {
         one: {
             regular: 'přibližně hodina',
@@ -98,7 +98,6 @@ var formatDistanceLocale = {
             future: 'přibližně za {{count}} hodin'
         }
     },
-
     xHours: {
         one: {
             regular: 'hodina',
@@ -116,7 +115,6 @@ var formatDistanceLocale = {
             future: 'za {{count}} hodin'
         }
     },
-
     xDays: {
         one: {
             regular: 'den',
@@ -124,7 +122,7 @@ var formatDistanceLocale = {
             future: 'za den'
         },
         few: {
-            regular: '{{count}} dni',
+            regular: '{{count}} dny',
             past: 'před {{count}} dny',
             future: 'za {{count}} dny'
         },
@@ -132,6 +130,40 @@ var formatDistanceLocale = {
             regular: '{{count}} dní',
             past: 'před {{count}} dny',
             future: 'za {{count}} dní'
+        }
+    },
+    aboutXWeeks: {
+        one: {
+            regular: 'přibližně týden',
+            past: 'přibližně před týdnem',
+            future: 'přibližně za týden'
+        },
+        few: {
+            regular: 'přibližně {{count}} týdny',
+            past: 'přibližně před {{count}} týdny',
+            future: 'přibližně za {{count}} týdny'
+        },
+        many: {
+            regular: 'přibližně {{count}} týdnů',
+            past: 'přibližně před {{count}} týdny',
+            future: 'přibližně za {{count}} týdnů'
+        }
+    },
+    xWeeks: {
+        one: {
+            regular: 'týden',
+            past: 'před týdnem',
+            future: 'za týden'
+        },
+        few: {
+            regular: '{{count}} týdny',
+            past: 'před {{count}} týdny',
+            future: 'za {{count}} týdny'
+        },
+        many: {
+            regular: '{{count}} týdnů',
+            past: 'před {{count}} týdny',
+            future: 'za {{count}} týdnů'
         }
     },
     aboutXMonths: {
@@ -151,7 +183,6 @@ var formatDistanceLocale = {
             future: 'přibližně za {{count}} měsíců'
         }
     },
-
     xMonths: {
         one: {
             regular: 'měsíc',
@@ -169,7 +200,6 @@ var formatDistanceLocale = {
             future: 'za {{count}} měsíců'
         }
     },
-
     aboutXYears: {
         one: {
             regular: 'přibližně rok',
@@ -187,7 +217,6 @@ var formatDistanceLocale = {
             future: 'přibližně za {{count}} roků'
         }
     },
-
     xYears: {
         one: {
             regular: 'rok',
@@ -205,7 +234,6 @@ var formatDistanceLocale = {
             future: 'za {{count}} roků'
         }
     },
-
     overXYears: {
         one: {
             regular: 'více než rok',
@@ -223,7 +251,6 @@ var formatDistanceLocale = {
             future: 'za více než {{count}} roků'
         }
     },
-
     almostXYears: {
         one: {
             regular: 'skoro rok',
@@ -242,34 +269,34 @@ var formatDistanceLocale = {
         }
     }
 };
-
-module.exports = function formatDistance(token, count, options) {
-    options = options || {};
-    var scheme = formatDistanceLocale[token];
+var formatDistance = function formatDistance(token, count, options) {
+    var pluralResult;
+    var tokenValue = formatDistanceLocale[token];
 
     // cs pluralization
-    var pluralToken;
-    if (typeof scheme.other === 'object') {
-        pluralToken = 'other';
+    if (tokenValue.type === 'other') {
+        pluralResult = tokenValue.other;
     } else if (count === 1) {
-        pluralToken = 'one';
-    } else if ((count > 1 && count < 5) || count === 0) {
-        pluralToken = 'few';
+        pluralResult = tokenValue.one;
+    } else if (count > 1 && count < 5) {
+        pluralResult = tokenValue.few;
     } else {
-        pluralToken = 'many';
+        pluralResult = tokenValue.many;
     }
 
     // times
-    var suffixExist = options.addSuffix === true;
-    var comparison = options.comparison;
-    var timeToken;
+    var suffixExist = (options === null || options === undefined ? undefined : options.addSuffix) === true;
+    var comparison = options === null || options === undefined ? undefined : options.comparison;
+    var timeResult;
     if (suffixExist && comparison === -1) {
-        timeToken = 'past';
+        timeResult = pluralResult.past;
     } else if (suffixExist && comparison === 1) {
-        timeToken = 'future';
+        timeResult = pluralResult.future;
     } else {
-        timeToken = 'regular';
+        timeResult = pluralResult.regular;
     }
-
-    return scheme[pluralToken][timeToken].replace('{{count}}', count);
+    return timeResult.replace('{{count}}', String(count));
 };
+var _default = formatDistance;
+exports.default = _default;
+module.exports = exports.default;

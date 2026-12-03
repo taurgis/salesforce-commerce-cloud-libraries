@@ -1,11 +1,15 @@
 'use strict';
 
-var formatDistance = require('./_lib/formatDistance/index');
-var formatLong = require('./_lib/formatLong/index');
-var formatRelative = require('./_lib/formatRelative/index');
-var localize = require('./_lib/localize/index');
-var match = require('./_lib/match/index');
-
+var _interopRequireDefault = require('../../_babel/interopRequireDefault').default;
+Object.defineProperty(exports, '__esModule', {
+    value: true
+});
+exports.default = undefined;
+var _index = _interopRequireDefault(require('./_lib/formatDistance/index.js'));
+var _index2 = _interopRequireDefault(require('./_lib/formatLong/index.js'));
+var _index3 = _interopRequireDefault(require('./_lib/formatRelative/index.js'));
+var _index4 = _interopRequireDefault(require('./_lib/localize/index.js'));
+var _index5 = _interopRequireDefault(require('./_lib/match/index.js'));
 /**
  * @type {Locale}
  * @category Locales
@@ -16,15 +20,17 @@ var match = require('./_lib/match/index');
  * @author Adrián de la Rosa [@adrm]{@link https://github.com/adrm}
  */
 var locale = {
-    formatDistance: formatDistance,
-    formatLong: formatLong,
-    formatRelative: formatRelative,
-    localize: localize,
-    match: match,
+    code: 'pt',
+    formatDistance: _index.default,
+    formatLong: _index2.default,
+    formatRelative: _index3.default,
+    localize: _index4.default,
+    match: _index5.default,
     options: {
         weekStartsOn: 1 /* Monday */,
         firstWeekContainsDate: 4
     }
 };
-
-module.exports = locale;
+var _default = locale;
+exports.default = _default;
+module.exports = exports.default;

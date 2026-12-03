@@ -1,13 +1,16 @@
 'use strict';
 
-var buildLocalizeFn = require('../../../_lib/buildLocalizeFn/index');
-
+var _interopRequireDefault = require('../../../../_babel/interopRequireDefault').default;
+Object.defineProperty(exports, '__esModule', {
+    value: true
+});
+exports.default = undefined;
+var _index = _interopRequireDefault(require('../../../_lib/buildLocalizeFn/index.js'));
 var eraValues = {
     narrow: ['C', 'O'],
     abbreviated: ['CC', 'OC'],
     wide: ['Cyn Crist', 'Ar ôl Crist']
 };
-
 var quarterValues = {
     narrow: ['1', '2', '3', '4'],
     abbreviated: ['Ch1', 'Ch2', 'Ch3', 'Ch4'],
@@ -20,51 +23,15 @@ var quarterValues = {
 // e.g. in Spanish language the weekdays and months should be in the lowercase.
 var monthValues = {
     narrow: ['I', 'Ch', 'Ma', 'E', 'Mi', 'Me', 'G', 'A', 'Md', 'H', 'T', 'Rh'],
-    abbreviated: [
-        'Ion',
-        'Chwe',
-        'Maw',
-        'Ebr',
-        'Mai',
-        'Meh',
-        'Gor',
-        'Aws',
-        'Med',
-        'Hyd',
-        'Tach',
-        'Rhag'
-    ],
-    wide: [
-        'Ionawr',
-        'Chwefror',
-        'Mawrth',
-        'Ebrill',
-        'Mai',
-        'Mehefin',
-        'Gorffennaf',
-        'Awst',
-        'Medi',
-        'Hydref',
-        'Tachwedd',
-        'Rhagfyr'
-    ]
+    abbreviated: ['Ion', 'Chwe', 'Maw', 'Ebr', 'Mai', 'Meh', 'Gor', 'Aws', 'Med', 'Hyd', 'Tach', 'Rhag'],
+    wide: ['Ionawr', 'Chwefror', 'Mawrth', 'Ebrill', 'Mai', 'Mehefin', 'Gorffennaf', 'Awst', 'Medi', 'Hydref', 'Tachwedd', 'Rhagfyr']
 };
-
 var dayValues = {
     narrow: ['S', 'Ll', 'M', 'M', 'I', 'G', 'S'],
     short: ['Su', 'Ll', 'Ma', 'Me', 'Ia', 'Gw', 'Sa'],
     abbreviated: ['Sul', 'Llun', 'Maw', 'Mer', 'Iau', 'Gwe', 'Sad'],
-    wide: [
-        'dydd Sul',
-        'dydd Llun',
-        'dydd Mawrth',
-        'dydd Mercher',
-        'dydd Iau',
-        'dydd Gwener',
-        'dydd Sadwrn'
-    ]
+    wide: ['dydd Sul', 'dydd Llun', 'dydd Mawrth', 'dydd Mercher', 'dydd Iau', 'dydd Gwener', 'dydd Sadwrn']
 };
-
 var dayPeriodValues = {
     narrow: {
         am: 'b',
@@ -129,10 +96,8 @@ var formattingDayPeriodValues = {
         night: 'yn y nos'
     }
 };
-
-function ordinalNumber(dirtyNumber, _dirtyOptions) {
+var ordinalNumber = function ordinalNumber(dirtyNumber, _options) {
     var number = Number(dirtyNumber);
-
     if (number < 20) {
         switch (number) {
             case 0:
@@ -163,44 +128,39 @@ function ordinalNumber(dirtyNumber, _dirtyOptions) {
             case 19:
                 return number + 'eg';
         }
-    } else if ((number >= 50 && number <= 60) || number === 80 || number >= 100) {
+    } else if (number >= 50 && number <= 60 || number === 80 || number >= 100) {
         return number + 'fed';
     }
     return number + 'ain';
-}
-
+};
 var localize = {
     ordinalNumber: ordinalNumber,
-
-    era: buildLocalizeFn({
+    era: (0, _index.default)({
         values: eraValues,
         defaultWidth: 'wide'
     }),
-
-    quarter: buildLocalizeFn({
+    quarter: (0, _index.default)({
         values: quarterValues,
         defaultWidth: 'wide',
-        argumentCallback: function (quarter) {
-            return Number(quarter) - 1;
+        argumentCallback: function argumentCallback(quarter) {
+            return quarter - 1;
         }
     }),
-
-    month: buildLocalizeFn({
+    month: (0, _index.default)({
         values: monthValues,
         defaultWidth: 'wide'
     }),
-
-    day: buildLocalizeFn({
+    day: (0, _index.default)({
         values: dayValues,
         defaultWidth: 'wide'
     }),
-
-    dayPeriod: buildLocalizeFn({
+    dayPeriod: (0, _index.default)({
         values: dayPeriodValues,
         defaultWidth: 'wide',
         formattingValues: formattingDayPeriodValues,
         defaultFormattingWidth: 'wide'
     })
 };
-
-module.exports = localize;
+var _default = localize;
+exports.default = _default;
+module.exports = exports.default;

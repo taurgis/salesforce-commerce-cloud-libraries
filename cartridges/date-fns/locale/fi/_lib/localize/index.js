@@ -1,45 +1,43 @@
 'use strict';
 
-var buildLocalizeFn = require('../../../_lib/buildLocalizeFn/index');
-
+var _interopRequireDefault = require('../../../../_babel/interopRequireDefault').default;
+Object.defineProperty(exports, '__esModule', {
+    value: true
+});
+exports.default = undefined;
+var _index = _interopRequireDefault(require('../../../_lib/buildLocalizeFn/index.js'));
 var eraValues = {
     narrow: ['eaa.', 'jaa.'],
     abbreviated: ['eaa.', 'jaa.'],
     wide: ['ennen ajanlaskun alkua', 'jälkeen ajanlaskun alun']
 };
-
 var quarterValues = {
     narrow: ['1', '2', '3', '4'],
     abbreviated: ['Q1', 'Q2', 'Q3', 'Q4'],
     wide: ['1. kvartaali', '2. kvartaali', '3. kvartaali', '4. kvartaali']
 };
-
 var monthValues = {
     narrow: ['T', 'H', 'M', 'H', 'T', 'K', 'H', 'E', 'S', 'L', 'M', 'J'],
     abbreviated: ['tammi', 'helmi', 'maalis', 'huhti', 'touko', 'kesä', 'heinä', 'elo', 'syys', 'loka', 'marras', 'joulu'],
     wide: ['tammikuu', 'helmikuu', 'maaliskuu', 'huhtikuu', 'toukokuu', 'kesäkuu', 'heinäkuu', 'elokuu', 'syyskuu', 'lokakuu', 'marraskuu', 'joulukuu']
 };
-
 var formattingMonthValues = {
     narrow: monthValues.narrow,
     abbreviated: monthValues.abbreviated,
-    wide: monthValues.wide.map(name => name + 'ta')
+    wide: ['tammikuuta', 'helmikuuta', 'maaliskuuta', 'huhtikuuta', 'toukokuuta', 'kesäkuuta', 'heinäkuuta', 'elokuuta', 'syyskuuta', 'lokakuuta', 'marraskuuta', 'joulukuuta']
 };
-
 var dayValues = {
     narrow: ['S', 'M', 'T', 'K', 'T', 'P', 'L'],
     short: ['su', 'ma', 'ti', 'ke', 'to', 'pe', 'la'],
     abbreviated: ['sunn.', 'maan.', 'tiis.', 'kesk.', 'torst.', 'perj.', 'la'],
     wide: ['sunnuntai', 'maanantai', 'tiistai', 'keskiviikko', 'torstai', 'perjantai', 'lauantai']
 };
-
 var formattingDayValues = {
     narrow: dayValues.narrow,
     short: dayValues.short,
     abbreviated: dayValues.abbreviated,
-    wide: dayValues.wide.map(name => name + 'na')
+    wide: ['sunnuntaina', 'maanantaina', 'tiistaina', 'keskiviikkona', 'torstaina', 'perjantaina', 'lauantaina']
 };
-
 var dayPeriodValues = {
     narrow: {
         am: 'ap',
@@ -72,44 +70,40 @@ var dayPeriodValues = {
         night: 'yöllä'
     }
 };
-
-function ordinalNumber(dirtyNumber) {
+var ordinalNumber = function ordinalNumber(dirtyNumber, _options) {
     var number = Number(dirtyNumber);
     return number + '.';
-}
-
+};
 var localize = {
     ordinalNumber: ordinalNumber,
-
-    era: buildLocalizeFn({
+    era: (0, _index.default)({
         values: eraValues,
         defaultWidth: 'wide'
     }),
-
-    quarter: buildLocalizeFn({
+    quarter: (0, _index.default)({
         values: quarterValues,
         defaultWidth: 'wide',
-        argumentCallback: function (quarter) {
-            return Number(quarter) - 1;
+        argumentCallback: function argumentCallback(quarter) {
+            return quarter - 1;
         }
     }),
-
-    month: buildLocalizeFn({
+    month: (0, _index.default)({
         values: monthValues,
+        defaultWidth: 'wide',
         formattingValues: formattingMonthValues,
-        defaultWidth: 'wide'
+        defaultFormattingWidth: 'wide'
     }),
-
-    day: buildLocalizeFn({
+    day: (0, _index.default)({
         values: dayValues,
+        defaultWidth: 'wide',
         formattingValues: formattingDayValues,
-        defaultWidth: 'wide'
+        defaultFormattingWidth: 'wide'
     }),
-
-    dayPeriod: buildLocalizeFn({
+    dayPeriod: (0, _index.default)({
         values: dayPeriodValues,
         defaultWidth: 'wide'
     })
 };
-
-module.exports = localize;
+var _default = localize;
+exports.default = _default;
+module.exports = exports.default;

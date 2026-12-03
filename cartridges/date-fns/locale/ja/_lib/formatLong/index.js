@@ -1,43 +1,43 @@
 'use strict';
 
-var buildFormatLongFn = require('../../../_lib/buildFormatLongFn/index');
-
+var _interopRequireDefault = require('../../../../_babel/interopRequireDefault').default;
+Object.defineProperty(exports, '__esModule', {
+    value: true
+});
+exports.default = undefined;
+var _index = _interopRequireDefault(require('../../../_lib/buildFormatLongFn/index.js'));
 var dateFormats = {
     full: 'y年M月d日EEEE',
     long: 'y年M月d日',
     medium: 'y/MM/dd',
     short: 'y/MM/dd'
 };
-
 var timeFormats = {
     full: 'H時mm分ss秒 zzzz',
     long: 'H:mm:ss z',
     medium: 'H:mm:ss',
     short: 'H:mm'
 };
-
 var dateTimeFormats = {
     full: '{{date}} {{time}}',
     long: '{{date}} {{time}}',
     medium: '{{date}} {{time}}',
     short: '{{date}} {{time}}'
 };
-
 var formatLong = {
-    date: buildFormatLongFn({
+    date: (0, _index.default)({
         formats: dateFormats,
         defaultWidth: 'full'
     }),
-
-    time: buildFormatLongFn({
+    time: (0, _index.default)({
         formats: timeFormats,
         defaultWidth: 'full'
     }),
-
-    dateTime: buildFormatLongFn({
+    dateTime: (0, _index.default)({
         formats: dateTimeFormats,
         defaultWidth: 'full'
     })
 };
-
-module.exports = formatLong;
+var _default = formatLong;
+exports.default = _default;
+module.exports = exports.default;

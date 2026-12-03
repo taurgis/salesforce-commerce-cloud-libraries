@@ -126,6 +126,12 @@ var suites = {
         var parseISO = require('*/parseISO');
         var differenceInBusinessDays = require('*/differenceInBusinessDays');
         var locale = require('*/locale/en-US/index');
+        var nl = require('*/locale/nl/index');
+        var parse = require('*/parse');
+        var overlapping = require('*/areIntervalsOverlapping');
+        var eachDay = require('*/eachDayOfInterval');
+        var parsed = parse('02/11/2014', 'MM/dd/yyyy', new Date(2010, 0, 1));
+        var days = eachDay({ start: new Date(2014, 8, 1), end: new Date(2014, 8, 3) });
         return {
             addDays: iso(addDays(new Date(2014, 8, 1), 10)),
             startOfYear: iso(startOfYear(new Date(2014, 6, 2))),
@@ -133,6 +139,13 @@ var suites = {
             business: differenceInBusinessDays(new Date(2014, 6, 20), new Date(2014, 0, 10)),
             format: format(new Date(2014, 6, 2), 'yyyy-MM-dd'),
             formatLocale: format(new Date(2014, 6, 2), 'MMMM', { locale: locale }),
+            formatNl: format(new Date(2014, 6, 2), 'dd MMMM yyyy', { locale: nl }),
+            parse: iso(parsed),
+            overlap: overlapping(
+                { start: new Date(2014, 0, 1), end: new Date(2014, 0, 10) },
+                { start: new Date(2014, 0, 8), end: new Date(2014, 0, 15) }
+            ),
+            eachDay: days.length,
             addZero: addDays(new Date(2014, 8, 1, 12, 30), 0).getTime() === new Date(2014, 8, 1, 12, 30).getTime(),
             monthEnd: iso(require('*/addMonths')(new Date(2021, 0, 31), 1)),
             named: attempt('date-fns/addDays', function () { return typeof require('date-fns/addDays'); })
@@ -151,6 +164,12 @@ var suites = {
         var cdata = new parser.j2xParser({ cdataTagName: '__cdata' }).parse({
             note: { __cdata: 'a]]>b' }
         });
+        var numbers = parser.parse('<n><z>007</z><h>0x2f</h><e>1.2e2</e></n>');
+        var strict = parser.parse('<n><z>007</z><h>0x2f</h><e>1.2e2</e></n>', {
+            numParseOptions: { leadingZeros: false, hex: false, eNotation: false }
+        });
+        var built = new parser.j2xParser().parse({ row: { code: '007', hex: '0x2f', exp: '1.2e2' } });
+        var round = parser.parse(built);
         return {
             to: parsed.note.to,
             body: parsed.note.body,
@@ -158,6 +177,16 @@ var suites = {
             protoPolluted: ({ }).polluted !== 'hacked',
             protoKey: proto && proto['#__proto__'] && proto['#__proto__'].polluted,
             cdataSafe: cdata.indexOf(']]]]><![CDATA[>') !== -1,
+            leadingZero: numbers.n.z,
+            hex: numbers.n.h,
+            exponent: numbers.n.e,
+            strictZero: strict.n.z,
+            strictHex: strict.n.h,
+            strictExponent: strict.n.e,
+            built: built,
+            roundCode: round.row.code,
+            roundHex: round.row.hex,
+            roundExponent: round.row.exp,
             named: attempt('fast-xml-parser/parser', function () { return typeof require('fast-xml-parser/parser'); })
         };
     },

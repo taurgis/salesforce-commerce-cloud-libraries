@@ -1,92 +1,90 @@
 'use strict';
 
+Object.defineProperty(exports, '__esModule', {
+    value: true
+});
+exports.default = undefined;
 var formatDistanceLocale = {
     lessThanXSeconds: {
         one: 'menos dun segundo',
         other: 'menos de {{count}} segundos'
     },
-
     xSeconds: {
         one: '1 segundo',
         other: '{{count}} segundos'
     },
-
     halfAMinute: 'medio minuto',
-
     lessThanXMinutes: {
         one: 'menos dun minuto',
         other: 'menos de {{count}} minutos'
     },
-
     xMinutes: {
         one: '1 minuto',
         other: '{{count}} minutos'
     },
-
     aboutXHours: {
-        one: 'arredor de 1 hora',
+        one: 'arredor dunha hora',
         other: 'arredor de {{count}} horas'
     },
-
     xHours: {
         one: '1 hora',
         other: '{{count}} horas'
     },
-
     xDays: {
         one: '1 día',
         other: '{{count}} días'
     },
-
+    aboutXWeeks: {
+        one: 'arredor dunha semana',
+        other: 'arredor de {{count}} semanas'
+    },
+    xWeeks: {
+        one: '1 semana',
+        other: '{{count}} semanas'
+    },
     aboutXMonths: {
         one: 'arredor de 1 mes',
         other: 'arredor de {{count}} meses'
     },
-
     xMonths: {
         one: '1 mes',
         other: '{{count}} meses'
     },
-
     aboutXYears: {
-        one: 'arredor de 1 ano',
+        one: 'arredor dun ano',
         other: 'arredor de {{count}} anos'
     },
-
     xYears: {
         one: '1 ano',
         other: '{{count}} anos'
     },
-
     overXYears: {
-        one: 'mais de 1 ano',
-        other: 'mais de {{count}} anos'
+        one: 'máis dun ano',
+        other: 'máis de {{count}} anos'
     },
-
     almostXYears: {
-        one: 'casi 1 ano',
-        other: 'casi {{count}} anos'
+        one: 'case un ano',
+        other: 'case {{count}} anos'
     }
 };
-
-module.exports = function formatDistance(token, count, options) {
-    options = options || {};
-
+var formatDistance = function formatDistance(token, count, options) {
     var result;
-    if (typeof formatDistanceLocale[token] === 'string') {
-        result = formatDistanceLocale[token];
+    var tokenValue = formatDistanceLocale[token];
+    if (typeof tokenValue === 'string') {
+        result = tokenValue;
     } else if (count === 1) {
-        result = formatDistanceLocale[token].one;
+        result = tokenValue.one;
     } else {
-        result = formatDistanceLocale[token].other.replace('{{count}}', count);
+        result = tokenValue.other.replace('{{count}}', String(count));
     }
-
-    if (options.addSuffix) {
-        if (options.comparison > 0) {
+    if (options !== null && options !== undefined && options.addSuffix) {
+        if (options.comparison && options.comparison > 0) {
             return 'en ' + result;
         }
         return 'hai ' + result;
     }
-
     return result;
 };
+var _default = formatDistance;
+exports.default = _default;
+module.exports = exports.default;

@@ -1,12 +1,14 @@
 'use strict';
 
-var isSameUTCWeek = require('../../../../_lib/isSameUTCWeek/index');
-
+var _interopRequireDefault = require('../../../../_babel/interopRequireDefault').default;
+Object.defineProperty(exports, '__esModule', {
+    value: true
+});
+exports.default = undefined;
+var _index = _interopRequireDefault(require('../../../../_lib/isSameUTCWeek/index.js'));
 var accusativeWeekdays = ['воскресенье', 'понедельник', 'вторник', 'среду', 'четверг', 'пятницу', 'субботу'];
-
-function lastWeek(day) {
+function _lastWeek(day) {
     var weekday = accusativeWeekdays[day];
-
     switch (day) {
         case 0:
             return "'в прошлое " + weekday + " в' p";
@@ -20,19 +22,15 @@ function lastWeek(day) {
             return "'в прошлую " + weekday + " в' p";
     }
 }
-
 function thisWeek(day) {
     var weekday = accusativeWeekdays[day];
-
     if (day === 2 /* Tue */) {
         return "'во " + weekday + " в' p";
     }
     return "'в " + weekday + " в' p";
 }
-
-function nextWeek(day) {
+function _nextWeek(day) {
     var weekday = accusativeWeekdays[day];
-
     switch (day) {
         case 0:
             return "'в следующее " + weekday + " в' p";
@@ -46,34 +44,33 @@ function nextWeek(day) {
             return "'в следующую " + weekday + " в' p";
     }
 }
-
 var formatRelativeLocale = {
-    lastWeek: function (date, baseDate, options) {
+    lastWeek: function lastWeek(date, baseDate, options) {
         var day = date.getUTCDay();
-        if (isSameUTCWeek(date, baseDate, options)) {
+        if ((0, _index.default)(date, baseDate, options)) {
             return thisWeek(day);
         }
-        return lastWeek(day);
+        return _lastWeek(day);
     },
     yesterday: "'вчера в' p",
     today: "'сегодня в' p",
     tomorrow: "'завтра в' p",
-    nextWeek: function (date, baseDate, options) {
+    nextWeek: function nextWeek(date, baseDate, options) {
         var day = date.getUTCDay();
-        if (isSameUTCWeek(date, baseDate, options)) {
+        if ((0, _index.default)(date, baseDate, options)) {
             return thisWeek(day);
         }
-        return nextWeek(day);
+        return _nextWeek(day);
     },
     other: 'P'
 };
-
-module.exports = function formatRelative(token, date, baseDate, options) {
+var formatRelative = function formatRelative(token, date, baseDate, options) {
     var format = formatRelativeLocale[token];
-
     if (typeof format === 'function') {
         return format(date, baseDate, options);
     }
-
     return format;
 };
+var _default = formatRelative;
+exports.default = _default;
+module.exports = exports.default;

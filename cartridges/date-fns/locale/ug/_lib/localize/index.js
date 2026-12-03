@@ -1,13 +1,16 @@
 'use strict';
 
-var buildLocalizeFn = require('../../../_lib/buildLocalizeFn/index');
-
+var _interopRequireDefault = require('../../../../_babel/interopRequireDefault').default;
+Object.defineProperty(exports, '__esModule', {
+    value: true
+});
+exports.default = undefined;
+var _index = _interopRequireDefault(require('../../../_lib/buildLocalizeFn/index.js'));
 var eraValues = {
     narrow: ['ب', 'ك'],
     abbreviated: ['ب', 'ك'],
     wide: ['مىيلادىدىن بۇرۇن', 'مىيلادىدىن كىيىن']
 };
-
 var quarterValues = {
     narrow: ['1', '2', '3', '4'],
     abbreviated: ['1', '2', '3', '4'],
@@ -20,59 +23,15 @@ var quarterValues = {
 // e.g. in Spanish language the weekdays and months should be in the lowercase.
 var monthValues = {
     narrow: ['ي', 'ف', 'م', 'ا', 'م', 'ى', 'ى', 'ا', 'س', 'ۆ', 'ن', 'د'],
-    abbreviated: [
-        'يانۋار',
-        'فېۋىرال',
-        'مارت',
-        'ئاپرىل',
-        'ماي',
-        'ئىيۇن',
-        'ئىيول',
-        'ئاۋغۇست',
-        'سىنتەبىر',
-        'ئۆكتەبىر',
-        'نويابىر',
-        'دىكابىر'
-    ],
-    wide: [
-        'يانۋار',
-        'فېۋىرال',
-        'مارت',
-        'ئاپرىل',
-        'ماي',
-        'ئىيۇن',
-        'ئىيول',
-        'ئاۋغۇست',
-        'سىنتەبىر',
-        'ئۆكتەبىر',
-        'نويابىر',
-        'دىكابىر'
-    ]
+    abbreviated: ['يانۋار', 'فېۋىرال', 'مارت', 'ئاپرىل', 'ماي', 'ئىيۇن', 'ئىيول', 'ئاۋغۇست', 'سىنتەبىر', 'ئۆكتەبىر', 'نويابىر', 'دىكابىر'],
+    wide: ['يانۋار', 'فېۋىرال', 'مارت', 'ئاپرىل', 'ماي', 'ئىيۇن', 'ئىيول', 'ئاۋغۇست', 'سىنتەبىر', 'ئۆكتەبىر', 'نويابىر', 'دىكابىر']
 };
-
 var dayValues = {
     narrow: ['ي', 'د', 'س', 'چ', 'پ', 'ج', 'ش'],
     short: ['ي', 'د', 'س', 'چ', 'پ', 'ج', 'ش'],
-    abbreviated: [
-        'يەكشەنبە',
-        'دۈشەنبە',
-        'سەيشەنبە',
-        'چارشەنبە',
-        'پەيشەنبە',
-        'جۈمە',
-        'شەنبە'
-    ],
-    wide: [
-        'يەكشەنبە',
-        'دۈشەنبە',
-        'سەيشەنبە',
-        'چارشەنبە',
-        'پەيشەنبە',
-        'جۈمە',
-        'شەنبە'
-    ]
+    abbreviated: ['يەكشەنبە', 'دۈشەنبە', 'سەيشەنبە', 'چارشەنبە', 'پەيشەنبە', 'جۈمە', 'شەنبە'],
+    wide: ['يەكشەنبە', 'دۈشەنبە', 'سەيشەنبە', 'چارشەنبە', 'پەيشەنبە', 'جۈمە', 'شەنبە']
 };
-
 var dayPeriodValues = {
     narrow: {
         am: 'ئە',
@@ -137,43 +96,37 @@ var formattingDayPeriodValues = {
         night: 'كىچىدە'
     }
 };
-
-function ordinalNumber(dirtyNumber, _dirtyOptions) {
+var ordinalNumber = function ordinalNumber(dirtyNumber, _options) {
     return String(dirtyNumber);
-}
-
+};
 var localize = {
     ordinalNumber: ordinalNumber,
-
-    era: buildLocalizeFn({
+    era: (0, _index.default)({
         values: eraValues,
         defaultWidth: 'wide'
     }),
-
-    quarter: buildLocalizeFn({
+    quarter: (0, _index.default)({
         values: quarterValues,
         defaultWidth: 'wide',
-        argumentCallback: function (quarter) {
-            return Number(quarter) - 1;
+        argumentCallback: function argumentCallback(quarter) {
+            return quarter - 1;
         }
     }),
-
-    month: buildLocalizeFn({
+    month: (0, _index.default)({
         values: monthValues,
         defaultWidth: 'wide'
     }),
-
-    day: buildLocalizeFn({
+    day: (0, _index.default)({
         values: dayValues,
         defaultWidth: 'wide'
     }),
-
-    dayPeriod: buildLocalizeFn({
+    dayPeriod: (0, _index.default)({
         values: dayPeriodValues,
         defaultWidth: 'wide',
         formattingValues: formattingDayPeriodValues,
         defaultFormattingWidth: 'wide'
     })
 };
-
-module.exports = localize;
+var _default = localize;
+exports.default = _default;
+module.exports = exports.default;

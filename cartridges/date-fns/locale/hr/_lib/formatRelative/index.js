@@ -1,10 +1,12 @@
 'use strict';
 
+Object.defineProperty(exports, '__esModule', {
+    value: true
+});
+exports.default = undefined;
 var formatRelativeLocale = {
-    lastWeek: function (date) {
-        var day = date.getUTCDay();
-
-        switch (day) {
+    lastWeek: function lastWeek(date) {
+        switch (date.getUTCDay()) {
             case 0:
                 return "'prošlu nedjelju u' p";
             case 3:
@@ -18,10 +20,8 @@ var formatRelativeLocale = {
     yesterday: "'jučer u' p",
     today: "'danas u' p",
     tomorrow: "'sutra u' p",
-    nextWeek: function (date) {
-        var day = date.getUTCDay();
-
-        switch (day) {
+    nextWeek: function nextWeek(date) {
+        switch (date.getUTCDay()) {
             case 0:
                 return "'iduću nedjelju u' p";
             case 3:
@@ -34,13 +34,13 @@ var formatRelativeLocale = {
     },
     other: 'P'
 };
-
-module.exports = function formatRelative(token, date, _baseDate, _options) {
+var formatRelative = function formatRelative(token, date, _baseDate, _options) {
     var format = formatRelativeLocale[token];
-
     if (typeof format === 'function') {
         return format(date);
     }
-
     return format;
 };
+var _default = formatRelative;
+exports.default = _default;
+module.exports = exports.default;
