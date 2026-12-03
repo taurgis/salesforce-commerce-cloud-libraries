@@ -26,6 +26,7 @@
     "sinon": "readonly",
     "faker": "readonly",
     "testHelpers": "readonly",
+    "globalThis": "readonly",
     "base": "readonly"
   }
 }
