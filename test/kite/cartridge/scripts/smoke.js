@@ -297,6 +297,29 @@ var suites = {
             imageData: goodImage && goodImage.mimeType === 'image/png' && goodImage.data === 'QQ=='
         };
     },
+    jsPDFPng: function () {
+        var jsPDF = require('*/main');
+        var pngs = {
+            rgb: 'iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAAGYktHRAD/AP8A/6C9p5MAAAAHdElNRQfqDAMSKzN6TDvKAAAAFklEQVQI12P8z8DAwMDAxMDAwMDAAAANHQEDK+mmyAAAAABJRU5ErkJggg==',
+            rgba: 'iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAYAAABytg0kAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAAGYktHRAD/AP8A/6C9p5MAAAAUSURBVAjXY/zPwNDAwMDAwMQABQAYJQGDbrW5GwAAAABJRU5ErkJggg==',
+            gray: 'iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAAAAABX3VL4AAAAAmJLR0QA/4ePzL8AAAAHdElNRQfqDAMSKzN6TDvKAAAADklEQVQI12NMY2BiYAAAAhAAao//ClAAAAAASUVORK5CYII=',
+            indexed: 'iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAMAAABFaP0WAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAAGUExURQD/AAAA/0IBkc4AAAAHdElNRQfqDAMSKzN6TDvKAAAADElEQVQI12NgYARCAAAMAAP6QNQPAAAAAElFTkSuQmCC',
+            interlace: 'iVBORw0KGgoAAAANSUhEUgAAAAQAAAACCAIAAAGHzdqiAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAAGYktHRAD/AP8A/6C9p5MAAAAHdElNRQfqDAMSKzN6TDvKAAAAG0lEQVQI12MQVDJmEFQyZli1+wyUKahkDOEAAFLrBsdlZZhyAAAAAElFTkSuQmCC',
+            indexedMask: 'iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAMAAABFaP0WAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAADUExURQAAAKd6PdoAAAABdFJOUwBA5thmAAAAB3RJTUUH6gwDEiszekw7ygAAAAtJREFUCNdjYAABAAAGAAFm9MlsAAAAAElFTkSuQmCC'
+        };
+        var out = {};
+        Object.keys(pngs).forEach(function (name) {
+            var doc = new jsPDF();
+            var started = Date.now();
+            doc.addImage('data:image/png;base64,' + pngs[name], 'PNG', 20, 20, 30, 30);
+            doc.text(20, 60, name);
+            out[name] = {
+                pdf: String(doc.output()),
+                ms: Date.now() - started
+            };
+        });
+        return out;
+    },
     rhinodb: function () {
         var RhinoDB = require('*/db');
         var db = new RhinoDB({

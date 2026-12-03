@@ -180,10 +180,14 @@ var atob = require('dw/crypto/Encoding').fromBase64;
 
         // Soft mask
         if ('smask' in img) {
-            var dp = '/Predictor '+ img['p'] +' /Colors 1 /BitsPerComponent ' + img['bpc'] + ' /Columns ' + img['w'];
-            var smask = {'w': img['w'], 'h': img['h'], 'cs': 'DeviceGray', 'bpc': img['bpc'], 'dp': dp, 'data': img['smask']};
-            if ('f' in img)
+            // Predictor parms describe a PNG-filtered flate stream. Raw alpha
+            // samples (no filter) must not carry them, or the mask is decoded
+            // as if it still had a filter byte on each row.
+            var smask = {'w': img['w'], 'h': img['h'], 'cs': 'DeviceGray', 'bpc': img['bpc'], 'data': img['smask']};
+            if ('f' in img) {
                 smask.f = img['f'];
+                smask.dp = '/Predictor '+ img['p'] +' /Colors 1 /BitsPerComponent ' + img['bpc'] + ' /Columns ' + img['w'];
+            }
             putImage.call(this, smask);
         }
 
