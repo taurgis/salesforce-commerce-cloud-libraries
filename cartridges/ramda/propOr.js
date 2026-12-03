@@ -1,12 +1,11 @@
-'use strict';
-
-var _curry3 = require('./internal/_curry3');
-var pathOr = require('./pathOr');
-
+var _curry3 = /* #__PURE__ */require('./internal/_curry3.js');
+var defaultTo = /* #__PURE__ */require('./defaultTo.js');
+var prop = /* #__PURE__ */require('./prop.js');
 /**
- * If the given, non-null object has an own property with the specified name,
- * returns the value of that property. Otherwise returns the provided default
- * value.
+ * Return the specified property of the given non-null object if the property
+ * is present and it's value is not `null`, `undefined` or `NaN`.
+ *
+ * Otherwise the first argument is returned.
  *
  * @func
  * @memberOf R
@@ -29,7 +28,7 @@ var pathOr = require('./pathOr');
  *      favorite(alice);  //=> undefined
  *      favoriteWithDefault(alice);  //=> 'Ramda'
  */
-var propOr = _curry3(function propOr(val, p, obj) {
-    return pathOr(val, [p], obj);
+var propOr = /* #__PURE__ */_curry3(function propOr(val, p, obj) {
+    return defaultTo(val, prop(p, obj));
 });
 module.exports = propOr;

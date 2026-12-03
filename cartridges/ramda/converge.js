@@ -1,12 +1,9 @@
-'use strict';
-
-var _curry2 = require('./internal/_curry2');
-var _map = require('./internal/_map');
-var curryN = require('./curryN');
-var max = require('./max');
-var pluck = require('./pluck');
-var reduce = require('./reduce');
-
+var _curry2 = /* #__PURE__ */require('./internal/_curry2.js');
+var _map = /* #__PURE__ */require('./internal/_map.js');
+var curryN = /* #__PURE__ */require('./curryN.js');
+var max = /* #__PURE__ */require('./max.js');
+var pluck = /* #__PURE__ */require('./pluck.js');
+var reduce = /* #__PURE__ */require('./reduce.js');
 /**
  * Accepts a converging function and a list of branching functions and returns
  * a new function. The arity of the new function is the same as the arity of
@@ -35,7 +32,7 @@ var reduce = require('./reduce');
  *
  * @symb R.converge(f, [g, h])(a, b) = f(g(a, b), h(a, b))
  */
-var converge = _curry2(function converge(after, fns) {
+var converge = /* #__PURE__ */_curry2(function converge(after, fns) {
     return curryN(reduce(max, 0, pluck('length', fns)), function () {
         var args = arguments;
         var context = this;

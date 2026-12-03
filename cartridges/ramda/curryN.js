@@ -1,10 +1,7 @@
-'use strict';
-
-var _arity = require('./internal/_arity');
-var _curry1 = require('./internal/_curry1');
-var _curry2 = require('./internal/_curry2');
-var _curryN = require('./internal/_curryN');
-
+var _arity = /* #__PURE__ */require('./internal/_arity.js');
+var _curry1 = /* #__PURE__ */require('./internal/_curry1.js');
+var _curry2 = /* #__PURE__ */require('./internal/_curry2.js');
+var _curryN = /* #__PURE__ */require('./internal/_curryN.js');
 /**
  * Returns a curried equivalent of the provided function, with the specified
  * arity. The curried function has two unusual capabilities. First, its
@@ -47,7 +44,7 @@ var _curryN = require('./internal/_curryN');
  *      const g = f(3);
  *      g(4); //=> 10
  */
-var curryN = _curry2(function curryN(length, fn) {
+var curryN = /* #__PURE__ */_curry2(function curryN(length, fn) {
     if (length === 1) {
         return _curry1(fn);
     }

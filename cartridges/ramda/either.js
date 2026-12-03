@@ -1,10 +1,7 @@
-'use strict';
-
-var _curry2 = require('./internal/_curry2');
-var _isFunction = require('./internal/_isFunction');
-var lift = require('./lift');
-var or = require('./or');
-
+var _curry2 = /* #__PURE__ */require('./internal/_curry2.js');
+var _isFunction = /* #__PURE__ */require('./internal/_isFunction.js');
+var lift = /* #__PURE__ */require('./lift.js');
+var or = /* #__PURE__ */require('./or.js');
 /**
  * A function wrapping calls to the two functions in an `||` operation,
  * returning the result of the first function if it is truth-y and the result
@@ -23,7 +20,7 @@ var or = require('./or');
  * @param {Function} f a predicate
  * @param {Function} g another predicate
  * @return {Function} a function that applies its arguments to `f` and `g` and `||`s their outputs together.
- * @see R.or
+ * @see R.both, R.anyPass, R.or
  * @example
  *
  *      const gt10 = x => x > 10;
@@ -35,11 +32,9 @@ var or = require('./or');
  *      R.either(Maybe.Just(false), Maybe.Just(55)); // => Maybe.Just(55)
  *      R.either([false, false, 'a'], [11]) // => [11, 11, "a"]
  */
-var either = _curry2(function either(f, g) {
-    return _isFunction(f)
-        ? function _either() {
-            return f.apply(this, arguments) || g.apply(this, arguments);
-        }
-        : lift(or)(f, g);
+var either = /* #__PURE__ */_curry2(function either(f, g) {
+    return _isFunction(f) ? function _either() {
+        return f.apply(this, arguments) || g.apply(this, arguments);
+    } : lift(or)(f, g);
 });
 module.exports = either;

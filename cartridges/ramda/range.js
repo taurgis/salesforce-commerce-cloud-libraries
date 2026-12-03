@@ -1,8 +1,5 @@
-'use strict';
-
-var _curry2 = require('./internal/_curry2');
-var _isNumber = require('./internal/_isNumber');
-
+var _curry2 = /* #__PURE__ */require('./internal/_curry2.js');
+var _isNumber = /* #__PURE__ */require('./internal/_isNumber.js');
 /**
  * Returns a list of numbers from `from` (inclusive) to `to` (exclusive).
  *
@@ -17,17 +14,19 @@ var _isNumber = require('./internal/_isNumber');
  * @example
  *
  *      R.range(1, 5);    //=> [1, 2, 3, 4]
- *      R.range(50, 53);  //=> [50, 51, 52]
+ *      R.range(1, 5.5);  //=> [1, 2, 3, 4, 5]
+ *      R.range(1.5, 5.5);  //=> [1.5, 2.5, 3.5, 4.5]
  */
-var range = _curry2(function range(from, to) {
+var range = /* #__PURE__ */_curry2(function range(from, to) {
     if (!(_isNumber(from) && _isNumber(to))) {
         throw new TypeError('Both arguments to range must be numbers');
     }
-    var result = [];
-    var n = from;
-    while (n < to) {
-        result.push(n);
-        n += 1;
+    var length = from < to ? Math.ceil(to - from) : 0;
+    var result = Array(length);
+    var idx = 0;
+    while (idx < length) {
+        result[idx] = idx + from;
+        idx += 1;
     }
     return result;
 });

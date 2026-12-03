@@ -1,8 +1,5 @@
-'use strict';
-
-var _curry2 = require('./internal/_curry2');
-var slice = require('./slice');
-
+var _curry2 = /* #__PURE__ */require('./internal/_curry2.js');
+var slice = /* #__PURE__ */require('./slice.js');
 /**
  * Returns a new list containing the last `n` elements of a given list, passing
  * each value to the supplied predicate function, and terminating when the
@@ -28,7 +25,7 @@ var slice = require('./slice');
  *
  *      R.takeLastWhile(x => x !== 'R' , 'Ramda'); //=> 'amda'
  */
-var takeLastWhile = _curry2(function takeLastWhile(fn, xs) {
+var takeLastWhile = /* #__PURE__ */_curry2(function takeLastWhile(fn, xs) {
     var idx = xs.length - 1;
     while (idx >= 0 && fn(xs[idx])) {
         idx -= 1;

@@ -1,7 +1,4 @@
-'use strict';
-
-var _curry3 = require('./internal/_curry3');
-
+var _curry3 = /* #__PURE__ */require('./internal/_curry3.js');
 /**
  * Takes a predicate, a transformation function, and an initial value,
  * and returns a value of the same type as the initial value.
@@ -21,7 +18,7 @@ var _curry3 = require('./internal/_curry3');
  *
  *      R.until(R.gt(R.__, 100), R.multiply(2))(1) // => 128
  */
-var until = _curry3(function until(pred, fn, init) {
+var until = /* #__PURE__ */_curry3(function until(pred, fn, init) {
     var val = init;
     while (!pred(val)) {
         val = fn(val);

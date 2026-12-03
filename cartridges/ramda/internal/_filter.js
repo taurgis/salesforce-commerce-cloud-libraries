@@ -1,10 +1,7 @@
-'use strict';
-
-module.exports = function _filter(fn, list) {
+function _filter(fn, list) {
     var idx = 0;
     var len = list.length;
     var result = [];
-
     while (idx < len) {
         if (fn(list[idx])) {
             result[result.length] = list[idx];
@@ -12,4 +9,5 @@ module.exports = function _filter(fn, list) {
         idx += 1;
     }
     return result;
-};
+}
+module.exports = _filter;

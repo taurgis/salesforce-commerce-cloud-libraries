@@ -1,7 +1,4 @@
-'use strict';
-
-var invoker = require('./invoker');
-
+var invoker = /* #__PURE__ */require('./invoker.js');
 /**
  * Splits a string into an array of strings based on the given
  * separator.
@@ -22,5 +19,5 @@ var invoker = require('./invoker');
  *
  *      R.split('.', 'a.b.c.xyz.d'); //=> ['a', 'b', 'c', 'xyz', 'd']
  */
-var split = invoker(1, 'split');
+var split = /* #__PURE__ */invoker(1, 'split');
 module.exports = split;

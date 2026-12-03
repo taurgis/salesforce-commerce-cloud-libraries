@@ -1,9 +1,6 @@
-'use strict';
-
-var _curry2 = require('./internal/_curry2');
-var equals = require('./equals');
-var takeLast = require('./takeLast');
-
+var _curry2 = /* #__PURE__ */require('./internal/_curry2.js');
+var equals = /* #__PURE__ */require('./equals.js');
+var takeLast = /* #__PURE__ */require('./takeLast.js');
 /**
  * Checks if a list ends with the provided sublist.
  *
@@ -26,7 +23,7 @@ var takeLast = require('./takeLast');
  *      R.endsWith(['c'], ['a', 'b', 'c'])    //=> true
  *      R.endsWith(['b'], ['a', 'b', 'c'])    //=> false
  */
-var endsWith = _curry2(function (suffix, list) {
+var endsWith = /* #__PURE__ */_curry2(function (suffix, list) {
     return equals(takeLast(suffix.length, list), suffix);
 });
 module.exports = endsWith;

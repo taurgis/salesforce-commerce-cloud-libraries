@@ -1,8 +1,5 @@
-'use strict';
-
-var _curry2 = require('./internal/_curry2');
-var slice = require('./slice');
-
+var _curry2 = /* #__PURE__ */require('./internal/_curry2.js');
+var slice = /* #__PURE__ */require('./slice.js');
 /**
  * Splits a collection into slices of the specified length.
  *
@@ -20,7 +17,7 @@ var slice = require('./slice');
  *      R.splitEvery(3, [1, 2, 3, 4, 5, 6, 7]); //=> [[1, 2, 3], [4, 5, 6], [7]]
  *      R.splitEvery(3, 'foobarbaz'); //=> ['foo', 'bar', 'baz']
  */
-var splitEvery = _curry2(function splitEvery(n, list) {
+var splitEvery = /* #__PURE__ */_curry2(function splitEvery(n, list) {
     if (n <= 0) {
         throw new Error('First argument to splitEvery must be a positive integer');
     }

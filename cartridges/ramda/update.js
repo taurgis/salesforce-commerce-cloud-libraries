@@ -1,12 +1,11 @@
-'use strict';
-
-var _curry3 = require('./internal/_curry3');
-var adjust = require('./adjust');
-var always = require('./always');
-
+var _curry3 = /* #__PURE__ */require('./internal/_curry3.js');
+var adjust = /* #__PURE__ */require('./adjust.js');
+var always = /* #__PURE__ */require('./always.js');
 /**
  * Returns a new copy of the array with the element at the provided index
  * replaced with the given value.
+ *
+ * When `idx < -list.length || idx >= list.length`, the original list is returned.
  *
  * @func
  * @memberOf R
@@ -22,11 +21,15 @@ var always = require('./always');
  *
  *      R.update(1, '_', ['a', 'b', 'c']);      //=> ['a', '_', 'c']
  *      R.update(-1, '_', ['a', 'b', 'c']);     //=> ['a', 'b', '_']
+ *
+ *      // out-of-range returns original list
+ *      R.update(3, '_', ['a', 'b', 'c']);      //=> ['a', 'b', 'c']
+ *      R.update(-4, '_', ['a', 'b', 'c']);     //=> ['a', 'b', 'c']
  * @symb R.update(-1, a, [b, c]) = [b, a]
  * @symb R.update(0, a, [b, c]) = [a, c]
  * @symb R.update(1, a, [b, c]) = [b, a]
  */
-var update = _curry3(function update(idx, x, list) {
+var update = /* #__PURE__ */_curry3(function update(idx, x, list) {
     return adjust(idx, always(x), list);
 });
 module.exports = update;

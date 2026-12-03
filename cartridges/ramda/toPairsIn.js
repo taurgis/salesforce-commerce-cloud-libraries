@@ -1,7 +1,4 @@
-'use strict';
-
-var _curry1 = require('./internal/_curry1');
-
+var _curry1 = /* #__PURE__ */require('./internal/_curry1.js');
 /**
  * Converts an object into an array of key, value arrays. The object's own
  * properties and prototype properties are used. Note that the order of the
@@ -23,7 +20,7 @@ var _curry1 = require('./internal/_curry1');
  *      const f = new F();
  *      R.toPairsIn(f); //=> [['x','X'], ['y','Y']]
  */
-var toPairsIn = _curry1(function toPairsIn(obj) {
+var toPairsIn = /* #__PURE__ */_curry1(function toPairsIn(obj) {
     var pairs = [];
     for (var prop in obj) {
         pairs[pairs.length] = [prop, obj[prop]];

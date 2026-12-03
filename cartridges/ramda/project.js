@@ -1,10 +1,7 @@
-'use strict';
-
-var _map = require('./internal/_map');
-var identity = require('./identity');
-var pickAll = require('./pickAll');
-var useWith = require('./useWith');
-
+var _map = /* #__PURE__ */require('./internal/_map.js');
+var identity = /* #__PURE__ */require('./identity.js');
+var pickAll = /* #__PURE__ */require('./pickAll.js');
+var useWith = /* #__PURE__ */require('./useWith.js');
 /**
  * Reasonable analog to SQL `select` statement.
  *
@@ -17,6 +14,7 @@ var useWith = require('./useWith');
  * @param {Array} props The property names to project
  * @param {Array} objs The objects to query
  * @return {Array} An array of objects with just the `props` properties.
+ * @see R.pluck, R.props, R.prop
  * @example
  *
  *      const abby = {name: 'Abby', age: 7, hair: 'blond', grade: 2};
@@ -24,5 +22,5 @@ var useWith = require('./useWith');
  *      const kids = [abby, fred];
  *      R.project(['name', 'grade'], kids); //=> [{name: 'Abby', grade: 2}, {name: 'Fred', grade: 7}]
  */
-var project = useWith(_map, [pickAll, identity]); // passing `identity` gives correct arity
+var project = /* #__PURE__ */useWith(_map, [pickAll, identity]); // passing `identity` gives correct arity
 module.exports = project;

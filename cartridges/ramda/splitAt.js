@@ -1,9 +1,6 @@
-'use strict';
-
-var _curry2 = require('./internal/_curry2');
-var length = require('./length');
-var slice = require('./slice');
-
+var _curry2 = /* #__PURE__ */require('./internal/_curry2.js');
+var length = /* #__PURE__ */require('./length.js');
+var slice = /* #__PURE__ */require('./slice.js');
 /**
  * Splits a given list or string at a given index.
  *
@@ -22,7 +19,7 @@ var slice = require('./slice');
  *      R.splitAt(5, 'hello world');      //=> ['hello', ' world']
  *      R.splitAt(-1, 'foobar');          //=> ['fooba', 'r']
  */
-var splitAt = _curry2(function splitAt(index, array) {
+var splitAt = /* #__PURE__ */_curry2(function splitAt(index, array) {
     return [slice(0, index, array), slice(index, length(array), array)];
 });
 module.exports = splitAt;

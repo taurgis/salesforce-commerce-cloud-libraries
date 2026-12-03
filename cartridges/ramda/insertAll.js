@@ -1,7 +1,4 @@
-'use strict';
-
-var _curry3 = require('./internal/_curry3');
-
+var _curry3 = /* #__PURE__ */require('./internal/_curry3.js');
 /**
  * Inserts the sub-list into the list, at the specified `index`. _Note that this is not
  * destructive_: it returns a copy of the list with the changes.
@@ -20,12 +17,8 @@ var _curry3 = require('./internal/_curry3');
  *
  *      R.insertAll(2, ['x','y','z'], [1,2,3,4]); //=> [1,2,'x','y','z',3,4]
  */
-var insertAll = _curry3(function insertAll(idx, elts, list) {
+var insertAll = /* #__PURE__ */_curry3(function insertAll(idx, elts, list) {
     idx = idx < list.length && idx >= 0 ? idx : list.length;
-    return [].concat(
-        Array.prototype.slice.call(list, 0, idx),
-        elts,
-        Array.prototype.slice.call(list, idx)
-    );
+    return [].concat(Array.prototype.slice.call(list, 0, idx), elts, Array.prototype.slice.call(list, idx));
 });
 module.exports = insertAll;

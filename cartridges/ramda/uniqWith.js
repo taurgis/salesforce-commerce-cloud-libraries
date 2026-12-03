@@ -1,13 +1,14 @@
-'use strict';
-
-var _includesWith = require('./internal/_includesWith');
-var _curry2 = require('./internal/_curry2');
-
+var _curry2 = /* #__PURE__ */require('./internal/_curry2.js');
+var _dispatchable = /* #__PURE__ */require('./internal/_dispatchable.js');
+var _includesWith = /* #__PURE__ */require('./internal/_includesWith.js');
+var _xuniqWith = /* #__PURE__ */require('./internal/_xuniqWith.js');
 /**
  * Returns a new list containing only one copy of each element in the original
  * list, based upon the value returned by applying the supplied predicate to
  * two list elements. Prefers the first item if two items compare equal based
  * on the predicate.
+ *
+ * Acts as a transducer if a transformer is given in list position.
  *
  * @func
  * @memberOf R
@@ -25,7 +26,7 @@ var _curry2 = require('./internal/_curry2');
  *      R.uniqWith(strEq)([1, '1', 1]);    //=> [1]
  *      R.uniqWith(strEq)(['1', 1, 1]);    //=> ['1']
  */
-var uniqWith = _curry2(function uniqWith(pred, list) {
+var uniqWith = /* #__PURE__ */_curry2(/* #__PURE__ */_dispatchable([], _xuniqWith, function (pred, list) {
     var idx = 0;
     var len = list.length;
     var result = [];
@@ -38,5 +39,5 @@ var uniqWith = _curry2(function uniqWith(pred, list) {
         idx += 1;
     }
     return result;
-});
+}));
 module.exports = uniqWith;

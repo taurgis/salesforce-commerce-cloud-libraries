@@ -1,8 +1,5 @@
-'use strict';
-
-var curryN = require('./curryN');
-var _curry1 = require('./internal/_curry1');
-
+var curryN = /* #__PURE__ */require('./curryN.js');
+var _curry1 = /* #__PURE__ */require('./internal/_curry1.js');
 /**
  * Creates a thunk out of a function. A thunk delays a calculation until
  * its result is needed, providing lazy evaluation of arguments.
@@ -21,7 +18,7 @@ var _curry1 = require('./internal/_curry1');
  *      R.thunkify(R.identity)(42)(); //=> 42
  *      R.thunkify((a, b) => a + b)(25, 17)(); //=> 42
  */
-var thunkify = _curry1(function thunkify(fn) {
+var thunkify = /* #__PURE__ */_curry1(function thunkify(fn) {
     return curryN(fn.length, function createThunk() {
         var fnArgs = arguments;
         return function invokeThunk() {
@@ -29,5 +26,4 @@ var thunkify = _curry1(function thunkify(fn) {
         };
     });
 });
-
 module.exports = thunkify;

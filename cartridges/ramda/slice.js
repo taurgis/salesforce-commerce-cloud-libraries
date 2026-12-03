@@ -1,8 +1,5 @@
-'use strict';
-
-var _checkForMethod = require('./internal/_checkForMethod');
-var _curry3 = require('./internal/_curry3');
-
+var _checkForMethod = /* #__PURE__ */require('./internal/_checkForMethod.js');
+var _curry3 = /* #__PURE__ */require('./internal/_curry3.js');
 /**
  * Returns the elements of the given list or string (or object with a `slice`
  * method) from `fromIndex` (inclusive) to `toIndex` (exclusive).
@@ -27,7 +24,7 @@ var _curry3 = require('./internal/_curry3');
  *      R.slice(-3, -1, ['a', 'b', 'c', 'd']);      //=> ['b', 'c']
  *      R.slice(0, 3, 'ramda');                     //=> 'ram'
  */
-var slice = _curry3(_checkForMethod('slice', function slice(fromIndex, toIndex, list) {
+var slice = /* #__PURE__ */_curry3(/* #__PURE__ */_checkForMethod('slice', function slice(fromIndex, toIndex, list) {
     return Array.prototype.slice.call(list, fromIndex, toIndex);
 }));
 module.exports = slice;

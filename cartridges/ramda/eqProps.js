@@ -1,8 +1,5 @@
-'use strict';
-
-var _curry3 = require('./internal/_curry3');
-var equals = require('./equals');
-
+var _curry3 = /* #__PURE__ */require('./internal/_curry3.js');
+var equals = /* #__PURE__ */require('./equals.js');
 /**
  * Reports whether two objects have the same value, in [`R.equals`](#equals)
  * terms, for the specified property. Useful as a curried predicate.
@@ -24,7 +21,7 @@ var equals = require('./equals');
  *      R.eqProps('a', o1, o2); //=> false
  *      R.eqProps('c', o1, o2); //=> true
  */
-var eqProps = _curry3(function eqProps(prop, obj1, obj2) {
+var eqProps = /* #__PURE__ */_curry3(function eqProps(prop, obj1, obj2) {
     return equals(obj1[prop], obj2[prop]);
 });
 module.exports = eqProps;

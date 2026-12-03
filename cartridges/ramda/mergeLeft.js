@@ -1,8 +1,5 @@
-'use strict';
-
-var _objectAssign = require('./internal/_objectAssign');
-var _curry2 = require('./internal/_curry2');
-
+var _objectAssign = /* #__PURE__ */require('./internal/_objectAssign.js');
+var _curry2 = /* #__PURE__ */require('./internal/_curry2.js');
 /**
  * Create a new object with the own properties of the first object merged with
  * the own properties of the second object. If a key exists in both objects,
@@ -26,7 +23,7 @@ var _curry2 = require('./internal/_curry2');
  *      resetToDefault({x: 5, y: 2}); //=> {x: 0, y: 2}
  * @symb R.mergeLeft(a, b) = {...b, ...a}
  */
-var mergeLeft = _curry2(function mergeLeft(l, r) {
+var mergeLeft = /* #__PURE__ */_curry2(function mergeLeft(l, r) {
     return _objectAssign({}, r, l);
 });
 module.exports = mergeLeft;

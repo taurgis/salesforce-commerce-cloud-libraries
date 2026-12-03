@@ -1,10 +1,7 @@
-'use strict';
-
-var _cloneRegExp = require('./internal/_cloneRegExp');
-var _curry2 = require('./internal/_curry2');
-var _isRegExp = require('./internal/_isRegExp');
-var toString = require('./toString');
-
+var _cloneRegExp = /* #__PURE__ */require('./internal/_cloneRegExp.js');
+var _curry2 = /* #__PURE__ */require('./internal/_curry2.js');
+var _isRegExp = /* #__PURE__ */require('./internal/_isRegExp.js');
+var toString = /* #__PURE__ */require('./toString.js');
 /**
  * Determines whether a given string matches a given regular expression.
  *
@@ -22,7 +19,7 @@ var toString = require('./toString');
  *      R.test(/^x/, 'xyz'); //=> true
  *      R.test(/^y/, 'xyz'); //=> false
  */
-var test = _curry2(function test(pattern, str) {
+var test = /* #__PURE__ */_curry2(function test(pattern, str) {
     if (!_isRegExp(pattern)) {
         throw new TypeError('‘test’ requires a value of type RegExp as its first argument; received ' + toString(pattern));
     }

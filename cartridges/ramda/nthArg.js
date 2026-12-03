@@ -1,9 +1,6 @@
-'use strict';
-
-var _curry1 = require('./internal/_curry1');
-var curryN = require('./curryN');
-var nth = require('./nth');
-
+var _curry1 = /* #__PURE__ */require('./internal/_curry1.js');
+var _nth = /* #__PURE__ */require('./internal/_nth.js');
+var curryN = /* #__PURE__ */require('./curryN.js');
 /**
  * Returns a function which returns its nth argument.
  *
@@ -22,10 +19,10 @@ var nth = require('./nth');
  * @symb R.nthArg(0)(a, b, c) = a
  * @symb R.nthArg(1)(a, b, c) = b
  */
-var nthArg = _curry1(function nthArg(n) {
+var nthArg = /* #__PURE__ */_curry1(function nthArg(n) {
     var arity = n < 0 ? 1 : n + 1;
     return curryN(arity, function () {
-        return nth(n, arguments);
+        return _nth(n, arguments);
     });
 });
 module.exports = nthArg;

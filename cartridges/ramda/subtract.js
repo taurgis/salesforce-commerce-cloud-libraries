@@ -1,7 +1,4 @@
-'use strict';
-
-var _curry2 = require('./internal/_curry2');
-
+var _curry2 = /* #__PURE__ */require('./internal/_curry2.js');
 /**
  * Subtracts its second argument from its first argument.
  *
@@ -25,7 +22,7 @@ var _curry2 = require('./internal/_curry2');
  *      complementaryAngle(30); //=> 60
  *      complementaryAngle(72); //=> 18
  */
-var subtract = _curry2(function subtract(a, b) {
+var subtract = /* #__PURE__ */_curry2(function subtract(a, b) {
     return Number(a) - Number(b);
 });
 module.exports = subtract;

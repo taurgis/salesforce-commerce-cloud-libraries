@@ -1,7 +1,5 @@
-'use strict';
-
-var _curry2 = require('./internal/_curry2');
-
+var _curry2 = /* #__PURE__ */require('./internal/_curry2.js');
+var isNil = /* #__PURE__ */require('./isNil.js');
 /**
  * Returns whether or not an object or its prototype chain has a property with
  * the specified name
@@ -28,7 +26,10 @@ var _curry2 = require('./internal/_curry2');
  *      R.hasIn('width', square);  //=> true
  *      R.hasIn('area', square);  //=> true
  */
-var hasIn = _curry2(function hasIn(prop, obj) {
+var hasIn = /* #__PURE__ */_curry2(function hasIn(prop, obj) {
+    if (isNil(obj)) {
+        return false;
+    }
     return prop in obj;
 });
 module.exports = hasIn;

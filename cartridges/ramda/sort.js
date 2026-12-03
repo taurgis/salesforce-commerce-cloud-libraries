@@ -1,7 +1,4 @@
-'use strict';
-
-var _curry2 = require('./internal/_curry2');
-
+var _curry2 = /* #__PURE__ */require('./internal/_curry2.js');
 /**
  * Returns a copy of the list, sorted according to the comparator function,
  * which should accept two values at a time and return a negative number if the
@@ -17,12 +14,13 @@ var _curry2 = require('./internal/_curry2');
  * @param {Function} comparator A sorting function :: a -> b -> Int
  * @param {Array} list The list to sort
  * @return {Array} a new array with its elements sorted by the comparator function.
+ * @see R.ascend, R.descend
  * @example
  *
  *      const diff = function(a, b) { return a - b; };
  *      R.sort(diff, [4,2,7,5]); //=> [2, 4, 5, 7]
  */
-var sort = _curry2(function sort(comparator, list) {
+var sort = /* #__PURE__ */_curry2(function sort(comparator, list) {
     return Array.prototype.slice.call(list, 0).sort(comparator);
 });
 module.exports = sort;

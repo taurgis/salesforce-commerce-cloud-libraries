@@ -1,10 +1,7 @@
-'use strict';
-
-var _concat = require('./internal/_concat');
-var _curry2 = require('./internal/_curry2');
-var compose = require('./compose');
-var uniq = require('./uniq');
-
+var _concat = /* #__PURE__ */require('./internal/_concat.js');
+var _curry2 = /* #__PURE__ */require('./internal/_curry2.js');
+var compose = /* #__PURE__ */require('./compose.js');
+var uniq = /* #__PURE__ */require('./uniq.js');
 /**
  * Combines two lists into a set (i.e. no duplicates) composed of the elements
  * of each list.
@@ -22,5 +19,5 @@ var uniq = require('./uniq');
  *
  *      R.union([1, 2, 3], [2, 3, 4]); //=> [1, 2, 3, 4]
  */
-var union = _curry2(compose(uniq, _concat));
+var union = /* #__PURE__ */_curry2(/* #__PURE__ */compose(uniq, _concat));
 module.exports = union;

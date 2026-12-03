@@ -1,3 +1,4 @@
-'use strict';
-
-module.exports = function _identity(x) { return x; };
+function _identity(x) {
+    return x;
+}
+module.exports = _identity;

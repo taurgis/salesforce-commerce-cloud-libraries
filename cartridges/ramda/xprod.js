@@ -1,7 +1,4 @@
-'use strict';
-
-var _curry2 = require('./internal/_curry2');
-
+var _curry2 = /* #__PURE__ */require('./internal/_curry2.js');
 /**
  * Creates a new list out of the two supplied by creating each possible pair
  * from the lists.
@@ -20,19 +17,20 @@ var _curry2 = require('./internal/_curry2');
  *      R.xprod([1, 2], ['a', 'b']); //=> [[1, 'a'], [1, 'b'], [2, 'a'], [2, 'b']]
  * @symb R.xprod([a, b], [c, d]) = [[a, c], [a, d], [b, c], [b, d]]
  */
-var xprod = _curry2(function xprod(a, b) { // = xprodWith(prepend); (takes about 3 times as long...)
-    var idx = 0;
+var xprod = /* #__PURE__ */_curry2(function xprod(a, b) {
+    // = xprodWith(prepend); (takes about 3 times as long...)
+    var i = 0;
     var ilen = a.length;
     var j;
     var jlen = b.length;
-    var result = [];
-    while (idx < ilen) {
+    var result = Array(ilen * jlen);
+    while (i < ilen) {
         j = 0;
         while (j < jlen) {
-            result[result.length] = [a[idx], b[j]];
+            result[i * jlen + j] = [a[i], b[j]];
             j += 1;
         }
-        idx += 1;
+        i += 1;
     }
     return result;
 });

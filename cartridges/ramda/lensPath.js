@@ -1,10 +1,7 @@
-'use strict';
-
-var _curry1 = require('./internal/_curry1');
-var assocPath = require('./assocPath');
-var lens = require('./lens');
-var path = require('./path');
-
+var _curry1 = /* #__PURE__ */require('./internal/_curry1.js');
+var assocPath = /* #__PURE__ */require('./assocPath.js');
+var lens = /* #__PURE__ */require('./lens.js');
+var _path = /* #__PURE__ */require('./internal/_path.js');
 /**
  * Returns a lens whose focus is the specified path.
  *
@@ -12,7 +9,7 @@ var path = require('./path');
  * @memberOf R
  * @since v0.19.0
  * @category Object
- * @typedefn Idx = String | Int
+ * @typedefn Idx = String | Int | Symbol
  * @typedefn Lens s a = Functor f => (a -> f a) -> s -> f s
  * @sig [Idx] -> Lens s a
  * @param {Array} path The path to use.
@@ -29,7 +26,9 @@ var path = require('./path');
  *      R.over(xHeadYLens, R.negate, {x: [{y: 2, z: 3}, {y: 4, z: 5}]});
  *      //=> {x: [{y: -2, z: 3}, {y: 4, z: 5}]}
  */
-var lensPath = _curry1(function lensPath(p) {
-    return lens(path(p), assocPath(p));
+var lensPath = /* #__PURE__ */_curry1(function lensPath(p) {
+    return lens(function (val) {
+        return _path(p, val);
+    }, assocPath(p));
 });
 module.exports = lensPath;

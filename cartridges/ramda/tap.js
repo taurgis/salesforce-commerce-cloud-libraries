@@ -1,9 +1,6 @@
-'use strict';
-
-var _curry2 = require('./internal/_curry2');
-var _dispatchable = require('./internal/_dispatchable');
-var _xtap = require('./internal/_xtap');
-
+var _curry2 = /* #__PURE__ */require('./internal/_curry2.js');
+var _dispatchable = /* #__PURE__ */require('./internal/_dispatchable.js');
+var _xtap = /* #__PURE__ */require('./internal/_xtap.js');
 /**
  * Runs the given function with the supplied object, then returns the object.
  *
@@ -22,9 +19,9 @@ var _xtap = require('./internal/_xtap');
  *      const sayX = x => console.log('x is ' + x);
  *      R.tap(sayX, 100); //=> 100
  *      // logs 'x is 100'
- * @symb R.tap(f, a) = a
+ * @symb R.tap(f, a) = (f(a), a)
  */
-var tap = _curry2(_dispatchable([], _xtap, function tap(fn, x) {
+var tap = /* #__PURE__ */_curry2(/* #__PURE__ */_dispatchable([], _xtap, function tap(fn, x) {
     fn(x);
     return x;
 }));

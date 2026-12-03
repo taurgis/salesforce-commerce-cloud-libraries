@@ -1,7 +1,4 @@
-'use strict';
-
-var _curry3 = require('./internal/_curry3');
-
+var _curry3 = /* #__PURE__ */require('./internal/_curry3.js');
 /**
  * The `mapAccum` function behaves like a combination of map and reduce; it
  * applies a function to each element of a list, passing an accumulating
@@ -36,10 +33,10 @@ var _curry3 = require('./internal/_curry3');
  *   ]
  * ]
  */
-var mapAccum = _curry3(function mapAccum(fn, acc, list) {
+var mapAccum = /* #__PURE__ */_curry3(function mapAccum(fn, acc, list) {
     var idx = 0;
     var len = list.length;
-    var result = [];
+    var result = Array(len);
     var tuple = [acc];
     while (idx < len) {
         tuple = fn(tuple[0], list[idx]);

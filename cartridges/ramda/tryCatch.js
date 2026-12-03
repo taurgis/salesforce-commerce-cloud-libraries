@@ -1,9 +1,6 @@
-'use strict';
-
-var _arity = require('./internal/_arity');
-var _concat = require('./internal/_concat');
-var _curry2 = require('./internal/_curry2');
-
+var _arity = /* #__PURE__ */require('./internal/_arity.js');
+var _concat = /* #__PURE__ */require('./internal/_concat.js');
+var _curry2 = /* #__PURE__ */require('./internal/_curry2.js');
 /**
  * `tryCatch` takes two functions, a `tryer` and a `catcher`. The returned
  * function evaluates the `tryer`; if it does not throw, it simply returns the
@@ -19,15 +16,16 @@ var _curry2 = require('./internal/_curry2');
  * @sig (...x -> a) -> ((e, ...x) -> a) -> (...x -> a)
  * @param {Function} tryer The function that may throw.
  * @param {Function} catcher The function that will be evaluated if `tryer` throws.
- * @return {Function} A new function that will catch exceptions and send then to the catcher.
+ * @return {Function} A new function that will catch exceptions and send them to the catcher.
  * @example
  *
  *      R.tryCatch(R.prop('x'), R.F)({x: true}); //=> true
- *      R.tryCatch(() => { throw 'foo'}, R.always('catched'))('bar') // => 'catched'
+ *      R.tryCatch(() => { throw 'foo'}, R.always('caught'))('bar') // =>
+ *      'caught'
  *      R.tryCatch(R.times(R.identity), R.always([]))('s') // => []
  *      R.tryCatch(() => { throw 'this is not a valid value'}, (err, value)=>({error : err,  value }))('bar') // => {'error': 'this is not a valid value', 'value': 'bar'}
  */
-var tryCatch = _curry2(function _tryCatch(tryer, catcher) {
+var tryCatch = /* #__PURE__ */_curry2(function _tryCatch(tryer, catcher) {
     return _arity(tryer.length, function () {
         try {
             return tryer.apply(this, arguments);

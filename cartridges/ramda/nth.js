@@ -1,8 +1,5 @@
-'use strict';
-
-var _curry2 = require('./internal/_curry2');
-var _isString = require('./internal/_isString');
-
+var _curry2 = /* #__PURE__ */require('./internal/_curry2.js');
+var _nth = /* #__PURE__ */require('./internal/_nth.js');
 /**
  * Returns the nth element of the given list or string. If n is negative the
  * element at index length + n is returned.
@@ -12,7 +9,7 @@ var _isString = require('./internal/_isString');
  * @since v0.1.0
  * @category List
  * @sig Number -> [a] -> a | Undefined
- * @sig Number -> String -> String
+ * @sig Number -> String -> String | Undefined
  * @param {Number} offset
  * @param {*} list
  * @return {*}
@@ -24,13 +21,10 @@ var _isString = require('./internal/_isString');
  *      R.nth(-99, list); //=> undefined
  *
  *      R.nth(2, 'abc'); //=> 'c'
- *      R.nth(3, 'abc'); //=> ''
+ *      R.nth(3, 'abc'); //=> undefined
  * @symb R.nth(-1, [a, b, c]) = c
  * @symb R.nth(0, [a, b, c]) = a
  * @symb R.nth(1, [a, b, c]) = b
  */
-var nth = _curry2(function nth(offset, list) {
-    var idx = offset < 0 ? list.length + offset : offset;
-    return _isString(list) ? list.charAt(idx) : list[idx];
-});
+var nth = /* #__PURE__ */_curry2(_nth);
 module.exports = nth;

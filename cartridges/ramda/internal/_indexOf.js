@@ -1,9 +1,6 @@
-'use strict';
-
-var equals = require('../equals');
-
-module.exports = function _indexOf(list, a, idx) {
-    var inf; var
+var equals = /* #__PURE__ */require('../equals.js');
+function _indexOf(list, a, idx) {
+    var inf,
         item;
     // Array.prototype.indexOf doesn't exist below IE9
     if (typeof list.indexOf === 'function') {
@@ -40,7 +37,6 @@ module.exports = function _indexOf(list, a, idx) {
             case 'function':
             case 'undefined':
                 return list.indexOf(a, idx);
-
             case 'object':
                 if (a === null) {
                     // null can utilise Set
@@ -59,4 +55,5 @@ module.exports = function _indexOf(list, a, idx) {
         idx += 1;
     }
     return -1;
-};
+}
+module.exports = _indexOf;

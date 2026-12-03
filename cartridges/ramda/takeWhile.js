@@ -1,10 +1,7 @@
-'use strict';
-
-var _curry2 = require('./internal/_curry2');
-var _dispatchable = require('./internal/_dispatchable');
-var _xtakeWhile = require('./internal/_xtakeWhile');
-var slice = require('./slice');
-
+var _curry2 = /* #__PURE__ */require('./internal/_curry2.js');
+var _dispatchable = /* #__PURE__ */require('./internal/_dispatchable.js');
+var _xtakeWhile = /* #__PURE__ */require('./internal/_xtakeWhile.js');
+var slice = /* #__PURE__ */require('./slice.js');
 /**
  * Returns a new list containing the first `n` elements of a given list,
  * passing each value to the supplied predicate function, and terminating when
@@ -34,7 +31,7 @@ var slice = require('./slice');
  *
  *      R.takeWhile(x => x !== 'd' , 'Ramda'); //=> 'Ram'
  */
-var takeWhile = _curry2(_dispatchable(['takeWhile'], _xtakeWhile, function takeWhile(fn, xs) {
+var takeWhile = /* #__PURE__ */_curry2(/* #__PURE__ */_dispatchable(['takeWhile'], _xtakeWhile, function takeWhile(fn, xs) {
     var idx = 0;
     var len = xs.length;
     while (idx < len && fn(xs[idx])) {

@@ -1,7 +1,4 @@
-'use strict';
-
-var _curry1 = require('./internal/_curry1');
-
+var _curry1 = /* #__PURE__ */require('./internal/_curry1.js');
 /**
  * A function that returns the `!` of its argument. It will return `true` when
  * passed false-y value, and `false` when passed a truth-y one.
@@ -21,7 +18,7 @@ var _curry1 = require('./internal/_curry1');
  *      R.not(0); //=> true
  *      R.not(1); //=> false
  */
-var not = _curry1(function not(a) {
+var not = /* #__PURE__ */_curry1(function not(a) {
     return !a;
 });
 module.exports = not;

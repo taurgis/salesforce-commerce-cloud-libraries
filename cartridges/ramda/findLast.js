@@ -1,9 +1,6 @@
-'use strict';
-
-var _curry2 = require('./internal/_curry2');
-var _dispatchable = require('./internal/_dispatchable');
-var _xfindLast = require('./internal/_xfindLast');
-
+var _curry2 = /* #__PURE__ */require('./internal/_curry2.js');
+var _dispatchable = /* #__PURE__ */require('./internal/_dispatchable.js');
+var _xfindLast = /* #__PURE__ */require('./internal/_xfindLast.js');
 /**
  * Returns the last element of the list which matches the predicate, or
  * `undefined` if no element matches.
@@ -23,10 +20,10 @@ var _xfindLast = require('./internal/_xfindLast');
  * @example
  *
  *      const xs = [{a: 1, b: 0}, {a:1, b: 1}];
- *      R.findLast(R.propEq('a', 1))(xs); //=> {a: 1, b: 1}
- *      R.findLast(R.propEq('a', 4))(xs); //=> undefined
+ *      R.findLast(R.propEq(1, 'a'))(xs); //=> {a: 1, b: 1}
+ *      R.findLast(R.propEq(4, 'a'))(xs); //=> undefined
  */
-var findLast = _curry2(_dispatchable([], _xfindLast, function findLast(fn, list) {
+var findLast = /* #__PURE__ */_curry2(/* #__PURE__ */_dispatchable([], _xfindLast, function findLast(fn, list) {
     var idx = list.length - 1;
     while (idx >= 0) {
         if (fn(list[idx])) {
@@ -34,7 +31,6 @@ var findLast = _curry2(_dispatchable([], _xfindLast, function findLast(fn, list)
         }
         idx -= 1;
     }
-
     return undefined;
 }));
 module.exports = findLast;

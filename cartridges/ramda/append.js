@@ -1,8 +1,5 @@
-'use strict';
-
-var _concat = require('./internal/_concat');
-var _curry2 = require('./internal/_curry2');
-
+var _concat = /* #__PURE__ */require('./internal/_concat.js');
+var _curry2 = /* #__PURE__ */require('./internal/_curry2.js');
 /**
  * Returns a new list containing the contents of the given list, followed by
  * the given element.
@@ -23,7 +20,7 @@ var _curry2 = require('./internal/_curry2');
  *      R.append('tests', []); //=> ['tests']
  *      R.append(['tests'], ['write', 'more']); //=> ['write', 'more', ['tests']]
  */
-var append = _curry2(function append(el, list) {
+var append = /* #__PURE__ */_curry2(function append(el, list) {
     return _concat(list, [el]);
 });
 module.exports = append;

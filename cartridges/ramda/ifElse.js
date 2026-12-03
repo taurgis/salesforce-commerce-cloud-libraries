@@ -1,11 +1,10 @@
-'use strict';
-
-var _curry3 = require('./internal/_curry3');
-var curryN = require('./curryN');
-
+var _curry3 = /* #__PURE__ */require('./internal/_curry3.js');
+var curryN = /* #__PURE__ */require('./curryN.js');
 /**
  * Creates a function that will process either the `onTrue` or the `onFalse`
  * function depending upon the result of the `condition` predicate.
+ *
+ * Note that `ifElse` takes its arity from the longest of the three functions passed to it.
  *
  * @func
  * @memberOf R
@@ -25,15 +24,12 @@ var curryN = require('./curryN');
  *        R.over(R.lensProp('count'), R.inc),
  *        R.assoc('count', 1)
  *      );
- *      incCount({});           //=> { count: 1 }
  *      incCount({ count: 1 }); //=> { count: 2 }
+ *      incCount({});           //=> { count: 1 }
  */
-var ifElse = _curry3(function ifElse(condition, onTrue, onFalse) {
-    return curryN(
-        Math.max(condition.length, onTrue.length, onFalse.length),
-        function _ifElse() {
-            return condition.apply(this, arguments) ? onTrue.apply(this, arguments) : onFalse.apply(this, arguments);
-        }
-    );
+var ifElse = /* #__PURE__ */_curry3(function ifElse(condition, onTrue, onFalse) {
+    return curryN(Math.max(condition.length, onTrue.length, onFalse.length), function _ifElse() {
+        return condition.apply(this, arguments) ? onTrue.apply(this, arguments) : onFalse.apply(this, arguments);
+    });
 });
 module.exports = ifElse;

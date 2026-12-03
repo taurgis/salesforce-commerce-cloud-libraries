@@ -1,7 +1,5 @@
-'use strict';
-
-var _indexOf = require('./_indexOf');
-
-module.exports = function _includes(a, list) {
+var _indexOf = /* #__PURE__ */require('./_indexOf.js');
+function _includes(a, list) {
     return _indexOf(list, a, 0) >= 0;
-};
+}
+module.exports = _includes;

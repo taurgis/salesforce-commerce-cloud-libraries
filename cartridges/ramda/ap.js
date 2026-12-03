@@ -1,14 +1,11 @@
-'use strict';
-
-var _concat = require('./internal/_concat');
-var _curry2 = require('./internal/_curry2');
-var _reduce = require('./internal/_reduce');
-var map = require('./map');
-
+var _concat = /* #__PURE__ */require('./internal/_concat.js');
+var _curry2 = /* #__PURE__ */require('./internal/_curry2.js');
+var _reduce = /* #__PURE__ */require('./internal/_reduce.js');
+var map = /* #__PURE__ */require('./map.js');
 /**
  * ap applies a list of functions to a list of values.
  *
- * Dispatches to the `ap` method of the second argument, if present. Also
+ * Dispatches to the `ap` method of the first argument, if present. Also
  * treats curried functions as applicatives.
  *
  * @func
@@ -31,15 +28,11 @@ var map = require('./map');
  *      R.ap(R.concat, R.toUpper)('Ramda') //=> 'RamdaRAMDA'
  * @symb R.ap([f, g], [a, b]) = [f(a), f(b), g(a), g(b)]
  */
-var ap = _curry2(function ap(applyF, applyX) {
-    return (
-        typeof applyX['fantasy-land/ap'] === 'function'
-            ? applyX['fantasy-land/ap'](applyF)
-            : typeof applyF.ap === 'function'
-                ? applyF.ap(applyX)
-                : typeof applyF === 'function'
-                    ? function (x) { return applyF(x)(applyX(x)); }
-                    : _reduce(function (acc, f) { return _concat(acc, map(f, applyX)); }, [], applyF)
-    );
+var ap = /* #__PURE__ */_curry2(function ap(applyF, applyX) {
+    return typeof applyX['fantasy-land/ap'] === 'function' ? applyX['fantasy-land/ap'](applyF) : typeof applyF.ap === 'function' ? applyF.ap(applyX) : typeof applyF === 'function' ? function (x) {
+        return applyF(x)(applyX(x));
+    } : _reduce(function (acc, f) {
+        return _concat(acc, map(f, applyX));
+    }, [], applyF);
 });
 module.exports = ap;

@@ -1,9 +1,6 @@
-'use strict';
-
-var _curry3 = require('./internal/_curry3');
-var _isObject = require('./internal/_isObject');
-var mergeWithKey = require('./mergeWithKey');
-
+var _curry3 = /* #__PURE__ */require('./internal/_curry3.js');
+var _isObject = /* #__PURE__ */require('./internal/_isObject.js');
+var mergeWithKey = /* #__PURE__ */require('./mergeWithKey.js');
 /**
  * Creates a new object with the own properties of the two provided objects.
  * If a key exists in both objects:
@@ -32,7 +29,7 @@ var mergeWithKey = require('./mergeWithKey');
  *                         { b: true, c: { thing: 'bar', values: [15, 35] }});
  *      //=> { a: true, b: true, c: { thing: 'bar', values: [10, 20, 15, 35] }}
  */
-var mergeDeepWithKey = _curry3(function mergeDeepWithKey(fn, lObj, rObj) {
+var mergeDeepWithKey = /* #__PURE__ */_curry3(function mergeDeepWithKey(fn, lObj, rObj) {
     return mergeWithKey(function (k, lVal, rVal) {
         if (_isObject(lVal) && _isObject(rVal)) {
             return mergeDeepWithKey(fn, lVal, rVal);

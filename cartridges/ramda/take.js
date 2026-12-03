@@ -1,10 +1,7 @@
-'use strict';
-
-var _curry2 = require('./internal/_curry2');
-var _dispatchable = require('./internal/_dispatchable');
-var _xtake = require('./internal/_xtake');
-var slice = require('./slice');
-
+var _curry2 = /* #__PURE__ */require('./internal/_curry2.js');
+var _dispatchable = /* #__PURE__ */require('./internal/_dispatchable.js');
+var _xtake = /* #__PURE__ */require('./internal/_xtake.js');
+var slice = /* #__PURE__ */require('./slice.js');
 /**
  * Returns the first `n` elements of the given list, string, or
  * transducer/transformer (or object with a `take` method).
@@ -48,7 +45,7 @@ var slice = require('./slice');
  * @symb R.take(1, [a, b]) = [a]
  * @symb R.take(2, [a, b]) = [a, b]
  */
-var take = _curry2(_dispatchable(['take'], _xtake, function take(n, xs) {
+var take = /* #__PURE__ */_curry2(/* #__PURE__ */_dispatchable(['take'], _xtake, function take(n, xs) {
     return slice(0, n < 0 ? Infinity : n, xs);
 }));
 module.exports = take;

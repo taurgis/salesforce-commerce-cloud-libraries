@@ -1,11 +1,8 @@
-'use strict';
-
-var _curry1 = require('./internal/_curry1');
-var curryN = require('./curryN');
-var max = require('./max');
-var pluck = require('./pluck');
-var reduce = require('./reduce');
-
+var _curry1 = /* #__PURE__ */require('./internal/_curry1.js');
+var curryN = /* #__PURE__ */require('./curryN.js');
+var max = /* #__PURE__ */require('./max.js');
+var pluck = /* #__PURE__ */require('./pluck.js');
+var reduce = /* #__PURE__ */require('./reduce.js');
 /**
  * Takes a list of predicates and returns a predicate that returns true for a
  * given list of arguments if every one of the provided predicates is satisfied
@@ -21,17 +18,17 @@ var reduce = require('./reduce');
  * @sig [(*... -> Boolean)] -> (*... -> Boolean)
  * @param {Array} predicates An array of predicates to check
  * @return {Function} The combined predicate
- * @see R.anyPass
+ * @see R.anyPass, R.both
  * @example
  *
- *      const isQueen = R.propEq('rank', 'Q');
- *      const isSpade = R.propEq('suit', '♠︎');
+ *      const isQueen = R.propEq('Q', 'rank');
+ *      const isSpade = R.propEq('♠︎', 'suit');
  *      const isQueenOfSpades = R.allPass([isQueen, isSpade]);
  *
  *      isQueenOfSpades({rank: 'Q', suit: '♣︎'}); //=> false
  *      isQueenOfSpades({rank: 'Q', suit: '♠︎'}); //=> true
  */
-var allPass = _curry1(function allPass(preds) {
+var allPass = /* #__PURE__ */_curry1(function allPass(preds) {
     return curryN(reduce(max, 0, pluck('length', preds)), function () {
         var idx = 0;
         var len = preds.length;

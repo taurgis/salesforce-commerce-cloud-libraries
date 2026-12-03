@@ -1,13 +1,11 @@
-'use strict';
-
-var _concat = require('./internal/_concat');
-var _curry3 = require('./internal/_curry3');
-var uniqWith = require('./uniqWith');
-
+var _concat = /* #__PURE__ */require('./internal/_concat.js');
+var _curry3 = /* #__PURE__ */require('./internal/_curry3.js');
+var uniqWith = /* #__PURE__ */require('./uniqWith.js');
 /**
  * Combines two lists into a set (i.e. no duplicates) composed of the elements
  * of each list. Duplication is determined according to the value returned by
- * applying the supplied predicate to two list elements.
+ * applying the supplied predicate to two list elements. If an element exists
+ * in both lists, the first element from the first list will be used.
  *
  * @func
  * @memberOf R
@@ -26,7 +24,7 @@ var uniqWith = require('./uniqWith');
  *      const l2 = [{a: 1}, {a: 4}];
  *      R.unionWith(R.eqBy(R.prop('a')), l1, l2); //=> [{a: 1}, {a: 2}, {a: 4}]
  */
-var unionWith = _curry3(function unionWith(pred, list1, list2) {
+var unionWith = /* #__PURE__ */_curry3(function unionWith(pred, list1, list2) {
     return uniqWith(pred, _concat(list1, list2));
 });
 module.exports = unionWith;

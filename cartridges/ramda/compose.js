@@ -1,8 +1,5 @@
-'use strict';
-
-var pipe = require('./pipe');
-var reverse = require('./reverse');
-
+var pipe = /* #__PURE__ */require('./pipe.js');
+var reverse = /* #__PURE__ */require('./reverse.js');
 /**
  * Performs right-to-left function composition. The last argument may have
  * any arity; the remaining arguments must be unary.
@@ -26,10 +23,12 @@ var reverse = require('./reverse');
  *      R.compose(Math.abs, R.add(1), R.multiply(2))(-4) //=> 7
  *
  * @symb R.compose(f, g, h)(a, b) = f(g(h(a, b)))
+ * @symb R.compose(f, g, h)(a)(b) = f(g(h(a)))(b)
  */
-module.exports = function compose() {
+function compose() {
     if (arguments.length === 0) {
         throw new Error('compose requires at least one argument');
     }
     return pipe.apply(this, reverse(arguments));
-};
+}
+module.exports = compose;

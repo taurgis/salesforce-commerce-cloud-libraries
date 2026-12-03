@@ -1,7 +1,5 @@
-'use strict';
-
-var _curry3 = require('./internal/_curry3');
-
+var _curry3 = /* #__PURE__ */require('./internal/_curry3.js');
+var max = /* #__PURE__ */require('./max.js');
 /**
  * Takes a function and two values, and returns whichever value produces the
  * larger result when passed to the provided function.
@@ -26,7 +24,8 @@ var _curry3 = require('./internal/_curry3');
  *      R.reduce(R.maxBy(square), 0, [3, -5, 4, 1, -2]); //=> -5
  *      R.reduce(R.maxBy(square), 0, []); //=> 0
  */
-var maxBy = _curry3(function maxBy(f, a, b) {
-    return f(b) > f(a) ? b : a;
+var maxBy = /* #__PURE__ */_curry3(function maxBy(f, a, b) {
+    var resultB = f(b);
+    return max(f(a), resultB) === resultB ? b : a;
 });
 module.exports = maxBy;

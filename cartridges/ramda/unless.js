@@ -1,7 +1,4 @@
-'use strict';
-
-var _curry3 = require('./internal/_curry3');
-
+var _curry3 = /* #__PURE__ */require('./internal/_curry3.js');
 /**
  * Tests the final argument by passing it to the given predicate function. If
  * the predicate is not satisfied, the function will return the result of
@@ -12,7 +9,7 @@ var _curry3 = require('./internal/_curry3');
  * @memberOf R
  * @since v0.18.0
  * @category Logic
- * @sig (a -> Boolean) -> (a -> a) -> a -> a
+ * @sig (a -> Boolean) -> (a -> b) -> a -> a | b
  * @param {Function} pred        A predicate function
  * @param {Function} whenFalseFn A function to invoke when the `pred` evaluates
  *                               to a falsy value.
@@ -26,7 +23,7 @@ var _curry3 = require('./internal/_curry3');
  *      safeInc(null); //=> null
  *      safeInc(1); //=> 2
  */
-var unless = _curry3(function unless(pred, whenFalseFn, x) {
+var unless = /* #__PURE__ */_curry3(function unless(pred, whenFalseFn, x) {
     return pred(x) ? x : whenFalseFn(x);
 });
 module.exports = unless;

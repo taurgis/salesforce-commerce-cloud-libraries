@@ -1,7 +1,4 @@
-'use strict';
-
-var invoker = require('./invoker');
-
+var invoker = /* #__PURE__ */require('./invoker.js');
 /**
  * Returns a string made by inserting the `separator` between each element and
  * concatenating all the elements into a single string.
@@ -21,5 +18,5 @@ var invoker = require('./invoker');
  *      spacer(['a', 2, 3.4]);   //=> 'a 2 3.4'
  *      R.join('|', [1, 2, 3]);    //=> '1|2|3'
  */
-var join = invoker(1, 'join');
+var join = /* #__PURE__ */invoker(1, 'join');
 module.exports = join;

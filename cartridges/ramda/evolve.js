@@ -1,7 +1,6 @@
-'use strict';
-
-var _curry2 = require('./internal/_curry2');
-
+var _curry2 = /* #__PURE__ */require('./internal/_curry2.js');
+var _isArray = /* #__PURE__ */require('./internal/_isArray.js');
+var _isObject = /* #__PURE__ */require('./internal/_isObject.js');
 /**
  * Creates a new object by recursively evolving a shallow copy of `object`,
  * according to the `transformation` functions. All non-primitive properties
@@ -29,7 +28,10 @@ var _curry2 = require('./internal/_curry2');
  *      };
  *      R.evolve(transformations, tomato); //=> {firstName: 'Tomato', data: {elapsed: 101, remaining: 1399}, id:123}
  */
-var evolve = _curry2(function evolve(transformations, object) {
+var evolve = /* #__PURE__ */_curry2(function evolve(transformations, object) {
+    if (!_isObject(object) && !_isArray(object)) {
+        return object;
+    }
     var result = object instanceof Array ? [] : {};
     var transformation,
         key,
@@ -37,11 +39,7 @@ var evolve = _curry2(function evolve(transformations, object) {
     for (key in object) {
         transformation = transformations[key];
         type = typeof transformation;
-        result[key] = type === 'function'
-            ? transformation(object[key])
-            : transformation && type === 'object'
-                ? evolve(transformation, object[key])
-                : object[key];
+        result[key] = type === 'function' ? transformation(object[key]) : transformation && type === 'object' ? evolve(transformation, object[key]) : object[key];
     }
     return result;
 });

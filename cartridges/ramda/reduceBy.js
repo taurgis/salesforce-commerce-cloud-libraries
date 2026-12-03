@@ -1,16 +1,18 @@
-'use strict';
-
-var _clone = require('./internal/_clone');
-var _curryN = require('./internal/_curryN');
-var _dispatchable = require('./internal/_dispatchable');
-var _has = require('./internal/_has');
-var _reduce = require('./internal/_reduce');
-var _xreduceBy = require('./internal/_xreduceBy');
-
+var _clone = /* #__PURE__ */require('./internal/_clone.js');
+var _curryN = /* #__PURE__ */require('./internal/_curryN.js');
+var _dispatchable = /* #__PURE__ */require('./internal/_dispatchable.js');
+var _has = /* #__PURE__ */require('./internal/_has.js');
+var _reduced = /* #__PURE__ */require('./internal/_reduced.js');
+var _xReduce = /* #__PURE__ */require('./internal/_xReduce.js');
+var _xreduceBy = /* #__PURE__ */require('./internal/_xreduceBy.js');
+var _xwrap = /* #__PURE__ */require('./internal/_xwrap.js');
 /**
  * Groups the elements of the list according to the result of calling
  * the String-returning function `keyFn` on each element and reduces the elements
  * of each group to a single value via the reducer function `valueFn`.
+ *
+ * The value function receives two values: *(acc, value)*. It may use
+ * [`R.reduced`](#reduced) to short circuit the iteration.
  *
  * This function is basically a more general [`groupBy`](#groupBy) function.
  *
@@ -28,7 +30,7 @@ var _xreduceBy = require('./internal/_xreduceBy');
  * @param {Array} list The array to group.
  * @return {Object} An object with the output of `keyFn` for keys, mapped to the output of
  *         `valueFn` for elements which produced that key when passed to `keyFn`.
- * @see R.groupBy, R.reduce
+ * @see R.groupBy, R.reduce, R.reduced
  * @example
  *
  *      const groupNames = (acc, {name}) => acc.concat(name)
@@ -48,15 +50,16 @@ var _xreduceBy = require('./internal/_xreduceBy');
  *      reduceBy(groupNames, [], toGrade, students)
  *      //=> {"A": ["Dora"], "B": ["Abby", "Curt"], "F": ["Bart"]}
  */
-var reduceBy = _curryN(4, [], _dispatchable(
-    [],
-    _xreduceBy,
-    function reduceBy(valueFn, valueAcc, keyFn, list) {
-        return _reduce(function (acc, elt) {
-            var key = keyFn(elt);
-            acc[key] = valueFn(_has(key, acc) ? acc[key] : _clone(valueAcc, [], [], false), elt);
-            return acc;
-        }, {}, list);
-    }
-));
+var reduceBy = /* #__PURE__ */_curryN(4, [], /* #__PURE__ */_dispatchable([], _xreduceBy, function reduceBy(valueFn, valueAcc, keyFn, list) {
+    var xf = _xwrap(function (acc, elt) {
+        var key = keyFn(elt);
+        var value = valueFn(_has(key, acc) ? acc[key] : _clone(valueAcc, false), elt);
+        if (value && value['@@transducer/reduced']) {
+            return _reduced(acc);
+        }
+        acc[key] = value;
+        return acc;
+    });
+    return _xReduce(xf, {}, list);
+}));
 module.exports = reduceBy;

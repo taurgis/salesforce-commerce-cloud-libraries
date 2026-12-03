@@ -1,9 +1,6 @@
-'use strict';
-
-var filter = require('./filter');
-var juxt = require('./juxt');
-var reject = require('./reject');
-
+var filter = /* #__PURE__ */require('./filter.js');
+var juxt = /* #__PURE__ */require('./juxt.js');
+var reject = /* #__PURE__ */require('./reject.js');
 /**
  * Takes a predicate and a list or other `Filterable` object and returns the
  * pair of filterable objects of the same type of elements which do and do not
@@ -28,5 +25,5 @@ var reject = require('./reject');
  *      R.partition(R.includes('s'), { a: 'sss', b: 'ttt', foo: 'bars' });
  *      // => [ { a: 'sss', foo: 'bars' }, { b: 'ttt' }  ]
  */
-var partition = juxt([filter, reject]);
+var partition = /* #__PURE__ */juxt([filter, reject]);
 module.exports = partition;

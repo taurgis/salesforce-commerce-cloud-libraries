@@ -1,7 +1,4 @@
-'use strict';
-
-var slice = require('./slice');
-
+var slice = /* #__PURE__ */require('./slice.js');
 /**
  * Returns all but the last element of the given list or string.
  *
@@ -26,5 +23,5 @@ var slice = require('./slice');
  *      R.init('a');    //=> ''
  *      R.init('');     //=> ''
  */
-var init = slice(0, -1);
+var init = /* #__PURE__ */slice(0, -1);
 module.exports = init;

@@ -1,7 +1,5 @@
-'use strict';
-
-var _curry3 = require('./internal/_curry3');
-
+var _curry3 = /* #__PURE__ */require('./internal/_curry3.js');
+var prop = /* #__PURE__ */require('./prop.js');
 /**
  * Returns `true` if the specified object property satisfies the given
  * predicate; `false` otherwise. You can test multiple properties with
@@ -21,7 +19,7 @@ var _curry3 = require('./internal/_curry3');
  *
  *      R.propSatisfies(x => x > 0, 'x', {x: 1, y: 2}); //=> true
  */
-var propSatisfies = _curry3(function propSatisfies(pred, name, obj) {
-    return pred(obj[name]);
+var propSatisfies = /* #__PURE__ */_curry3(function propSatisfies(pred, name, obj) {
+    return pred(prop(name, obj));
 });
 module.exports = propSatisfies;

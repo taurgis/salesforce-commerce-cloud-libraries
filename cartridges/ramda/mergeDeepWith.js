@@ -1,8 +1,5 @@
-'use strict';
-
-var _curry3 = require('./internal/_curry3');
-var mergeDeepWithKey = require('./mergeDeepWithKey');
-
+var _curry3 = /* #__PURE__ */require('./internal/_curry3.js');
+var mergeDeepWithKey = /* #__PURE__ */require('./mergeDeepWithKey.js');
 /**
  * Creates a new object with the own properties of the two provided objects.
  * If a key exists in both objects:
@@ -30,7 +27,7 @@ var mergeDeepWithKey = require('./mergeDeepWithKey');
  *                      { b: true, c: { values: [15, 35] }});
  *      //=> { a: true, b: true, c: { values: [10, 20, 15, 35] }}
  */
-var mergeDeepWith = _curry3(function mergeDeepWith(fn, lObj, rObj) {
+var mergeDeepWith = /* #__PURE__ */_curry3(function mergeDeepWith(fn, lObj, rObj) {
     return mergeDeepWithKey(function (k, lVal, rVal) {
         return fn(lVal, rVal);
     }, lObj, rObj);

@@ -1,7 +1,4 @@
-'use strict';
-
-var _curry1 = require('./internal/_curry1');
-
+var _curry1 = /* #__PURE__ */require('./internal/_curry1.js');
 /**
  * Returns a function that always returns the given value. Note that for
  * non-primitives the value returned is a reference to the original value.
@@ -21,7 +18,7 @@ var _curry1 = require('./internal/_curry1');
  *      const t = R.always('Tee');
  *      t(); //=> 'Tee'
  */
-var always = _curry1(function always(val) {
+var always = /* #__PURE__ */_curry1(function always(val) {
     return function () {
         return val;
     };

@@ -1,13 +1,11 @@
-'use strict';
-
 /**
  * Determine if the passed argument is an integer.
  *
  * @private
  * @param {*} n
  * @category Type
- * @return {boolean}
+ * @return {Boolean}
  */
 module.exports = Number.isInteger || function _isInteger(n) {
-    return (n << 0) === n;
+    return n << 0 === n;
 };

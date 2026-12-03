@@ -1,15 +1,12 @@
-'use strict';
-
-var _arity = require('./internal/_arity');
-var _curry2 = require('./internal/_curry2');
-var head = require('./head');
-var _reduce = require('./internal/_reduce');
-var tail = require('./tail');
-var identity = require('./identity');
-
+var _arity = /* #__PURE__ */require('./internal/_arity.js');
+var _curry2 = /* #__PURE__ */require('./internal/_curry2.js');
+var head = /* #__PURE__ */require('./head.js');
+var _reduce = /* #__PURE__ */require('./internal/_reduce.js');
+var tail = /* #__PURE__ */require('./tail.js');
+var identity = /* #__PURE__ */require('./identity.js');
 /**
- * Performs left-to-right function composition using transforming function. The first argument may have
- * any arity; the remaining arguments must be unary.
+ * Performs left-to-right function composition using transforming function. The first function may have
+ * any arity; the remaining functions must be unary.
  *
  * **Note:** The result of pipeWith is not automatically curried. Transforming function is not used on the
  * first argument.
@@ -19,33 +16,28 @@ var identity = require('./identity');
  * @since v0.26.0
  * @category Function
  * @sig ((* -> *), [((a, b, ..., n) -> o), (o -> p), ..., (x -> y), (y -> z)]) -> ((a, b, ..., n) -> z)
- * @param {...Function} functions
+ * @param {Function} transformer The transforming function
+ * @param {Array} functions The functions to pipe
  * @return {Function}
- * @see R.composeWith, R.pipe
- * @example
+ * @see R.andThen, R.composeWith, R.pipe
+ * @examples
  *
  *      const pipeWhileNotNil = R.pipeWith((f, res) => R.isNil(res) ? res : f(res));
- *      const f = pipeWhileNotNil([Math.pow, R.negate, R.inc])
  *
- *      f(3, 4); // -(3^4) + 1
+ *      pipeWhileNotNil([R.prop('age'), R.inc ])({age: 1}) //=> 2
+ *      pipeWhileNotNil([R.prop('age'), R.inc ])({}) //=> undefined
  * @symb R.pipeWith(f)([g, h, i])(...args) = f(i, f(h, g(...args)))
  */
-var pipeWith = _curry2(function pipeWith(xf, list) {
+var pipeWith = /* #__PURE__ */_curry2(function pipeWith(xf, list) {
     if (list.length <= 0) {
         return identity;
     }
-
     var headList = head(list);
     var tailList = tail(list);
-
     return _arity(headList.length, function () {
-        return _reduce(
-            function (result, f) {
-                return xf.call(this, f, result);
-            },
-            headList.apply(this, arguments),
-            tailList
-        );
+        return _reduce(function (result, f) {
+            return xf.call(this, f, result);
+        }, headList.apply(this, arguments), tailList);
     });
 });
 module.exports = pipeWith;

@@ -1,11 +1,8 @@
-'use strict';
-
-var _objectAssign = require('./_objectAssign');
-var _identity = require('./_identity');
-var _isArrayLike = require('./_isArrayLike');
-var _isTransformer = require('./_isTransformer');
-var objOf = require('../objOf');
-
+var _objectAssign = /* #__PURE__ */require('./_objectAssign.js');
+var _identity = /* #__PURE__ */require('./_identity.js');
+var _isArrayLike = /* #__PURE__ */require('./_isArrayLike.js');
+var _isTransformer = /* #__PURE__ */require('./_isTransformer.js');
+var objOf = /* #__PURE__ */require('../objOf.js');
 var _stepCatArray = {
     '@@transducer/init': Array,
     '@@transducer/step': function (xs, x) {
@@ -16,21 +13,19 @@ var _stepCatArray = {
 };
 var _stepCatString = {
     '@@transducer/init': String,
-    '@@transducer/step': function (a, b) { return a + b; },
+    '@@transducer/step': function (a, b) {
+        return a + b;
+    },
     '@@transducer/result': _identity
 };
 var _stepCatObject = {
     '@@transducer/init': Object,
     '@@transducer/step': function (result, input) {
-        return _objectAssign(
-            result,
-            _isArrayLike(input) ? objOf(input[0], input[1]) : input
-        );
+        return _objectAssign(result, _isArrayLike(input) ? objOf(input[0], input[1]) : input);
     },
     '@@transducer/result': _identity
 };
-
-module.exports = function _stepCat(obj) {
+function _stepCat(obj) {
     if (_isTransformer(obj)) {
         return obj;
     }
@@ -44,4 +39,5 @@ module.exports = function _stepCat(obj) {
         return _stepCatObject;
     }
     throw new Error('Cannot create transformer for ' + obj);
-};
+}
+module.exports = _stepCat;

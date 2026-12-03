@@ -1,7 +1,4 @@
-'use strict';
-
-var _curry2 = require('./internal/_curry2');
-
+var _curry2 = /* #__PURE__ */require('./internal/_curry2.js');
 /**
  * Divides the first parameter by the second and returns the remainder. Note
  * that this function preserves the JavaScript-style behavior for modulo. For
@@ -27,5 +24,7 @@ var _curry2 = require('./internal/_curry2');
  *      isOdd(42); //=> 0
  *      isOdd(21); //=> 1
  */
-var modulo = _curry2(function modulo(a, b) { return a % b; });
+var modulo = /* #__PURE__ */_curry2(function modulo(a, b) {
+    return a % b;
+});
 module.exports = modulo;

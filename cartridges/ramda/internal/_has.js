@@ -1,5 +1,4 @@
-'use strict';
-
-module.exports = function _has(prop, obj) {
+function _has(prop, obj) {
     return Object.prototype.hasOwnProperty.call(obj, prop);
-};
+}
+module.exports = _has;

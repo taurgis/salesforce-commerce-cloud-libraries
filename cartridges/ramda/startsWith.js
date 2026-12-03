@@ -1,9 +1,6 @@
-'use strict';
-
-var _curry2 = require('./internal/_curry2');
-var equals = require('./equals');
-var take = require('./take');
-
+var _curry2 = /* #__PURE__ */require('./internal/_curry2.js');
+var equals = /* #__PURE__ */require('./equals.js');
+var take = /* #__PURE__ */require('./take.js');
 /**
  * Checks if a list starts with the provided sublist.
  *
@@ -26,7 +23,7 @@ var take = require('./take');
  *      R.startsWith(['a'], ['a', 'b', 'c'])    //=> true
  *      R.startsWith(['b'], ['a', 'b', 'c'])    //=> false
  */
-var startsWith = _curry2(function (prefix, list) {
+var startsWith = /* #__PURE__ */_curry2(function (prefix, list) {
     return equals(take(prefix.length, list), prefix);
 });
 module.exports = startsWith;

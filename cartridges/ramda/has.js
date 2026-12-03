@@ -1,8 +1,5 @@
-'use strict';
-
-var _curry2 = require('./internal/_curry2');
-var hasPath = require('./hasPath');
-
+var _curry2 = /* #__PURE__ */require('./internal/_curry2.js');
+var hasPath = /* #__PURE__ */require('./hasPath.js');
 /**
  * Returns whether or not an object has an own property with the specified name
  *
@@ -27,7 +24,7 @@ var hasPath = require('./hasPath');
  *      pointHas('y');  //=> true
  *      pointHas('z');  //=> false
  */
-var has = _curry2(function has(prop, obj) {
+var has = /* #__PURE__ */_curry2(function has(prop, obj) {
     return hasPath([prop], obj);
 });
 module.exports = has;

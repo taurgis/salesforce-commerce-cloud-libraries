@@ -1,7 +1,5 @@
-'use strict';
-
-var _curry3 = require('./internal/_curry3');
-
+var _curry3 = /* #__PURE__ */require('./internal/_curry3.js');
+var min = /* #__PURE__ */require('./min.js');
 /**
  * Takes a function and two values, and returns whichever value produces the
  * smaller result when passed to the provided function.
@@ -26,7 +24,8 @@ var _curry3 = require('./internal/_curry3');
  *      R.reduce(R.minBy(square), Infinity, [3, -5, 4, 1, -2]); //=> 1
  *      R.reduce(R.minBy(square), Infinity, []); //=> Infinity
  */
-var minBy = _curry3(function minBy(f, a, b) {
-    return f(b) < f(a) ? b : a;
+var minBy = /* #__PURE__ */_curry3(function minBy(f, a, b) {
+    var resultB = f(b);
+    return min(f(a), resultB) === resultB ? b : a;
 });
 module.exports = minBy;

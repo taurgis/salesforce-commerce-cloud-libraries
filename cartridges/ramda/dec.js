@@ -1,7 +1,4 @@
-'use strict';
-
-var add = require('./add');
-
+var add = /* #__PURE__ */require('./add.js');
 /**
  * Decrements its argument.
  *
@@ -17,5 +14,5 @@ var add = require('./add');
  *
  *      R.dec(42); //=> 41
  */
-var dec = add(-1);
+var dec = /* #__PURE__ */add(-1);
 module.exports = dec;

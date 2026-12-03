@@ -1,8 +1,5 @@
-'use strict';
-
-var _curry1 = require('./internal/_curry1');
-var nAry = require('./nAry');
-
+var _curry1 = /* #__PURE__ */require('./internal/_curry1.js');
+var nAry = /* #__PURE__ */require('./nAry.js');
 /**
  * Wraps a function of any arity (including nullary) in a function that accepts
  * exactly 2 parameters. Any extraneous parameters will not be passed to the
@@ -12,7 +9,7 @@ var nAry = require('./nAry');
  * @memberOf R
  * @since v0.2.0
  * @category Function
- * @sig (* -> c) -> (a, b -> c)
+ * @sig (a -> b -> c -> ... -> z) -> ((a, b) -> z)
  * @param {Function} fn The function to wrap.
  * @return {Function} A new function wrapping `fn`. The new function is guaranteed to be of
  *         arity 2.
@@ -31,7 +28,7 @@ var nAry = require('./nAry');
  *      takesTwoArgs(1, 2, 3); //=> [1, 2, undefined]
  * @symb R.binary(f)(a, b, c) = f(a, b)
  */
-var binary = _curry1(function binary(fn) {
+var binary = /* #__PURE__ */_curry1(function binary(fn) {
     return nAry(2, fn);
 });
 module.exports = binary;

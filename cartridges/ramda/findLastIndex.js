@@ -1,9 +1,6 @@
-'use strict';
-
-var _curry2 = require('./internal/_curry2');
-var _dispatchable = require('./internal/_dispatchable');
-var _xfindLastIndex = require('./internal/_xfindLastIndex');
-
+var _curry2 = /* #__PURE__ */require('./internal/_curry2.js');
+var _dispatchable = /* #__PURE__ */require('./internal/_dispatchable.js');
+var _xfindLastIndex = /* #__PURE__ */require('./internal/_xfindLastIndex.js');
 /**
  * Returns the index of the last element of the list which matches the
  * predicate, or `-1` if no element matches.
@@ -19,14 +16,14 @@ var _xfindLastIndex = require('./internal/_xfindLastIndex');
  * desired one.
  * @param {Array} list The array to consider.
  * @return {Number} The index of the element found, or `-1`.
- * @see R.transduce
+ * @see R.transduce, R.lastIndexOf
  * @example
  *
  *      const xs = [{a: 1, b: 0}, {a:1, b: 1}];
- *      R.findLastIndex(R.propEq('a', 1))(xs); //=> 1
- *      R.findLastIndex(R.propEq('a', 4))(xs); //=> -1
+ *      R.findLastIndex(R.propEq(1, 'a'))(xs); //=> 1
+ *      R.findLastIndex(R.propEq(4, 'a'))(xs); //=> -1
  */
-var findLastIndex = _curry2(_dispatchable([], _xfindLastIndex, function findLastIndex(fn, list) {
+var findLastIndex = /* #__PURE__ */_curry2(/* #__PURE__ */_dispatchable([], _xfindLastIndex, function findLastIndex(fn, list) {
     var idx = list.length - 1;
     while (idx >= 0) {
         if (fn(list[idx])) {

@@ -1,8 +1,6 @@
-'use strict';
-
-var _curry3 = require('./internal/_curry3');
-var is = require('./is');
-
+var _curry3 = /* #__PURE__ */require('./internal/_curry3.js');
+var prop = /* #__PURE__ */require('./prop.js');
+var is = /* #__PURE__ */require('./is.js');
 /**
  * Returns `true` if the specified object property is of the given type;
  * `false` otherwise.
@@ -23,7 +21,7 @@ var is = require('./is');
  *      R.propIs(Number, 'x', {x: 'foo'});    //=> false
  *      R.propIs(Number, 'x', {});            //=> false
  */
-var propIs = _curry3(function propIs(type, name, obj) {
-    return is(type, obj[name]);
+var propIs = /* #__PURE__ */_curry3(function propIs(type, name, obj) {
+    return is(type, prop(name, obj));
 });
 module.exports = propIs;

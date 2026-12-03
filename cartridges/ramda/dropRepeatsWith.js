@@ -1,10 +1,7 @@
-'use strict';
-
-var _curry2 = require('./internal/_curry2');
-var _dispatchable = require('./internal/_dispatchable');
-var _xdropRepeatsWith = require('./internal/_xdropRepeatsWith');
-var last = require('./last');
-
+var _curry2 = /* #__PURE__ */require('./internal/_curry2.js');
+var _dispatchable = /* #__PURE__ */require('./internal/_dispatchable.js');
+var _xdropRepeatsWith = /* #__PURE__ */require('./internal/_xdropRepeatsWith.js');
+var last = /* #__PURE__ */require('./last.js');
 /**
  * Returns a new list without any consecutively repeating elements. Equality is
  * determined by applying the supplied predicate to each pair of consecutive elements. The
@@ -26,7 +23,7 @@ var last = require('./last');
  *      const l = [1, -1, 1, 3, 4, -4, -4, -5, 5, 3, 3];
  *      R.dropRepeatsWith(R.eqBy(Math.abs), l); //=> [1, 3, 4, -5, 3]
  */
-var dropRepeatsWith = _curry2(_dispatchable([], _xdropRepeatsWith, function dropRepeatsWith(pred, list) {
+var dropRepeatsWith = /* #__PURE__ */_curry2(/* #__PURE__ */_dispatchable([], _xdropRepeatsWith, function dropRepeatsWith(pred, list) {
     var result = [];
     var idx = 1;
     var len = list.length;

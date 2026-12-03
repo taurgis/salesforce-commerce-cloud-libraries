@@ -1,8 +1,5 @@
-'use strict';
-
-var identity = require('./identity');
-var uniqBy = require('./uniqBy');
-
+var identity = /* #__PURE__ */require('./identity.js');
+var uniqBy = /* #__PURE__ */require('./uniqBy.js');
 /**
  * Returns a new list containing only one copy of each element in the original
  * list. [`R.equals`](#equals) is used to determine equality.
@@ -20,5 +17,5 @@ var uniqBy = require('./uniqBy');
  *      R.uniq([1, '1']);     //=> [1, '1']
  *      R.uniq([[42], [42]]); //=> [[42]]
  */
-var uniq = uniqBy(identity);
+var uniq = /* #__PURE__ */uniqBy(identity);
 module.exports = uniq;

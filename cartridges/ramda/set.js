@@ -1,9 +1,6 @@
-'use strict';
-
-var _curry3 = require('./internal/_curry3');
-var always = require('./always');
-var over = require('./over');
-
+var _curry3 = /* #__PURE__ */require('./internal/_curry3.js');
+var always = /* #__PURE__ */require('./always.js');
+var over = /* #__PURE__ */require('./over.js');
 /**
  * Returns the result of "setting" the portion of the given data structure
  * focused by the given lens to the given value.
@@ -18,7 +15,7 @@ var over = require('./over');
  * @param {*} v
  * @param {*} x
  * @return {*}
- * @see R.prop, R.lensIndex, R.lensProp
+ * @see R.view, R.over, R.lens, R.lensIndex, R.lensProp, R.lensPath
  * @example
  *
  *      const xLens = R.lensProp('x');
@@ -26,7 +23,7 @@ var over = require('./over');
  *      R.set(xLens, 4, {x: 1, y: 2});  //=> {x: 4, y: 2}
  *      R.set(xLens, 8, {x: 1, y: 2});  //=> {x: 8, y: 2}
  */
-var set = _curry3(function set(lens, v, x) {
+var set = /* #__PURE__ */_curry3(function set(lens, v, x) {
     return over(lens, always(v), x);
 });
 module.exports = set;

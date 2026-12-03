@@ -1,7 +1,4 @@
-'use strict';
-
-var _curry3 = require('./internal/_curry3');
-
+var _curry3 = /* #__PURE__ */require('./internal/_curry3.js');
 /**
  * Inserts the supplied element into the list, at the specified `index`. _Note that
 
@@ -21,7 +18,7 @@ var _curry3 = require('./internal/_curry3');
  *
  *      R.insert(2, 'x', [1,2,3,4]); //=> [1,2,'x',3,4]
  */
-var insert = _curry3(function insert(idx, elt, list) {
+var insert = /* #__PURE__ */_curry3(function insert(idx, elt, list) {
     idx = idx < list.length && idx >= 0 ? idx : list.length;
     var result = Array.prototype.slice.call(list, 0);
     result.splice(idx, 0, elt);

@@ -1,11 +1,8 @@
-'use strict';
-
-var _curry2 = require('./internal/_curry2');
-var _reduce = require('./internal/_reduce');
-var ap = require('./ap');
-var curryN = require('./curryN');
-var map = require('./map');
-
+var _curry2 = /* #__PURE__ */require('./internal/_curry2.js');
+var _arrayReduce = /* #__PURE__ */require('./internal/_arrayReduce.js');
+var ap = /* #__PURE__ */require('./ap.js');
+var curryN = /* #__PURE__ */require('./curryN.js');
+var map = /* #__PURE__ */require('./map.js');
 /**
  * "lifts" a function to be the specified arity, so that it may "map over" that
  * many lists, Functions or other objects that satisfy the [FantasyLand Apply spec](https://github.com/fantasyland/fantasy-land#apply).
@@ -23,10 +20,10 @@ var map = require('./map');
  *      const madd3 = R.liftN(3, (...args) => R.sum(args));
  *      madd3([1,2,3], [1,2,3], [1]); //=> [3, 4, 5, 4, 5, 6, 5, 6, 7]
  */
-var liftN = _curry2(function liftN(arity, fn) {
+var liftN = /* #__PURE__ */_curry2(function liftN(arity, fn) {
     var lifted = curryN(arity, fn);
     return curryN(arity, function () {
-        return _reduce(ap, map(lifted, arguments[0]), Array.prototype.slice.call(arguments, 1));
+        return _arrayReduce(ap, map(lifted, arguments[0]), Array.prototype.slice.call(arguments, 1));
     });
 });
 module.exports = liftN;

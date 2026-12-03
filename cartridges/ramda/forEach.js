@@ -1,8 +1,5 @@
-'use strict';
-
-var _checkForMethod = require('./internal/_checkForMethod');
-var _curry2 = require('./internal/_curry2');
-
+var _checkForMethod = /* #__PURE__ */require('./internal/_checkForMethod.js');
+var _curry2 = /* #__PURE__ */require('./internal/_curry2.js');
 /**
  * Iterate over an input `list`, calling a provided function `fn` for each
  * element in the list.
@@ -37,7 +34,7 @@ var _curry2 = require('./internal/_curry2');
  *      // logs 8
  * @symb R.forEach(f, [a, b, c]) = [a, b, c]
  */
-var forEach = _curry2(_checkForMethod('forEach', function forEach(fn, list) {
+var forEach = /* #__PURE__ */_curry2(/* #__PURE__ */_checkForMethod('forEach', function forEach(fn, list) {
     var len = list.length;
     var idx = 0;
     while (idx < len) {

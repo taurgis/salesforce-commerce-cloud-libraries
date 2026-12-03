@@ -1,9 +1,6 @@
-'use strict';
-
-var _complement = require('./internal/_complement');
-var _curry2 = require('./internal/_curry2');
-var filter = require('./filter');
-
+var _complement = /* #__PURE__ */require('./internal/_complement.js');
+var _curry2 = /* #__PURE__ */require('./internal/_curry2.js');
+var filter = /* #__PURE__ */require('./filter.js');
 /**
  * The complement of [`filter`](#filter).
  *
@@ -22,13 +19,13 @@ var filter = require('./filter');
  * @see R.filter, R.transduce, R.addIndex
  * @example
  *
- *      const isOdd = (n) => n % 2 === 1;
+ *      const isOdd = (n) => n % 2 !== 0;
  *
  *      R.reject(isOdd, [1, 2, 3, 4]); //=> [2, 4]
  *
  *      R.reject(isOdd, {a: 1, b: 2, c: 3, d: 4}); //=> {b: 2, d: 4}
  */
-var reject = _curry2(function reject(pred, filterable) {
+var reject = /* #__PURE__ */_curry2(function reject(pred, filterable) {
     return filter(_complement(pred), filterable);
 });
 module.exports = reject;

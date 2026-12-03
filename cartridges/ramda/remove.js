@@ -1,7 +1,4 @@
-'use strict';
-
-var _curry3 = require('./internal/_curry3');
-
+var _curry3 = /* #__PURE__ */require('./internal/_curry3.js');
 /**
  * Removes the sub-list of `list` starting at index `start` and containing
  * `count` elements. _Note that this is not destructive_: it returns a copy of
@@ -22,7 +19,7 @@ var _curry3 = require('./internal/_curry3');
  *
  *      R.remove(2, 3, [1,2,3,4,5,6,7,8]); //=> [1,2,6,7,8]
  */
-var remove = _curry3(function remove(start, count, list) {
+var remove = /* #__PURE__ */_curry3(function remove(start, count, list) {
     var result = Array.prototype.slice.call(list, 0);
     result.splice(start, count);
     return result;

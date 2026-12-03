@@ -1,8 +1,5 @@
-'use strict';
-
-var _curry1 = require('./internal/_curry1');
-var _isNumber = require('./internal/_isNumber');
-
+var _curry1 = /* #__PURE__ */require('./internal/_curry1.js');
+var _isNumber = /* #__PURE__ */require('./internal/_isNumber.js');
 /**
  * Returns the number of elements in the array by returning `list.length`.
  *
@@ -18,7 +15,7 @@ var _isNumber = require('./internal/_isNumber');
  *      R.length([]); //=> 0
  *      R.length([1, 2, 3]); //=> 3
  */
-var length = _curry1(function length(list) {
+var length = /* #__PURE__ */_curry1(function length(list) {
     return list != null && _isNumber(list.length) ? list.length : NaN;
 });
 module.exports = length;

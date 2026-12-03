@@ -1,8 +1,5 @@
-'use strict';
-
-var _curry1 = require('./internal/_curry1');
-var _isString = require('./internal/_isString');
-
+var _curry1 = /* #__PURE__ */require('./internal/_curry1.js');
+var _isString = /* #__PURE__ */require('./internal/_isString.js');
 /**
  * Returns a new list or string with the elements or characters in reverse
  * order.
@@ -27,9 +24,7 @@ var _isString = require('./internal/_isString');
  *      R.reverse('a');        //=> 'a'
  *      R.reverse('');         //=> ''
  */
-var reverse = _curry1(function reverse(list) {
-    return _isString(list)
-        ? list.split('').reverse().join('')
-        : Array.prototype.slice.call(list, 0).reverse();
+var reverse = /* #__PURE__ */_curry1(function reverse(list) {
+    return _isString(list) ? list.split('').reverse().join('') : Array.prototype.slice.call(list, 0).reverse();
 });
 module.exports = reverse;

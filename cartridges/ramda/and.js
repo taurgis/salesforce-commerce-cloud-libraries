@@ -1,9 +1,7 @@
-'use strict';
-
-var _curry2 = require('./internal/_curry2');
-
+var _curry2 = /* #__PURE__ */require('./internal/_curry2.js');
 /**
- * Returns `true` if both arguments are `true`; `false` otherwise.
+ * Returns the first argument if it is falsy, otherwise the second argument.
+ * Acts as the boolean `and` statement if both inputs are `Boolean`s.
  *
  * @func
  * @memberOf R
@@ -12,8 +10,8 @@ var _curry2 = require('./internal/_curry2');
  * @sig a -> b -> a | b
  * @param {Any} a
  * @param {Any} b
- * @return {Any} the first argument if it is falsy, otherwise the second argument.
- * @see R.both, R.xor
+ * @return {Any}
+ * @see R.both, R.or
  * @example
  *
  *      R.and(true, true); //=> true
@@ -21,7 +19,7 @@ var _curry2 = require('./internal/_curry2');
  *      R.and(false, true); //=> false
  *      R.and(false, false); //=> false
  */
-var and = _curry2(function and(a, b) {
+var and = /* #__PURE__ */_curry2(function and(a, b) {
     return a && b;
 });
 module.exports = and;

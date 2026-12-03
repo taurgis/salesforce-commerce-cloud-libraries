@@ -1,9 +1,6 @@
-'use strict';
-
-var _curry2 = require('./internal/_curry2');
-var always = require('./always');
-var times = require('./times');
-
+var _curry2 = /* #__PURE__ */require('./internal/_curry2.js');
+var always = /* #__PURE__ */require('./always.js');
+var times = /* #__PURE__ */require('./times.js');
 /**
  * Returns a fixed list of size `n` containing a specified identical value.
  *
@@ -27,7 +24,7 @@ var times = require('./times');
  * @symb R.repeat(a, 1) = [a]
  * @symb R.repeat(a, 2) = [a, a]
  */
-var repeat = _curry2(function repeat(value, n) {
+var repeat = /* #__PURE__ */_curry2(function repeat(value, n) {
     return times(always(value), n);
 });
 module.exports = repeat;

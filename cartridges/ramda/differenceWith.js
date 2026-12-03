@@ -1,8 +1,5 @@
-'use strict';
-
-var _includesWith = require('./internal/_includesWith');
-var _curry3 = require('./internal/_curry3');
-
+var _includesWith = /* #__PURE__ */require('./internal/_includesWith.js');
+var _curry3 = /* #__PURE__ */require('./internal/_curry3.js');
 /**
  * Finds the set (i.e. no duplicates) of all elements in the first list not
  * contained in the second list. Duplication is determined according to the
@@ -24,14 +21,16 @@ var _curry3 = require('./internal/_curry3');
  *      const l1 = [{a: 1}, {a: 2}, {a: 3}];
  *      const l2 = [{a: 3}, {a: 4}];
  *      R.differenceWith(cmp, l1, l2); //=> [{a: 1}, {a: 2}]
+ *
+ *      R.differenceWith(R.equals, [1, 2, 3, 3, 3], []); //=> [1, 2, 3]
+ *      R.differenceWith(R.equals, [1, 2, 3, 3, 3], [1]); //=> [2, 3]
  */
-var differenceWith = _curry3(function differenceWith(pred, first, second) {
+var differenceWith = /* #__PURE__ */_curry3(function differenceWith(pred, first, second) {
     var out = [];
     var idx = 0;
     var firstLen = first.length;
     while (idx < firstLen) {
-        if (!_includesWith(pred, first[idx], second)
-        && !_includesWith(pred, first[idx], out)) {
+        if (!_includesWith(pred, first[idx], second) && !_includesWith(pred, first[idx], out)) {
             out.push(first[idx]);
         }
         idx += 1;

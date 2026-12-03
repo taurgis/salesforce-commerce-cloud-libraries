@@ -1,9 +1,6 @@
-'use strict';
-
-var _reduce = require('./internal/_reduce');
-var _xwrap = require('./internal/_xwrap');
-var curryN = require('./curryN');
-
+var _xReduce = /* #__PURE__ */require('./internal/_xReduce.js');
+var _xwrap = /* #__PURE__ */require('./internal/_xwrap.js');
+var curryN = /* #__PURE__ */require('./curryN.js');
 /**
  * Initializes a transducer using supplied iterator function. Returns a single
  * item by iterating through the list, successively calling the transformed
@@ -18,7 +15,7 @@ var curryN = require('./curryN');
  * A transducer is a function that accepts a transformer and returns a
  * transformer and can be composed directly.
  *
- * A transformer is an an object that provides a 2-arity reducing iterator
+ * A transformer is an object that provides a 2-arity reducing iterator
  * function, step, 0-arity initial value function, init, and 1-arity result
  * extraction function, result. The step function is used as the iterator
  * function in reduce. The result function is used to convert the final
@@ -47,11 +44,11 @@ var curryN = require('./curryN');
  *      const transducer = R.compose(R.map(R.add(1)), R.take(2));
  *      R.transduce(transducer, R.flip(R.append), [], numbers); //=> [2, 3]
  *
- *      const isOdd = (x) => x % 2 === 1;
+ *      const isOdd = (x) => x % 2 !== 0;
  *      const firstOddTransducer = R.compose(R.filter(isOdd), R.take(1));
  *      R.transduce(firstOddTransducer, R.flip(R.append), [], R.range(0, 100)); //=> [1]
  */
-var transduce = curryN(4, function transduce(xf, fn, acc, list) {
-    return _reduce(xf(typeof fn === 'function' ? _xwrap(fn) : fn), acc, list);
+var transduce = /* #__PURE__ */curryN(4, function transduce(xf, fn, acc, list) {
+    return _xReduce(xf(typeof fn === 'function' ? _xwrap(fn) : fn), acc, list);
 });
 module.exports = transduce;

@@ -1,7 +1,4 @@
-'use strict';
-
-var _curry3 = require('./internal/_curry3');
-
+var _curry3 = /* #__PURE__ */require('./internal/_curry3.js');
 /**
  * Replace a substring or regex match in a string with a replacement.
  *
@@ -26,7 +23,7 @@ var _curry3 = require('./internal/_curry3');
  *      // Use the "g" (global) flag to replace all occurrences:
  *      R.replace(/foo/g, 'bar', 'foo foo foo'); //=> 'bar bar bar'
  */
-var replace = _curry3(function replace(regex, replacement, str) {
+var replace = /* #__PURE__ */_curry3(function replace(regex, replacement, str) {
     return str.replace(regex, replacement);
 });
 module.exports = replace;

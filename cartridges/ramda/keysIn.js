@@ -1,7 +1,4 @@
-'use strict';
-
-var _curry1 = require('./internal/_curry1');
-
+var _curry1 = /* #__PURE__ */require('./internal/_curry1.js');
 /**
  * Returns a list containing the names of all the properties of the supplied
  * object, including prototype properties.
@@ -23,7 +20,7 @@ var _curry1 = require('./internal/_curry1');
  *      const f = new F();
  *      R.keysIn(f); //=> ['x', 'y']
  */
-var keysIn = _curry1(function keysIn(obj) {
+var keysIn = /* #__PURE__ */_curry1(function keysIn(obj) {
     var prop;
     var ks = [];
     for (prop in obj) {

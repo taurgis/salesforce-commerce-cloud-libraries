@@ -1,8 +1,5 @@
-'use strict';
-
-var _arity = require('./internal/_arity');
-var _curry2 = require('./internal/_curry2');
-
+var _arity = /* #__PURE__ */require('./internal/_arity.js');
+var _curry2 = /* #__PURE__ */require('./internal/_curry2.js');
 /**
  * Creates a function that is bound to a context.
  * Note: `R.bind` does not provide the additional argument-binding capabilities of
@@ -25,7 +22,7 @@ var _curry2 = require('./internal/_curry2');
  *      // logs {a: 2}
  * @symb R.bind(f, o)(a, b) = f.call(o, a, b)
  */
-var bind = _curry2(function bind(fn, thisObj) {
+var bind = /* #__PURE__ */_curry2(function bind(fn, thisObj) {
     return _arity(fn.length, function () {
         return fn.apply(thisObj, arguments);
     });

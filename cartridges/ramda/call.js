@@ -1,7 +1,4 @@
-'use strict';
-
-var curry = require('./curry');
-
+var _curry1 = /* #__PURE__ */require('./internal/_curry1.js');
 /**
  * Returns the result of calling its first argument with the remaining
  * arguments. This is occasionally useful as a converging function for
@@ -13,7 +10,7 @@ var curry = require('./curry');
  * @memberOf R
  * @since v0.9.0
  * @category Function
- * @sig (*... -> a),*... -> a
+ * @sig ((*... -> a), *...) -> a
  * @param {Function} fn The function to apply to the remaining arguments.
  * @param {...*} args Any number of positional arguments.
  * @return {*}
@@ -22,19 +19,24 @@ var curry = require('./curry');
  *
  *      R.call(R.add, 1, 2); //=> 3
  *
- *      const indentN = R.pipe(R.repeat(' '),
- *                           R.join(''),
- *                           R.replace(/^(?!$)/gm));
+ *      const indentN = R.pipe(
+ *        R.repeat(' '),
+ *        R.join(''),
+ *        R.replace(/^(?!$)/gm)
+ *      );
  *
- *      const format = R.converge(R.call, [
- *                                  R.pipe(R.prop('indent'), indentN),
- *                                  R.prop('value')
- *                              ]);
+ *      const format = R.converge(
+ *        R.call,
+ *        [
+ *          R.pipe(R.prop('indent'), indentN),
+ *          R.prop('value')
+ *        ]
+ *      );
  *
  *      format({indent: 2, value: 'foo\nbar\nbaz\n'}); //=> '  foo\n  bar\n  baz\n'
  * @symb R.call(f, a, b) = f(a, b)
  */
-var call = curry(function call(fn) {
+var call = /* #__PURE__ */_curry1(function call(fn) {
     return fn.apply(this, Array.prototype.slice.call(arguments, 1));
 });
 module.exports = call;

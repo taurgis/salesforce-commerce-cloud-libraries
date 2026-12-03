@@ -1,9 +1,6 @@
-'use strict';
-
-var _curry2 = require('./internal/_curry2');
-var _dispatchable = require('./internal/_dispatchable');
-var _xall = require('./internal/_xall');
-
+var _curry2 = /* #__PURE__ */require('./internal/_curry2.js');
+var _dispatchable = /* #__PURE__ */require('./internal/_dispatchable.js');
+var _xall = /* #__PURE__ */require('./internal/_xall.js');
 /**
  * Returns `true` if all elements of the list match the predicate, `false` if
  * there are any that don't.
@@ -28,7 +25,7 @@ var _xall = require('./internal/_xall');
  *      R.all(equals3)([3, 3, 3, 3]); //=> true
  *      R.all(equals3)([3, 3, 1, 3]); //=> false
  */
-var all = _curry2(_dispatchable(['all'], _xall, function all(fn, list) {
+var all = /* #__PURE__ */_curry2(/* #__PURE__ */_dispatchable(['all'], _xall, function all(fn, list) {
     var idx = 0;
     while (idx < list.length) {
         if (!fn(list[idx])) {

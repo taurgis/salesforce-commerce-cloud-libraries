@@ -1,7 +1,4 @@
-'use strict';
-
-var _curry2 = require('./internal/_curry2');
-
+var _curry2 = /* #__PURE__ */require('./internal/_curry2.js');
 /**
  * Takes a list and returns a list of lists where each sublist's elements are
  * all satisfied pairwise comparison according to the provided function.
@@ -29,10 +26,11 @@ var _curry2 = require('./internal/_curry2');
  * R.groupWith((a, b) => a % 2 === b % 2, [0, 1, 1, 2, 3, 5, 8, 13, 21])
  * //=> [[0], [1, 1], [2], [3, 5], [8], [13, 21]]
  *
+ * const isVowel = R.test(/^[aeiou]$/i);
  * R.groupWith(R.eqBy(isVowel), 'aestiou')
  * //=> ['ae', 'st', 'iou']
  */
-var groupWith = _curry2(function (fn, list) {
+var groupWith = /* #__PURE__ */_curry2(function (fn, list) {
     var res = [];
     var idx = 0;
     var len = list.length;

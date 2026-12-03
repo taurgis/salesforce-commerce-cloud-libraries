@@ -1,11 +1,8 @@
-'use strict';
-
-var _curry1 = require('./internal/_curry1');
-var _dispatchable = require('./internal/_dispatchable');
-var _xdropRepeatsWith = require('./internal/_xdropRepeatsWith');
-var dropRepeatsWith = require('./dropRepeatsWith');
-var equals = require('./equals');
-
+var _curry1 = /* #__PURE__ */require('./internal/_curry1.js');
+var _dispatchable = /* #__PURE__ */require('./internal/_dispatchable.js');
+var _xdropRepeatsWith = /* #__PURE__ */require('./internal/_xdropRepeatsWith.js');
+var dropRepeatsWith = /* #__PURE__ */require('./dropRepeatsWith.js');
+var equals = /* #__PURE__ */require('./equals.js');
 /**
  * Returns a new list without any consecutively repeating elements.
  * [`R.equals`](#equals) is used to determine equality.
@@ -24,7 +21,7 @@ var equals = require('./equals');
  *
  *     R.dropRepeats([1, 1, 1, 2, 3, 4, 4, 2, 2]); //=> [1, 2, 3, 4, 2]
  */
-var dropRepeats = _curry1(
-    _dispatchable([], _xdropRepeatsWith(equals), dropRepeatsWith(equals))
-);
+var dropRepeats = /* #__PURE__ */_curry1(/* #__PURE__ */_dispatchable([], function () {
+    return _xdropRepeatsWith(equals);
+}, /* #__PURE__ */dropRepeatsWith(equals)));
 module.exports = dropRepeats;
