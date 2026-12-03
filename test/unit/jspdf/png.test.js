@@ -20,12 +20,12 @@ require('../../../cartridges/jsPDF/plugins/addImage')(jsPDF.API);
 require('../../../cartridges/jsPDF/plugins/png_support')(jsPDF.API);
 
 var fixtures = {
-    rgb: 'iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAAGYktHRAD/AP8A/6C9p5MAAAAHdElNRQfqDAMSKzN6TDvKAAAAFklEQVQI12P8z8DAwMDAxMDAwMDAAAANHQEDK+mmyAAAAABJRU5ErkJggg==',
+    rgb: 'iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAEklEQVR42mP4z8DAAMIM/4EAAB/uBfvxq7p3AAAAAElFTkSuQmCC',
     rgba: 'iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAYAAABytg0kAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAAGYktHRAD/AP8A/6C9p5MAAAAUSURBVAjXY/zPwNDAwMDAwMQABQAYJQGDbrW5GwAAAABJRU5ErkJggg==',
-    gray: 'iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAAAAABX3VL4AAAAAmJLR0QA/4ePzL8AAAAHdElNRQfqDAMSKzN6TDvKAAAADklEQVQI12NMY2BiYAAAAhAAao//ClAAAAAASUVORK5CYII=',
+    gray: 'iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAAAAABX3VL4AAAADklEQVR42mNQSGBY8AAABEYCAW8kmUUAAAAASUVORK5CYII=',
     indexed: 'iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAMAAABFaP0WAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAAGUExURQD/AAAA/0IBkc4AAAAHdElNRQfqDAMSKzN6TDvKAAAADElEQVQI12NgYARCAAAMAAP6QNQPAAAAAElFTkSuQmCC',
     interlace: 'iVBORw0KGgoAAAANSUhEUgAAAAQAAAACCAIAAAGHzdqiAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAAGYktHRAD/AP8A/6C9p5MAAAAHdElNRQfqDAMSKzN6TDvKAAAAG0lEQVQI12MQVDJmEFQyZli1+wyUKahkDOEAAFLrBsdlZZhyAAAAAElFTkSuQmCC',
-    indexedMask: 'iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAMAAABFaP0WAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAADUExURQAAAKd6PdoAAAABdFJOUwBA5thmAAAAB3RJTUUH6gwDEiszekw7ygAAAAtJREFUCNdjYAABAAAGAAFm9MlsAAAAAElFTkSuQmCC',
+    indexedMask: 'iVBORw0KGgoAAAANSUhEUgAAAAMAAAADCAMAAABh9kWNAAAACVBMVEX/AAAA/wAAAP8tSs2KAAAAA3RSTlP//wDXyg1BAAAAEElEQVR42mNgYGQCIQYgCQAAQgAKGywBCwAAAABJRU5ErkJggg==',
     rgba64: 'iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAAGYktHRAD/AP8A/6C9p5MAAACaSURBVHja7dBBEcAgAMAwwBKe0IGNuUVGHmsU9Dr3+e74saUDtAboAK0BOkBrgA7QGqADtAboAK0BOkBrgA7QGqADtAboAK0BOkBrgA7QGqADtAboAK0BOkBrgA7QGqADtAboAK0BOkBrgA7QGqADtAboAK0BOkBrgA7QGqADtAboAK0BOkBrgA7QGqADtAboAK0BOkBrgA7QHj9JAjIlRpOBAAAAAElFTkSuQmCC'
 };
 
@@ -50,7 +50,8 @@ describe('PNG decode', function () {
         assert.strictEqual(img.height, 2);
         assert.strictEqual(img.colorType, 2);
         assert.deepStrictEqual(Array.from(img.decodePixels()), [
-            255, 0, 0, 255, 0, 0, 255, 0, 0, 255, 0, 0
+            255, 0, 0, 0, 255, 0,
+            0, 0, 255, 255, 255, 255
         ]);
     });
 
@@ -67,7 +68,7 @@ describe('PNG decode', function () {
         var img = new PNG(pngBytes('gray'));
         assert.strictEqual(img.colorType, 0);
         assert.strictEqual(img.colorSpace, 'DeviceGray');
-        assert.deepStrictEqual(Array.from(img.decodePixels()), [0x66, 0x66, 0x66, 0x66]);
+        assert.deepStrictEqual(Array.from(img.decodePixels()), [0x20, 0x60, 0xa0, 0xe0]);
     });
 
     it('decodes an 8-bit palette', function () {
@@ -143,10 +144,34 @@ describe('PNG in a PDF', function () {
         assert.strictEqual(pdf.indexOf('/SMask'), -1);
     });
 
-    it('embeds a single transparent palette index as a mask', function () {
-        var pdf = embed('indexedMask');
-        has(pdf, '/Indexed /DeviceRGB');
-        has(pdf, '/Mask [0 0 ]');
+    it('masks only the transparent palette index and keeps the visible indexes', function () {
+        var zlib = require('zlib');
+        var img = new PNG(pngBytes('indexedMask'));
+        var pdf = new jsPDF({ unit: 'mm', format: 'a4' });
+        var output;
+        var inflated;
+        pdf.addImage(pngBytes('indexedMask'), 'PNG', 20, 20, 30, 30);
+        output = pdf.output();
+        assert.deepStrictEqual(img.palette, [255, 0, 0, 0, 255, 0, 0, 0, 255]);
+        assert.deepStrictEqual(img.transparency.indexed, [255, 255, 0]);
+        assert.deepStrictEqual(Array.from(img.decodePixels()), [
+            0, 1, 2,
+            1, 2, 0,
+            2, 0, 1
+        ]);
+        has(output, '/Indexed /DeviceRGB 2 ');
+        has(output, '/Mask [2 2 ]');
+        has(output, '85.04 0 0 85.04');
+        assert.strictEqual(output.indexOf('/Mask [0 '), -1);
+        assert.strictEqual(output.indexOf('/Mask [1 '), -1);
+        assert.strictEqual(output.indexOf('/SMask'), -1);
+        inflated = zlib.inflateSync(Buffer.from(img.imgData));
+        assert.deepStrictEqual(Array.from(inflated), [
+            0, 0, 1, 2,
+            0, 1, 2, 0,
+            0, 2, 0, 1
+        ]);
+        has(output, Buffer.from(img.imgData).toString('latin1'));
     });
 
     it('embeds an interlaced image as raw samples', function () {
