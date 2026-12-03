@@ -4,7 +4,7 @@ var Status = require('dw/system/Status');
 var Logger = require('dw/system/Logger');
 var dbHelper = require('../db/myAppData');
 
-exports.Run = function (params, jobStepExecution) {
+exports.Run = function (params) {
     try {
         var db = dbHelper.getDB();
         var users = db.getCollection('users');
@@ -27,7 +27,6 @@ exports.Run = function (params, jobStepExecution) {
         // users.remove({ email: 'olduser@example.com' });
 
         return new Status(Status.OK, 'OK', 'User processed successfully.');
-
     } catch (e) {
         Logger.getLogger('RhinoDB').error('Failed to process user: {0} {1}', e.message, e.stack);
         return new Status(Status.ERROR, 'ERROR', 'Job step failed: ' + e.message);

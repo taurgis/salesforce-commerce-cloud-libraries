@@ -1,0 +1,10 @@
+{
+    "rules": {
+        "no-underscore-dangle": ["error", {
+            "allow": ["_id"],
+            "allowAfterThis": false,
+            "allowAfterSuper": false,
+            "enforceInMethodNames": true
+        }]
+    }
+}

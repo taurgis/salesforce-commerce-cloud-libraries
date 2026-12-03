@@ -32,6 +32,9 @@
         "prefer-regex-literals": "off",
         "no-misleading-character-class": "off"
     },
+    "parserOptions": {
+        "ecmaVersion": 2016
+    },
     "env": {
         "browser": true,
         "commonjs": true,

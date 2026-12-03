@@ -73,7 +73,7 @@ module.exports = function (options) {
 
     // Safe checking for params
     opts.protocol = PROTOCOLS[opts.protocol] ? opts.protocol + ':' : '';
-    opts.size = parseInt(opts.size, 0) ? opts.size : '';
+    opts.size = parseInt(opts.size, 10) ? opts.size : '';
     opts.rating = RATINGS[opts.rating] ? opts.rating : '';
     opts.fallback = FALLBACKS[opts.fallback] ? opts.fallback : '';
     opts.fileExtension = FILE_TYPES[opts.fileExtension] ? opts.fileExtension : '';

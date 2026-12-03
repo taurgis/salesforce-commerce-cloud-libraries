@@ -347,7 +347,7 @@ var parsers = {
                 return date;
             }
 
-            var year =        !('era' in flags) || flags.era === 1 ? value.year : 1 - value.year;
+            var year = !('era' in flags) || flags.era === 1 ? value.year : 1 - value.year;
             date.setUTCFullYear(year, 0, 1);
             date.setUTCHours(0, 0, 0, 0);
             return date;
@@ -402,7 +402,7 @@ var parsers = {
                 return startOfUTCWeek(date, options);
             }
 
-            var year =        !('era' in flags) || flags.era === 1 ? value.year : 1 - value.year;
+            var year = !('era' in flags) || flags.era === 1 ? value.year : 1 - value.year;
             date.setUTCFullYear(year, 0, options.firstWeekContainsDate);
             date.setUTCHours(0, 0, 0, 0);
             return startOfUTCWeek(date, options);
@@ -1604,7 +1604,7 @@ var parsers = {
 
         parse: function (string, token, _match, _options) {
             var valueCallback = function (value) {
-                return Math.floor(value * Math.pow(10, (-token.length + 3)));
+                return Math.floor(value * (10 ** (-token.length + 3)));
             };
             return parseNDigits(token.length, string, valueCallback);
         },

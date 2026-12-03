@@ -4,7 +4,7 @@ var range = require('../../../cartridges/lodash/range');
 var times = require('../../../cartridges/lodash/times');
 var filter = require('../../../cartridges/lodash/filter');
 var _ = require('../../../cartridges/lodash/wrapperLodash');
-var isEven = require('../helpers/iseven');
+var isEven = require('../helpers/isEven');
 var LARGE_ARRAY_SIZE = require('../helpers/largeArraySize');
 
 describe('last', function () {
