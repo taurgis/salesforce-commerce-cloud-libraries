@@ -1,145 +1,48 @@
 'use strict';
 
-var buildLocalizeFn = require('../../../_lib/buildLocalizeFn/index');
-
+var _interopRequireDefault = require('../../../../_babel/interopRequireDefault').default;
+Object.defineProperty(exports, '__esModule', {
+    value: true
+});
+exports.default = undefined;
+var _index = _interopRequireDefault(require('../../../_lib/buildLocalizeFn/index.js'));
 var eraValues = {
     narrow: ['p.m.ē', 'm.ē'],
     abbreviated: ['p. m. ē.', 'm. ē.'],
     wide: ['pirms mūsu ēras', 'mūsu ērā']
 };
-
 var quarterValues = {
     narrow: ['1', '2', '3', '4'],
     abbreviated: ['1. cet.', '2. cet.', '3. cet.', '4. cet.'],
-    wide: [
-        'pirmais ceturksnis',
-        'otrais ceturksnis',
-        'trešais ceturksnis',
-        'ceturtais ceturksnis'
-    ]
+    wide: ['pirmais ceturksnis', 'otrais ceturksnis', 'trešais ceturksnis', 'ceturtais ceturksnis']
 };
-
 var formattingQuarterValues = {
     narrow: ['1', '2', '3', '4'],
     abbreviated: ['1. cet.', '2. cet.', '3. cet.', '4. cet.'],
-    wide: [
-        'pirmajā ceturksnī',
-        'otrajā ceturksnī',
-        'trešajā ceturksnī',
-        'ceturtajā ceturksnī'
-    ]
+    wide: ['pirmajā ceturksnī', 'otrajā ceturksnī', 'trešajā ceturksnī', 'ceturtajā ceturksnī']
 };
-
 var monthValues = {
     narrow: ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'],
-    abbreviated: [
-        'janv.',
-        'febr.',
-        'marts',
-        'apr.',
-        'maijs',
-        'jūn.',
-        'jūl.',
-        'aug.',
-        'sept.',
-        'okt.',
-        'nov.',
-        'dec.'
-    ],
-    wide: [
-        'janvāris',
-        'februāris',
-        'marts',
-        'aprīlis',
-        'maijs',
-        'jūnijs',
-        'jūlijs',
-        'augusts',
-        'septembris',
-        'oktobris',
-        'novembris',
-        'decembris'
-    ]
+    abbreviated: ['janv.', 'febr.', 'marts', 'apr.', 'maijs', 'jūn.', 'jūl.', 'aug.', 'sept.', 'okt.', 'nov.', 'dec.'],
+    wide: ['janvāris', 'februāris', 'marts', 'aprīlis', 'maijs', 'jūnijs', 'jūlijs', 'augusts', 'septembris', 'oktobris', 'novembris', 'decembris']
 };
-
 var formattingMonthValues = {
     narrow: ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'],
-    abbreviated: [
-        'janv.',
-        'febr.',
-        'martā',
-        'apr.',
-        'maijs',
-        'jūn.',
-        'jūl.',
-        'aug.',
-        'sept.',
-        'okt.',
-        'nov.',
-        'dec.'
-    ],
-    wide: [
-        'janvārī',
-        'februārī',
-        'martā',
-        'aprīlī',
-        'maijā',
-        'jūnijā',
-        'jūlijā',
-        'augustā',
-        'septembrī',
-        'oktobrī',
-        'novembrī',
-        'decembrī'
-    ]
+    abbreviated: ['janv.', 'febr.', 'martā', 'apr.', 'maijs', 'jūn.', 'jūl.', 'aug.', 'sept.', 'okt.', 'nov.', 'dec.'],
+    wide: ['janvārī', 'februārī', 'martā', 'aprīlī', 'maijā', 'jūnijā', 'jūlijā', 'augustā', 'septembrī', 'oktobrī', 'novembrī', 'decembrī']
 };
-
 var dayValues = {
     narrow: ['S', 'P', 'O', 'T', 'C', 'P', 'S'],
     short: ['Sv', 'P', 'O', 'T', 'C', 'Pk', 'S'],
-    abbreviated: [
-        'svētd.',
-        'pirmd.',
-        'otrd.',
-        'trešd.',
-        'ceturtd.',
-        'piektd.',
-        'sestd.'
-    ],
-    wide: [
-        'svētdiena',
-        'pirmdiena',
-        'otrdiena',
-        'trešdiena',
-        'ceturtdiena',
-        'piektdiena',
-        'sestdiena'
-    ]
+    abbreviated: ['svētd.', 'pirmd.', 'otrd.', 'trešd.', 'ceturtd.', 'piektd.', 'sestd.'],
+    wide: ['svētdiena', 'pirmdiena', 'otrdiena', 'trešdiena', 'ceturtdiena', 'piektdiena', 'sestdiena']
 };
-
 var formattingDayValues = {
     narrow: ['S', 'P', 'O', 'T', 'C', 'P', 'S'],
     short: ['Sv', 'P', 'O', 'T', 'C', 'Pk', 'S'],
-    abbreviated: [
-        'svētd.',
-        'pirmd.',
-        'otrd.',
-        'trešd.',
-        'ceturtd.',
-        'piektd.',
-        'sestd.'
-    ],
-    wide: [
-        'svētdienā',
-        'pirmdienā',
-        'otrdienā',
-        'trešdienā',
-        'ceturtdienā',
-        'piektdienā',
-        'sestdienā'
-    ]
+    abbreviated: ['svētd.', 'pirmd.', 'otrd.', 'trešd.', 'ceturtd.', 'piektd.', 'sestd.'],
+    wide: ['svētdienā', 'pirmdienā', 'otrdienā', 'trešdienā', 'ceturtdienā', 'piektdienā', 'sestdienā']
 };
-
 var dayPeriodValues = {
     narrow: {
         am: 'am',
@@ -204,49 +107,44 @@ var formattingDayPeriodValues = {
         night: 'naktī'
     }
 };
-
-function ordinalNumber(number, _options) {
+var ordinalNumber = function ordinalNumber(dirtyNumber, _options) {
+    var number = Number(dirtyNumber);
     return number + '.';
-}
-
+};
 var localize = {
     ordinalNumber: ordinalNumber,
-
-    era: buildLocalizeFn({
+    era: (0, _index.default)({
         values: eraValues,
         defaultWidth: 'wide'
     }),
-
-    quarter: buildLocalizeFn({
+    quarter: (0, _index.default)({
         values: quarterValues,
         defaultWidth: 'wide',
         formattingValues: formattingQuarterValues,
         defaultFormattingWidth: 'wide',
-        argumentCallback: function (quarter) {
-            return Number(quarter) - 1;
+        argumentCallback: function argumentCallback(quarter) {
+            return quarter - 1;
         }
     }),
-
-    month: buildLocalizeFn({
+    month: (0, _index.default)({
         values: monthValues,
         defaultWidth: 'wide',
         formattingValues: formattingMonthValues,
         defaultFormattingWidth: 'wide'
     }),
-
-    day: buildLocalizeFn({
+    day: (0, _index.default)({
         values: dayValues,
         defaultWidth: 'wide',
         formattingValues: formattingDayValues,
         defaultFormattingWidth: 'wide'
     }),
-
-    dayPeriod: buildLocalizeFn({
+    dayPeriod: (0, _index.default)({
         values: dayPeriodValues,
         defaultWidth: 'wide',
         formattingValues: formattingDayPeriodValues,
         defaultFormattingWidth: 'wide'
     })
 };
-
-module.exports = localize;
+var _default = localize;
+exports.default = _default;
+module.exports = exports.default;

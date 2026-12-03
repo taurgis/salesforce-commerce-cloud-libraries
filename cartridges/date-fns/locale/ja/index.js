@@ -1,11 +1,15 @@
 'use strict';
 
-var formatDistance = require('./_lib/formatDistance/index');
-var formatLong = require('./_lib/formatLong/index');
-var formatRelative = require('./_lib/formatRelative/index');
-var localize = require('./_lib/localize/index');
-var match = require('./_lib/match/index');
-
+var _interopRequireDefault = require('../../_babel/interopRequireDefault').default;
+Object.defineProperty(exports, '__esModule', {
+    value: true
+});
+exports.default = undefined;
+var _index = _interopRequireDefault(require('./_lib/formatDistance/index.js'));
+var _index2 = _interopRequireDefault(require('./_lib/formatLong/index.js'));
+var _index3 = _interopRequireDefault(require('./_lib/formatRelative/index.js'));
+var _index4 = _interopRequireDefault(require('./_lib/localize/index.js'));
+var _index5 = _interopRequireDefault(require('./_lib/match/index.js'));
 /**
  * @type {Locale}
  * @category Locales
@@ -15,19 +19,21 @@ var match = require('./_lib/match/index');
  * @author Thomas Eilmsteiner [@DeMuu]{@link https://github.com/DeMuu}
  * @author Yamagishi Kazutoshi [@ykzts]{@link https://github.com/ykzts}
  * @author Luca Ban [@mesqueeb]{@link https://github.com/mesqueeb}
+ * @author Terrence Lam [@skyuplam]{@link https://github.com/skyuplam}
+ * @author Taiki IKeda [@so99ynoodles]{@link https://github.com/so99ynoodles}
  */
 var locale = {
-    formatDistance: formatDistance,
-    formatLong: formatLong,
-    formatRelative: formatRelative,
-    localize: localize,
-    match: match,
+    code: 'ja',
+    formatDistance: _index.default,
+    formatLong: _index2.default,
+    formatRelative: _index3.default,
+    localize: _index4.default,
+    match: _index5.default,
     options: {
-        weekStartsOn: 1 /* Monday */,
+        weekStartsOn: 0 /* Sunday */,
         firstWeekContainsDate: 1
     }
 };
-
-module.exports = locale;
-
-// throw new Error('ja locale is currently unavailable. Please check the progress of converting this locale to v2.0.0 in this issue on Github: TBA')
+var _default = locale;
+exports.default = _default;
+module.exports = exports.default;

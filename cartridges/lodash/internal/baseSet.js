@@ -32,6 +32,12 @@ function baseSet(object, path, value, customizer) {
         var key = toKey(path[index]);
         let newValue = value;
 
+        // `constructor.prototype` and `__proto__` paths write through to
+        // built-in prototypes (CVE-2020-8203, via zipObjectDeep/set/update).
+        if (key === '__proto__' || key === 'constructor' || key === 'prototype') {
+            return object;
+        }
+
         if (index != lastIndex) {
             var objValue = nested[key];
             newValue = customizer ? customizer(objValue, key, nested) : undefined;

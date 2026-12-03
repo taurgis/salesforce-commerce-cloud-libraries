@@ -1,7 +1,11 @@
 'use strict';
 
-var addLeadingZeros = require('../../addLeadingZeros/index.js');
-
+var _interopRequireDefault = require('../../../_babel/interopRequireDefault').default;
+Object.defineProperty(exports, '__esModule', {
+    value: true
+});
+exports.default = undefined;
+var _index = _interopRequireDefault(require('../../addLeadingZeros/index.js'));
 /*
  * |     | Unit                           |     | Unit                           |
  * |-----|--------------------------------|-----|--------------------------------|
@@ -17,7 +21,7 @@ var addLeadingZeros = require('../../addLeadingZeros/index.js');
 
 var formatters = {
     // Year
-    y: function (date, token) {
+    y: function y(date, token) {
     // From http://www.unicode.org/reports/tr35/tr35-31/tr35-dates.html#Date_Format_tokens
     // | Year     |     y | yy |   yyy |  yyyy | yyyyy |
     // |----------|-------|----|-------|-------|-------|
@@ -30,29 +34,26 @@ var formatters = {
         var signedYear = date.getUTCFullYear();
         // Returns 1 for 1 BC (which is year 0 in JavaScript)
         var year = signedYear > 0 ? signedYear : 1 - signedYear;
-        return addLeadingZeros(token === 'yy' ? year % 100 : year, token.length);
+        return (0, _index.default)(token === 'yy' ? year % 100 : year, token.length);
     },
-
     // Month
-    M: function (date, token) {
+    M: function M(date, token) {
         var month = date.getUTCMonth();
-        return token === 'M' ? String(month + 1) : addLeadingZeros(month + 1, 2);
+        return token === 'M' ? String(month + 1) : (0, _index.default)(month + 1, 2);
     },
-
     // Day of the month
-    d: function (date, token) {
-        return addLeadingZeros(date.getUTCDate(), token.length);
+    d: function d(date, token) {
+        return (0, _index.default)(date.getUTCDate(), token.length);
     },
-
     // AM or PM
-    a: function (date, token) {
+    a: function a(date, token) {
         var dayPeriodEnumValue = date.getUTCHours() / 12 >= 1 ? 'pm' : 'am';
-
         switch (token) {
             case 'a':
             case 'aa':
-            case 'aaa':
                 return dayPeriodEnumValue.toUpperCase();
+            case 'aaa':
+                return dayPeriodEnumValue;
             case 'aaaaa':
                 return dayPeriodEnumValue[0];
             case 'aaaa':
@@ -60,36 +61,30 @@ var formatters = {
                 return dayPeriodEnumValue === 'am' ? 'a.m.' : 'p.m.';
         }
     },
-
     // Hour [1-12]
-    h: function (date, token) {
-        return addLeadingZeros(date.getUTCHours() % 12 || 12, token.length);
+    h: function h(date, token) {
+        return (0, _index.default)(date.getUTCHours() % 12 || 12, token.length);
     },
-
     // Hour [0-23]
-    H: function (date, token) {
-        return addLeadingZeros(date.getUTCHours(), token.length);
+    H: function H(date, token) {
+        return (0, _index.default)(date.getUTCHours(), token.length);
     },
-
     // Minute
-    m: function (date, token) {
-        return addLeadingZeros(date.getUTCMinutes(), token.length);
+    m: function m(date, token) {
+        return (0, _index.default)(date.getUTCMinutes(), token.length);
     },
-
     // Second
-    s: function (date, token) {
-        return addLeadingZeros(date.getUTCSeconds(), token.length);
+    s: function s(date, token) {
+        return (0, _index.default)(date.getUTCSeconds(), token.length);
     },
-
     // Fraction of second
-    S: function (date, token) {
+    S: function S(date, token) {
         var numberOfDigits = token.length;
         var milliseconds = date.getUTCMilliseconds();
-        var fractionalSeconds = Math.floor(
-            milliseconds * (10 ** (numberOfDigits - 3))
-        );
-        return addLeadingZeros(fractionalSeconds, token.length);
+        var fractionalSeconds = Math.floor(milliseconds * 10 ** (numberOfDigits - 3));
+        return (0, _index.default)(fractionalSeconds, token.length);
     }
 };
-
-module.exports = formatters;
+var _default = formatters;
+exports.default = _default;
+module.exports = exports.default;

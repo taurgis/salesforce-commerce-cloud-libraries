@@ -1,7 +1,11 @@
 'use strict';
 
-var buildLocalizeFn = require('../../../_lib/buildLocalizeFn/index');
-
+var _interopRequireDefault = require('../../../../_babel/interopRequireDefault').default;
+Object.defineProperty(exports, '__esModule', {
+    value: true
+});
+exports.default = undefined;
+var _index = _interopRequireDefault(require('../../../_lib/buildLocalizeFn/index.js'));
 // All data for localization are taken from this page
 // https://www.unicode.org/cldr/charts/32/summary/id.html
 var eraValues = {
@@ -9,7 +13,6 @@ var eraValues = {
     abbreviated: ['SM', 'M'],
     wide: ['Sebelum Masehi', 'Masehi']
 };
-
 var quarterValues = {
     narrow: ['1', '2', '3', '4'],
     abbreviated: ['K1', 'K2', 'K3', 'K4'],
@@ -22,43 +25,15 @@ var quarterValues = {
 // e.g. in Spanish language the weekdays and months should be in the lowercase.
 var monthValues = {
     narrow: ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'],
-    abbreviated: [
-        'Jan',
-        'Feb',
-        'Mar',
-        'Apr',
-        'Mei',
-        'Jun',
-        'Jul',
-        'Ags',
-        'Sep',
-        'Okt',
-        'Nov',
-        'Des'
-    ],
-    wide: [
-        'Januari',
-        'Februari',
-        'Maret',
-        'April',
-        'Mei',
-        'Juni',
-        'Juli',
-        'Agustus',
-        'September',
-        'Oktober',
-        'November',
-        'Desember'
-    ]
+    abbreviated: ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agt', 'Sep', 'Okt', 'Nov', 'Des'],
+    wide: ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember']
 };
-
 var dayValues = {
     narrow: ['M', 'S', 'S', 'R', 'K', 'J', 'S'],
     short: ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'],
     abbreviated: ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'],
     wide: ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu']
 };
-
 var dayPeriodValues = {
     narrow: {
         am: 'AM',
@@ -123,49 +98,41 @@ var formattingDayPeriodValues = {
         night: 'malam'
     }
 };
-
-function ordinalNumber(dirtyNumber, _dirtyOptions) {
+var ordinalNumber = function ordinalNumber(dirtyNumber, _options) {
     var number = Number(dirtyNumber);
 
     // Can't use "pertama", "kedua" because can't be parsed
-    switch (number) {
-        default:
-            return 'ke-' + number;
-    }
-}
 
+    return 'ke-' + number;
+};
 var localize = {
     ordinalNumber: ordinalNumber,
-
-    era: buildLocalizeFn({
+    era: (0, _index.default)({
         values: eraValues,
         defaultWidth: 'wide'
     }),
-
-    quarter: buildLocalizeFn({
+    quarter: (0, _index.default)({
         values: quarterValues,
         defaultWidth: 'wide',
-        argumentCallback: function (quarter) {
-            return Number(quarter) - 1;
+        argumentCallback: function argumentCallback(quarter) {
+            return quarter - 1;
         }
     }),
-
-    month: buildLocalizeFn({
+    month: (0, _index.default)({
         values: monthValues,
         defaultWidth: 'wide'
     }),
-
-    day: buildLocalizeFn({
+    day: (0, _index.default)({
         values: dayValues,
         defaultWidth: 'wide'
     }),
-
-    dayPeriod: buildLocalizeFn({
+    dayPeriod: (0, _index.default)({
         values: dayPeriodValues,
         defaultWidth: 'wide',
         formattingValues: formattingDayPeriodValues,
         defaultFormattingWidth: 'wide'
     })
 };
-
-module.exports = localize;
+var _default = localize;
+exports.default = _default;
+module.exports = exports.default;

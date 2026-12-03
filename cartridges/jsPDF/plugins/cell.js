@@ -173,14 +173,20 @@ module.exports = function (jsPDFAPI) {
             } else {
                 this.rect(x, y, w, h);
             }
-            if (align === 'right') {
+            if (align === 'right' || align === 'center') {
                 if (!(txt instanceof Array)) {
                     txt = [txt];
                 }
                 for (var i = 0; i < txt.length; i++) {
                     var currentLine = txt[i];
                     var textSize = this.getStringUnitWidth(currentLine) * this.internal.getFontSize() / this.internal.scaleFactor;
-                    this.text(currentLine, x + w - textSize - padding, y + this.internal.getLineHeight() * (i + 1));
+                    var textX = x + padding;
+                    if (align === 'right') {
+                        textX = x + w - textSize - padding;
+                    } else {
+                        textX = x + ((w - textSize) / 2);
+                    }
+                    this.text(currentLine, textX, y + this.internal.getLineHeight() * (i + 1));
                 }
             } else {
                 this.text(txt, x + padding, y + this.internal.getLineHeight());

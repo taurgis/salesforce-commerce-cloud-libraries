@@ -1,13 +1,17 @@
 'use strict';
 
-var lightFormatters = require('../lightFormatters/index');
-var getUTCDayOfYear = require('../../../_lib/getUTCDayOfYear/index');
-var getUTCISOWeek = require('../../../_lib/getUTCISOWeek/index');
-var getUTCISOWeekYear = require('../../../_lib/getUTCISOWeekYear/index');
-var getUTCWeek = require('../../../_lib/getUTCWeek/index');
-var getUTCWeekYear = require('../../../_lib/getUTCWeekYear/index');
-var addLeadingZeros = require('../../addLeadingZeros/index');
-
+var _interopRequireDefault = require('../../../_babel/interopRequireDefault').default;
+Object.defineProperty(exports, '__esModule', {
+    value: true
+});
+exports.default = undefined;
+var _index = _interopRequireDefault(require('../../../_lib/getUTCDayOfYear/index.js'));
+var _index2 = _interopRequireDefault(require('../../../_lib/getUTCISOWeek/index.js'));
+var _index3 = _interopRequireDefault(require('../../../_lib/getUTCISOWeekYear/index.js'));
+var _index4 = _interopRequireDefault(require('../../../_lib/getUTCWeek/index.js'));
+var _index5 = _interopRequireDefault(require('../../../_lib/getUTCWeekYear/index.js'));
+var _index6 = _interopRequireDefault(require('../../addLeadingZeros/index.js'));
+var _index7 = _interopRequireDefault(require('../lightFormatters/index.js'));
 var dayPeriodEnum = {
     am: 'am',
     pm: 'pm',
@@ -18,7 +22,6 @@ var dayPeriodEnum = {
     evening: 'evening',
     night: 'night'
 };
-
 /*
  * |     | Unit                           |     | Unit                           |
  * |-----|--------------------------------|-----|--------------------------------|
@@ -67,66 +70,71 @@ var dayPeriodEnum = {
 
 var formatters = {
     // Era
-    G: function (date, token, localize) {
+    G: function G(date, token, localize) {
         var era = date.getUTCFullYear() > 0 ? 1 : 0;
         switch (token) {
             // AD, BC
             case 'G':
             case 'GG':
             case 'GGG':
-                return localize.era(era, { width: 'abbreviated' });
+                return localize.era(era, {
+                    width: 'abbreviated'
+                });
                 // A, B
             case 'GGGGG':
-                return localize.era(era, { width: 'narrow' });
+                return localize.era(era, {
+                    width: 'narrow'
+                });
                 // Anno Domini, Before Christ
             case 'GGGG':
             default:
-                return localize.era(era, { width: 'wide' });
+                return localize.era(era, {
+                    width: 'wide'
+                });
         }
     },
-
     // Year
-    y: function (date, token, localize) {
+    y: function y(date, token, localize) {
     // Ordinal number
         if (token === 'yo') {
             var signedYear = date.getUTCFullYear();
             // Returns 1 for 1 BC (which is year 0 in JavaScript)
             var year = signedYear > 0 ? signedYear : 1 - signedYear;
-            return localize.ordinalNumber(year, { unit: 'year' });
+            return localize.ordinalNumber(year, {
+                unit: 'year'
+            });
         }
-
-        return lightFormatters.y(date, token);
+        return _index7.default.y(date, token);
     },
-
     // Local week-numbering year
-    Y: function (date, token, localize, options) {
-        var signedWeekYear = getUTCWeekYear(date, options);
+    Y: function Y(date, token, localize, options) {
+        var signedWeekYear = (0, _index5.default)(date, options);
         // Returns 1 for 1 BC (which is year 0 in JavaScript)
         var weekYear = signedWeekYear > 0 ? signedWeekYear : 1 - signedWeekYear;
 
         // Two digit year
         if (token === 'YY') {
             var twoDigitYear = weekYear % 100;
-            return addLeadingZeros(twoDigitYear, 2);
+            return (0, _index6.default)(twoDigitYear, 2);
         }
 
         // Ordinal number
         if (token === 'Yo') {
-            return localize.ordinalNumber(weekYear, { unit: 'year' });
+            return localize.ordinalNumber(weekYear, {
+                unit: 'year'
+            });
         }
 
         // Padding
-        return addLeadingZeros(weekYear, token.length);
+        return (0, _index6.default)(weekYear, token.length);
     },
-
     // ISO week-numbering year
-    R: function (date, token) {
-        var isoWeekYear = getUTCISOWeekYear(date);
+    R: function R(date, token) {
+        var isoWeekYear = (0, _index3.default)(date);
 
         // Padding
-        return addLeadingZeros(isoWeekYear, token.length);
+        return (0, _index6.default)(isoWeekYear, token.length);
     },
-
     // Extended year. This is a single number designating the year of this calendar system.
     // The main difference between `y` and `u` localizers are B.C. years:
     // | Year | `y` | `u` |
@@ -136,13 +144,12 @@ var formatters = {
     // | BC 2 |   2 |  -1 |
     // Also `yy` always returns the last two digits of a year,
     // while `uu` pads single digit years to 2 characters and returns other years unchanged.
-    u: function (date, token) {
+    u: function u(date, token) {
         var year = date.getUTCFullYear();
-        return addLeadingZeros(year, token.length);
+        return (0, _index6.default)(year, token.length);
     },
-
     // Quarter
-    Q: function (date, token, localize) {
+    Q: function Q(date, token, localize) {
         var quarter = Math.ceil((date.getUTCMonth() + 1) / 3);
         switch (token) {
             // 1, 2, 3, 4
@@ -150,10 +157,12 @@ var formatters = {
                 return String(quarter);
                 // 01, 02, 03, 04
             case 'QQ':
-                return addLeadingZeros(quarter, 2);
+                return (0, _index6.default)(quarter, 2);
                 // 1st, 2nd, 3rd, 4th
             case 'Qo':
-                return localize.ordinalNumber(quarter, { unit: 'quarter' });
+                return localize.ordinalNumber(quarter, {
+                    unit: 'quarter'
+                });
                 // Q1, Q2, Q3, Q4
             case 'QQQ':
                 return localize.quarter(quarter, {
@@ -175,9 +184,8 @@ var formatters = {
                 });
         }
     },
-
     // Stand-alone quarter
-    q: function (date, token, localize) {
+    q: function q(date, token, localize) {
         var quarter = Math.ceil((date.getUTCMonth() + 1) / 3);
         switch (token) {
             // 1, 2, 3, 4
@@ -185,10 +193,12 @@ var formatters = {
                 return String(quarter);
                 // 01, 02, 03, 04
             case 'qq':
-                return addLeadingZeros(quarter, 2);
+                return (0, _index6.default)(quarter, 2);
                 // 1st, 2nd, 3rd, 4th
             case 'qo':
-                return localize.ordinalNumber(quarter, { unit: 'quarter' });
+                return localize.ordinalNumber(quarter, {
+                    unit: 'quarter'
+                });
                 // Q1, Q2, Q3, Q4
             case 'qqq':
                 return localize.quarter(quarter, {
@@ -210,17 +220,18 @@ var formatters = {
                 });
         }
     },
-
     // Month
-    M: function (date, token, localize) {
+    M: function M(date, token, localize) {
         var month = date.getUTCMonth();
         switch (token) {
             case 'M':
             case 'MM':
-                return lightFormatters.M(date, token);
+                return _index7.default.M(date, token);
                 // 1st, 2nd, ..., 12th
             case 'Mo':
-                return localize.ordinalNumber(month + 1, { unit: 'month' });
+                return localize.ordinalNumber(month + 1, {
+                    unit: 'month'
+                });
                 // Jan, Feb, ..., Dec
             case 'MMM':
                 return localize.month(month, {
@@ -229,16 +240,21 @@ var formatters = {
                 });
                 // J, F, ..., D
             case 'MMMMM':
-                return localize.month(month, { width: 'narrow', context: 'formatting' });
+                return localize.month(month, {
+                    width: 'narrow',
+                    context: 'formatting'
+                });
                 // January, February, ..., December
             case 'MMMM':
             default:
-                return localize.month(month, { width: 'wide', context: 'formatting' });
+                return localize.month(month, {
+                    width: 'wide',
+                    context: 'formatting'
+                });
         }
     },
-
     // Stand-alone month
-    L: function (date, token, localize) {
+    L: function L(date, token, localize) {
         var month = date.getUTCMonth();
         switch (token) {
             // 1, 2, ..., 12
@@ -246,10 +262,12 @@ var formatters = {
                 return String(month + 1);
                 // 01, 02, ..., 12
             case 'LL':
-                return addLeadingZeros(month + 1, 2);
+                return (0, _index6.default)(month + 1, 2);
                 // 1st, 2nd, ..., 12th
             case 'Lo':
-                return localize.ordinalNumber(month + 1, { unit: 'month' });
+                return localize.ordinalNumber(month + 1, {
+                    unit: 'month'
+                });
                 // Jan, Feb, ..., Dec
             case 'LLL':
                 return localize.month(month, {
@@ -258,58 +276,60 @@ var formatters = {
                 });
                 // J, F, ..., D
             case 'LLLLL':
-                return localize.month(month, { width: 'narrow', context: 'standalone' });
+                return localize.month(month, {
+                    width: 'narrow',
+                    context: 'standalone'
+                });
                 // January, February, ..., December
             case 'LLLL':
             default:
-                return localize.month(month, { width: 'wide', context: 'standalone' });
+                return localize.month(month, {
+                    width: 'wide',
+                    context: 'standalone'
+                });
         }
     },
-
     // Local week of year
-    w: function (date, token, localize, options) {
-        var week = getUTCWeek(date, options);
-
+    w: function w(date, token, localize, options) {
+        var week = (0, _index4.default)(date, options);
         if (token === 'wo') {
-            return localize.ordinalNumber(week, { unit: 'week' });
+            return localize.ordinalNumber(week, {
+                unit: 'week'
+            });
         }
-
-        return addLeadingZeros(week, token.length);
+        return (0, _index6.default)(week, token.length);
     },
-
     // ISO week of year
-    I: function (date, token, localize) {
-        var isoWeek = getUTCISOWeek(date);
-
+    I: function I(date, token, localize) {
+        var isoWeek = (0, _index2.default)(date);
         if (token === 'Io') {
-            return localize.ordinalNumber(isoWeek, { unit: 'week' });
+            return localize.ordinalNumber(isoWeek, {
+                unit: 'week'
+            });
         }
-
-        return addLeadingZeros(isoWeek, token.length);
+        return (0, _index6.default)(isoWeek, token.length);
     },
-
     // Day of the month
-    d: function (date, token, localize) {
+    d: function d(date, token, localize) {
         if (token === 'do') {
-            return localize.ordinalNumber(date.getUTCDate(), { unit: 'date' });
+            return localize.ordinalNumber(date.getUTCDate(), {
+                unit: 'date'
+            });
         }
-
-        return lightFormatters.d(date, token);
+        return _index7.default.d(date, token);
     },
-
     // Day of year
-    D: function (date, token, localize) {
-        var dayOfYear = getUTCDayOfYear(date);
-
+    D: function D(date, token, localize) {
+        var dayOfYear = (0, _index.default)(date);
         if (token === 'Do') {
-            return localize.ordinalNumber(dayOfYear, { unit: 'dayOfYear' });
+            return localize.ordinalNumber(dayOfYear, {
+                unit: 'dayOfYear'
+            });
         }
-
-        return addLeadingZeros(dayOfYear, token.length);
+        return (0, _index6.default)(dayOfYear, token.length);
     },
-
     // Day of week
-    E: function (date, token, localize) {
+    E: function E(date, token, localize) {
         var dayOfWeek = date.getUTCDay();
         switch (token) {
             // Tue
@@ -335,12 +355,14 @@ var formatters = {
                 // Tuesday
             case 'EEEE':
             default:
-                return localize.day(dayOfWeek, { width: 'wide', context: 'formatting' });
+                return localize.day(dayOfWeek, {
+                    width: 'wide',
+                    context: 'formatting'
+                });
         }
     },
-
     // Local day of week
-    e: function (date, token, localize, options) {
+    e: function e(date, token, localize, options) {
         var dayOfWeek = date.getUTCDay();
         var localDayOfWeek = (dayOfWeek - options.weekStartsOn + 8) % 7 || 7;
         switch (token) {
@@ -349,10 +371,12 @@ var formatters = {
                 return String(localDayOfWeek);
                 // Padded numerical value
             case 'ee':
-                return addLeadingZeros(localDayOfWeek, 2);
+                return (0, _index6.default)(localDayOfWeek, 2);
                 // 1st, 2nd, ..., 7th
             case 'eo':
-                return localize.ordinalNumber(localDayOfWeek, { unit: 'day' });
+                return localize.ordinalNumber(localDayOfWeek, {
+                    unit: 'day'
+                });
             case 'eee':
                 return localize.day(dayOfWeek, {
                     width: 'abbreviated',
@@ -373,12 +397,14 @@ var formatters = {
                 // Tuesday
             case 'eeee':
             default:
-                return localize.day(dayOfWeek, { width: 'wide', context: 'formatting' });
+                return localize.day(dayOfWeek, {
+                    width: 'wide',
+                    context: 'formatting'
+                });
         }
     },
-
     // Stand-alone local day of week
-    c: function (date, token, localize, options) {
+    c: function c(date, token, localize, options) {
         var dayOfWeek = date.getUTCDay();
         var localDayOfWeek = (dayOfWeek - options.weekStartsOn + 8) % 7 || 7;
         switch (token) {
@@ -387,10 +413,12 @@ var formatters = {
                 return String(localDayOfWeek);
                 // Padded numerical value
             case 'cc':
-                return addLeadingZeros(localDayOfWeek, token.length);
+                return (0, _index6.default)(localDayOfWeek, token.length);
                 // 1st, 2nd, ..., 7th
             case 'co':
-                return localize.ordinalNumber(localDayOfWeek, { unit: 'day' });
+                return localize.ordinalNumber(localDayOfWeek, {
+                    unit: 'day'
+                });
             case 'ccc':
                 return localize.day(dayOfWeek, {
                     width: 'abbreviated',
@@ -411,12 +439,14 @@ var formatters = {
                 // Tuesday
             case 'cccc':
             default:
-                return localize.day(dayOfWeek, { width: 'wide', context: 'standalone' });
+                return localize.day(dayOfWeek, {
+                    width: 'wide',
+                    context: 'standalone'
+                });
         }
     },
-
     // ISO day of week
-    i: function (date, token, localize) {
+    i: function i(date, token, localize) {
         var dayOfWeek = date.getUTCDay();
         var isoDayOfWeek = dayOfWeek === 0 ? 7 : dayOfWeek;
         switch (token) {
@@ -425,10 +455,12 @@ var formatters = {
                 return String(isoDayOfWeek);
                 // 02
             case 'ii':
-                return addLeadingZeros(isoDayOfWeek, token.length);
+                return (0, _index6.default)(isoDayOfWeek, token.length);
                 // 2nd
             case 'io':
-                return localize.ordinalNumber(isoDayOfWeek, { unit: 'day' });
+                return localize.ordinalNumber(isoDayOfWeek, {
+                    unit: 'day'
+                });
                 // Tue
             case 'iii':
                 return localize.day(dayOfWeek, {
@@ -450,23 +482,28 @@ var formatters = {
                 // Tuesday
             case 'iiii':
             default:
-                return localize.day(dayOfWeek, { width: 'wide', context: 'formatting' });
+                return localize.day(dayOfWeek, {
+                    width: 'wide',
+                    context: 'formatting'
+                });
         }
     },
-
     // AM or PM
-    a: function (date, token, localize) {
+    a: function a(date, token, localize) {
         var hours = date.getUTCHours();
         var dayPeriodEnumValue = hours / 12 >= 1 ? 'pm' : 'am';
-
         switch (token) {
             case 'a':
             case 'aa':
-            case 'aaa':
                 return localize.dayPeriod(dayPeriodEnumValue, {
                     width: 'abbreviated',
                     context: 'formatting'
                 });
+            case 'aaa':
+                return localize.dayPeriod(dayPeriodEnumValue, {
+                    width: 'abbreviated',
+                    context: 'formatting'
+                }).toLowerCase();
             case 'aaaaa':
                 return localize.dayPeriod(dayPeriodEnumValue, {
                     width: 'narrow',
@@ -480,9 +517,8 @@ var formatters = {
                 });
         }
     },
-
     // AM, PM, midnight, noon
-    b: function (date, token, localize) {
+    b: function b(date, token, localize) {
         var hours = date.getUTCHours();
         var dayPeriodEnumValue;
         if (hours === 12) {
@@ -492,15 +528,18 @@ var formatters = {
         } else {
             dayPeriodEnumValue = hours / 12 >= 1 ? 'pm' : 'am';
         }
-
         switch (token) {
             case 'b':
             case 'bb':
-            case 'bbb':
                 return localize.dayPeriod(dayPeriodEnumValue, {
                     width: 'abbreviated',
                     context: 'formatting'
                 });
+            case 'bbb':
+                return localize.dayPeriod(dayPeriodEnumValue, {
+                    width: 'abbreviated',
+                    context: 'formatting'
+                }).toLowerCase();
             case 'bbbbb':
                 return localize.dayPeriod(dayPeriodEnumValue, {
                     width: 'narrow',
@@ -514,9 +553,8 @@ var formatters = {
                 });
         }
     },
-
     // in the morning, in the afternoon, in the evening, at night
-    B: function (date, token, localize) {
+    B: function B(date, token, localize) {
         var hours = date.getUTCHours();
         var dayPeriodEnumValue;
         if (hours >= 17) {
@@ -528,7 +566,6 @@ var formatters = {
         } else {
             dayPeriodEnumValue = dayPeriodEnum.night;
         }
-
         switch (token) {
             case 'B':
             case 'BB':
@@ -550,82 +587,76 @@ var formatters = {
                 });
         }
     },
-
     // Hour [1-12]
-    h: function (date, token, localize) {
+    h: function h(date, token, localize) {
         if (token === 'ho') {
             var hours = date.getUTCHours() % 12;
             if (hours === 0) hours = 12;
-            return localize.ordinalNumber(hours, { unit: 'hour' });
+            return localize.ordinalNumber(hours, {
+                unit: 'hour'
+            });
         }
-
-        return lightFormatters.h(date, token);
+        return _index7.default.h(date, token);
     },
-
     // Hour [0-23]
-    H: function (date, token, localize) {
+    H: function H(date, token, localize) {
         if (token === 'Ho') {
-            return localize.ordinalNumber(date.getUTCHours(), { unit: 'hour' });
+            return localize.ordinalNumber(date.getUTCHours(), {
+                unit: 'hour'
+            });
         }
-
-        return lightFormatters.H(date, token);
+        return _index7.default.H(date, token);
     },
-
     // Hour [0-11]
-    K: function (date, token, localize) {
+    K: function K(date, token, localize) {
         var hours = date.getUTCHours() % 12;
-
         if (token === 'Ko') {
-            return localize.ordinalNumber(hours, { unit: 'hour' });
+            return localize.ordinalNumber(hours, {
+                unit: 'hour'
+            });
         }
-
-        return addLeadingZeros(hours, token.length);
+        return (0, _index6.default)(hours, token.length);
     },
-
     // Hour [1-24]
-    k: function (date, token, localize) {
+    k: function k(date, token, localize) {
         var hours = date.getUTCHours();
         if (hours === 0) hours = 24;
-
         if (token === 'ko') {
-            return localize.ordinalNumber(hours, { unit: 'hour' });
+            return localize.ordinalNumber(hours, {
+                unit: 'hour'
+            });
         }
-
-        return addLeadingZeros(hours, token.length);
+        return (0, _index6.default)(hours, token.length);
     },
-
     // Minute
-    m: function (date, token, localize) {
+    m: function m(date, token, localize) {
         if (token === 'mo') {
-            return localize.ordinalNumber(date.getUTCMinutes(), { unit: 'minute' });
+            return localize.ordinalNumber(date.getUTCMinutes(), {
+                unit: 'minute'
+            });
         }
-
-        return lightFormatters.m(date, token);
+        return _index7.default.m(date, token);
     },
-
     // Second
-    s: function (date, token, localize) {
+    s: function s(date, token, localize) {
         if (token === 'so') {
-            return localize.ordinalNumber(date.getUTCSeconds(), { unit: 'second' });
+            return localize.ordinalNumber(date.getUTCSeconds(), {
+                unit: 'second'
+            });
         }
-
-        return lightFormatters.s(date, token);
+        return _index7.default.s(date, token);
     },
-
     // Fraction of second
-    S: function (date, token) {
-        return lightFormatters.S(date, token);
+    S: function S(date, token) {
+        return _index7.default.S(date, token);
     },
-
     // Timezone (ISO-8601. If offset is 0, output is always `'Z'`)
-    X: function (date, token, _localize, options) {
+    X: function X(date, token, _localize, options) {
         var originalDate = options._originalDate || date;
         var timezoneOffset = originalDate.getTimezoneOffset();
-
         if (timezoneOffset === 0) {
             return 'Z';
         }
-
         switch (token) {
             // Hours and optional minutes
             case 'X':
@@ -635,7 +666,8 @@ var formatters = {
                 // Note: neither ISO-8601 nor JavaScript supports seconds in timezone offsets
                 // so this token always has the same output as `XX`
             case 'XXXX':
-            case 'XX': // Hours and minutes without `:` delimiter
+            case 'XX':
+                // Hours and minutes without `:` delimiter
                 return formatTimezone(timezoneOffset);
 
                 // Hours, minutes and optional seconds with `:` delimiter
@@ -647,12 +679,10 @@ var formatters = {
                 return formatTimezone(timezoneOffset, ':');
         }
     },
-
     // Timezone (ISO-8601. If offset is 0, output is `'+00:00'` or equivalent)
-    x: function (date, token, _localize, options) {
+    x: function x(date, token, _localize, options) {
         var originalDate = options._originalDate || date;
         var timezoneOffset = originalDate.getTimezoneOffset();
-
         switch (token) {
             // Hours and optional minutes
             case 'x':
@@ -662,7 +692,8 @@ var formatters = {
                 // Note: neither ISO-8601 nor JavaScript supports seconds in timezone offsets
                 // so this token always has the same output as `xx`
             case 'xxxx':
-            case 'xx': // Hours and minutes without `:` delimiter
+            case 'xx':
+                // Hours and minutes without `:` delimiter
                 return formatTimezone(timezoneOffset);
 
                 // Hours, minutes and optional seconds with `:` delimiter
@@ -674,12 +705,10 @@ var formatters = {
                 return formatTimezone(timezoneOffset, ':');
         }
     },
-
     // Timezone (GMT)
-    O: function (date, token, _localize, options) {
+    O: function O(date, token, _localize, options) {
         var originalDate = options._originalDate || date;
         var timezoneOffset = originalDate.getTimezoneOffset();
-
         switch (token) {
             // Short
             case 'O':
@@ -692,12 +721,10 @@ var formatters = {
                 return 'GMT' + formatTimezone(timezoneOffset, ':');
         }
     },
-
     // Timezone (specific non-location)
-    z: function (date, token, _localize, options) {
+    z: function z(date, token, _localize, options) {
         var originalDate = options._originalDate || date;
         var timezoneOffset = originalDate.getTimezoneOffset();
-
         switch (token) {
             // Short
             case 'z':
@@ -710,22 +737,19 @@ var formatters = {
                 return 'GMT' + formatTimezone(timezoneOffset, ':');
         }
     },
-
     // Seconds timestamp
-    t: function (date, token, _localize, options) {
+    t: function t(date, token, _localize, options) {
         var originalDate = options._originalDate || date;
         var timestamp = Math.floor(originalDate.getTime() / 1000);
-        return addLeadingZeros(timestamp, token.length);
+        return (0, _index6.default)(timestamp, token.length);
     },
-
     // Milliseconds timestamp
-    T: function (date, token, _localize, options) {
+    T: function T(date, token, _localize, options) {
         var originalDate = options._originalDate || date;
         var timestamp = originalDate.getTime();
-        return addLeadingZeros(timestamp, token.length);
+        return (0, _index6.default)(timestamp, token.length);
     }
 };
-
 function formatTimezoneShort(offset, dirtyDelimiter) {
     var sign = offset > 0 ? '-' : '+';
     var absOffset = Math.abs(offset);
@@ -735,24 +759,23 @@ function formatTimezoneShort(offset, dirtyDelimiter) {
         return sign + String(hours);
     }
     var delimiter = dirtyDelimiter || '';
-    return sign + String(hours) + delimiter + addLeadingZeros(minutes, 2);
+    return sign + String(hours) + delimiter + (0, _index6.default)(minutes, 2);
 }
-
 function formatTimezoneWithOptionalMinutes(offset, dirtyDelimiter) {
     if (offset % 60 === 0) {
         var sign = offset > 0 ? '-' : '+';
-        return sign + addLeadingZeros(Math.abs(offset) / 60, 2);
+        return sign + (0, _index6.default)(Math.abs(offset) / 60, 2);
     }
     return formatTimezone(offset, dirtyDelimiter);
 }
-
 function formatTimezone(offset, dirtyDelimiter) {
     var delimiter = dirtyDelimiter || '';
     var sign = offset > 0 ? '-' : '+';
     var absOffset = Math.abs(offset);
-    var hours = addLeadingZeros(Math.floor(absOffset / 60), 2);
-    var minutes = addLeadingZeros(absOffset % 60, 2);
+    var hours = (0, _index6.default)(Math.floor(absOffset / 60), 2);
+    var minutes = (0, _index6.default)(absOffset % 60, 2);
     return sign + hours + delimiter + minutes;
 }
-
-module.exports = formatters;
+var _default = formatters;
+exports.default = _default;
+module.exports = exports.default;

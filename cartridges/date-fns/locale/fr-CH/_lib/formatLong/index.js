@@ -1,14 +1,43 @@
 'use strict';
 
-var buildFormatLongFn = require('../../../_lib/buildFormatLongFn/index');
-
-var formatLong = buildFormatLongFn({
-    LT: 'HH:mm',
-    LTS: 'HH:mm:ss',
-    L: 'DD.MM.YYYY',
-    LL: 'Do MMMM YYYY',
-    LLL: 'Do MMMM YYYY HH:mm',
-    LLLL: 'dddd, Do MMMM YYYY HH:mm'
+var _interopRequireDefault = require('../../../../_babel/interopRequireDefault').default;
+Object.defineProperty(exports, '__esModule', {
+    value: true
 });
-
-module.exports = formatLong;
+exports.default = undefined;
+var _index = _interopRequireDefault(require('../../../_lib/buildFormatLongFn/index.js'));
+var dateFormats = {
+    full: 'EEEE d MMMM y',
+    long: 'd MMMM y',
+    medium: 'd MMM y',
+    short: 'dd.MM.y'
+};
+var timeFormats = {
+    full: 'HH:mm:ss zzzz',
+    long: 'HH:mm:ss z',
+    medium: 'HH:mm:ss',
+    short: 'HH:mm'
+};
+var dateTimeFormats = {
+    full: "{{date}} 'à' {{time}}",
+    long: "{{date}} 'à' {{time}}",
+    medium: '{{date}}, {{time}}',
+    short: '{{date}}, {{time}}'
+};
+var formatLong = {
+    date: (0, _index.default)({
+        formats: dateFormats,
+        defaultWidth: 'full'
+    }),
+    time: (0, _index.default)({
+        formats: timeFormats,
+        defaultWidth: 'full'
+    }),
+    dateTime: (0, _index.default)({
+        formats: dateTimeFormats,
+        defaultWidth: 'full'
+    })
+};
+var _default = formatLong;
+exports.default = _default;
+module.exports = exports.default;

@@ -98,6 +98,7 @@ module.exports = function (jsPDFAPI) {
         var pageHeight = this.internal.pageSize.height;
         var getHorizontalCoordinateString = this.internal.getCoordinateString;
         var getVerticalCoordinateString = this.internal.getVerticalCoordinateString;
+        var escape = this.internal.pdfEscape;
         for (var a = 0; a < pageAnnos.length; a++) {
             var anno = pageAnnos[a];
 
@@ -113,10 +114,10 @@ module.exports = function (jsPDFAPI) {
 
                     var title = anno.title || 'Note';
                     var rect = '/Rect [' + getHorizontalCoordinateString(anno.bounds.x) + ' ' + getVerticalCoordinateString(anno.bounds.y + anno.bounds.h) + ' ' + getHorizontalCoordinateString(anno.bounds.x + anno.bounds.w) + ' ' + getVerticalCoordinateString(anno.bounds.y) + '] ';
-                    line = '<</Type /Annot /Subtype /' + 'Text' + ' ' + rect + '/Contents (' + anno.contents + ')';
+                    line = '<</Type /Annot /Subtype /' + 'Text' + ' ' + rect + '/Contents (' + escape(String(anno.contents || '')) + ')';
                     line += ' /Popup ' + objPopup.objId + ' 0 R';
                     line += ' /P ' + pageInfo.objId + ' 0 R';
-                    line += ' /T (' + title + ') >>';
+                    line += ' /T (' + escape(String(title)) + ') >>';
                     objText.content = line;
 
                     var parent = objText.objId + ' 0 R';
@@ -135,8 +136,15 @@ module.exports = function (jsPDFAPI) {
                 case 'freetext':
                     var rect = '/Rect [' + getHorizontalCoordinateString(anno.bounds.x) + ' ' + getVerticalCoordinateString(anno.bounds.y) + ' ' + getHorizontalCoordinateString(anno.bounds.x + anno.bounds.w) + ' ' + getVerticalCoordinateString(anno.bounds.y + anno.bounds.h) + '] ';
                     var color = anno.color || '#000000';
-                    line = '<</Type /Annot /Subtype /' + 'FreeText' + ' ' + rect + '/Contents (' + anno.contents + ')';
-                    line += ' /DS(font: Helvetica,sans-serif 12.0pt; text-align:left; color:#' + color + ')';
+                    if (typeof color !== 'string' || !/^#?[0-9A-Fa-f]{3,8}$/.test(color)) {
+                        color = '#000000';
+                    }
+                    if (color.charAt(0) === '#') {
+                        color = color.substring(1);
+                    }
+                    var defaultStyle = 'font: Helvetica,sans-serif 12.0pt; text-align:left; color:#' + color;
+                    line = '<</Type /Annot /Subtype /' + 'FreeText' + ' ' + rect + '/Contents (' + escape(String(anno.contents || '')) + ')';
+                    line += ' /DS(' + escape(defaultStyle) + ')';
                     line += ' /Border [0 0 0]';
                     line += ' >>';
                     this.internal.write(line);
@@ -154,7 +162,7 @@ module.exports = function (jsPDFAPI) {
 
                     var line = '';
                     if (anno.options.url) {
-                        line = '<</Type /Annot /Subtype /Link ' + rect + '/Border [0 0 0] /A <</S /URI /URI (' + anno.options.url + ') >>';
+                        line = '<</Type /Annot /Subtype /Link ' + rect + '/Border [0 0 0] /A <</S /URI /URI (' + escape(String(anno.options.url)) + ') >>';
                     } else if (anno.options.pageNumber) {
 					// first page is 0
                         var info = this.internal.getPageInfo(anno.options.pageNumber);
@@ -252,14 +260,32 @@ module.exports = function (jsPDFAPI) {
 	 * @returns {number} width the width of the text/link
 	 */
     jsPDFAPI.textWithLink = function (text, x, y, options) {
-        var width = this.getTextWidth(text);
-        var height = this.internal.getLineHeight() / this.internal.scaleFactor;
-        this.text(text, x, y);
-		// TODO We really need the text baseline height to do this correctly.
-		// Or ability to draw text on top, bottom, center, or baseline.
-        y += height * 0.2;
-        this.link(x, y - height, width, height, options);
-        return width;
+        options = options || {};
+        var totalLineWidth = this.getTextWidth(text);
+        var lineHeight = this.internal.getLineHeight() / this.internal.scaleFactor;
+        var linkHeight;
+        var linkWidth;
+        var lines;
+
+        if (options.maxWidth !== undefined && typeof this.splitTextToSize === 'function') {
+            linkWidth = options.maxWidth;
+            lines = this.splitTextToSize(text, linkWidth);
+            linkHeight = lineHeight * (typeof lines === 'string' ? 1 : lines.length);
+        } else {
+            linkWidth = totalLineWidth;
+            linkHeight = lineHeight;
+        }
+
+        this.text(text, x, y, options);
+        y += lineHeight * 0.2;
+        if (options.align === 'center') {
+            x = x - (totalLineWidth / 2);
+        }
+        if (options.align === 'right') {
+            x = x - totalLineWidth;
+        }
+        this.link(x, y - lineHeight, linkWidth, linkHeight, options);
+        return totalLineWidth;
     };
 
 	// TODO move into external library

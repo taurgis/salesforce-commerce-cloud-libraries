@@ -1,97 +1,37 @@
 'use strict';
 
-var buildLocalizeFn = require('../../../_lib/buildLocalizeFn/index');
-
+var _interopRequireDefault = require('../../../../_babel/interopRequireDefault').default;
+Object.defineProperty(exports, '__esModule', {
+    value: true
+});
+exports.default = undefined;
+var _index = _interopRequireDefault(require('../../../_lib/buildLocalizeFn/index.js'));
 var eraValues = {
     narrow: ['да н.э.', 'н.э.'],
     abbreviated: ['да н. э.', 'н. э.'],
     wide: ['да нашай эры', 'нашай эры']
 };
-
 var quarterValues = {
     narrow: ['1', '2', '3', '4'],
     abbreviated: ['1-ы кв.', '2-і кв.', '3-і кв.', '4-ы кв.'],
     wide: ['1-ы квартал', '2-і квартал', '3-і квартал', '4-ы квартал']
 };
-
 var monthValues = {
     narrow: ['С', 'Л', 'С', 'К', 'М', 'Ч', 'Л', 'Ж', 'В', 'К', 'Л', 'С'],
-    abbreviated: [
-        'студз.',
-        'лют.',
-        'сак.',
-        'крас.',
-        'май',
-        'чэрв.',
-        'ліп.',
-        'жн.',
-        'вер.',
-        'кастр.',
-        'ліст.',
-        'снеж.'
-    ],
-    wide: [
-        'студзень',
-        'люты',
-        'сакавік',
-        'красавік',
-        'май',
-        'чэрвень',
-        'ліпень',
-        'жнівень',
-        'верасень',
-        'кастрычнік',
-        'лістапад',
-        'снежань'
-    ]
+    abbreviated: ['студз.', 'лют.', 'сак.', 'крас.', 'май', 'чэрв.', 'ліп.', 'жн.', 'вер.', 'кастр.', 'ліст.', 'снеж.'],
+    wide: ['студзень', 'люты', 'сакавік', 'красавік', 'май', 'чэрвень', 'ліпень', 'жнівень', 'верасень', 'кастрычнік', 'лістапад', 'снежань']
 };
 var formattingMonthValues = {
     narrow: ['С', 'Л', 'С', 'К', 'М', 'Ч', 'Л', 'Ж', 'В', 'К', 'Л', 'С'],
-    abbreviated: [
-        'студз.',
-        'лют.',
-        'сак.',
-        'крас.',
-        'мая',
-        'чэрв.',
-        'ліп.',
-        'жн.',
-        'вер.',
-        'кастр.',
-        'ліст.',
-        'снеж.'
-    ],
-    wide: [
-        'студзеня',
-        'лютага',
-        'сакавіка',
-        'красавіка',
-        'мая',
-        'чэрвеня',
-        'ліпеня',
-        'жніўня',
-        'верасня',
-        'кастрычніка',
-        'лістапада',
-        'снежня'
-    ]
+    abbreviated: ['студз.', 'лют.', 'сак.', 'крас.', 'мая', 'чэрв.', 'ліп.', 'жн.', 'вер.', 'кастр.', 'ліст.', 'снеж.'],
+    wide: ['студзеня', 'лютага', 'сакавіка', 'красавіка', 'мая', 'чэрвеня', 'ліпеня', 'жніўня', 'верасня', 'кастрычніка', 'лістапада', 'снежня']
 };
-
 var dayValues = {
     narrow: ['Н', 'П', 'А', 'С', 'Ч', 'П', 'С'],
     short: ['нд', 'пн', 'аў', 'ср', 'чц', 'пт', 'сб'],
     abbreviated: ['нядз', 'пан', 'аўт', 'сер', 'чац', 'пят', 'суб'],
-    wide: [
-        'нядзеля',
-        'панядзелак',
-        'аўторак',
-        'серада',
-        'чацвер',
-        'пятніца',
-        'субота'
-    ]
+    wide: ['нядзеля', 'панядзелак', 'аўторак', 'серада', 'чацвер', 'пятніца', 'субота']
 };
-
 var dayPeriodValues = {
     narrow: {
         am: 'ДП',
@@ -156,10 +96,8 @@ var formattingDayPeriodValues = {
         night: 'ночы'
     }
 };
-
-function ordinalNumber(dirtyNumber, dirtyOptions) {
-    var options = dirtyOptions || {};
-    var unit = String(options.unit);
+var ordinalNumber = function ordinalNumber(dirtyNumber, options) {
+    var unit = String(options === null || options === undefined ? undefined : options.unit);
     var number = Number(dirtyNumber);
     var suffix;
 
@@ -180,49 +118,40 @@ function ordinalNumber(dirtyNumber, dirtyOptions) {
     } else if (unit === 'hour' || unit === 'minute' || unit === 'second') {
         suffix = '-я';
     } else {
-        suffix = (number % 10 === 2 || number % 10 === 3)
-      && (number % 100 !== 12 && number % 100 !== 13)
-            ? '-і'
-            : '-ы';
+        suffix = (number % 10 === 2 || number % 10 === 3) && number % 100 !== 12 && number % 100 !== 13 ? '-і' : '-ы';
     }
-
     return number + suffix;
-}
-
+};
 var localize = {
     ordinalNumber: ordinalNumber,
-
-    era: buildLocalizeFn({
+    era: (0, _index.default)({
         values: eraValues,
         defaultWidth: 'wide'
     }),
-
-    quarter: buildLocalizeFn({
+    quarter: (0, _index.default)({
         values: quarterValues,
         defaultWidth: 'wide',
-        argumentCallback: function (quarter) {
-            return Number(quarter) - 1;
+        argumentCallback: function argumentCallback(quarter) {
+            return quarter - 1;
         }
     }),
-
-    month: buildLocalizeFn({
+    month: (0, _index.default)({
         values: monthValues,
         defaultWidth: 'wide',
         formattingValues: formattingMonthValues,
         defaultFormattingWidth: 'wide'
     }),
-
-    day: buildLocalizeFn({
+    day: (0, _index.default)({
         values: dayValues,
         defaultWidth: 'wide'
     }),
-
-    dayPeriod: buildLocalizeFn({
+    dayPeriod: (0, _index.default)({
         values: dayPeriodValues,
         defaultWidth: 'any',
         formattingValues: formattingDayPeriodValues,
         defaultFormattingWidth: 'wide'
     })
 };
-
-module.exports = localize;
+var _default = localize;
+exports.default = _default;
+module.exports = exports.default;

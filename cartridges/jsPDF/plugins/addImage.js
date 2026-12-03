@@ -180,10 +180,14 @@ var atob = require('dw/crypto/Encoding').fromBase64;
 
         // Soft mask
         if ('smask' in img) {
-            var dp = '/Predictor '+ img['p'] +' /Colors 1 /BitsPerComponent ' + img['bpc'] + ' /Columns ' + img['w'];
-            var smask = {'w': img['w'], 'h': img['h'], 'cs': 'DeviceGray', 'bpc': img['bpc'], 'dp': dp, 'data': img['smask']};
-            if ('f' in img)
+            // Predictor parms describe a PNG-filtered flate stream. Raw alpha
+            // samples (no filter) must not carry them, or the mask is decoded
+            // as if it still had a filter byte on each row.
+            var smask = {'w': img['w'], 'h': img['h'], 'cs': 'DeviceGray', 'bpc': img['bpc'], 'data': img['smask']};
+            if ('f' in img) {
                 smask.f = img['f'];
+                smask.dp = '/Predictor '+ img['p'] +' /Colors 1 /BitsPerComponent ' + img['bpc'] + ' /Columns ' + img['w'];
+            }
             putImage.call(this, smask);
         }
 
@@ -484,7 +488,46 @@ var atob = require('dw/crypto/Encoding').fromBase64;
      * [4] <data>
      */
     jsPDFAPI.extractInfoFromBase64DataURI = function(dataURI) {
-        return /^data:([\w]+?\/([\w]+?));\S*;*base64,(.+)$/g.exec(dataURI);
+        // Linear scan. The previous /\S*;*/ regex is ReDoS (CVE-2021-23353,
+        // GHSA-w532-jxjh-hjhj). The returned array matches RegExp.exec groups:
+        // [full, mime, subtype, data].
+        if (typeof dataURI !== 'string' || dataURI.indexOf('data:') !== 0) {
+            return null;
+        }
+        var markerAt = dataURI.indexOf('base64,');
+        if (markerAt < 0) {
+            return null;
+        }
+        var data = dataURI.substring(markerAt + 'base64,'.length);
+        if (!data) {
+            return null;
+        }
+        var header = dataURI.substring('data:'.length, markerAt);
+        var semi = header.indexOf(';');
+        if (semi < 1) {
+            return null;
+        }
+        var mime = header.substring(0, semi);
+        var slash = mime.indexOf('/');
+        if (slash < 1 || slash === mime.length - 1) {
+            return null;
+        }
+        var index = 0;
+        while (index < mime.length) {
+            if (mime.charAt(index) !== '/' && !isWordChar(mime.charAt(index))) {
+                return null;
+            }
+            index += 1;
+        }
+        var rest = header.substring(semi);
+        index = 0;
+        while (index < rest.length) {
+            if (isWhitespaceChar(rest.charAt(index))) {
+                return null;
+            }
+            index += 1;
+        }
+        return [dataURI, mime, mime.substring(slash + 1), data];
     };
 
     /**
@@ -505,17 +548,84 @@ var atob = require('dw/crypto/Encoding').fromBase64;
         var result = null;
 
         if (dataUrlParts.length === 2) {
-            var extractedInfo = /^data:(\w*\/\w*);*(charset=[\w=-]*)*;*$/.exec(dataUrlParts[0]);
-            if (Array.isArray(extractedInfo)) {
+            var extractedInfo = readDataUrlHeader(dataUrlParts[0]);
+            if (extractedInfo) {
                 result = {
-                    mimeType : extractedInfo[1],
-                    charset  : extractedInfo[2],
+                    mimeType : extractedInfo.mimeType,
+                    charset  : extractedInfo.charset,
                     data     : dataUrlParts[1]
                 };
             }
         }
         return result;
     };
+
+    /**
+     * Parse a data-URL header without a regular expression.
+     * Accepts the same strings as the 1.5.3 pattern
+     * data:(\w*\/\w*);*(charset=[\w=-]*)*;*
+     * @param {string} header The header before "base64,".
+     * @returns {Object|null} mimeType and optional charset, or null.
+     */
+    function readDataUrlHeader(header) {
+        if (header.indexOf('data:') !== 0) {
+            return null;
+        }
+        var body = header.substring(5);
+        var slash = body.indexOf('/');
+        if (slash < 0) {
+            return null;
+        }
+        var index = 0;
+        while (index < slash) {
+            if (!isWordChar(body.charAt(index))) {
+                return null;
+            }
+            index += 1;
+        }
+        var mimeEnd = slash + 1;
+        while (mimeEnd < body.length && isWordChar(body.charAt(mimeEnd))) {
+            mimeEnd += 1;
+        }
+        var rest = body.substring(mimeEnd);
+        while (rest.charAt(0) === ';') {
+            rest = rest.substring(1);
+        }
+        var charset;
+        while (rest.indexOf('charset=') === 0) {
+            var end = 'charset='.length;
+            while (end < rest.length && isCharsetChar(rest.charAt(end))) {
+                end += 1;
+            }
+            charset = rest.substring(0, end);
+            rest = rest.substring(end);
+        }
+        while (rest.charAt(0) === ';') {
+            rest = rest.substring(1);
+        }
+        if (rest.length !== 0) {
+            return null;
+        }
+        return {
+            mimeType: body.substring(0, mimeEnd),
+            charset: charset
+        };
+    }
+
+    function isWordChar(ch) {
+        return (ch >= 'A' && ch <= 'Z')
+            || (ch >= 'a' && ch <= 'z')
+            || (ch >= '0' && ch <= '9')
+            || ch === '_';
+    }
+
+    function isCharsetChar(ch) {
+        return isWordChar(ch) || ch === '=' || ch === '-';
+    }
+
+    function isWhitespaceChar(ch) {
+        return ch === ' ' || ch === '\n' || ch === '\r' || ch === '\t' || ch === '\f' || ch === '\v';
+    }
 
     /**
      * Check to see if ArrayBuffer is supported

@@ -1,115 +1,90 @@
 'use strict';
 
+Object.defineProperty(exports, '__esModule', {
+    value: true
+});
+exports.default = undefined;
 var formatDistanceLocale = {
     lessThanXSeconds: {
-        singular: 'mindre enn ett sekund',
-        plural: 'mindre enn {{count}} sekunder'
+        one: 'mindre enn ett sekund',
+        other: 'mindre enn {{count}} sekunder'
     },
-
     xSeconds: {
-        singular: 'ett sekund',
-        plural: '{{count}} sekunder'
+        one: 'ett sekund',
+        other: '{{count}} sekunder'
     },
-
     halfAMinute: 'et halvt minutt',
-
     lessThanXMinutes: {
-        singular: 'mindre enn ett minutt',
-        plural: 'mindre enn {{count}} minutter'
+        one: 'mindre enn ett minutt',
+        other: 'mindre enn {{count}} minutter'
     },
-
     xMinutes: {
-        singular: 'ett minutt',
-        plural: '{{count}} minutter'
+        one: 'ett minutt',
+        other: '{{count}} minutter'
     },
-
     aboutXHours: {
-        singular: 'omtrent en time',
-        plural: 'omtrent {{count}} timer'
+        one: 'omtrent en time',
+        other: 'omtrent {{count}} timer'
     },
-
     xHours: {
-        singular: 'en time',
-        plural: '{{count}} timer'
+        one: 'en time',
+        other: '{{count}} timer'
     },
-
     xDays: {
-        singular: 'en dag',
-        plural: '{{count}} dager'
+        one: 'en dag',
+        other: '{{count}} dager'
     },
-
+    aboutXWeeks: {
+        one: 'omtrent en uke',
+        other: 'omtrent {{count}} uker'
+    },
+    xWeeks: {
+        one: 'en uke',
+        other: '{{count}} uker'
+    },
     aboutXMonths: {
-        singular: 'omtrent en måned',
-        plural: 'omtrent {{count}} måneder'
+        one: 'omtrent en måned',
+        other: 'omtrent {{count}} måneder'
     },
-
     xMonths: {
-        singular: 'en måned',
-        plural: '{{count}} måneder'
+        one: 'en måned',
+        other: '{{count}} måneder'
     },
-
     aboutXYears: {
-        singular: 'omtrent ett år',
-        plural: 'omtrent {{count}} år'
+        one: 'omtrent ett år',
+        other: 'omtrent {{count}} år'
     },
-
     xYears: {
-        singular: 'ett år',
-        plural: '{{count}} år'
+        one: 'ett år',
+        other: '{{count}} år'
     },
-
     overXYears: {
-        singular: 'over ett år',
-        plural: 'over {{count}} år'
+        one: 'over ett år',
+        other: 'over {{count}} år'
     },
-
     almostXYears: {
-        singular: 'nesten ett år',
-        plural: 'nesten {{count}} år'
+        one: 'nesten ett år',
+        other: 'nesten {{count}} år'
     }
 };
-
-var wordMapping = [
-    'null',
-    'en',
-    'to',
-    'tre',
-    'fire',
-    'fem',
-    'seks',
-    'sju',
-    'åtte',
-    'ni',
-    'ti',
-    'elleve',
-    'tolv'
-];
-
-module.exports = function formatDistance(token, count, options) {
-    options = options || {
-        onlyNumeric: false
-    };
-
-    var translation = formatDistanceLocale[token];
+var formatDistance = function formatDistance(token, count, options) {
     var result;
-    if (typeof translation === 'string') {
-        result = translation;
-    } else if (count === 0 || count > 1) {
-        if (options.onlyNumeric) {
-            result = translation.plural.replace('{{count}}', count);
-        } else {
-            result = translation.plural.replace('{{count}}', count < 13 ? wordMapping[count] : count);
-        }
+    var tokenValue = formatDistanceLocale[token];
+    if (typeof tokenValue === 'string') {
+        result = tokenValue;
+    } else if (count === 1) {
+        result = tokenValue.one;
     } else {
-        result = translation.singular;
+        result = tokenValue.other.replace('{{count}}', String(count));
     }
-
-    if (options.addSuffix) {
-        if (options.comparison > 0) {
+    if (options !== null && options !== undefined && options.addSuffix) {
+        if (options.comparison && options.comparison > 0) {
             return 'om ' + result;
         }
         return result + ' siden';
     }
-
     return result;
 };
+var _default = formatDistance;
+exports.default = _default;
+module.exports = exports.default;

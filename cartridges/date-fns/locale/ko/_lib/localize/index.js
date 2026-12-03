@@ -1,58 +1,32 @@
 'use strict';
 
-var buildLocalizeFn = require('../../../_lib/buildLocalizeFn/index');
-
+var _interopRequireDefault = require('../../../../_babel/interopRequireDefault').default;
+Object.defineProperty(exports, '__esModule', {
+    value: true
+});
+exports.default = undefined;
+var _index = _interopRequireDefault(require('../../../_lib/buildLocalizeFn/index.js'));
 var eraValues = {
     narrow: ['BC', 'AD'],
     abbreviated: ['BC', 'AD'],
     wide: ['기원전', '서기']
 };
-
 var quarterValues = {
     narrow: ['1', '2', '3', '4'],
     abbreviated: ['Q1', 'Q2', 'Q3', 'Q4'],
     wide: ['1분기', '2분기', '3분기', '4분기']
 };
-
 var monthValues = {
     narrow: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12'],
-    abbreviated: [
-        '1월',
-        '2월',
-        '3월',
-        '4월',
-        '5월',
-        '6월',
-        '7월',
-        '8월',
-        '9월',
-        '10월',
-        '11월',
-        '12월'
-    ],
-    wide: [
-        '1월',
-        '2월',
-        '3월',
-        '4월',
-        '5월',
-        '6월',
-        '7월',
-        '8월',
-        '9월',
-        '10월',
-        '11월',
-        '12월'
-    ]
+    abbreviated: ['1월', '2월', '3월', '4월', '5월', '6월', '7월', '8월', '9월', '10월', '11월', '12월'],
+    wide: ['1월', '2월', '3월', '4월', '5월', '6월', '7월', '8월', '9월', '10월', '11월', '12월']
 };
-
 var dayValues = {
     narrow: ['일', '월', '화', '수', '목', '금', '토'],
     short: ['일', '월', '화', '수', '목', '금', '토'],
     abbreviated: ['일', '월', '화', '수', '목', '금', '토'],
     wide: ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일']
 };
-
 var dayPeriodValues = {
     narrow: {
         am: '오전',
@@ -85,7 +59,6 @@ var dayPeriodValues = {
         night: '밤'
     }
 };
-
 var formattingDayPeriodValues = {
     narrow: {
         am: '오전',
@@ -118,48 +91,47 @@ var formattingDayPeriodValues = {
         night: '밤'
     }
 };
-
-function ordinalNumber(dirtyNumber, dirtyOptions) {
+var ordinalNumber = function ordinalNumber(dirtyNumber, options) {
     var number = Number(dirtyNumber);
-
-    return dirtyOptions
-    && (dirtyOptions.unit === 'minute' || dirtyOptions.unit === 'second')
-        ? number.toString()
-        : number + '번째';
-}
-
+    var unit = String(options === null || options === undefined ? undefined : options.unit);
+    switch (unit) {
+        case 'minute':
+        case 'second':
+            return String(number);
+        case 'date':
+            return number + '일';
+        default:
+            return number + '번째';
+    }
+};
 var localize = {
     ordinalNumber: ordinalNumber,
-
-    era: buildLocalizeFn({
+    era: (0, _index.default)({
         values: eraValues,
         defaultWidth: 'wide'
     }),
-
-    quarter: buildLocalizeFn({
+    quarter: (0, _index.default)({
         values: quarterValues,
         defaultWidth: 'wide',
-        argumentCallback: function (quarter) {
-            return Number(quarter) - 1;
+        argumentCallback: function argumentCallback(quarter) {
+            return quarter - 1;
         }
     }),
-
-    month: buildLocalizeFn({
+    month: (0, _index.default)({
         values: monthValues,
         defaultWidth: 'wide'
     }),
-
-    day: buildLocalizeFn({
+    day: (0, _index.default)({
         values: dayValues,
         defaultWidth: 'wide'
     }),
-
-    dayPeriod: buildLocalizeFn({
+    dayPeriod: (0, _index.default)({
         values: dayPeriodValues,
         defaultWidth: 'wide',
         formattingValues: formattingDayPeriodValues,
         defaultFormattingWidth: 'wide'
     })
 };
-
-module.exports = localize;
+var _default = localize;
+exports.default = _default;
+module.exports = exports.default;

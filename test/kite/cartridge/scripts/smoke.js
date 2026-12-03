@@ -40,6 +40,15 @@ var suites = {
         var groupBy = require('*/groupBy');
         var memoize = require('*/memoize');
         var flatten = require('*/flatten');
+        var unset = require('*/unset');
+        var zipObjectDeep = require('*/zipObjectDeep');
+        var trim = require('*/trim');
+        var orderBy = require('*/orderBy');
+        var cloneWith = require('*/cloneWith');
+        var functionsIn = require('*/functionsIn');
+        var extend = require('*/extend');
+        var stubTrue = require('*/stubTrue');
+        var bindAll = require('*/bindAll');
         var calls = 0;
         var memo = memoize(function (n) {
             calls += 1;
@@ -59,6 +68,43 @@ var suites = {
             memoCalls: calls,
             memoValue: memo(2),
             flatten: flatten([1, [2, [3]]]),
+            trim: trim('  ab  '),
+            unsetBlocked: (function () {
+                var marker = 'kiteUnsetProbe';
+                var numberPrototype = Number.prototype;
+                numberPrototype[marker] = 1;
+                var blocked = unset(0, 'constructor.prototype.' + marker) === false
+                    && numberPrototype[marker] === 1;
+                delete numberPrototype[marker];
+                return blocked;
+            }()),
+            zipBlocked: (function () {
+                var zipped = zipObjectDeep(['__proto__.kiteZipProbe'], ['x']);
+                var polluted = ({ }).kiteZipProbe;
+                return zipped.kiteZipProbe === undefined && polluted === undefined;
+            }()),
+            templateBlocked: attempt('template variable', function () {
+                template('<%= a %>', { variable: 'a=1' });
+            }).ok === false,
+            orderByPath: (function () {
+                var ordered = orderBy([{ a: { b: 2 } }, { a: { b: 1 } }], [['a', 'b']]);
+                return ordered[0].a.b === 1 && ordered[1].a.b === 2;
+            }()),
+            cloneCustom: cloneWith({ a: 1 }, function () { return { c: 3 }; }).c === 3,
+            functionsInherited: (function () {
+                function Foo() { this.own = function () { return 1; }; }
+                Foo.prototype.inherited = function () { return 2; };
+                var names = functionsIn(new Foo());
+                return names.indexOf('own') !== -1 && names.indexOf('inherited') !== -1;
+            }()),
+            extendAlias: extend({ z: 1 }, { a: 2 }).a === 2,
+            stub: stubTrue() === true,
+            bindAll: (function () {
+                var view = { label: 'docs', click: function () { return this.label; } };
+                bindAll(view, 'click');
+                var click = view.click;
+                return click() === 'docs';
+            }()),
             named: attempt('lodash/add', function () { return typeof require('lodash/add'); })
         };
     },
@@ -80,6 +126,12 @@ var suites = {
         var parseISO = require('*/parseISO');
         var differenceInBusinessDays = require('*/differenceInBusinessDays');
         var locale = require('*/locale/en-US/index');
+        var nl = require('*/locale/nl/index');
+        var parse = require('*/parse');
+        var overlapping = require('*/areIntervalsOverlapping');
+        var eachDay = require('*/eachDayOfInterval');
+        var parsed = parse('02/11/2014', 'MM/dd/yyyy', new Date(2010, 0, 1));
+        var days = eachDay({ start: new Date(2014, 8, 1), end: new Date(2014, 8, 3) });
         return {
             addDays: iso(addDays(new Date(2014, 8, 1), 10)),
             startOfYear: iso(startOfYear(new Date(2014, 6, 2))),
@@ -87,6 +139,15 @@ var suites = {
             business: differenceInBusinessDays(new Date(2014, 6, 20), new Date(2014, 0, 10)),
             format: format(new Date(2014, 6, 2), 'yyyy-MM-dd'),
             formatLocale: format(new Date(2014, 6, 2), 'MMMM', { locale: locale }),
+            formatNl: format(new Date(2014, 6, 2), 'dd MMMM yyyy', { locale: nl }),
+            parse: iso(parsed),
+            overlap: overlapping(
+                { start: new Date(2014, 0, 1), end: new Date(2014, 0, 10) },
+                { start: new Date(2014, 0, 8), end: new Date(2014, 0, 15) }
+            ),
+            eachDay: days.length,
+            addZero: addDays(new Date(2014, 8, 1, 12, 30), 0).getTime() === new Date(2014, 8, 1, 12, 30).getTime(),
+            monthEnd: iso(require('*/addMonths')(new Date(2021, 0, 31), 1)),
             named: attempt('date-fns/addDays', function () { return typeof require('date-fns/addDays'); })
         };
     },
@@ -99,10 +160,33 @@ var suites = {
         var parser = require('*/parser');
         var parsed = parser.parse('<note><to>Tove</to><body>hi</body></note>');
         var xml = new parser.j2xParser().parse({ test: 'value' });
+        var proto = parser.parse('<__proto__><polluted>hacked</polluted></__proto__>', { ignoreAttributes: false });
+        var cdata = new parser.j2xParser({ cdataTagName: '__cdata' }).parse({
+            note: { __cdata: 'a]]>b' }
+        });
+        var numbers = parser.parse('<n><z>007</z><h>0x2f</h><e>1.2e2</e></n>');
+        var strict = parser.parse('<n><z>007</z><h>0x2f</h><e>1.2e2</e></n>', {
+            numParseOptions: { leadingZeros: false, hex: false, eNotation: false }
+        });
+        var built = new parser.j2xParser().parse({ row: { code: '007', hex: '0x2f', exp: '1.2e2' } });
+        var round = parser.parse(built);
         return {
             to: parsed.note.to,
             body: parsed.note.body,
             xml: xml,
+            protoPolluted: ({ }).polluted !== 'hacked',
+            protoKey: proto && proto['#__proto__'] && proto['#__proto__'].polluted,
+            cdataSafe: cdata.indexOf(']]]]><![CDATA[>') !== -1,
+            leadingZero: numbers.n.z,
+            hex: numbers.n.h,
+            exponent: numbers.n.e,
+            strictZero: strict.n.z,
+            strictHex: strict.n.h,
+            strictExponent: strict.n.e,
+            built: built,
+            roundCode: round.row.code,
+            roundHex: round.row.hex,
+            roundExponent: round.row.exp,
             named: attempt('fast-xml-parser/parser', function () { return typeof require('fast-xml-parser/parser'); })
         };
     },
@@ -113,7 +197,10 @@ var suites = {
         var name = require('*/name');
         var bool = require('*/bool');
         var hash = require('*/hash');
+        var natural = require('*/natural');
         var n = integer({ min: 1, max: 5 });
+        var excluded = natural({ min: 3, max: 20, exclude: [9, 18] });
+        var numerals = natural({ numerals: 2 });
         var hashed = hash({ length: 8 });
         return {
             integer: typeof n === 'number' && n >= 1 && n <= 5,
@@ -122,6 +209,8 @@ var suites = {
             name: name().length > 1,
             bool: bool({ likelihood: 100 }) === true,
             hash: hashed.length === 8,
+            naturalExcluded: excluded !== 9 && excluded !== 18 && excluded >= 3 && excluded <= 20,
+            numerals: numerals >= 10 && numerals <= 99,
             named: attempt('chance/integer', function () { return typeof require('chance/integer'); })
         };
     },
@@ -144,14 +233,48 @@ var suites = {
     },
     jsPDF: function () {
         var jsPDF = require('*/jsPDF');
-        var doc = new jsPDF();
-        doc.setFontSize(16);
-        doc.text(20, 20, 'Kite smoke');
-        var output = doc.output();
+        var plain = new jsPDF();
+        plain.setFontSize(16);
+        plain.text(20, 20, 'Kite smoke');
+        var plainOutput = plain.output();
+
+        var slip = new jsPDF();
+        slip.setProperties({
+            title: 'Kite invoice',
+            author: 'SFCC',
+            subject: 'packing slip'
+        });
+        slip.setFont('times', 'roman');
+        slip.setFontSize(14);
+        slip.text(20, 20, 'Invoice line');
+        slip.setFont('courier', 'bold');
+        slip.text(20, 30, 'SKU-100');
+        slip.setFont('helvetica', 'normal');
+        slip.setFontSize(11);
+        slip.text(20, 40, 'Line one of the slip\nLine two of the slip');
+        slip.setLineWidth(0.4);
+        slip.setLineCap('round');
+        slip.setLineJoin('round');
+        slip.line(20, 50, 100, 50);
+        slip.setLineDash([2, 1], 0);
+        slip.line(20, 55, 100, 55);
+        slip.setLineDash([], 0);
+        slip.rect(20, 60, 40, 15);
+        slip.roundedRect(70, 60, 40, 15, 3, 3);
+        slip.setFillColor(200, 200, 200);
+        slip.circle(30, 90, 5, 'F');
+        slip.addPage();
+        slip.text(20, 20, 'Page two');
+        var slipOutput = slip.output();
+
         return {
             version: jsPDF.version,
-            pdf: output.indexOf('%PDF') === 0,
-            length: output.length,
+            pdf: plainOutput.indexOf('%PDF') === 0,
+            length: plainOutput.length,
+            plain: plainOutput,
+            slip: slipOutput,
+            pages: slip.internal.getNumberOfPages(),
+            lineWidth: slip.getLineWidth() === 0.4,
             named: attempt('jsPDF', function () { return typeof require('jsPDF'); })
         };
     },
@@ -160,7 +283,71 @@ var suites = {
         var doc = new jsPDF();
         doc.text(20, 20, 'bundle');
         var output = String(doc.output());
-        return { pdf: output.indexOf('%PDF') === 0, length: output.length };
+        var header = 'data:/' + 'charset=s'.repeat(24);
+        var parsedHeader = doc.extractImageFromDataUrl(header + 'base64,QQ==');
+        var goodImage = doc.extractImageFromDataUrl('data:image/png;base64,QQ==');
+
+        var png = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==';
+        var jpeg = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAAAAAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/2wBDAQMEBAUEBQkFBQkUDQsNFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBT/wAARCAACAAIDAREAAhEBAxEB/8QAFAABAAAAAAAAAAAAAAAAAAAACP/EABQQAQAAAAAAAAAAAAAAAAAAAAD/xAAVAQEBAAAAAAAAAAAAAAAAAAAHCf/EABQRAQAAAAAAAAAAAAAAAAAAAAD/2gAMAwEAAhEDEQA/ADoDFU3/2Q==';
+        var rich = new jsPDF();
+        rich.setProperties({ title: 'Kite label', author: 'SFCC' });
+        rich.setFontSize(12);
+        rich.text('alpha beta gamma delta epsilon zeta eta\nsecond paragraph of the label', 15, 20, {
+            maxWidth: 70,
+            align: 'left',
+            lineHeightFactor: 1.2
+        });
+        rich.setFont('courier', 'normal');
+        rich.text('CODE-55', 15, 60, { charSpace: 0.4, renderingMode: 'fill' });
+        rich.setFont('helvetica', 'bold');
+        rich.text('one two three\nlast', 15, 80, { align: 'justify', maxWidth: 60 });
+        rich.setFont('helvetica', 'normal');
+        rich.textWithLink('Track shipment', 15, 110, { url: 'https://example.test/track', maxWidth: 40 });
+        rich.setDrawColor(0);
+        rich.setLineWidth(0.3);
+        rich.rect(15, 130, 50, 12);
+        var pngAdded = attempt('png', function () {
+            rich.addImage(png, 'PNG', 15, 150, 12, 12);
+            return true;
+        });
+        rich.addImage(jpeg, 'JPEG', 35, 150, 12, 12);
+        rich.addPage('a6', 'landscape');
+        rich.text(10, 15, 'Label page');
+        var richOutput = String(rich.output());
+
+        return {
+            pdf: output.indexOf('%PDF') === 0,
+            length: output.length,
+            plain: output,
+            rich: richOutput,
+            pages: rich.internal.getNumberOfPages(),
+            png: pngAdded,
+            redosRejected: parsedHeader === null,
+            imageData: goodImage && goodImage.mimeType === 'image/png' && goodImage.data === 'QQ=='
+        };
+    },
+    jsPDFPng: function () {
+        var jsPDF = require('*/main');
+        var pngs = {
+            rgb: 'iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAEklEQVR42mP4z8DAAMIM/4EAAB/uBfvxq7p3AAAAAElFTkSuQmCC',
+            rgba: 'iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAYAAABytg0kAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAAGYktHRAD/AP8A/6C9p5MAAAAUSURBVAjXY/zPwNDAwMDAwMQABQAYJQGDbrW5GwAAAABJRU5ErkJggg==',
+            gray: 'iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAAAAABX3VL4AAAADklEQVR42mNQSGBY8AAABEYCAW8kmUUAAAAASUVORK5CYII=',
+            indexed: 'iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAMAAABFaP0WAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAAGUExURQD/AAAA/0IBkc4AAAAHdElNRQfqDAMSKzN6TDvKAAAADElEQVQI12NgYARCAAAMAAP6QNQPAAAAAElFTkSuQmCC',
+            interlace: 'iVBORw0KGgoAAAANSUhEUgAAAAQAAAACCAIAAAGHzdqiAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAAGYktHRAD/AP8A/6C9p5MAAAAHdElNRQfqDAMSKzN6TDvKAAAAG0lEQVQI12MQVDJmEFQyZli1+wyUKahkDOEAAFLrBsdlZZhyAAAAAElFTkSuQmCC',
+            indexedMask: 'iVBORw0KGgoAAAANSUhEUgAAAAMAAAADCAMAAABh9kWNAAAACVBMVEX/AAAA/wAAAP8tSs2KAAAAA3RSTlP//wDXyg1BAAAAEElEQVR42mNgYGQCIQYgCQAAQgAKGywBCwAAAABJRU5ErkJggg=='
+        };
+        var out = {};
+        Object.keys(pngs).forEach(function (name) {
+            var doc = new jsPDF();
+            var started = Date.now();
+            doc.addImage('data:image/png;base64,' + pngs[name], 'PNG', 20, 20, 30, 30);
+            doc.text(20, 60, name);
+            out[name] = {
+                pdf: String(doc.output()),
+                ms: Date.now() - started
+            };
+        });
+        return out;
     },
     rhinodb: function () {
         var RhinoDB = require('*/db');

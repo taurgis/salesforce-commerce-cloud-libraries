@@ -1,20 +1,36 @@
 'use strict';
 
-// var buildDistanceInWordsLocale = require('./build_distance_in_words_locale/index.js')
-// var buildFormatLocale = require('./build_format_locale/index.js')
-
-// /**
-//  * @category Locales
-//  * @summary Slovenian locale.
-//  * @language Slovenian
-//  * @iso-639-2 slv
-//  * @author Adam Stradovnik [@Neoglyph]{@link https://github.com/Neoglyph}
-//  */
-// module.exports = {
-//   distanceInWords: buildDistanceInWordsLocale(),
-//   format: buildFormatLocale()
-// }
-
-throw new Error(
-    'sl locale is currently unavailable. Please check the progress of converting this locale to v2.0.0 in this issue on Github: TBA'
-);
+var _interopRequireDefault = require('../../_babel/interopRequireDefault').default;
+Object.defineProperty(exports, '__esModule', {
+    value: true
+});
+exports.default = undefined;
+var _index = _interopRequireDefault(require('./_lib/formatDistance/index.js'));
+var _index2 = _interopRequireDefault(require('./_lib/formatLong/index.js'));
+var _index3 = _interopRequireDefault(require('./_lib/formatRelative/index.js'));
+var _index4 = _interopRequireDefault(require('./_lib/localize/index.js'));
+var _index5 = _interopRequireDefault(require('./_lib/match/index.js'));
+/**
+ * @type {Locale}
+ * @category Locales
+ * @summary Slovenian locale.
+ * @language Slovenian
+ * @iso-639-2 slv
+ * @author Adam Stradovnik [@Neoglyph]{@link https://github.com/Neoglyph}
+ * @author Mato Žgajner [@mzgajner]{@link https://github.com/mzgajner}
+ */
+var locale = {
+    code: 'sl',
+    formatDistance: _index.default,
+    formatLong: _index2.default,
+    formatRelative: _index3.default,
+    localize: _index4.default,
+    match: _index5.default,
+    options: {
+        weekStartsOn: 1 /* Monday */,
+        firstWeekContainsDate: 1
+    }
+};
+var _default = locale;
+exports.default = _default;
+module.exports = exports.default;

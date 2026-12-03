@@ -1,9 +1,9 @@
 'use strict';
 
 // parse Empty Node as self closing node
-var buildOptions = require('./util').buildOptions;
+let buildOptions = require('./util').buildOptions;
 
-var defaultOptions = {
+let defaultOptions = {
     attributeNamePrefix: '@_',
     attrNodeName: false,
     textNodeName: '#text',
@@ -21,7 +21,7 @@ var defaultOptions = {
     }
 };
 
-var props = [
+let props = [
     'attributeNamePrefix',
     'attrNodeName',
     'textNodeName',
@@ -32,7 +32,8 @@ var props = [
     'indentBy',
     'supressEmptyNode',
     'tagValueProcessor',
-    'attrValueProcessor'
+    'attrValueProcessor',
+    'rootNodeName' // when array as root
 ];
 
 function Parser(options) {
@@ -54,6 +55,8 @@ function Parser(options) {
     }
     this.replaceCDATAstr = replaceCDATAstr;
     this.replaceCDATAarr = replaceCDATAarr;
+
+    this.processTextOrObjNode = processTextOrObjNode;
 
     if (this.options.format) {
         this.indentate = indentate;
@@ -80,23 +83,27 @@ function Parser(options) {
 }
 
 Parser.prototype.parse = function (jObj) {
+    if (Array.isArray(jObj) && this.options.rootNodeName && this.options.rootNodeName.length > 1) {
+        var wrapped = {};
+        wrapped[this.options.rootNodeName] = jObj;
+        jObj = wrapped;
+    }
     return this.j2x(jObj, 0).val;
 };
 
 Parser.prototype.j2x = function (jObj, level) {
     let attrStr = '';
     let val = '';
-    var keys = Object.keys(jObj);
-    var len = keys.length;
-    for (let i = 0; i < len; i++) {
-        var key = keys[i];
+    for (let key in jObj) {
         if (typeof jObj[key] === 'undefined') {
             // supress undefined node
         } else if (jObj[key] === null) {
             val += this.indentate(level) + '<' + key + '/' + this.tagEndChar;
+        } else if (jObj[key] instanceof Date) {
+            val += this.buildTextNode(jObj[key], key, '', level);
         } else if (typeof jObj[key] !== 'object') {
             // premitive type
-            var attr = this.isAttribute(key);
+            let attr = this.isAttribute(key);
             if (attr) {
                 attrStr += ' ' + attr + '="' + this.options.attrValueProcessor('' + jObj[key]) + '"';
             } else if (this.isCDATA(key)) {
@@ -128,16 +135,15 @@ Parser.prototype.j2x = function (jObj, level) {
                 }
             } else {
                 // nested nodes
-                var arrLen = jObj[key].length;
+                let arrLen = jObj[key].length;
                 for (let j = 0; j < arrLen; j++) {
-                    var item = jObj[key][j];
+                    let item = jObj[key][j];
                     if (typeof item === 'undefined') {
                         // supress undefined node
                     } else if (item === null) {
                         val += this.indentate(level) + '<' + key + '/' + this.tagEndChar;
                     } else if (typeof item === 'object') {
-                        var result = this.j2x(item, level + 1);
-                        val += this.buildObjNode(result.val, key, result.attrStr, level);
+                        val += this.processTextOrObjNode(item, key, level);
                     } else {
                         val += this.buildTextNode(item, key, '', level);
                     }
@@ -146,41 +152,61 @@ Parser.prototype.j2x = function (jObj, level) {
         } else {
             // nested node
             if (this.options.attrNodeName && key === this.options.attrNodeName) {
-                var Ks = Object.keys(jObj[key]);
-                var L = Ks.length;
+                let Ks = Object.keys(jObj[key]);
+                let L = Ks.length;
                 for (let j = 0; j < L; j++) {
                     attrStr += ' ' + Ks[j] + '="' + this.options.attrValueProcessor('' + jObj[key][Ks[j]]) + '"';
                 }
             } else {
-                var resultNested = this.j2x(jObj[key], level + 1);
-                val += this.buildObjNode(resultNested.val, key, resultNested.attrStr, level);
+                val += this.processTextOrObjNode(jObj[key], key, level);
             }
         }
     }
     return { attrStr: attrStr, val: val };
 };
 
+function processTextOrObjNode(object, key, level) {
+    let result = this.j2x(object, level + 1);
+    if (object[this.options.textNodeName] !== undefined && Object.keys(object).length === 1) {
+        return this.buildTextNode(result.val, key, result.attrStr, level);
+    }
+    return this.buildObjNode(result.val, key, result.attrStr, level);
+}
+
+/**
+ * Keep a `]]>` inside CDATA from closing the section early (CVE-2026-41650).
+ * @param {*} value - CDATA text supplied by the caller.
+ * @returns {string} Text safe to place between `<![CDATA[` and `]]>`.
+ */
+function escapeCdata(value) {
+    return String(value).split(']]>').join(']]]]><![CDATA[>');
+}
+
 function replaceCDATAstr(str, cdata) {
     str = this.options.tagValueProcessor('' + str);
     if (this.options.cdataPositionChar === '' || str === '') {
-        return str + '<![CDATA[' + cdata + ']]' + this.tagEndChar;
+        return str + '<![CDATA[' + escapeCdata(cdata) + ']]' + this.tagEndChar;
     }
-    return str.replace(this.options.cdataPositionChar, '<![CDATA[' + cdata + ']]' + this.tagEndChar);
+    return str.replace(this.options.cdataPositionChar, '<![CDATA[' + escapeCdata(cdata) + ']]' + this.tagEndChar);
 }
 
 function replaceCDATAarr(str, cdata) {
     str = this.options.tagValueProcessor('' + str);
     if (this.options.cdataPositionChar === '' || str === '') {
-        return str + '<![CDATA[' + cdata.join(']]><![CDATA[') + ']]' + this.tagEndChar;
+        var escaped = [];
+        for (let cdataIndex = 0; cdataIndex < cdata.length; cdataIndex++) {
+            escaped.push(escapeCdata(cdata[cdataIndex]));
+        }
+        return str + '<![CDATA[' + escaped.join(']]><![CDATA[') + ']]' + this.tagEndChar;
     }
     for (let v in cdata) {
-        str = str.replace(this.options.cdataPositionChar, '<![CDATA[' + cdata[v] + ']]>');
+        str = str.replace(this.options.cdataPositionChar, '<![CDATA[' + escapeCdata(cdata[v]) + ']]>');
     }
     return str + this.newLine;
 }
 
 function buildObjectNode(val, key, attrStr, level) {
-    if (attrStr && !val.includes('<')) {
+    if (attrStr && val.indexOf('<') === -1) {
         return (
             this.indentate(level)
       + '<'
@@ -225,7 +251,7 @@ function buildTextValNode(val, key, attrStr, level) {
     + key
     + attrStr
     + '>'
-    + this.options.tagValueProcessor('' + val)
+    + this.options.tagValueProcessor(val)
     + '</'
     + key
     + this.tagEndChar

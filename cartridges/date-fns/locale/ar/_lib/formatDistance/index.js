@@ -1,92 +1,124 @@
 'use strict';
 
+Object.defineProperty(exports, '__esModule', {
+    value: true
+});
+exports.default = undefined;
 var formatDistanceLocale = {
     lessThanXSeconds: {
-        one: 'أقل من ثانية واحدة',
-        other: 'أقل من {{count}} ثواني'
+        one: 'أقل من ثانية',
+        two: 'أقل من ثانيتين',
+        threeToTen: 'أقل من {{count}} ثواني',
+        other: 'أقل من {{count}} ثانية'
     },
-
     xSeconds: {
         one: 'ثانية واحدة',
-        other: '{{count}} ثواني'
+        two: 'ثانيتان',
+        threeToTen: '{{count}} ثواني',
+        other: '{{count}} ثانية'
     },
-
     halfAMinute: 'نصف دقيقة',
-
     lessThanXMinutes: {
         one: 'أقل من دقيقة',
+        two: 'أقل من دقيقتين',
+        threeToTen: 'أقل من {{count}} دقائق',
         other: 'أقل من {{count}} دقيقة'
     },
-
     xMinutes: {
         one: 'دقيقة واحدة',
-        other: '{{count}} دقائق'
+        two: 'دقيقتان',
+        threeToTen: '{{count}} دقائق',
+        other: '{{count}} دقيقة'
     },
-
     aboutXHours: {
         one: 'ساعة واحدة تقريباً',
-        other: '{{count}} ساعات تقريباً'
+        two: 'ساعتين تقريبا',
+        threeToTen: '{{count}} ساعات تقريباً',
+        other: '{{count}} ساعة تقريباً'
     },
-
     xHours: {
         one: 'ساعة واحدة',
-        other: '{{count}} ساعات'
+        two: 'ساعتان',
+        threeToTen: '{{count}} ساعات',
+        other: '{{count}} ساعة'
     },
-
     xDays: {
         one: 'يوم واحد',
-        other: '{{count}} أيام'
+        two: 'يومان',
+        threeToTen: '{{count}} أيام',
+        other: '{{count}} يوم'
     },
-
+    aboutXWeeks: {
+        one: 'أسبوع واحد تقريبا',
+        two: 'أسبوعين تقريبا',
+        threeToTen: '{{count}} أسابيع تقريبا',
+        other: '{{count}} أسبوعا تقريبا'
+    },
+    xWeeks: {
+        one: 'أسبوع واحد',
+        two: 'أسبوعان',
+        threeToTen: '{{count}} أسابيع',
+        other: '{{count}} أسبوعا'
+    },
     aboutXMonths: {
         one: 'شهر واحد تقريباً',
-        other: '{{count}} أشهر تقريباً'
+        two: 'شهرين تقريبا',
+        threeToTen: '{{count}} أشهر تقريبا',
+        other: '{{count}} شهرا تقريباً'
     },
-
     xMonths: {
         one: 'شهر واحد',
-        other: '{{count}} أشهر'
+        two: 'شهران',
+        threeToTen: '{{count}} أشهر',
+        other: '{{count}} شهرا'
     },
-
     aboutXYears: {
-        one: 'عام واحد تقريباً',
-        other: '{{count}} أعوام تقريباً'
+        one: 'سنة واحدة تقريباً',
+        two: 'سنتين تقريبا',
+        threeToTen: '{{count}} سنوات تقريباً',
+        other: '{{count}} سنة تقريباً'
     },
-
     xYears: {
-        one: 'عام واحد',
-        other: '{{count}} أعوام'
+        one: 'سنة واحد',
+        two: 'سنتان',
+        threeToTen: '{{count}} سنوات',
+        other: '{{count}} سنة'
     },
-
     overXYears: {
-        one: 'أكثر من عام',
-        other: 'أكثر من {{count}} أعوام'
+        one: 'أكثر من سنة',
+        two: 'أكثر من سنتين',
+        threeToTen: 'أكثر من {{count}} سنوات',
+        other: 'أكثر من {{count}} سنة'
     },
-
     almostXYears: {
-        one: 'عام واحد تقريباً',
-        other: '{{count}} أعوام تقريباً'
+        one: 'ما يقارب سنة واحدة',
+        two: 'ما يقارب سنتين',
+        threeToTen: 'ما يقارب {{count}} سنوات',
+        other: 'ما يقارب {{count}} سنة'
     }
 };
-
-module.exports = function formatDistance(token, count, options) {
-    options = options || {};
-
+var formatDistance = function formatDistance(token, count, options) {
+    var usageGroup = formatDistanceLocale[token];
     var result;
-    if (typeof formatDistanceLocale[token] === 'string') {
-        result = formatDistanceLocale[token];
+    if (typeof usageGroup === 'string') {
+        result = usageGroup;
     } else if (count === 1) {
-        result = formatDistanceLocale[token].one;
+        result = usageGroup.one;
+    } else if (count === 2) {
+        result = usageGroup.two;
+    } else if (count <= 10) {
+        result = usageGroup.threeToTen.replace('{{count}}', String(count));
     } else {
-        result = formatDistanceLocale[token].other.replace('{{count}}', count);
+        result = usageGroup.other.replace('{{count}}', String(count));
     }
-
-    if (options.addSuffix) {
-        if (options.comparison > 0) {
-            return 'في خلال ' + result;
+    if (options !== null && options !== undefined && options.addSuffix) {
+        if (options.comparison && options.comparison > 0) {
+            return 'خلال ' + result;
         }
         return 'منذ ' + result;
     }
-
     return result;
 };
+var _default = formatDistance;
+exports.default = _default;
+module.exports = exports.default;

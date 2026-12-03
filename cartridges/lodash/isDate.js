@@ -25,7 +25,7 @@ const isDate = nodeIsDate
         return nodeIsDate(value);
     }
     : function (value) {
-        return isObjectLike(value) && value.getDay() > -1;
+        return isObjectLike(value) && typeof value.getDay === 'function' && value.getDay() > -1;
     };
 
 module.exports = isDate;

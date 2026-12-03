@@ -1,66 +1,32 @@
 'use strict';
 
-var buildLocalizeFn = require('../../../_lib/buildLocalizeFn/index');
-
+var _interopRequireDefault = require('../../../../_babel/interopRequireDefault').default;
+Object.defineProperty(exports, '__esModule', {
+    value: true
+});
+exports.default = undefined;
+var _index = _interopRequireDefault(require('../../../_lib/buildLocalizeFn/index.js'));
 var eraValues = {
     narrow: ['f.Kr.', 'e.Kr.'],
     abbreviated: ['f.Kr.', 'e.Kr.'],
     wide: ['fyrir Krist', 'eftir Krist']
 };
-
 var quarterValues = {
     narrow: ['1', '2', '3', '4'],
     abbreviated: ['1F', '2F', '3F', '4F'],
     wide: ['1. fjórðungur', '2. fjórðungur', '3. fjórðungur', '4. fjórðungur']
 };
-
 var monthValues = {
     narrow: ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'Á', 'S', 'Ó', 'N', 'D'],
-    abbreviated: [
-        'jan.',
-        'feb.',
-        'mars',
-        'apríl',
-        'maí',
-        'júní',
-        'júlí',
-        'ágúst',
-        'sept.',
-        'okt.',
-        'nóv.',
-        'des.'
-    ],
-    wide: [
-        'janúar',
-        'febrúar',
-        'mars',
-        'apríl',
-        'maí',
-        'júní',
-        'júlí',
-        'ágúst',
-        'september',
-        'október',
-        'nóvember',
-        'desember'
-    ]
+    abbreviated: ['jan.', 'feb.', 'mars', 'apríl', 'maí', 'júní', 'júlí', 'ágúst', 'sept.', 'okt.', 'nóv.', 'des.'],
+    wide: ['janúar', 'febrúar', 'mars', 'apríl', 'maí', 'júní', 'júlí', 'ágúst', 'september', 'október', 'nóvember', 'desember']
 };
-
 var dayValues = {
     narrow: ['S', 'M', 'Þ', 'M', 'F', 'F', 'L'],
     short: ['Su', 'Má', 'Þr', 'Mi', 'Fi', 'Fö', 'La'],
-    abbreviated: ['sun.', 'mán.', 'þri.', 'mið.', 'fim.', 'fös.', 'lau'],
-    wide: [
-        'sunnudagur',
-        'mánudagur',
-        'þriðjudagur',
-        'miðvikudagur',
-        'fimmtudagur',
-        'föstudagur',
-        'laugardagur'
-    ]
+    abbreviated: ['sun.', 'mán.', 'þri.', 'mið.', 'fim.', 'fös.', 'lau.'],
+    wide: ['sunnudagur', 'mánudagur', 'þriðjudagur', 'miðvikudagur', 'fimmtudagur', 'föstudagur', 'laugardagur']
 };
-
 var dayPeriodValues = {
     narrow: {
         am: 'f',
@@ -125,45 +91,38 @@ var formattingDayPeriodValues = {
         night: 'um nótt'
     }
 };
-
-function ordinalNumber(dirtyNumber, _dirtyOptions) {
+var ordinalNumber = function ordinalNumber(dirtyNumber, _options) {
     var number = Number(dirtyNumber);
-
     return number + '.';
-}
-
+};
 var localize = {
     ordinalNumber: ordinalNumber,
-
-    era: buildLocalizeFn({
+    era: (0, _index.default)({
         values: eraValues,
         defaultWidth: 'wide'
     }),
-
-    quarter: buildLocalizeFn({
+    quarter: (0, _index.default)({
         values: quarterValues,
         defaultWidth: 'wide',
-        argumentCallback: function (quarter) {
-            return Number(quarter) - 1;
+        argumentCallback: function argumentCallback(quarter) {
+            return quarter - 1;
         }
     }),
-
-    month: buildLocalizeFn({
+    month: (0, _index.default)({
         values: monthValues,
         defaultWidth: 'wide'
     }),
-
-    day: buildLocalizeFn({
+    day: (0, _index.default)({
         values: dayValues,
         defaultWidth: 'wide'
     }),
-
-    dayPeriod: buildLocalizeFn({
+    dayPeriod: (0, _index.default)({
         values: dayPeriodValues,
         defaultWidth: 'wide',
         formattingValues: formattingDayPeriodValues,
         defaultFormattingWidth: 'wide'
     })
 };
-
-module.exports = localize;
+var _default = localize;
+exports.default = _default;
+module.exports = exports.default;

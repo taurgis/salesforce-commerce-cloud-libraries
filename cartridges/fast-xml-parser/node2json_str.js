@@ -1,28 +1,28 @@
 'use strict';
 
-var util = require('./util');
-var buildOptions = require('./util').buildOptions;
-var x2j = require('./xmlstr2xmlnode');
+let util = require('./util');
+let buildOptions = require('./util').buildOptions;
+let x2j = require('./xmlstr2xmlnode');
 
 // TODO: do it later
-var convertToJsonString = function (node, options) {
+let convertToJsonString = function (node, options) {
     options = buildOptions(options, x2j.defaultOptions, x2j.props);
 
     options.indentBy = options.indentBy || '';
-    return _cToJsonStr(node, options, 0);
+    return _cToJsonStr(node, options);
 };
 
-var _cToJsonStr = function (node, options) {
+let _cToJsonStr = function (node, options) {
     let jObj = '{';
 
     // traver through all the children
-    var keys = Object.keys(node.child);
+    let keys = Object.keys(node.child);
 
     for (let index = 0; index < keys.length; index++) {
-        var tagname = keys[index];
+        let tagname = keys[index];
         if (node.child[tagname] && node.child[tagname].length > 1) {
             jObj += '"' + tagname + '" : [ ';
-            for (var tag in node.child[tagname]) {
+            for (let tag in node.child[tagname]) {
                 jObj += _cToJsonStr(node.child[tagname][tag], options) + ' , ';
             }
             jObj = jObj.substr(0, jObj.length - 1) + ' ] '; // remove extra comma in last

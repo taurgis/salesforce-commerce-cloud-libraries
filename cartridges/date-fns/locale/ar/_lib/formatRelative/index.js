@@ -1,14 +1,20 @@
 'use strict';
 
+Object.defineProperty(exports, '__esModule', {
+    value: true
+});
+exports.default = undefined;
 var formatRelativeLocale = {
-    lastWeek: '[last] dddd [at] LT',
-    yesterday: '[yesterday at] LT',
-    today: '[today at] LT',
-    tomorrow: '[tomorrow at] LT',
-    nextWeek: 'dddd [at] LT',
-    other: 'L'
+    lastWeek: "eeee 'الماضي عند الساعة' p",
+    yesterday: "'الأمس عند الساعة' p",
+    today: "'اليوم عند الساعة' p",
+    tomorrow: "'غدا عند الساعة' p",
+    nextWeek: "eeee 'القادم عند الساعة' p",
+    other: 'P'
 };
-
-module.exports = function formatRelative(token, _date, _baseDate, _options) {
+var formatRelative = function formatRelative(token) {
     return formatRelativeLocale[token];
 };
+var _default = formatRelative;
+exports.default = _default;
+module.exports = exports.default;

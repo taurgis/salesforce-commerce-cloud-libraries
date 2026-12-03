@@ -1,5 +1,9 @@
 'use strict';
 
+Object.defineProperty(exports, '__esModule', {
+    value: true
+});
+exports.default = undefined;
 var formatRelativeLocale = {
     lastWeek: "'verlede' eeee 'om' p",
     yesterday: "'gister om' p",
@@ -8,7 +12,9 @@ var formatRelativeLocale = {
     nextWeek: "eeee 'om' p",
     other: 'P'
 };
-
-module.exports = function formatRelative(token) {
+var formatRelative = function formatRelative(token, _date, _baseDate, _options) {
     return formatRelativeLocale[token];
 };
+var _default = formatRelative;
+exports.default = _default;
+module.exports = exports.default;

@@ -1,13 +1,16 @@
 'use strict';
 
-var buildLocalizeFn = require('../../../_lib/buildLocalizeFn/index');
-
+var _interopRequireDefault = require('../../../../_babel/interopRequireDefault').default;
+Object.defineProperty(exports, '__esModule', {
+    value: true
+});
+exports.default = undefined;
+var _index = _interopRequireDefault(require('../../../_lib/buildLocalizeFn/index.js'));
 var eraValues = {
     narrow: ['ق', 'ب'],
     abbreviated: ['ق.م.', 'ب.م.'],
     wide: ['قبل از میلاد', 'بعد از میلاد']
 };
-
 var quarterValues = {
     narrow: ['1', '2', '3', '4'],
     abbreviated: ['س‌م1', 'س‌م2', 'س‌م3', 'س‌م4'],
@@ -20,51 +23,15 @@ var quarterValues = {
 // e.g. in Spanish language the weekdays and months should be in the lowercase.
 var monthValues = {
     narrow: ['ژ', 'ف', 'م', 'آ', 'م', 'ج', 'ج', 'آ', 'س', 'ا', 'ن', 'د'],
-    abbreviated: [
-        'ژانـ',
-        'فور',
-        'مارس',
-        'آپر',
-        'می',
-        'جون',
-        'جولـ',
-        'آگو',
-        'سپتـ',
-        'اکتـ',
-        'نوامـ',
-        'دسامـ'
-    ],
-    wide: [
-        'ژانویه',
-        'فوریه',
-        'مارس',
-        'آپریل',
-        'می',
-        'جون',
-        'جولای',
-        'آگوست',
-        'سپتامبر',
-        'اکتبر',
-        'نوامبر',
-        'دسامبر'
-    ]
+    abbreviated: ['ژانـ', 'فور', 'مارس', 'آپر', 'می', 'جون', 'جولـ', 'آگو', 'سپتـ', 'اکتـ', 'نوامـ', 'دسامـ'],
+    wide: ['ژانویه', 'فوریه', 'مارس', 'آپریل', 'می', 'جون', 'جولای', 'آگوست', 'سپتامبر', 'اکتبر', 'نوامبر', 'دسامبر']
 };
-
 var dayValues = {
     narrow: ['ی', 'د', 'س', 'چ', 'پ', 'ج', 'ش'],
     short: ['1ش', '2ش', '3ش', '4ش', '5ش', 'ج', 'ش'],
-    abbreviated: [
-        'یکشنبه',
-        'دوشنبه',
-        'سه‌شنبه',
-        'چهارشنبه',
-        'پنجشنبه',
-        'جمعه',
-        'شنبه'
-    ],
+    abbreviated: ['یکشنبه', 'دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پنجشنبه', 'جمعه', 'شنبه'],
     wide: ['یکشنبه', 'دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پنجشنبه', 'جمعه', 'شنبه']
 };
-
 var dayPeriodValues = {
     narrow: {
         am: 'ق',
@@ -129,43 +96,37 @@ var formattingDayPeriodValues = {
         night: 'شب'
     }
 };
-
-function ordinalNumber(dirtyNumber) {
+var ordinalNumber = function ordinalNumber(dirtyNumber, _options) {
     return String(dirtyNumber);
-}
-
+};
 var localize = {
     ordinalNumber: ordinalNumber,
-
-    era: buildLocalizeFn({
+    era: (0, _index.default)({
         values: eraValues,
         defaultWidth: 'wide'
     }),
-
-    quarter: buildLocalizeFn({
+    quarter: (0, _index.default)({
         values: quarterValues,
         defaultWidth: 'wide',
-        argumentCallback: function (quarter) {
-            return Number(quarter) - 1;
+        argumentCallback: function argumentCallback(quarter) {
+            return quarter - 1;
         }
     }),
-
-    month: buildLocalizeFn({
+    month: (0, _index.default)({
         values: monthValues,
         defaultWidth: 'wide'
     }),
-
-    day: buildLocalizeFn({
+    day: (0, _index.default)({
         values: dayValues,
         defaultWidth: 'wide'
     }),
-
-    dayPeriod: buildLocalizeFn({
+    dayPeriod: (0, _index.default)({
         values: dayPeriodValues,
         defaultWidth: 'wide',
         formattingValues: formattingDayPeriodValues,
         defaultFormattingWidth: 'wide'
     })
 };
-
-module.exports = localize;
+var _default = localize;
+exports.default = _default;
+module.exports = exports.default;

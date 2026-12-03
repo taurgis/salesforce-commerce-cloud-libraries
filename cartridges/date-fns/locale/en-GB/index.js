@@ -1,11 +1,15 @@
 'use strict';
 
-var formatDistance = require('../en-US/_lib/formatDistance/index');
-var formatLong = require('./_lib/formatLong/index');
-var formatRelative = require('../en-US/_lib/formatRelative/index');
-var localize = require('../en-US/_lib/localize/index');
-var match = require('../en-US/_lib/match/index');
-
+var _interopRequireDefault = require('../../_babel/interopRequireDefault').default;
+Object.defineProperty(exports, '__esModule', {
+    value: true
+});
+exports.default = undefined;
+var _index = _interopRequireDefault(require('../en-US/_lib/formatDistance/index.js'));
+var _index2 = _interopRequireDefault(require('../en-US/_lib/formatRelative/index.js'));
+var _index3 = _interopRequireDefault(require('../en-US/_lib/localize/index.js'));
+var _index4 = _interopRequireDefault(require('../en-US/_lib/match/index.js'));
+var _index5 = _interopRequireDefault(require('./_lib/formatLong/index.js'));
 /**
  * @type {Locale}
  * @category Locales
@@ -15,15 +19,17 @@ var match = require('../en-US/_lib/match/index');
  * @author Alex [@glintik]{@link https://github.com/glintik}
  */
 var locale = {
-    formatDistance: formatDistance,
-    formatLong: formatLong,
-    formatRelative: formatRelative,
-    localize: localize,
-    match: match,
+    code: 'en-GB',
+    formatDistance: _index.default,
+    formatLong: _index5.default,
+    formatRelative: _index2.default,
+    localize: _index3.default,
+    match: _index4.default,
     options: {
         weekStartsOn: 1 /* Monday */,
         firstWeekContainsDate: 4
     }
 };
-
-module.exports = locale;
+var _default = locale;
+exports.default = _default;
+module.exports = exports.default;

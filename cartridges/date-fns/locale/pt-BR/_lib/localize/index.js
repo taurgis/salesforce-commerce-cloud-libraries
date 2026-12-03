@@ -1,58 +1,32 @@
 'use strict';
 
-var buildLocalizeFn = require('../../../_lib/buildLocalizeFn/index');
-
+var _interopRequireDefault = require('../../../../_babel/interopRequireDefault').default;
+Object.defineProperty(exports, '__esModule', {
+    value: true
+});
+exports.default = undefined;
+var _index = _interopRequireDefault(require('../../../_lib/buildLocalizeFn/index.js'));
 var eraValues = {
     narrow: ['AC', 'DC'],
     abbreviated: ['AC', 'DC'],
     wide: ['antes de cristo', 'depois de cristo']
 };
-
 var quarterValues = {
     narrow: ['1', '2', '3', '4'],
     abbreviated: ['T1', 'T2', 'T3', 'T4'],
     wide: ['1º trimestre', '2º trimestre', '3º trimestre', '4º trimestre']
 };
-
 var monthValues = {
     narrow: ['j', 'f', 'm', 'a', 'm', 'j', 'j', 'a', 's', 'o', 'n', 'd'],
-    abbreviated: [
-        'jan',
-        'fev',
-        'mar',
-        'abr',
-        'mai',
-        'jun',
-        'jul',
-        'ago',
-        'set',
-        'out',
-        'nov',
-        'dez'
-    ],
-    wide: [
-        'janeiro',
-        'fevereiro',
-        'março',
-        'abril',
-        'maio',
-        'junho',
-        'julho',
-        'agosto',
-        'setembro',
-        'outubro',
-        'novembro',
-        'dezembro'
-    ]
+    abbreviated: ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'],
+    wide: ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro']
 };
-
 var dayValues = {
-    narrow: ['do', '2ª', '3ª', '4ª', '5ª', '6ª', 'sá'],
-    short: ['do', '2ª', '3ª', '4ª', '5ª', '6ª', 'sá'],
-    abbreviated: ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'],
-    wide: ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado']
+    narrow: ['D', 'S', 'T', 'Q', 'Q', 'S', 'S'],
+    short: ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sab'],
+    abbreviated: ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'],
+    wide: ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado']
 };
-
 var dayPeriodValues = {
     narrow: {
         am: 'a',
@@ -117,50 +91,41 @@ var formattingDayPeriodValues = {
         night: 'da noite'
     }
 };
-
-function ordinalNumber(dirtyNumber, dirtyOptions) {
+var ordinalNumber = function ordinalNumber(dirtyNumber, options) {
     var number = Number(dirtyNumber);
-    var options = dirtyOptions || {};
-    var unit = String(options.unit);
-
-    if (unit === 'week' || unit === 'isoWeek') {
+    if ((options === null || options === undefined ? undefined : options.unit) === 'week') {
         return number + 'ª';
     }
     return number + 'º';
-}
-
+};
 var localize = {
     ordinalNumber: ordinalNumber,
-
-    era: buildLocalizeFn({
+    era: (0, _index.default)({
         values: eraValues,
         defaultWidth: 'wide'
     }),
-
-    quarter: buildLocalizeFn({
+    quarter: (0, _index.default)({
         values: quarterValues,
         defaultWidth: 'wide',
-        argumentCallback: function (quarter) {
-            return Number(quarter) - 1;
+        argumentCallback: function argumentCallback(quarter) {
+            return quarter - 1;
         }
     }),
-
-    month: buildLocalizeFn({
+    month: (0, _index.default)({
         values: monthValues,
         defaultWidth: 'wide'
     }),
-
-    day: buildLocalizeFn({
+    day: (0, _index.default)({
         values: dayValues,
         defaultWidth: 'wide'
     }),
-
-    dayPeriod: buildLocalizeFn({
+    dayPeriod: (0, _index.default)({
         values: dayPeriodValues,
         defaultWidth: 'wide',
         formattingValues: formattingDayPeriodValues,
         defaultFormattingWidth: 'wide'
     })
 };
-
-module.exports = localize;
+var _default = localize;
+exports.default = _default;
+module.exports = exports.default;

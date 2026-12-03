@@ -81,9 +81,11 @@ describe('unset', function () {
         each(paths, function (path) {
             numberProto.a = 1;
 
+            // constructor/prototype are blocked as non-terminal path keys
+            // (CVE-2025-13465). The property on the prototype stays put.
             var actual = unset(0, path);
-            assert.strictEqual(actual, true);
-            assert.ok(!('a' in numberProto));
+            assert.strictEqual(actual, false);
+            assert.strictEqual(numberProto.a, 1);
 
             delete numberProto.a;
         });

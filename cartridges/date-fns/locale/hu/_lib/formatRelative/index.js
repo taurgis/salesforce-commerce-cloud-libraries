@@ -1,25 +1,15 @@
 'use strict';
 
-var accusativeWeekdays = [
-    'vasárnap',
-    'hétfőn',
-    'kedden',
-    'szerdán',
-    'csütörtökön',
-    'pénteken',
-    'szombaton'
-];
-
+Object.defineProperty(exports, '__esModule', {
+    value: true
+});
+exports.default = undefined;
+var accusativeWeekdays = ['vasárnap', 'hétfőn', 'kedden', 'szerdán', 'csütörtökön', 'pénteken', 'szombaton'];
 function week(isFuture) {
-    return function (date, _baseDate, _options) {
-        var day = date.getUTCDay();
-        return (
-            (isFuture ? '' : "'múlt' ")
-      + "'"
-      + accusativeWeekdays[day]
-      + "'"
-      + " p'-kor'"
-        );
+    return function (date) {
+        var weekday = accusativeWeekdays[date.getUTCDay()];
+        var prefix = isFuture ? '' : "'múlt' ";
+        return ''.concat(prefix, "'").concat(weekday, "' p'-kor'");
     };
 }
 var formatRelativeLocale = {
@@ -30,13 +20,13 @@ var formatRelativeLocale = {
     nextWeek: week(true),
     other: 'P'
 };
-
-module.exports = function formatRelative(token, date, baseDate, options) {
+var formatRelative = function formatRelative(token, date) {
     var format = formatRelativeLocale[token];
-
     if (typeof format === 'function') {
-        return format(date, baseDate, options);
+        return format(date);
     }
-
     return format;
 };
+var _default = formatRelative;
+exports.default = _default;
+module.exports = exports.default;

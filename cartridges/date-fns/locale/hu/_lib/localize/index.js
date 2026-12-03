@@ -1,72 +1,37 @@
 'use strict';
 
-var buildLocalizeFn = require('../../../_lib/buildLocalizeFn/index');
-
+var _interopRequireDefault = require('../../../../_babel/interopRequireDefault').default;
+Object.defineProperty(exports, '__esModule', {
+    value: true
+});
+exports.default = undefined;
+var _index = _interopRequireDefault(require('../../../_lib/buildLocalizeFn/index.js'));
 var eraValues = {
     narrow: ['ie.', 'isz.'],
     abbreviated: ['i. e.', 'i. sz.'],
     wide: ['Krisztus előtt', 'időszámításunk szerint']
 };
-
 var quarterValues = {
     narrow: ['1.', '2.', '3.', '4.'],
     abbreviated: ['1. n.év', '2. n.év', '3. n.év', '4. n.év'],
     wide: ['1. negyedév', '2. negyedév', '3. negyedév', '4. negyedév']
 };
-
 var formattingQuarterValues = {
     narrow: ['I.', 'II.', 'III.', 'IV.'],
     abbreviated: ['I. n.év', 'II. n.év', 'III. n.év', 'IV. n.év'],
     wide: ['I. negyedév', 'II. negyedév', 'III. negyedév', 'IV. negyedév']
 };
-
 var monthValues = {
     narrow: ['J', 'F', 'M', 'Á', 'M', 'J', 'J', 'A', 'Sz', 'O', 'N', 'D'],
-    abbreviated: [
-        'jan.',
-        'febr.',
-        'márc.',
-        'ápr.',
-        'máj.',
-        'jún.',
-        'júl.',
-        'aug.',
-        'szept.',
-        'okt.',
-        'nov.',
-        'dec.'
-    ],
-    wide: [
-        'január',
-        'február',
-        'március',
-        'április',
-        'május',
-        'június',
-        'július',
-        'augusztus',
-        'szeptember',
-        'október',
-        'november',
-        'december'
-    ]
+    abbreviated: ['jan.', 'febr.', 'márc.', 'ápr.', 'máj.', 'jún.', 'júl.', 'aug.', 'szept.', 'okt.', 'nov.', 'dec.'],
+    wide: ['január', 'február', 'március', 'április', 'május', 'június', 'július', 'augusztus', 'szeptember', 'október', 'november', 'december']
 };
-
 var dayValues = {
     narrow: ['V', 'H', 'K', 'Sz', 'Cs', 'P', 'Sz'],
     short: ['V', 'H', 'K', 'Sze', 'Cs', 'P', 'Szo'],
     abbreviated: ['V', 'H', 'K', 'Sze', 'Cs', 'P', 'Szo'],
-    wide: [
-        'vasárnap',
-        'hétfő',
-        'kedd',
-        'szerda',
-        'csütörtök',
-        'péntek',
-        'szombat'
-    ]
+    wide: ['vasárnap', 'hétfő', 'kedd', 'szerda', 'csütörtök', 'péntek', 'szombat']
 };
-
 var dayPeriodValues = {
     narrow: {
         am: 'de.',
@@ -99,44 +64,38 @@ var dayPeriodValues = {
         night: 'éjjel'
     }
 };
-
-function ordinalNumber(dirtyNumber, _dirtyOptions) {
+var ordinalNumber = function ordinalNumber(dirtyNumber, _options) {
     var number = Number(dirtyNumber);
     return number + '.';
-}
-
+};
 var localize = {
     ordinalNumber: ordinalNumber,
-
-    era: buildLocalizeFn({
+    era: (0, _index.default)({
         values: eraValues,
         defaultWidth: 'wide'
     }),
-
-    quarter: buildLocalizeFn({
+    quarter: (0, _index.default)({
         values: quarterValues,
         defaultWidth: 'wide',
+        argumentCallback: function argumentCallback(quarter) {
+            return quarter - 1;
+        },
         formattingValues: formattingQuarterValues,
-        argumentCallback: function (quarter) {
-            return Number(quarter) - 1;
-        }
+        defaultFormattingWidth: 'wide'
     }),
-
-    month: buildLocalizeFn({
+    month: (0, _index.default)({
         values: monthValues,
         defaultWidth: 'wide'
     }),
-
-    day: buildLocalizeFn({
+    day: (0, _index.default)({
         values: dayValues,
         defaultWidth: 'wide'
     }),
-
-    dayPeriod: buildLocalizeFn({
+    dayPeriod: (0, _index.default)({
         values: dayPeriodValues,
-        defaultWidth: 'wide',
-        defaultFormattingWidth: 'wide'
+        defaultWidth: 'wide'
     })
 };
-
-module.exports = localize;
+var _default = localize;
+exports.default = _default;
+module.exports = exports.default;

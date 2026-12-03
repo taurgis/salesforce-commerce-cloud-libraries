@@ -1,7 +1,11 @@
 'use strict';
 
-var buildFormatLongFn = require('../../../_lib/buildFormatLongFn/index');
-
+var _interopRequireDefault = require('../../../../_babel/interopRequireDefault').default;
+Object.defineProperty(exports, '__esModule', {
+    value: true
+});
+exports.default = undefined;
+var _index = _interopRequireDefault(require('../../../_lib/buildFormatLongFn/index.js'));
 // https://www.unicode.org/cldr/charts/32/summary/sk.html?hide#1986
 var dateFormats = {
     full: 'EEEE d. MMMM y',
@@ -25,22 +29,20 @@ var dateTimeFormats = {
     medium: '{{date}}, {{time}}',
     short: '{{date}} {{time}}'
 };
-
 var formatLong = {
-    date: buildFormatLongFn({
+    date: (0, _index.default)({
         formats: dateFormats,
         defaultWidth: 'full'
     }),
-
-    time: buildFormatLongFn({
+    time: (0, _index.default)({
         formats: timeFormats,
         defaultWidth: 'full'
     }),
-
-    dateTime: buildFormatLongFn({
+    dateTime: (0, _index.default)({
         formats: dateTimeFormats,
         defaultWidth: 'full'
     })
 };
-
-module.exports = formatLong;
+var _default = formatLong;
+exports.default = _default;
+module.exports = exports.default;

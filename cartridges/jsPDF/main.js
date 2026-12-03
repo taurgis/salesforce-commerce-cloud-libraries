@@ -5,6 +5,7 @@ require('./libs/ttffont')(jsPDF.API);
 
 // plugins
 require('./plugins/addImage')(jsPDF.API);
+require('./plugins/png_support')(jsPDF.API);
 require('./plugins/total_pages')(jsPDF.API);
 require('./plugins/javascript')(jsPDF.API);
 require('./plugins/split_text_to_size')(jsPDF.API);

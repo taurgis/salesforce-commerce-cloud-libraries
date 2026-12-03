@@ -1,14 +1,12 @@
 'use strict';
 
 var baseToString = require('./internal/baseToString');
+var baseTrim = require('./internal/baseTrim');
 var castSlice = require('./internal/castSlice');
 var charsEndIndex = require('./internal/charsEndIndex');
 var charsStartIndex = require('./internal/charsStartIndex');
 var stringToArray = require('./internal/stringToArray');
 var toString = require('./toString');
-
-/** Used to match leading and trailing whitespace. */
-var reTrim = /^\s+|\s+$/g;
 
 /**
  * Removes leading and trailing whitespace or specified characters from `string`.
@@ -31,7 +29,7 @@ var reTrim = /^\s+|\s+$/g;
 function trim(string, chars, guard) {
     string = toString(string);
     if (string && (guard || chars === undefined)) {
-        return string.replace(reTrim, '');
+        return baseTrim(string);
     }
     if (!string || !(chars = baseToString(chars))) {
         return string;
