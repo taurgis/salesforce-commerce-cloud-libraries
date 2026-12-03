@@ -34,6 +34,14 @@ module.exports = function addDays(dirtyDate, dirtyAmount) {
 
     var date = toDate(dirtyDate);
     var amount = toInteger(dirtyAmount);
+    if (isNaN(amount)) {
+        return new Date(NaN);
+    }
+    // Adding zero days still runs setDate, which can move a time that falls
+    // in the repeated hour at the end of daylight saving time.
+    if (!amount) {
+        return date;
+    }
     date.setDate(date.getDate() + amount);
     return date;
 };

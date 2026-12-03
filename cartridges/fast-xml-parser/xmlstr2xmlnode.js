@@ -216,13 +216,13 @@ function buildAttributesMap(attrStr, options) {
                         matches[i][4] = matches[i][4].trim();
                     }
                     matches[i][4] = options.attrValueProcessor(matches[i][4]);
-                    attrs[options.attributeNamePrefix + attrName] = parseValue(
+                    attrs[util.safeKey(options.attributeNamePrefix + attrName)] = parseValue(
                         matches[i][4],
                         options.parseAttributeValue,
                         options.parseTrueNumberOnly
                     );
                 } else if (options.allowBooleanAttributes) {
-                    attrs[options.attributeNamePrefix + attrName] = true;
+                    attrs[util.safeKey(options.attributeNamePrefix + attrName)] = true;
                 }
             }
         }

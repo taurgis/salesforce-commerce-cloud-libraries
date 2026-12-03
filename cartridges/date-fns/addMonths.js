@@ -2,7 +2,6 @@
 
 var toInteger = require('./_lib/toInteger/index');
 var toDate = require('./toDate');
-var getDaysInMonth = require('./getDaysInMonth');
 
 /**
  * @name addMonths
@@ -35,13 +34,31 @@ module.exports = function addMonths(dirtyDate, dirtyAmount) {
 
     var date = toDate(dirtyDate);
     var amount = toInteger(dirtyAmount);
-    var desiredMonth = date.getMonth() + amount;
-    var dateWithDesiredMonth = new Date(0);
-    dateWithDesiredMonth.setFullYear(date.getFullYear(), desiredMonth, 1);
-    dateWithDesiredMonth.setHours(0, 0, 0, 0);
-    var daysInMonth = getDaysInMonth(dateWithDesiredMonth);
-    // Set the last day of the new month
-    // if the original date was the last day of the longer month
-    date.setMonth(desiredMonth, Math.min(daysInMonth, date.getDate()));
+    if (isNaN(amount)) {
+        return new Date(NaN);
+    }
+    // Adding zero months still runs setMonth, which can move a time that falls
+    // in the repeated hour at the end of daylight saving time.
+    if (!amount) {
+        return date;
+    }
+    var dayOfMonth = date.getDate();
+
+    // Date accepts out-of-range months and days. new Date(2020, 13, 31) is
+    // 3 Mar 2021, not the end of February. Step to the month after the
+    // desired one and use day 0 to land on the last day of the desired month.
+    var endOfDesiredMonth = new Date(date.getTime());
+    endOfDesiredMonth.setMonth(date.getMonth() + amount + 1, 0);
+    var daysInMonth = endOfDesiredMonth.getDate();
+    if (dayOfMonth >= daysInMonth) {
+        return endOfDesiredMonth;
+    }
+    // setMonth on `date` keeps the original time. endOfDesiredMonth may have
+    // lost an hour when the last day of the month is a daylight-saving change.
+    date.setFullYear(
+        endOfDesiredMonth.getFullYear(),
+        endOfDesiredMonth.getMonth(),
+        dayOfMonth
+    );
     return date;
 };

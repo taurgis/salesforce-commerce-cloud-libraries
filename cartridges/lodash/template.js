@@ -1,6 +1,6 @@
 'use strict';
 
-var assignInWith = require('./assignInWith');
+var assignWith = require('./assignWith');
 var attempt = require('./attempt');
 var baseValues = require('./internal/baseValues');
 var customDefaultsAssignIn = require('./internal/customDefaultsAssignIn');
@@ -28,6 +28,19 @@ var reNoMatch = /($^)/;
 
 /** Used to match unescaped characters in compiled string literals. */
 var reUnescapedString = /['\n\r\u2028\u2029\\]/g;
+
+/**
+ * Used to validate `variable` and `imports` key names before they are
+ * interpolated into the Function() body. Same check as lodash 4.18.1
+ * (CVE-2021-23337 and CVE-2026-4800).
+ */
+var reForbiddenIdentifierChars = /[()=,{}[\]/\s]/;
+
+/** Error text for a `variable` option that is not a safe identifier. */
+var INVALID_TEMPL_VAR_ERROR_TEXT = 'Invalid `variable` option passed into `_.template`';
+
+/** Error text for an `imports` key that is not a safe identifier. */
+var INVALID_TEMPL_IMPORTS_ERROR_TEXT = 'Invalid `imports` option passed into `_.template`';
 
 /** Used for built-in method references. */
 var objectProto = Object.prototype;
@@ -138,11 +151,20 @@ function template(string, options, guard) {
         options = undefined;
     }
     string = toString(string);
-    options = assignInWith({}, options, settings, customDefaultsAssignIn);
+    options = assignWith({}, options, settings, customDefaultsAssignIn);
 
-    var imports = assignInWith({}, options.imports, settings.imports, customDefaultsAssignIn);
+    var imports = assignWith({}, options.imports, settings.imports, customDefaultsAssignIn);
     var importsKeys = keys(imports);
     var importsValues = baseValues(imports, importsKeys);
+    var importsKeyIndex = -1;
+
+    // Own keys only (assignWith above). Inherited keys would be copied into
+    // the Function() parameter list if Object.prototype had been polluted.
+    while (++importsKeyIndex < importsKeys.length) {
+        if (reForbiddenIdentifierChars.test(importsKeys[importsKeyIndex])) {
+            throw new Error(INVALID_TEMPL_IMPORTS_ERROR_TEXT);
+        }
+    }
 
     var isEscaping;
     var isEvaluating;
@@ -165,7 +187,7 @@ function template(string, options, guard) {
     // A newline wouldn't be a valid sourceURL anyway, and it'd enable code injection.
     var sourceURL = hasOwnProperty.call(options, 'sourceURL')
         ? ('//# sourceURL='
-       + (options.sourceURL + '').replace(/[\r\n]/g, ' ')
+       + (options.sourceURL + '').replace(/\s/g, ' ')
        + '\n')
         : '';
 
@@ -203,6 +225,8 @@ function template(string, options, guard) {
     var variable = hasOwnProperty.call(options, 'variable') && options.variable;
     if (!variable) {
         source = 'with (obj) {\n' + source + '\n}\n';
+    } else if (reForbiddenIdentifierChars.test(variable)) {
+        throw new Error(INVALID_TEMPL_VAR_ERROR_TEXT);
     }
     // Cleanup code by stripping empty strings.
     source = (isEvaluating ? source.replace(reEmptyStringLeading, '') : source)

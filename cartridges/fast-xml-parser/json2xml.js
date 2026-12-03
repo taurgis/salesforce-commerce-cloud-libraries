@@ -160,21 +160,36 @@ Parser.prototype.j2x = function (jObj, level) {
     return { attrStr: attrStr, val: val };
 };
 
+/**
+ * Keep a `]]>` inside CDATA from closing the section early (CVE-2026-41650).
+ * @param {*} value - CDATA text supplied by the caller.
+ * @returns {string} Text safe to place between `<![CDATA[` and `]]>`.
+ */
+function escapeCdata(value) {
+    return String(value).split(']]>').join(']]]]><![CDATA[>');
+}
+
 function replaceCDATAstr(str, cdata) {
     str = this.options.tagValueProcessor('' + str);
     if (this.options.cdataPositionChar === '' || str === '') {
-        return str + '<![CDATA[' + cdata + ']]' + this.tagEndChar;
+        return str + '<![CDATA[' + escapeCdata(cdata) + ']]' + this.tagEndChar;
     }
-    return str.replace(this.options.cdataPositionChar, '<![CDATA[' + cdata + ']]' + this.tagEndChar);
+    return str.replace(this.options.cdataPositionChar, '<![CDATA[' + escapeCdata(cdata) + ']]' + this.tagEndChar);
 }
 
 function replaceCDATAarr(str, cdata) {
     str = this.options.tagValueProcessor('' + str);
     if (this.options.cdataPositionChar === '' || str === '') {
-        return str + '<![CDATA[' + cdata.join(']]><![CDATA[') + ']]' + this.tagEndChar;
+        var escaped = [];
+        var cdataIndex = 0;
+        while (cdataIndex < cdata.length) {
+            escaped.push(escapeCdata(cdata[cdataIndex]));
+            cdataIndex += 1;
+        }
+        return str + '<![CDATA[' + escaped.join(']]><![CDATA[') + ']]' + this.tagEndChar;
     }
     for (let v in cdata) {
-        str = str.replace(this.options.cdataPositionChar, '<![CDATA[' + cdata[v] + ']]>');
+        str = str.replace(this.options.cdataPositionChar, '<![CDATA[' + escapeCdata(cdata[v]) + ']]>');
     }
     return str + this.newLine;
 }

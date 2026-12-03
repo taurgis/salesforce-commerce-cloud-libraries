@@ -48,22 +48,22 @@ _____
 | Library | Repository | Version | Notes |
 |-|-|-| -|
 | Moment.js | https://github.com/moment/moment/ |  2.31.0 |  A lightweight JavaScript date library for parsing, validating, manipulating, and formatting dates. Updated from 2.24.0.
-| lodash | https://github.com/lodash/lodash | 5.0.0 | Modular sources (lodash 5 was never published). Latest stable upstream is 4.18.1 and was not applied: it fails this repo's ESLint.
-| date-fns | https://github.com/date-fns/date-fns | v2.0.0-beta.4 | date-fns provides the most comprehensive, yet simple and consistent toolset for manipulating JavaScript dates in a browser & Node.js. Latest upstream is 4.4.0 (ESM) and was not applied.
-| fast-xml-parser | https://github.com/NaturalIntelligence/fast-xml-parser | 3.12.16 | Validate XML or Parse XML to JS/JSON very fast without C/C++ based libraries. 4.x and 5.x were not applied.
-| chance | https://github.com/chancejs/chancejs | 1.1.0 | Utility library to generate anything random. Use `require('chance/integer')` and the other per-function modules. There is no `chance.js`.
-| ramda | https://github.com/ramda/ramda | 0.32.0 | A practical functional library for JavaScript programmers. Updated from 0.26.1.
-| jsPDF | https://github.com/parallax/jsPDF | 1.5.3 | A library to generate PDFs in JavaScript. `jsPDF.version` in the source is still the upstream placeholder `0.0.0`.
+| lodash | https://github.com/lodash/lodash | 5.0.0 | Modular sources (lodash 5 was never published). Security fixes through lodash 4.18.1 are ported (`template`, `unset`/`omit`, `set`/`zipObjectDeep`, `trim`/`trimEnd`/`toNumber`). The 4.18.1 sources themselves are not dropped in: they fail this repo's ESLint.
+| date-fns | https://github.com/date-fns/date-fns | v2.0.0-beta.4 | Partially caught up. Daylight-saving fixes from 2.x are in `addDays`, `addMonths` and `differenceInDays`. Latest upstream is 4.4.0 (ESM). 2.30.0 needs `@babel/runtime`.
+| fast-xml-parser | https://github.com/NaturalIntelligence/fast-xml-parser | 3.12.16 | Security fixes ported: `__proto__` tag and attribute names (CVE-2023-26920) and CDATA `]]>` escaping (CVE-2026-41650). Latest upstream is 5.x. 4.x and 5.x use `class`, spread and computed property names. 3.21.1 still needs the `strnum` dependency, a default parameter and a computed property.
+| chance | https://github.com/chancejs/chancejs | 1.1.0 | `natural({ exclude })` matches the 1.1.13 numeric-sort fix. The rest of 1.1.13 (emoji, music genre, birthday age bounds, country data) is not ported. Use `require('chance/integer')` and the other per-function modules. There is no `chance.js`.
+| ramda | https://github.com/ramda/ramda | 0.32.0 | A practical functional library for JavaScript programmers. Updated from 0.26.1. This is the latest release.
+| jsPDF | https://github.com/parallax/jsPDF | 1.5.3 | `addImage` data-URL parsing no longer uses the ReDoS regular expressions (CVE-2021-23353, GHSA-w532-jxjh-hjhj). `jsPDF.version` in the source is still the upstream placeholder `0.0.0`. 4.x uses `class`. The Node file-read issue CVE-2025-68428 does not apply: this port has no filesystem `loadFile`. |
 
 ## Version notes
 
 - Moment 2.24.0 → 2.31.0. Same factory wrapper as before (`module.exports = factory()`).
 - ramda 0.26.1 → 0.32.0.
-- lodash stays on the modular 5.0.0 sources. 4.18.1 fails this repo's ESLint (`require-jsdoc`, `no-return-assign`).
-- date-fns stays on v2.0.0-beta.4. 4.4.0 is ESM. 2.30.0 needs `@babel/runtime` and `addDays/index.js`, which `require('date-fns/addDays')` does not load.
-- fast-xml-parser stays on 3.12.16. 4.x and 5.x use `class`, spread, and computed property names.
-- chance stays on 1.1.0, one module per function. Upstream 1.1.13 is one file and uses a default parameter.
-- jsPDF stays on the 1.5.3 port. 4.x uses `class`. Smoke scripts for these libraries are in `test/kite`.
+- lodash stays on the modular 5.0.0 sources. Security fixes from 4.17.21 through 4.18.1 are applied by hand. Dropping in the 4.18.1 sources fails this repo's ESLint (`require-jsdoc`, `no-return-assign`). `isDate` checks that `getDay` is a function before calling it, so a non-date returns false on Rhino instead of throwing.
+- date-fns stays on v2.0.0-beta.4, with the daylight-saving fixes in `addDays`, `addMonths` and `differenceInDays`. 4.4.0 is ESM. 2.30.0 needs `@babel/runtime` and `addDays/index.js`, which `require('date-fns/addDays')` does not load.
+- fast-xml-parser stays on 3.12.16, with the prototype-pollution and CDATA-delimiter fixes. 4.x and 5.x use `class`, spread, and computed property names.
+- chance stays on 1.1.0, one module per function, with the `natural` exclusion fix from 1.1.13. Upstream 1.1.13 is one file and uses a default parameter.
+- jsPDF stays on the 1.5.3 port, with the `addImage` ReDoS parsers replaced. 4.x uses `class`. Smoke scripts for these libraries are in `test/kite`.
 
 ### Example code ###
 

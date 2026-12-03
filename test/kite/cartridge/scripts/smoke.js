@@ -40,6 +40,9 @@ var suites = {
         var groupBy = require('*/groupBy');
         var memoize = require('*/memoize');
         var flatten = require('*/flatten');
+        var unset = require('*/unset');
+        var zipObjectDeep = require('*/zipObjectDeep');
+        var trim = require('*/trim');
         var calls = 0;
         var memo = memoize(function (n) {
             calls += 1;
@@ -59,6 +62,24 @@ var suites = {
             memoCalls: calls,
             memoValue: memo(2),
             flatten: flatten([1, [2, [3]]]),
+            trim: trim('  ab  '),
+            unsetBlocked: (function () {
+                var marker = 'kiteUnsetProbe';
+                var numberPrototype = Number.prototype;
+                numberPrototype[marker] = 1;
+                var blocked = unset(0, 'constructor.prototype.' + marker) === false
+                    && numberPrototype[marker] === 1;
+                delete numberPrototype[marker];
+                return blocked;
+            }()),
+            zipBlocked: (function () {
+                var zipped = zipObjectDeep(['__proto__.kiteZipProbe'], ['x']);
+                var polluted = ({ }).kiteZipProbe;
+                return zipped.kiteZipProbe === undefined && polluted === undefined;
+            }()),
+            templateBlocked: attempt('template variable', function () {
+                template('<%= a %>', { variable: 'a=1' });
+            }).ok === false,
             named: attempt('lodash/add', function () { return typeof require('lodash/add'); })
         };
     },
@@ -87,6 +108,8 @@ var suites = {
             business: differenceInBusinessDays(new Date(2014, 6, 20), new Date(2014, 0, 10)),
             format: format(new Date(2014, 6, 2), 'yyyy-MM-dd'),
             formatLocale: format(new Date(2014, 6, 2), 'MMMM', { locale: locale }),
+            addZero: addDays(new Date(2014, 8, 1, 12, 30), 0).getTime() === new Date(2014, 8, 1, 12, 30).getTime(),
+            monthEnd: iso(require('*/addMonths')(new Date(2021, 0, 31), 1)),
             named: attempt('date-fns/addDays', function () { return typeof require('date-fns/addDays'); })
         };
     },
@@ -99,10 +122,17 @@ var suites = {
         var parser = require('*/parser');
         var parsed = parser.parse('<note><to>Tove</to><body>hi</body></note>');
         var xml = new parser.j2xParser().parse({ test: 'value' });
+        var proto = parser.parse('<__proto__><polluted>hacked</polluted></__proto__>', { ignoreAttributes: false });
+        var cdata = new parser.j2xParser({ cdataTagName: '__cdata' }).parse({
+            note: { __cdata: 'a]]>b' }
+        });
         return {
             to: parsed.note.to,
             body: parsed.note.body,
             xml: xml,
+            protoPolluted: ({ }).polluted !== 'hacked',
+            protoKey: proto && proto['#__proto__'] && proto['#__proto__'].polluted,
+            cdataSafe: cdata.indexOf(']]]]><![CDATA[>') !== -1,
             named: attempt('fast-xml-parser/parser', function () { return typeof require('fast-xml-parser/parser'); })
         };
     },
@@ -113,7 +143,10 @@ var suites = {
         var name = require('*/name');
         var bool = require('*/bool');
         var hash = require('*/hash');
+        var natural = require('*/natural');
         var n = integer({ min: 1, max: 5 });
+        var excluded = natural({ min: 3, max: 20, exclude: [9, 18] });
+        var numerals = natural({ numerals: 2 });
         var hashed = hash({ length: 8 });
         return {
             integer: typeof n === 'number' && n >= 1 && n <= 5,
@@ -122,6 +155,8 @@ var suites = {
             name: name().length > 1,
             bool: bool({ likelihood: 100 }) === true,
             hash: hashed.length === 8,
+            naturalExcluded: excluded !== 9 && excluded !== 18 && excluded >= 3 && excluded <= 20,
+            numerals: numerals >= 10 && numerals <= 99,
             named: attempt('chance/integer', function () { return typeof require('chance/integer'); })
         };
     },
@@ -160,7 +195,15 @@ var suites = {
         var doc = new jsPDF();
         doc.text(20, 20, 'bundle');
         var output = String(doc.output());
-        return { pdf: output.indexOf('%PDF') === 0, length: output.length };
+        var header = 'data:/' + 'charset=s'.repeat(24);
+        var parsedHeader = doc.extractImageFromDataUrl(header + 'base64,QQ==');
+        var goodImage = doc.extractImageFromDataUrl('data:image/png;base64,QQ==');
+        return {
+            pdf: output.indexOf('%PDF') === 0,
+            length: output.length,
+            redosRejected: parsedHeader === null,
+            imageData: goodImage && goodImage.mimeType === 'image/png' && goodImage.data === 'QQ=='
+        };
     },
     rhinodb: function () {
         var RhinoDB = require('*/db');

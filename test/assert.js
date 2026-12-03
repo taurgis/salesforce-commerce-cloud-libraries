@@ -1,5 +1,10 @@
 'use strict';
 
+// require('assert') loads a file of that name from the code version, which is
+// the parent of the test/kite cartridge. The lodash suite on Kite uses that.
+
+
+
 function AssertionError(message) {
     var err = new Error(message || 'assertion failed');
     err.name = 'AssertionError';

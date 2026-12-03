@@ -12,7 +12,7 @@ var convertToJson = function (node, options) {
     // otherwise create a textnode if node has some text
     if (util.isExist(node.val)) {
         if (!(typeof node.val === 'string' && (node.val === '' || node.val === options.cdataPositionChar))) {
-            jObj[options.textNodeName] = node.val;
+            jObj[util.safeKey(options.textNodeName)] = node.val;
         }
     }
 
@@ -20,14 +20,17 @@ var convertToJson = function (node, options) {
 
     var keys = Object.keys(node.child);
     for (let index = 0; index < keys.length; index++) {
-        var tagname = keys[index];
-        if (node.child[tagname] && node.child[tagname].length > 1) {
+        var sourceName = keys[index];
+        var tagname = util.safeKey(sourceName);
+        if (node.child[sourceName] && node.child[sourceName].length > 1) {
             jObj[tagname] = [];
-            for (var tag in node.child[tagname]) {
-                jObj[tagname].push(convertToJson(node.child[tagname][tag], options));
+            for (var tag in node.child[sourceName]) {
+                if (Object.prototype.hasOwnProperty.call(node.child[sourceName], tag)) {
+                    jObj[tagname].push(convertToJson(node.child[sourceName][tag], options));
+                }
             }
         } else {
-            jObj[tagname] = convertToJson(node.child[tagname][0], options);
+            jObj[tagname] = convertToJson(node.child[sourceName][0], options);
         }
     }
 
