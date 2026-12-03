@@ -41,4 +41,14 @@ describe('orderBy', function () {
         var actual = orderBy(objects, ['a'], [Object('desc')]);
         assert.deepStrictEqual(actual, [objects[1], objects[3], objects[0], objects[2]]);
     });
+
+    it('should sort by an iteratee path array', function () {
+        var nested = [
+            { 'a': { 'b': 2 } },
+            { 'a': { 'b': 1 } }
+        ];
+
+        assert.deepStrictEqual(orderBy(nested, [['a', 'b']]), [nested[1], nested[0]]);
+        assert.deepStrictEqual(orderBy(nested, [['a', 'b']], ['desc']), [nested[0], nested[1]]);
+    });
 });

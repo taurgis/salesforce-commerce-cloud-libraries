@@ -43,6 +43,12 @@ var suites = {
         var unset = require('*/unset');
         var zipObjectDeep = require('*/zipObjectDeep');
         var trim = require('*/trim');
+        var orderBy = require('*/orderBy');
+        var cloneWith = require('*/cloneWith');
+        var functionsIn = require('*/functionsIn');
+        var extend = require('*/extend');
+        var stubTrue = require('*/stubTrue');
+        var bindAll = require('*/bindAll');
         var calls = 0;
         var memo = memoize(function (n) {
             calls += 1;
@@ -80,6 +86,25 @@ var suites = {
             templateBlocked: attempt('template variable', function () {
                 template('<%= a %>', { variable: 'a=1' });
             }).ok === false,
+            orderByPath: (function () {
+                var ordered = orderBy([{ a: { b: 2 } }, { a: { b: 1 } }], [['a', 'b']]);
+                return ordered[0].a.b === 1 && ordered[1].a.b === 2;
+            }()),
+            cloneCustom: cloneWith({ a: 1 }, function () { return { c: 3 }; }).c === 3,
+            functionsInherited: (function () {
+                function Foo() { this.own = function () { return 1; }; }
+                Foo.prototype.inherited = function () { return 2; };
+                var names = functionsIn(new Foo());
+                return names.indexOf('own') !== -1 && names.indexOf('inherited') !== -1;
+            }()),
+            extendAlias: extend({ z: 1 }, { a: 2 }).a === 2,
+            stub: stubTrue() === true,
+            bindAll: (function () {
+                var view = { label: 'docs', click: function () { return this.label; } };
+                bindAll(view, 'click');
+                var click = view.click;
+                return click() === 'docs';
+            }()),
             named: attempt('lodash/add', function () { return typeof require('lodash/add'); })
         };
     },
