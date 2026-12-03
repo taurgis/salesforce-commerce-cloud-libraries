@@ -1545,7 +1545,7 @@ var jsPDF = (function (global) {
                     // Developer is responsible of calling revokeObjectURL
                     if (typeof global.URL !== "undefined" && typeof global.URL.createObjectURL === "function") {
                         return global.URL && global.URL.createObjectURL(getBlob(pdfDocument)) || void 0;
-                    } else {f
+                    } else {
                         console.warn('bloburl is not supported by your system, because URL.createObjectURL is not supported by your browser.');
                     }
                     break;
@@ -1845,6 +1845,9 @@ var jsPDF = (function (global) {
             var xtra = '';
             var isHex = false;
             var lineHeight = typeof options.lineHeightFactor === 'number' ? options.lineHeightFactor : lineHeightFactor;
+            if (typeof lineHeight !== 'number' || isNaN(lineHeight)) {
+                lineHeight = 1.15;
+            }
 
             var scope = options.scope || this;
 
@@ -1945,7 +1948,7 @@ var jsPDF = (function (global) {
             //later code.
 
             if (typeof text === 'string') {
-                if (text.match(/[\r?\n]/)) {
+                if (text.match(/[\r\n]/)) {
                     text = text.split(/\r\n|\r|\n/g);
                 } else {
                     text = [text];
@@ -1954,7 +1957,7 @@ var jsPDF = (function (global) {
 
             //baseline
             var height = activeFontSize / scope.internal.scaleFactor;
-            var descent = height * (lineHeightFactor - 1);
+            var descent = height * (lineHeight - 1);
             switch (options.baseline) {
                 case 'bottom':
                     y -= descent;
@@ -1978,12 +1981,29 @@ var jsPDF = (function (global) {
             //multiline
             var maxWidth = options.maxWidth || 0;
 
-            if (maxWidth > 0) {
-                if (typeof text === 'string') {
-                    text = scope.splitTextToSize(text, maxWidth);
-                } else if (Object.prototype.toString.call(text) === '[object Array]') {
-                    text = scope.splitTextToSize(text.join(" "), maxWidth);
+            if (maxWidth > 0 && typeof scope.splitTextToSize === 'function') {
+                var wrappedLines = [];
+                var sourceLines = text;
+                var sourceIndex;
+                var sourceLine;
+                var wrapped;
+                var wrappedIndex;
+                for (sourceIndex = 0; sourceIndex < sourceLines.length; sourceIndex++) {
+                    sourceLine = sourceLines[sourceIndex];
+                    if (typeof sourceLine !== 'string') {
+                        wrappedLines.push(sourceLine);
+                    } else {
+                        wrapped = scope.splitTextToSize(sourceLine, maxWidth);
+                        if (typeof wrapped === 'string') {
+                            wrappedLines.push(wrapped);
+                        } else {
+                            for (wrappedIndex = 0; wrappedIndex < wrapped.length; wrappedIndex++) {
+                                wrappedLines.push(wrapped[wrappedIndex]);
+                            }
+                        }
+                    }
                 }
+                text = wrappedLines;
             }
 
 
@@ -2124,7 +2144,7 @@ var jsPDF = (function (global) {
                         }) * activeFontSize / k;
                     });
                 }
-                var maxLineLength = Math.max.apply(Math, lineWidths);
+                var maxLineLength = (lineWidths && lineWidths.length) ? Math.max.apply(Math, lineWidths) : 0;
                 //The first line uses the "main" Td setting,
                 //and the subsequent lines are offset by the
                 //previous line's x coordinate.
@@ -2182,9 +2202,12 @@ var jsPDF = (function (global) {
                     for (var i = 0, len = da.length; i < len; i++) {
                         newY = (i === 0) ? getVerticalCoordinate(y) : -leading;
                         newX = (i === 0) ? getHorizontalCoordinate(x) : 0;
-                        if (i < (len - 1)) {
-                            wordSpacingPerLine.push(((maxWidth - lineWidths[i]) / (da[i].split(" ").length - 1) * k).toFixed(2));
+                        var gaps = String(da[i]).split(" ").length - 1;
+                        var spacing = "0.00";
+                        if (i < (len - 1) && gaps > 0 && lineWidths && lineWidths[i] !== undefined) {
+                            spacing = ((maxWidth - lineWidths[i]) / gaps * k).toFixed(2);
                         }
+                        wordSpacingPerLine.push(spacing);
                         text.push([da[i], newX, newY]);
                     }
                 } else {
@@ -2768,8 +2791,25 @@ var jsPDF = (function (global) {
          * @name setLineWidth
          */
         var setLineWidth = API.__private__.setLineWidth = API.setLineWidth = function (width) {
+            if (isNaN(width) || width < 0) {
+                width = 0;
+            }
+            lineWidth = width;
             out((width * k).toFixed(2) + ' w');
             return this;
+        };
+
+        /**
+         * Gets the line width, default: 0.200025.
+         *
+         * @function
+         * @instance
+         * @returns {number} lineWidth
+         * @memberOf jsPDF
+         * @name getLineWidth
+         */
+        API.getLineWidth = function () {
+            return lineWidth;
         };
 
         /**
@@ -2799,13 +2839,7 @@ var jsPDF = (function (global) {
             return this;
         };
 
-        var lineHeightFactor;
-
-        var getLineHeight = API.__private__.getLineHeight = API.getLineHeight = function () {
-            return activeFontSize * lineHeightFactor;
-        };
-
-        var lineHeightFactor;
+        var lineHeightFactor = 1.15;
 
         var getLineHeight = API.__private__.getLineHeight = API.getLineHeight = function () {
             return activeFontSize * lineHeightFactor;

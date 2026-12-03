@@ -204,14 +204,48 @@ var suites = {
     },
     jsPDF: function () {
         var jsPDF = require('*/jsPDF');
-        var doc = new jsPDF();
-        doc.setFontSize(16);
-        doc.text(20, 20, 'Kite smoke');
-        var output = doc.output();
+        var plain = new jsPDF();
+        plain.setFontSize(16);
+        plain.text(20, 20, 'Kite smoke');
+        var plainOutput = plain.output();
+
+        var slip = new jsPDF();
+        slip.setProperties({
+            title: 'Kite invoice',
+            author: 'SFCC',
+            subject: 'packing slip'
+        });
+        slip.setFont('times', 'roman');
+        slip.setFontSize(14);
+        slip.text(20, 20, 'Invoice line');
+        slip.setFont('courier', 'bold');
+        slip.text(20, 30, 'SKU-100');
+        slip.setFont('helvetica', 'normal');
+        slip.setFontSize(11);
+        slip.text(20, 40, 'Line one of the slip\nLine two of the slip');
+        slip.setLineWidth(0.4);
+        slip.setLineCap('round');
+        slip.setLineJoin('round');
+        slip.line(20, 50, 100, 50);
+        slip.setLineDash([2, 1], 0);
+        slip.line(20, 55, 100, 55);
+        slip.setLineDash([], 0);
+        slip.rect(20, 60, 40, 15);
+        slip.roundedRect(70, 60, 40, 15, 3, 3);
+        slip.setFillColor(200, 200, 200);
+        slip.circle(30, 90, 5, 'F');
+        slip.addPage();
+        slip.text(20, 20, 'Page two');
+        var slipOutput = slip.output();
+
         return {
             version: jsPDF.version,
-            pdf: output.indexOf('%PDF') === 0,
-            length: output.length,
+            pdf: plainOutput.indexOf('%PDF') === 0,
+            length: plainOutput.length,
+            plain: plainOutput,
+            slip: slipOutput,
+            pages: slip.internal.getNumberOfPages(),
+            lineWidth: slip.getLineWidth() === 0.4,
             named: attempt('jsPDF', function () { return typeof require('jsPDF'); })
         };
     },
@@ -223,9 +257,42 @@ var suites = {
         var header = 'data:/' + 'charset=s'.repeat(24);
         var parsedHeader = doc.extractImageFromDataUrl(header + 'base64,QQ==');
         var goodImage = doc.extractImageFromDataUrl('data:image/png;base64,QQ==');
+
+        var png = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==';
+        var jpeg = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAAAAAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/2wBDAQMEBAUEBQkFBQkUDQsNFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBT/wAARCAACAAIDAREAAhEBAxEB/8QAFAABAAAAAAAAAAAAAAAAAAAACP/EABQQAQAAAAAAAAAAAAAAAAAAAAD/xAAVAQEBAAAAAAAAAAAAAAAAAAAHCf/EABQRAQAAAAAAAAAAAAAAAAAAAAD/2gAMAwEAAhEDEQA/ADoDFU3/2Q==';
+        var rich = new jsPDF();
+        rich.setProperties({ title: 'Kite label', author: 'SFCC' });
+        rich.setFontSize(12);
+        rich.text('alpha beta gamma delta epsilon zeta eta\nsecond paragraph of the label', 15, 20, {
+            maxWidth: 70,
+            align: 'left',
+            lineHeightFactor: 1.2
+        });
+        rich.setFont('courier', 'normal');
+        rich.text('CODE-55', 15, 60, { charSpace: 0.4, renderingMode: 'fill' });
+        rich.setFont('helvetica', 'bold');
+        rich.text('one two three\nlast', 15, 80, { align: 'justify', maxWidth: 60 });
+        rich.setFont('helvetica', 'normal');
+        rich.textWithLink('Track shipment', 15, 110, { url: 'https://example.test/track', maxWidth: 40 });
+        rich.setDrawColor(0);
+        rich.setLineWidth(0.3);
+        rich.rect(15, 130, 50, 12);
+        var pngAdded = attempt('png', function () {
+            rich.addImage(png, 'PNG', 15, 150, 12, 12);
+            return true;
+        });
+        rich.addImage(jpeg, 'JPEG', 35, 150, 12, 12);
+        rich.addPage('a6', 'landscape');
+        rich.text(10, 15, 'Label page');
+        var richOutput = String(rich.output());
+
         return {
             pdf: output.indexOf('%PDF') === 0,
             length: output.length,
+            plain: output,
+            rich: richOutput,
+            pages: rich.internal.getNumberOfPages(),
+            png: pngAdded,
             redosRejected: parsedHeader === null,
             imageData: goodImage && goodImage.mimeType === 'image/png' && goodImage.data === 'QQ=='
         };

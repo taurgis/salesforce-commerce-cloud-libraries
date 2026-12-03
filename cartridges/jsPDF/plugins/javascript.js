@@ -30,9 +30,45 @@ module.exports = function (jsPDFAPI) {
     var jsJsObj;
     var text;
 
+    /**
+     * Escape parentheses that are not already escaped.
+     * A raw ")" would close the PDF literal string and inject objects.
+     *
+     * @param {string} value The script to embed.
+     * @returns {string} The escaped script.
+     */
+    function escapeParens(value) {
+        var out = '';
+        var i = 0;
+        var ch;
+        var bs;
+        var j;
+        var str = String(value);
+        while (i < str.length) {
+            ch = str.charAt(i);
+            if (ch === '(' || ch === ')') {
+                bs = 0;
+                j = i - 1;
+                while (j >= 0 && str.charAt(j) === '\\') {
+                    bs += 1;
+                    j -= 1;
+                }
+                if (bs % 2 === 0) {
+                    out += '\\' + ch;
+                } else {
+                    out += ch;
+                }
+            } else {
+                out += ch;
+            }
+            i += 1;
+        }
+        return out;
+    }
+
     // eslint-disable-next-line no-param-reassign
     jsPDFAPI.addJS = function (txt) {
-        text = txt;
+        text = escapeParens(txt);
         this.internal.events.subscribe(
             'postPutResources',
             function () {

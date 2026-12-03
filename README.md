@@ -53,7 +53,7 @@ _____
 | fast-xml-parser | https://github.com/NaturalIntelligence/fast-xml-parser | 3.12.16 | Security fixes ported: `__proto__` tag and attribute names (CVE-2023-26920) and CDATA `]]>` escaping (CVE-2026-41650). Latest upstream is 5.x. 4.x and 5.x use `class`, spread and computed property names. 3.21.1 still needs the `strnum` dependency, a default parameter and a computed property.
 | chance | https://github.com/chancejs/chancejs | 1.1.0 | `natural({ exclude })` matches the 1.1.13 numeric-sort fix. The rest of 1.1.13 (emoji, music genre, birthday age bounds, country data) is not ported. Use `require('chance/integer')` and the other per-function modules. There is no `chance.js`.
 | ramda | https://github.com/ramda/ramda | 0.32.0 | A practical functional library for JavaScript programmers. Updated from 0.26.1. This is the latest release.
-| jsPDF | https://github.com/parallax/jsPDF | 1.5.3 | `addImage` data-URL parsing no longer uses the ReDoS regular expressions (CVE-2021-23353, GHSA-w532-jxjh-hjhj). `jsPDF.version` in the source is still the upstream placeholder `0.0.0`. 4.x uses `class`. The Node file-read issue CVE-2025-68428 does not apply: this port has no filesystem `loadFile`. |
+| jsPDF | https://github.com/parallax/jsPDF | 1.5.3 | `addImage` data-URL parsing no longer uses the ReDoS regular expressions (CVE-2021-23353, GHSA-w532-jxjh-hjhj). Text leading defaults to 1.15, `maxWidth` keeps existing line breaks, and justified text resets word spacing. `addJS` and link/annotation strings escape parentheses (GHSA-9vjf-qc39-jprp and the 4.2.1 free-text color injection). `jsPDF.version` in the source is still the upstream placeholder `0.0.0`. 4.x uses `class`. The Node file-read issue CVE-2025-68428 does not apply: this port has no filesystem `loadFile`. |
 
 ## Version notes
 
@@ -63,7 +63,7 @@ _____
 - date-fns stays on v2.0.0-beta.4, with the daylight-saving fixes in `addDays`, `addMonths` and `differenceInDays`. 4.4.0 is ESM. 2.30.0 needs `@babel/runtime` and `addDays/index.js`, which `require('date-fns/addDays')` does not load.
 - fast-xml-parser stays on 3.12.16, with the prototype-pollution and CDATA-delimiter fixes. 4.x and 5.x use `class`, spread, and computed property names.
 - chance stays on 1.1.0, one module per function, with the `natural` exclusion fix from 1.1.13. Upstream 1.1.13 is one file and uses a default parameter.
-- jsPDF stays on the 1.5.3 port, with the `addImage` ReDoS parsers replaced. 4.x uses `class`. Smoke scripts for these libraries are in `test/kite`.
+- jsPDF stays on the 1.5.3 port. `addImage` still uses the linear data-URL parsers. Later 2.x–4.x fixes that fit a B2C script are in: default line height 1.15, `maxWidth` wrapping that keeps newlines, justified text that does not leak word spacing or divide by zero, `getLineWidth` with negative widths clamped to 0, centered `cell` text, `textWithLink` alignment and wrapping, and PDF-string escaping in `addJS`, links, and annotations. `html()`, canvas, `context2d`, AcroForm, encryption, WebP, BMP, and GIF are not ported: they need a DOM, extra dependencies, or syntax Rhino rejects. `jspdf-autotable` is a separate package and is not added. `save`, `blob`, and `datauri` output still need browser globals (`document`, `Blob`, `btoa`, `URL`). Use `output()` for the PDF string. Smoke scripts for these libraries are in `test/kite`.
 
 ### Example code ###
 
