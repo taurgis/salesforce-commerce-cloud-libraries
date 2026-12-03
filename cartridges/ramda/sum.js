@@ -1,8 +1,5 @@
-'use strict';
-
-var add = require('./add');
-var reduce = require('./reduce');
-
+var add = /* #__PURE__ */require('./add.js');
+var reduce = /* #__PURE__ */require('./reduce.js');
 /**
  * Adds together all the elements of a list.
  *
@@ -18,5 +15,5 @@ var reduce = require('./reduce');
  *
  *      R.sum([2,4,6,8,100,1]); //=> 121
  */
-var sum = reduce(add, 0);
+var sum = /* #__PURE__ */reduce(add, 0);
 module.exports = sum;

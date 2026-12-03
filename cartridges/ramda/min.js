@@ -1,7 +1,5 @@
-'use strict';
-
-var _curry2 = require('./internal/_curry2');
-
+var _curry2 = /* #__PURE__ */require('./internal/_curry2.js');
+var toString = /* #__PURE__ */require('./toString.js');
 /**
  * Returns the smaller of its two arguments.
  *
@@ -19,5 +17,30 @@ var _curry2 = require('./internal/_curry2');
  *      R.min(789, 123); //=> 123
  *      R.min('a', 'b'); //=> 'a'
  */
-var min = _curry2(function min(a, b) { return b < a ? b : a; });
+var min = /* #__PURE__ */_curry2(function min(a, b) {
+    if (a === b) {
+        return a;
+    }
+    function safeMin(x, y) {
+        if (x < y !== y < x) {
+            return y < x ? y : x;
+        }
+        return undefined;
+    }
+    var minByValue = safeMin(a, b);
+    if (minByValue !== undefined) {
+        return minByValue;
+    }
+    var typeA = typeof a;
+    var minByType = safeMin(typeA, typeof b);
+    if (minByType !== undefined) {
+        return minByType === typeA ? a : b;
+    }
+    var stringA = toString(a);
+    var minByStringValue = safeMin(stringA, toString(b));
+    if (minByStringValue !== undefined) {
+        return minByStringValue === stringA ? a : b;
+    }
+    return a;
+});
 module.exports = min;

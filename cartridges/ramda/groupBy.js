@@ -1,12 +1,9 @@
-'use strict';
-
-var _checkForMethod = require('./internal/_checkForMethod');
-var _curry2 = require('./internal/_curry2');
-var reduceBy = require('./reduceBy');
-
+var _checkForMethod = /* #__PURE__ */require('./internal/_checkForMethod.js');
+var _curry2 = /* #__PURE__ */require('./internal/_curry2.js');
+var reduceBy = /* #__PURE__ */require('./reduceBy.js');
 /**
  * Splits a list into sub-lists stored in an object, based on the result of
- * calling a String-returning function on each element, and grouping the
+ * calling a key-returning function on each element, and grouping the
  * results according to values returned.
  *
  * Dispatches to the `groupBy` method of the second argument, if present.
@@ -17,12 +14,13 @@ var reduceBy = require('./reduceBy');
  * @memberOf R
  * @since v0.1.0
  * @category List
- * @sig (a -> String) -> [a] -> {String: [a]}
- * @param {Function} fn Function :: a -> String
+ * @typedefn Idx = String | Int | Symbol
+ * @sig Idx a => (b -> a) -> [b] -> {a: [b]}
+ * @param {Function} fn Function :: a -> Idx
  * @param {Array} list The array to group
  * @return {Object} An object with the output of `fn` for keys, mapped to arrays of elements
  *         that produced that key when passed to `fn`.
- * @see R.reduceBy, R.transduce
+ * @see R.reduceBy, R.transduce, R.indexBy, R.collectBy
  * @example
  *
  *      const byGrade = R.groupBy(function(student) {
@@ -44,11 +42,8 @@ var reduceBy = require('./reduceBy');
  *      //   'F': [{name: 'Eddy', score: 58}]
  *      // }
  */
-var groupBy = _curry2(_checkForMethod('groupBy', reduceBy(function (acc, item) {
-    if (acc == null) {
-        acc = [];
-    }
+var groupBy = /* #__PURE__ */_curry2(/* #__PURE__ */_checkForMethod('groupBy', /* #__PURE__ */reduceBy(function (acc, item) {
     acc.push(item);
     return acc;
-}, null)));
+}, [])));
 module.exports = groupBy;

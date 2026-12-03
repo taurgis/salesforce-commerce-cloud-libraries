@@ -1,8 +1,5 @@
-'use strict';
-
-var _curry2 = require('./internal/_curry2');
-var curryN = require('./curryN');
-
+var _curry2 = /* #__PURE__ */require('./internal/_curry2.js');
+var curryN = /* #__PURE__ */require('./curryN.js');
 /**
  * Accepts a function `fn` and a list of transformer functions and returns a
  * new curried function. When the new function is invoked, it calls the
@@ -32,7 +29,7 @@ var curryN = require('./curryN');
  *      R.useWith(Math.pow, [R.dec, R.inc])(3)(4); //=> 32
  * @symb R.useWith(f, [g, h])(a, b) = f(g(a), h(b))
  */
-var useWith = _curry2(function useWith(fn, transformers) {
+var useWith = /* #__PURE__ */_curry2(function useWith(fn, transformers) {
     return curryN(transformers.length, function () {
         var args = [];
         var idx = 0;

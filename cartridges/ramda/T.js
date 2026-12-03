@@ -1,5 +1,3 @@
-'use strict';
-
 /**
  * A function that always returns `true`. Any passed in parameters are ignored.
  *
@@ -15,5 +13,7 @@
  *
  *      R.T(); //=> true
  */
-var T = function () { return true; };
+var T = function () {
+    return true;
+};
 module.exports = T;

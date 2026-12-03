@@ -1,8 +1,5 @@
-'use strict';
-
-var _curry2 = require('./internal/_curry2');
-var map = require('./map');
-
+var _curry2 = /* #__PURE__ */require('./internal/_curry2.js');
+var map = /* #__PURE__ */require('./map.js');
 /**
  * Returns a lens for the given getter and setter functions. The getter "gets"
  * the value of the focus; the setter "sets" the value of the focus. The setter
@@ -26,15 +23,12 @@ var map = require('./map');
  *      R.set(xLens, 4, {x: 1, y: 2});          //=> {x: 4, y: 2}
  *      R.over(xLens, R.negate, {x: 1, y: 2});  //=> {x: -1, y: 2}
  */
-var lens = _curry2(function lens(getter, setter) {
+var lens = /* #__PURE__ */_curry2(function lens(getter, setter) {
     return function (toFunctorFn) {
         return function (target) {
-            return map(
-                function (focus) {
-                    return setter(focus, target);
-                },
-                toFunctorFn(getter(target))
-            );
+            return map(function (focus) {
+                return setter(focus, target);
+            }, toFunctorFn(getter(target)));
         };
     };
 });

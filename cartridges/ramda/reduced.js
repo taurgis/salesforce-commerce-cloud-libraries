@@ -1,16 +1,15 @@
-'use strict';
-
-var _curry1 = require('./internal/_curry1');
-var _reduced = require('./internal/_reduced');
-
+var _curry1 = /* #__PURE__ */require('./internal/_curry1.js');
+var _reduced = /* #__PURE__ */require('./internal/_reduced.js');
 /**
  * Returns a value wrapped to indicate that it is the final value of the reduce
  * and transduce functions. The returned value should be considered a black
  * box: the internal structure is not guaranteed to be stable.
  *
- * Note: this optimization is only available to the below functions:
+ * This optimization is available to the below functions:
  * - [`reduce`](#reduce)
  * - [`reduceWhile`](#reduceWhile)
+ * - [`reduceBy`](#reduceBy)
+ * - [`reduceRight`](#reduceRight)
  * - [`transduce`](#transduce)
  *
  * @func
@@ -20,7 +19,7 @@ var _reduced = require('./internal/_reduced');
  * @sig a -> *
  * @param {*} x The final value of the reduce.
  * @return {*} The wrapped value.
- * @see R.reduce, R.reduceWhile, R.transduce
+ * @see R.reduce, R.reduceWhile, R.reduceBy, R.reduceRight, R.transduce
  * @example
  *
  *     R.reduce(
@@ -28,5 +27,5 @@ var _reduced = require('./internal/_reduced');
  *       [],
  *       [1, 2, 3, 4, 5]) // [1, 2, 3]
  */
-var reduced = _curry1(_reduced);
+var reduced = /* #__PURE__ */_curry1(_reduced);
 module.exports = reduced;

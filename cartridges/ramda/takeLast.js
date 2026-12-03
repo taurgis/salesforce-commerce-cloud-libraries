@@ -1,8 +1,5 @@
-'use strict';
-
-var _curry2 = require('./internal/_curry2');
-var drop = require('./drop');
-
+var _curry2 = /* #__PURE__ */require('./internal/_curry2.js');
+var drop = /* #__PURE__ */require('./drop.js');
 /**
  * Returns a new list containing the last `n` elements of the given list.
  * If `n > list.length`, returns a list of `list.length` elements.
@@ -25,7 +22,7 @@ var drop = require('./drop');
  *      R.takeLast(4, ['foo', 'bar', 'baz']); //=> ['foo', 'bar', 'baz']
  *      R.takeLast(3, 'ramda');               //=> 'mda'
  */
-var takeLast = _curry2(function takeLast(n, xs) {
+var takeLast = /* #__PURE__ */_curry2(function takeLast(n, xs) {
     return drop(n >= 0 ? xs.length - n : 0, xs);
 });
 module.exports = takeLast;

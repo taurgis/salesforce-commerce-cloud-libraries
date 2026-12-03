@@ -1,9 +1,6 @@
-'use strict';
-
-var _curry2 = require('./internal/_curry2');
-var _dispatchable = require('./internal/_dispatchable');
-var _xfind = require('./internal/_xfind');
-
+var _curry2 = /* #__PURE__ */require('./internal/_curry2.js');
+var _dispatchable = /* #__PURE__ */require('./internal/_dispatchable.js');
+var _xfind = /* #__PURE__ */require('./internal/_xfind.js');
 /**
  * Returns the first element of the list which matches the predicate, or
  * `undefined` if no element matches.
@@ -25,10 +22,10 @@ var _xfind = require('./internal/_xfind');
  * @example
  *
  *      const xs = [{a: 1}, {a: 2}, {a: 3}];
- *      R.find(R.propEq('a', 2))(xs); //=> {a: 2}
- *      R.find(R.propEq('a', 4))(xs); //=> undefined
+ *      R.find(R.propEq(2, 'a'))(xs); //=> {a: 2}
+ *      R.find(R.propEq(4, 'a'))(xs); //=> undefined
  */
-var find = _curry2(_dispatchable(['find'], _xfind, function find(fn, list) {
+var find = /* #__PURE__ */_curry2(/* #__PURE__ */_dispatchable(['find'], _xfind, function find(fn, list) {
     var idx = 0;
     var len = list.length;
     while (idx < len) {
@@ -37,7 +34,6 @@ var find = _curry2(_dispatchable(['find'], _xfind, function find(fn, list) {
         }
         idx += 1;
     }
-
-    return null;
+    return undefined;
 }));
 module.exports = find;

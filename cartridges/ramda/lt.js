@@ -1,7 +1,4 @@
-'use strict';
-
-var _curry2 = require('./internal/_curry2');
-
+var _curry2 = /* #__PURE__ */require('./internal/_curry2.js');
 /**
  * Returns `true` if the first argument is less than the second; `false`
  * otherwise.
@@ -23,5 +20,7 @@ var _curry2 = require('./internal/_curry2');
  *      R.lt('a', 'z'); //=> true
  *      R.lt('z', 'a'); //=> false
  */
-var lt = _curry2(function lt(a, b) { return a < b; });
+var lt = /* #__PURE__ */_curry2(function lt(a, b) {
+    return a < b;
+});
 module.exports = lt;

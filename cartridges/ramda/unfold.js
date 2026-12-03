@@ -1,7 +1,4 @@
-'use strict';
-
-var _curry2 = require('./internal/_curry2');
-
+var _curry2 = /* #__PURE__ */require('./internal/_curry2.js');
 /**
  * Builds a list from a seed value. Accepts an iterator function, which returns
  * either false to stop iteration or an array of length 2 containing the value
@@ -27,7 +24,7 @@ var _curry2 = require('./internal/_curry2');
  *      R.unfold(f, 10); //=> [-10, -20, -30, -40, -50]
  * @symb R.unfold(f, x) = [f(x)[0], f(f(x)[1])[0], f(f(f(x)[1])[1])[0], ...]
  */
-var unfold = _curry2(function unfold(fn, seed) {
+var unfold = /* #__PURE__ */_curry2(function unfold(fn, seed) {
     var pair = fn(seed);
     var result = [];
     while (pair && pair.length) {

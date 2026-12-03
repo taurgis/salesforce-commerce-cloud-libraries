@@ -1,7 +1,4 @@
-'use strict';
-
-var _curry2 = require('./internal/_curry2');
-
+var _curry2 = /* #__PURE__ */require('./internal/_curry2.js');
 /**
  * Takes a value and applies a function to it.
  *
@@ -21,5 +18,7 @@ var _curry2 = require('./internal/_curry2');
  *      t42(R.identity); //=> 42
  *      t42(R.add(1)); //=> 43
  */
-var applyTo = _curry2(function applyTo(x, f) { return f(x); });
+var applyTo = /* #__PURE__ */_curry2(function applyTo(x, f) {
+    return f(x);
+});
 module.exports = applyTo;

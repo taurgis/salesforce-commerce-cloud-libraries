@@ -1,8 +1,5 @@
-'use strict';
-
-var _curry2 = require('./internal/_curry2');
-var mergeDeepWithKey = require('./mergeDeepWithKey');
-
+var _curry2 = /* #__PURE__ */require('./internal/_curry2.js');
+var mergeDeepWithKey = /* #__PURE__ */require('./mergeDeepWithKey.js');
 /**
  * Creates a new object with the own properties of the first object merged with
  * the own properties of the second object. If a key exists in both objects:
@@ -17,14 +14,14 @@ var mergeDeepWithKey = require('./mergeDeepWithKey');
  * @param {Object} lObj
  * @param {Object} rObj
  * @return {Object}
- * @see R.merge, R.mergeDeepRight, R.mergeDeepWith, R.mergeDeepWithKey
+ * @see R.mergeDeepRight, R.mergeDeepWith, R.mergeDeepWithKey
  * @example
  *
  *      R.mergeDeepLeft({ name: 'fred', age: 10, contact: { email: 'moo@example.com' }},
  *                      { age: 40, contact: { email: 'baa@example.com' }});
  *      //=> { name: 'fred', age: 10, contact: { email: 'moo@example.com' }}
  */
-var mergeDeepLeft = _curry2(function mergeDeepLeft(lObj, rObj) {
+var mergeDeepLeft = /* #__PURE__ */_curry2(function mergeDeepLeft(lObj, rObj) {
     return mergeDeepWithKey(function (k, lVal) {
         return lVal;
     }, lObj, rObj);

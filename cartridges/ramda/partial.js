@@ -1,8 +1,5 @@
-'use strict';
-
-var _concat = require('./internal/_concat');
-var _createPartialApplicator = require('./internal/_createPartialApplicator');
-
+var _concat = /* #__PURE__ */require('./internal/_concat.js');
+var _createPartialApplicator = /* #__PURE__ */require('./internal/_createPartialApplicator.js');
 /**
  * Takes a function `f` and a list of arguments, and returns a function `g`.
  * When applied, `g` returns the result of applying `f` to the arguments
@@ -21,7 +18,7 @@ var _createPartialApplicator = require('./internal/_createPartialApplicator');
  *
  *      const multiply2 = (a, b) => a * b;
  *      const double = R.partial(multiply2, [2]);
- *      double(2); //=> 4
+ *      double(3); //=> 6
  *
  *      const greet = (salutation, title, firstName, lastName) =>
  *        salutation + ', ' + title + ' ' + firstName + ' ' + lastName + '!';
@@ -31,5 +28,5 @@ var _createPartialApplicator = require('./internal/_createPartialApplicator');
  *      sayHelloToMs('Jane', 'Jones'); //=> 'Hello, Ms. Jane Jones!'
  * @symb R.partial(f, [a, b])(c, d) = f(a, b, c, d)
  */
-var partial = _createPartialApplicator(_concat);
+var partial = /* #__PURE__ */_createPartialApplicator(_concat);
 module.exports = partial;

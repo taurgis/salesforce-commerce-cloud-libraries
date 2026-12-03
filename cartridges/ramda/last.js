@@ -1,7 +1,5 @@
-'use strict';
-
-var nth = require('./nth');
-
+var _curry1 = /* #__PURE__ */require('./internal/_curry1.js');
+var _nth = /* #__PURE__ */require('./internal/_nth.js');
 /**
  * Returns the last element of the given list or string.
  *
@@ -10,17 +8,21 @@ var nth = require('./nth');
  * @since v0.1.4
  * @category List
  * @sig [a] -> a | Undefined
- * @sig String -> String
+ * @sig String -> String | Undefined
  * @param {*} list
  * @return {*}
  * @see R.init, R.head, R.tail
  * @example
  *
- *      R.last(['fi', 'fo', 'fum']); //=> 'fum'
- *      R.last([]); //=> undefined
+ *      R.last([1, 2, 3]);  //=> 3
+ *      R.last([1]);        //=> 1
+ *      R.last([]);         //=> undefined
  *
- *      R.last('abc'); //=> 'c'
- *      R.last(''); //=> ''
+ *      R.last('abc');  //=> 'c'
+ *      R.last('a');    //=> 'a'
+ *      R.last('');     //=> undefined
  */
-var last = nth(-1);
+var last = /* #__PURE__ */_curry1(function (list) {
+    return _nth(-1, list);
+});
 module.exports = last;

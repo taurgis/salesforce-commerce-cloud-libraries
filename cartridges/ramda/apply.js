@@ -1,7 +1,4 @@
-'use strict';
-
-var _curry2 = require('./internal/_curry2');
-
+var _curry2 = /* #__PURE__ */require('./internal/_curry2.js');
 /**
  * Applies function `fn` to the argument list `args`. This is useful for
  * creating a fixed-arity function from a variadic function. `fn` should be a
@@ -22,7 +19,7 @@ var _curry2 = require('./internal/_curry2');
  *      R.apply(Math.max, nums); //=> 42
  * @symb R.apply(f, [a, b, c]) = f(a, b, c)
  */
-var apply = _curry2(function apply(fn, args) {
+var apply = /* #__PURE__ */_curry2(function apply(fn, args) {
     return fn.apply(this, args);
 });
 module.exports = apply;

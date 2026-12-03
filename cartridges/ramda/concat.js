@@ -1,11 +1,8 @@
-'use strict';
-
-var _curry2 = require('./internal/_curry2');
-var _isArray = require('./internal/_isArray');
-var _isFunction = require('./internal/_isFunction');
-var _isString = require('./internal/_isString');
-var toString = require('./toString');
-
+var _curry2 = /* #__PURE__ */require('./internal/_curry2.js');
+var _isArray = /* #__PURE__ */require('./internal/_isArray.js');
+var _isFunction = /* #__PURE__ */require('./internal/_isFunction.js');
+var _isString = /* #__PURE__ */require('./internal/_isString.js');
+var toString = /* #__PURE__ */require('./toString.js');
 /**
  * Returns the result of concatenating the given lists or strings.
  *
@@ -34,7 +31,7 @@ var toString = require('./toString');
  *      R.concat([4, 5, 6], [1, 2, 3]); //=> [4, 5, 6, 1, 2, 3]
  *      R.concat([], []); //=> []
  */
-var concat = _curry2(function concat(a, b) {
+var concat = /* #__PURE__ */_curry2(function concat(a, b) {
     if (_isArray(a)) {
         if (_isArray(b)) {
             return a.concat(b);

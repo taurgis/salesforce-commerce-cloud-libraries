@@ -1,7 +1,4 @@
-'use strict';
-
-var _curry1 = require('./internal/_curry1');
-
+var _curry1 = /* #__PURE__ */require('./internal/_curry1.js');
 /**
  * Checks if the input value is `null` or `undefined`.
  *
@@ -19,5 +16,7 @@ var _curry1 = require('./internal/_curry1');
  *      R.isNil(0); //=> false
  *      R.isNil([]); //=> false
  */
-var isNil = _curry1(function isNil(x) { return x == null; });
+var isNil = /* #__PURE__ */_curry1(function isNil(x) {
+    return x == null;
+});
 module.exports = isNil;

@@ -1,9 +1,6 @@
-'use strict';
-
-var _concat = require('./internal/_concat');
-var _curry1 = require('./internal/_curry1');
-var curryN = require('./curryN');
-
+var _concat = /* #__PURE__ */require('./internal/_concat.js');
+var _curry1 = /* #__PURE__ */require('./internal/_curry1.js');
+var curryN = /* #__PURE__ */require('./curryN.js');
 /**
  * Creates a new list iteration function from an existing one by adding two new
  * parameters to its callback function: the current index, and the entire list.
@@ -19,7 +16,7 @@ var curryN = require('./curryN');
  * @since v0.15.0
  * @category Function
  * @category List
- * @sig ((a ... -> b) ... -> [a] -> *) -> ((a ..., Int, [a] -> b) ... -> [a] -> *)
+ * @sig (((a ...) -> b) ... -> [a] -> *) -> (((a ..., Int, [a]) -> b) ... -> [a] -> *)
  * @param {Function} fn A list iteration function that does not pass index or list to its callback
  * @return {Function} An altered list iteration function that passes (item, index, list) to its callback
  * @example
@@ -28,7 +25,7 @@ var curryN = require('./curryN');
  *      mapIndexed((val, idx) => idx + '-' + val, ['f', 'o', 'o', 'b', 'a', 'r']);
  *      //=> ['0-f', '1-o', '2-o', '3-b', '4-a', '5-r']
  */
-var addIndex = _curry1(function addIndex(fn) {
+var addIndex = /* #__PURE__ */_curry1(function addIndex(fn) {
     return curryN(fn.length, function () {
         var idx = 0;
         var origFn = arguments[0];

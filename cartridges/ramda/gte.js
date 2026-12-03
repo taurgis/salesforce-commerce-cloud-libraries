@@ -1,7 +1,4 @@
-'use strict';
-
-var _curry2 = require('./internal/_curry2');
-
+var _curry2 = /* #__PURE__ */require('./internal/_curry2.js');
 /**
  * Returns `true` if the first argument is greater than or equal to the second;
  * `false` otherwise.
@@ -23,5 +20,7 @@ var _curry2 = require('./internal/_curry2');
  *      R.gte('a', 'z'); //=> false
  *      R.gte('z', 'a'); //=> true
  */
-var gte = _curry2(function gte(a, b) { return a >= b; });
+var gte = /* #__PURE__ */_curry2(function gte(a, b) {
+    return a >= b;
+});
 module.exports = gte;

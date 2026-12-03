@@ -1,7 +1,4 @@
-'use strict';
-
-var _curry2 = require('./internal/_curry2');
-
+var _curry2 = /* #__PURE__ */require('./internal/_curry2.js');
 /**
  * Sorts the list according to the supplied function.
  *
@@ -35,7 +32,7 @@ var _curry2 = require('./internal/_curry2');
  *      const people = [clara, bob, alice];
  *      sortByNameCaseInsensitive(people); //=> [alice, bob, clara]
  */
-var sortBy = _curry2(function sortBy(fn, list) {
+var sortBy = /* #__PURE__ */_curry2(function sortBy(fn, list) {
     return Array.prototype.slice.call(list, 0).sort(function (a, b) {
         var aa = fn(a);
         var bb = fn(b);

@@ -1,8 +1,5 @@
-'use strict';
-
-var _curry2 = require('./internal/_curry2');
-var _has = require('./internal/_has');
-
+var _curry2 = /* #__PURE__ */require('./internal/_curry2.js');
+var _has = /* #__PURE__ */require('./internal/_has.js');
 /**
  * Takes a spec object and a test object; returns true if the test satisfies
  * the spec. Each of the spec's own properties must be a predicate function.
@@ -38,7 +35,7 @@ var _has = require('./internal/_has');
  *      pred({a: 'foo', b: 'xxx', x: 10, y: 19}); //=> false
  *      pred({a: 'foo', b: 'xxx', x: 11, y: 20}); //=> false
  */
-var where = _curry2(function where(spec, testObj) {
+var where = /* #__PURE__ */_curry2(function where(spec, testObj) {
     for (var prop in spec) {
         if (_has(prop, spec) && !spec[prop](testObj[prop])) {
             return false;

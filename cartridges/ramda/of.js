@@ -1,10 +1,11 @@
-'use strict';
-
-var _curry1 = require('./internal/_curry1');
-var _of = require('./internal/_of');
-
+var _curry2 = /* #__PURE__ */require('./internal/_curry2.js');
 /**
- * Returns a singleton array containing the value provided.
+ * Given a constructor and a value, returns a new instance of that constructor
+ * containing the value.
+ *
+ * Dispatches to the `fantasy-land/of` method of the constructor first (if present)
+ * or to the `of` method last (if present). When neither are present, wraps the
+ * value in an array.
  *
  * Note this `of` is different from the ES6 `of`; See
  * https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/of
@@ -13,13 +14,17 @@ var _of = require('./internal/_of');
  * @memberOf R
  * @since v0.3.0
  * @category Function
- * @sig a -> [a]
- * @param {*} x any value
- * @return {Array} An array wrapping `x`.
+ * @sig (* -> {*}) -> a -> {a}
+ * @param {Object} Ctor A constructor
+ * @param {*} val any value
+ * @return {*} An instance of the `Ctor` wrapping `val`.
  * @example
  *
- *      R.of(null); //=> [null]
- *      R.of([42]); //=> [[42]]
+ *      R.of(Array, 42);   //=> [42]
+ *      R.of(Array, [42]); //=> [[42]]
+ *      R.of(Maybe, 42);   //=> Maybe.Just(42)
  */
-var of = _curry1(_of);
+var of = /* #__PURE__ */_curry2(function of(Ctor, val) {
+    return typeof Ctor['fantasy-land/of'] === 'function' ? Ctor['fantasy-land/of'](val) : typeof Ctor.of === 'function' ? Ctor.of(val) : [val];
+});
 module.exports = of;

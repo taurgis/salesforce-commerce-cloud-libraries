@@ -1,6 +1,4 @@
-'use strict';
-
-module.exports = function _aperture(n, list) {
+function _aperture(n, list) {
     var idx = 0;
     var limit = list.length - (n - 1);
     var acc = new Array(limit >= 0 ? limit : 0);
@@ -9,4 +7,5 @@ module.exports = function _aperture(n, list) {
         idx += 1;
     }
     return acc;
-};
+}
+module.exports = _aperture;

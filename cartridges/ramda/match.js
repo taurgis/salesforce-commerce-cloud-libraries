@@ -1,7 +1,4 @@
-'use strict';
-
-var _curry2 = require('./internal/_curry2');
-
+var _curry2 = /* #__PURE__ */require('./internal/_curry2.js');
 /**
  * Tests a regular expression against a String. Note that this function will
  * return an empty array when there are no matches. This differs from
@@ -23,7 +20,7 @@ var _curry2 = require('./internal/_curry2');
  *      R.match(/a/, 'b'); //=> []
  *      R.match(/a/, null); //=> TypeError: null does not have a method named "match"
  */
-var match = _curry2(function match(rx, str) {
+var match = /* #__PURE__ */_curry2(function match(rx, str) {
     return str.match(rx) || [];
 });
 module.exports = match;

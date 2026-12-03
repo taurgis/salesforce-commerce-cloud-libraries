@@ -1,11 +1,8 @@
-'use strict';
-
-var _arity = require('./internal/_arity');
-var _curry1 = require('./internal/_curry1');
-var map = require('./map');
-var max = require('./max');
-var reduce = require('./reduce');
-
+var _arity = /* #__PURE__ */require('./internal/_arity.js');
+var _curry1 = /* #__PURE__ */require('./internal/_curry1.js');
+var map = /* #__PURE__ */require('./map.js');
+var max = /* #__PURE__ */require('./max.js');
+var reduce = /* #__PURE__ */require('./reduce.js');
 /**
  * Returns a function, `fn`, which encapsulates `if/else, if/else, ...` logic.
  * `R.cond` takes a list of [predicate, transformer] pairs. All of the arguments
@@ -13,6 +10,10 @@ var reduce = require('./reduce');
  * "truthy" value, at which point `fn` returns the result of applying its
  * arguments to the corresponding transformer. If none of the predicates
  * matches, `fn` returns undefined.
+ *
+ * **Please note**: This is not a direct substitute for a `switch` statement.
+ * Remember that both elements of every pair passed to `cond` are *functions*,
+ * and `cond` returns a function.
  *
  * @func
  * @memberOf R
@@ -33,12 +34,10 @@ var reduce = require('./reduce');
  *      fn(50); //=> 'nothing special happens at 50°C'
  *      fn(100); //=> 'water boils at 100°C'
  */
-var cond = _curry1(function cond(pairs) {
-    var arity = reduce(
-        max,
-        0,
-        map(function (pair) { return pair[0].length; }, pairs)
-    );
+var cond = /* #__PURE__ */_curry1(function cond(pairs) {
+    var arity = reduce(max, 0, map(function (pair) {
+        return pair[0].length;
+    }, pairs));
     return _arity(arity, function () {
         var idx = 0;
         while (idx < pairs.length) {
@@ -47,8 +46,7 @@ var cond = _curry1(function cond(pairs) {
             }
             idx += 1;
         }
-
-        return null;
+        return undefined;
     });
 });
 module.exports = cond;

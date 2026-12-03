@@ -1,9 +1,6 @@
-'use strict';
-
-var _curry2 = require('./internal/_curry2');
-var _dispatchable = require('./internal/_dispatchable');
-var _xfindIndex = require('./internal/_xfindIndex');
-
+var _curry2 = /* #__PURE__ */require('./internal/_curry2.js');
+var _dispatchable = /* #__PURE__ */require('./internal/_dispatchable.js');
+var _xfindIndex = /* #__PURE__ */require('./internal/_xfindIndex.js');
 /**
  * Returns the index of the first element of the list which matches the
  * predicate, or `-1` if no element matches.
@@ -19,14 +16,14 @@ var _xfindIndex = require('./internal/_xfindIndex');
  * desired one.
  * @param {Array} list The array to consider.
  * @return {Number} The index of the element found, or `-1`.
- * @see R.transduce
+ * @see R.transduce, R.indexOf
  * @example
  *
  *      const xs = [{a: 1}, {a: 2}, {a: 3}];
- *      R.findIndex(R.propEq('a', 2))(xs); //=> 1
- *      R.findIndex(R.propEq('a', 4))(xs); //=> -1
+ *      R.findIndex(R.propEq(2, 'a'))(xs); //=> 1
+ *      R.findIndex(R.propEq(4, 'a'))(xs); //=> -1
  */
-var findIndex = _curry2(_dispatchable([], _xfindIndex, function findIndex(fn, list) {
+var findIndex = /* #__PURE__ */_curry2(/* #__PURE__ */_dispatchable([], _xfindIndex, function findIndex(fn, list) {
     var idx = 0;
     var len = list.length;
     while (idx < len) {

@@ -1,7 +1,4 @@
-'use strict';
-
-var _curry3 = require('./internal/_curry3');
-
+var _curry3 = /* #__PURE__ */require('./internal/_curry3.js');
 /**
  * Creates a new list out of the two supplied by applying the function to each
  * equally-positioned pair in the lists. The returned list is truncated to the
@@ -26,10 +23,10 @@ var _curry3 = require('./internal/_curry3');
  *      //=> [f(1, 'a'), f(2, 'b'), f(3, 'c')]
  * @symb R.zipWith(fn, [a, b, c], [d, e, f]) = [fn(a, d), fn(b, e), fn(c, f)]
  */
-var zipWith = _curry3(function zipWith(fn, a, b) {
-    var rv = [];
-    var idx = 0;
+var zipWith = /* #__PURE__ */_curry3(function zipWith(fn, a, b) {
     var len = Math.min(a.length, b.length);
+    var rv = Array(len);
+    var idx = 0;
     while (idx < len) {
         rv[idx] = fn(a[idx], b[idx]);
         idx += 1;

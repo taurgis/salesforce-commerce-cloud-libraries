@@ -1,13 +1,14 @@
-'use strict';
-
-var _Set = require('./internal/_Set');
-var _curry2 = require('./internal/_curry2');
-
+var _Set = /* #__PURE__ */require('./internal/_Set.js');
+var _curry2 = /* #__PURE__ */require('./internal/_curry2.js');
+var _dispatchable = /* #__PURE__ */require('./internal/_dispatchable.js');
+var _xuniqBy = /* #__PURE__ */require('./internal/_xuniqBy.js');
 /**
  * Returns a new list containing only one copy of each element in the original
  * list, based upon the value returned by applying the supplied function to
  * each list element. Prefers the first item if the supplied function produces
  * the same value on two items. [`R.equals`](#equals) is used for comparison.
+ *
+ * Acts as a transducer if a transformer is given in list position.
  *
  * @func
  * @memberOf R
@@ -21,13 +22,12 @@ var _curry2 = require('./internal/_curry2');
  *
  *      R.uniqBy(Math.abs, [-1, -5, 2, 10, 1, 2]); //=> [-1, -5, 2, 10]
  */
-var uniqBy = _curry2(function uniqBy(fn, list) {
+var uniqBy = /* #__PURE__ */_curry2(/* #__PURE__ */_dispatchable([], _xuniqBy, function (fn, list) {
     var set = new _Set();
     var result = [];
     var idx = 0;
     var appliedItem,
         item;
-
     while (idx < list.length) {
         item = list[idx];
         appliedItem = fn(item);
@@ -37,5 +37,5 @@ var uniqBy = _curry2(function uniqBy(fn, list) {
         idx += 1;
     }
     return result;
-});
+}));
 module.exports = uniqBy;

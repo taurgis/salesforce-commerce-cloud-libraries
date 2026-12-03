@@ -1,8 +1,5 @@
-'use strict';
-
-var lift = require('./lift');
-var not = require('./not');
-
+var lift = /* #__PURE__ */require('./lift.js');
+var not = /* #__PURE__ */require('./not.js');
 /**
  * Takes a function `f` and returns a function `g` such that if called with the same arguments
  * when `f` returns a "truthy" value, `g` returns `false` and when `f` returns a "falsy" value `g` returns `true`.
@@ -20,10 +17,10 @@ var not = require('./not');
  * @example
  *
  *      const isNotNil = R.complement(R.isNil);
- *      isNil(null); //=> true
+ *      R.isNil(null); //=> true
  *      isNotNil(null); //=> false
- *      isNil(7); //=> false
+ *      R.isNil(7); //=> false
  *      isNotNil(7); //=> true
  */
-var complement = lift(not);
+var complement = /* #__PURE__ */lift(not);
 module.exports = complement;

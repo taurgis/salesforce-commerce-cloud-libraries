@@ -1,9 +1,6 @@
-'use strict';
-
-var _complement = require('./internal/_complement');
-var _curry2 = require('./internal/_curry2');
-var all = require('./all');
-
+var _complement = /* #__PURE__ */require('./internal/_complement.js');
+var _curry2 = /* #__PURE__ */require('./internal/_curry2.js');
+var all = /* #__PURE__ */require('./all.js');
 /**
  * Returns `true` if no elements of the list match the predicate, `false`
  * otherwise.
@@ -24,12 +21,12 @@ var all = require('./all');
  * @example
  *
  *      const isEven = n => n % 2 === 0;
- *      const isOdd = n => n % 2 === 1;
+ *      const isOdd = n => n % 2 !== 0;
  *
  *      R.none(isEven, [1, 3, 5, 7, 9, 11]); //=> true
  *      R.none(isOdd, [1, 3, 5, 7, 8, 11]); //=> false
  */
-var none = _curry2(function none(fn, input) {
+var none = /* #__PURE__ */_curry2(function none(fn, input) {
     return all(_complement(fn), input);
 });
 module.exports = none;

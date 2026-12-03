@@ -1,9 +1,6 @@
-'use strict';
-
-var _concat = require('./internal/_concat');
-var _createPartialApplicator = require('./internal/_createPartialApplicator');
-var flip = require('./flip');
-
+var _concat = /* #__PURE__ */require('./internal/_concat.js');
+var _createPartialApplicator = /* #__PURE__ */require('./internal/_createPartialApplicator.js');
+var flip = /* #__PURE__ */require('./flip.js');
 /**
  * Takes a function `f` and a list of arguments, and returns a function `g`.
  * When applied, `g` returns the result of applying `f` to the arguments
@@ -28,5 +25,5 @@ var flip = require('./flip');
  *      greetMsJaneJones('Hello'); //=> 'Hello, Ms. Jane Jones!'
  * @symb R.partialRight(f, [a, b])(c, d) = f(c, d, a, b)
  */
-var partialRight = _createPartialApplicator(flip(_concat));
+var partialRight = /* #__PURE__ */_createPartialApplicator(/* #__PURE__ */flip(_concat));
 module.exports = partialRight;

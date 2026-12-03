@@ -1,8 +1,5 @@
-'use strict';
-
-var _curry1 = require('./internal/_curry1');
-var keys = require('./keys');
-
+var _curry1 = /* #__PURE__ */require('./internal/_curry1.js');
+var keys = /* #__PURE__ */require('./keys.js');
 /**
  * Returns a list of all the enumerable own properties of the supplied object.
  * Note that the order of the output array is not guaranteed across different
@@ -15,12 +12,12 @@ var keys = require('./keys');
  * @sig {k: v} -> [v]
  * @param {Object} obj The object to extract values from
  * @return {Array} An array of the values of the object's own properties.
- * @see R.valuesIn, R.keys
+ * @see R.valuesIn, R.keys, R.toPairs
  * @example
  *
  *      R.values({a: 1, b: 2, c: 3}); //=> [1, 2, 3]
  */
-var values = _curry1(function values(obj) {
+var values = /* #__PURE__ */_curry1(function values(obj) {
     var props = keys(obj);
     var len = props.length;
     var vals = [];

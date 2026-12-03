@@ -27,7 +27,6 @@ exports.Run = function () {
         }
 
         return new Status(Status.OK, 'OK', 'User processed successfully.');
-
     } catch (e) {
         Logger.getLogger('RhinoDB').error('Failed to process user: {0} {1}', e.message, e.stack);
         return new Status(Status.ERROR, 'ERROR', 'Job step failed: ' + e.message);

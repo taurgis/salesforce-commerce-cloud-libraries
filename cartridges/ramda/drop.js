@@ -1,10 +1,7 @@
-'use strict';
-
-var _curry2 = require('./internal/_curry2');
-var _dispatchable = require('./internal/_dispatchable');
-var _xdrop = require('./internal/_xdrop');
-var slice = require('./slice');
-
+var _curry2 = /* #__PURE__ */require('./internal/_curry2.js');
+var _dispatchable = /* #__PURE__ */require('./internal/_dispatchable.js');
+var _xdrop = /* #__PURE__ */require('./internal/_xdrop.js');
+var slice = /* #__PURE__ */require('./slice.js');
 /**
  * Returns all but the first `n` elements of the given list, string, or
  * transducer/transformer (or object with a `drop` method).
@@ -29,7 +26,7 @@ var slice = require('./slice');
  *      R.drop(4, ['foo', 'bar', 'baz']); //=> []
  *      R.drop(3, 'ramda');               //=> 'da'
  */
-var drop = _curry2(_dispatchable(['drop'], _xdrop, function drop(n, xs) {
+var drop = /* #__PURE__ */_curry2(/* #__PURE__ */_dispatchable(['drop'], _xdrop, function drop(n, xs) {
     return slice(Math.max(0, n), Infinity, xs);
 }));
 module.exports = drop;

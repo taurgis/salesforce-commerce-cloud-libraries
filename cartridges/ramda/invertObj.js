@@ -1,8 +1,5 @@
-'use strict';
-
-var _curry1 = require('./internal/_curry1');
-var keys = require('./keys');
-
+var _curry1 = /* #__PURE__ */require('./internal/_curry1.js');
+var keys = /* #__PURE__ */require('./keys.js');
 /**
  * Returns a new object with the keys of the given object as values, and the
  * values of the given object, which are coerced to strings, as keys. Note
@@ -30,12 +27,11 @@ var keys = require('./keys');
  *      R.invertObj(raceResults);
  *      //=> { 'alice': '0', 'jake':'1' }
  */
-var invertObj = _curry1(function invertObj(obj) {
+var invertObj = /* #__PURE__ */_curry1(function invertObj(obj) {
     var props = keys(obj);
     var len = props.length;
     var idx = 0;
     var out = {};
-
     while (idx < len) {
         var key = props[idx];
         out[obj[key]] = key;

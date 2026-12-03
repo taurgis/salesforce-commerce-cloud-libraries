@@ -1,7 +1,4 @@
-'use strict';
-
-var _curry2 = require('./internal/_curry2');
-
+var _curry2 = /* #__PURE__ */require('./internal/_curry2.js');
 /**
  * Takes two arguments, `fst` and `snd`, and returns `[fst, snd]`.
  *
@@ -18,5 +15,7 @@ var _curry2 = require('./internal/_curry2');
  *
  *      R.pair('foo', 'bar'); //=> ['foo', 'bar']
  */
-var pair = _curry2(function pair(fst, snd) { return [fst, snd]; });
+var pair = /* #__PURE__ */_curry2(function pair(fst, snd) {
+    return [fst, snd];
+});
 module.exports = pair;

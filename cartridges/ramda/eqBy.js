@@ -1,8 +1,5 @@
-'use strict';
-
-var _curry3 = require('./internal/_curry3');
-var equals = require('./equals');
-
+var _curry3 = /* #__PURE__ */require('./internal/_curry3.js');
+var equals = /* #__PURE__ */require('./equals.js');
 /**
  * Takes a function and two values in its domain and returns `true` if the
  * values map to the same value in the codomain; `false` otherwise.
@@ -20,7 +17,7 @@ var equals = require('./equals');
  *
  *      R.eqBy(Math.abs, 5, -5); //=> true
  */
-var eqBy = _curry3(function eqBy(f, x, y) {
+var eqBy = /* #__PURE__ */_curry3(function eqBy(f, x, y) {
     return equals(f(x), f(y));
 });
 module.exports = eqBy;

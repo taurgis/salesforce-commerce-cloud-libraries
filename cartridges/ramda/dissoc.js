@@ -1,7 +1,5 @@
-'use strict';
-
-var _curry2 = require('./internal/_curry2');
-
+var _curry2 = /* #__PURE__ */require('./internal/_curry2.js');
+var dissocPath = /* #__PURE__ */require('./dissocPath.js');
 /**
  * Returns a new object that does not contain a `prop` property.
  *
@@ -18,12 +16,7 @@ var _curry2 = require('./internal/_curry2');
  *
  *      R.dissoc('b', {a: 1, b: 2, c: 3}); //=> {a: 1, c: 3}
  */
-var dissoc = _curry2(function dissoc(prop, obj) {
-    var result = {};
-    for (var p in obj) {
-        result[p] = obj[p];
-    }
-    delete result[prop];
-    return result;
+var dissoc = /* #__PURE__ */_curry2(function dissoc(prop, obj) {
+    return dissocPath([prop], obj);
 });
 module.exports = dissoc;

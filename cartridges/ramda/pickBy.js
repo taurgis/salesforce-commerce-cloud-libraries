@@ -1,7 +1,4 @@
-'use strict';
-
-var _curry2 = require('./internal/_curry2');
-
+var _curry2 = /* #__PURE__ */require('./internal/_curry2.js');
 /**
  * Returns a partial copy of an object containing only the keys that satisfy
  * the supplied predicate.
@@ -22,7 +19,7 @@ var _curry2 = require('./internal/_curry2');
  *      const isUpperCase = (val, key) => key.toUpperCase() === key;
  *      R.pickBy(isUpperCase, {a: 1, b: 2, A: 3, B: 4}); //=> {A: 3, B: 4}
  */
-var pickBy = _curry2(function pickBy(test, obj) {
+var pickBy = /* #__PURE__ */_curry2(function pickBy(test, obj) {
     var result = {};
     for (var prop in obj) {
         if (test(obj[prop], prop, obj)) {

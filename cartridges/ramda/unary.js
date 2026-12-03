@@ -1,8 +1,5 @@
-'use strict';
-
-var _curry1 = require('./internal/_curry1');
-var nAry = require('./nAry');
-
+var _curry1 = /* #__PURE__ */require('./internal/_curry1.js');
+var nAry = /* #__PURE__ */require('./nAry.js');
 /**
  * Wraps a function of any arity (including nullary) in a function that accepts
  * exactly 1 parameter. Any extraneous parameters will not be passed to the
@@ -12,7 +9,7 @@ var nAry = require('./nAry');
  * @memberOf R
  * @since v0.2.0
  * @category Function
- * @sig (* -> b) -> (a -> b)
+ * @sig (a -> b -> c -> ... -> z) -> (a -> z)
  * @param {Function} fn The function to wrap.
  * @return {Function} A new function wrapping `fn`. The new function is guaranteed to be of
  *         arity 1.
@@ -31,7 +28,7 @@ var nAry = require('./nAry');
  *      takesOneArg(1, 2); //=> [1, undefined]
  * @symb R.unary(f)(a, b, c) = f(a)
  */
-var unary = _curry1(function unary(fn) {
+var unary = /* #__PURE__ */_curry1(function unary(fn) {
     return nAry(1, fn);
 });
 module.exports = unary;

@@ -1,7 +1,4 @@
-'use strict';
-
-var invoker = require('./invoker');
-
+var invoker = /* #__PURE__ */require('./invoker.js');
 /**
  * The lower case version of a string.
  *
@@ -17,5 +14,5 @@ var invoker = require('./invoker');
  *
  *      R.toLower('XYZ'); //=> 'xyz'
  */
-var toLower = invoker(0, 'toLowerCase');
+var toLower = /* #__PURE__ */invoker(0, 'toLowerCase');
 module.exports = toLower;

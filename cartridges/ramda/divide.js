@@ -1,7 +1,4 @@
-'use strict';
-
-var _curry2 = require('./internal/_curry2');
-
+var _curry2 = /* #__PURE__ */require('./internal/_curry2.js');
 /**
  * Divides two numbers. Equivalent to `a / b`.
  *
@@ -24,5 +21,7 @@ var _curry2 = require('./internal/_curry2');
  *      const reciprocal = R.divide(1);
  *      reciprocal(4);   //=> 0.25
  */
-var divide = _curry2(function divide(a, b) { return a / b; });
+var divide = /* #__PURE__ */_curry2(function divide(a, b) {
+    return a / b;
+});
 module.exports = divide;

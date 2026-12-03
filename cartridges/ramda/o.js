@@ -1,7 +1,4 @@
-'use strict';
-
-var _curry3 = require('./internal/_curry3');
-
+var _curry3 = /* #__PURE__ */require('./internal/_curry3.js');
 /**
  * `o` is a curried composition function that returns a unary function.
  * Like [`compose`](#compose), `o` performs right-to-left function composition.
@@ -29,7 +26,7 @@ var _curry3 = require('./internal/_curry3');
  *
  * @symb R.o(f, g, x) = f(g(x))
  */
-var o = _curry3(function o(f, g, x) {
+var o = /* #__PURE__ */_curry3(function o(f, g, x) {
     return f(g(x));
 });
 module.exports = o;

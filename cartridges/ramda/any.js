@@ -1,9 +1,6 @@
-'use strict';
-
-var _curry2 = require('./internal/_curry2');
-var _dispatchable = require('./internal/_dispatchable');
-var _xany = require('./internal/_xany');
-
+var _curry2 = /* #__PURE__ */require('./internal/_curry2.js');
+var _dispatchable = /* #__PURE__ */require('./internal/_dispatchable.js');
+var _xany = /* #__PURE__ */require('./internal/_xany.js');
 /**
  * Returns `true` if at least one of the elements of the list match the predicate,
  * `false` otherwise.
@@ -29,7 +26,7 @@ var _xany = require('./internal/_xany');
  *      R.any(lessThan0)([1, 2]); //=> false
  *      R.any(lessThan2)([1, 2]); //=> true
  */
-var any = _curry2(_dispatchable(['any'], _xany, function any(fn, list) {
+var any = /* #__PURE__ */_curry2(/* #__PURE__ */_dispatchable(['any'], _xany, function any(fn, list) {
     var idx = 0;
     while (idx < list.length) {
         if (fn(list[idx])) {

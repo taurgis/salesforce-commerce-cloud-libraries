@@ -1,18 +1,15 @@
-'use strict';
-
-var _curry1 = require('./internal/_curry1');
-var apply = require('./apply');
-var curryN = require('./curryN');
-var max = require('./max');
-var pluck = require('./pluck');
-var reduce = require('./reduce');
-var keys = require('./keys');
-var values = require('./values');
-
-// Use custom mapValues function to avoid issues with specs that include a "map" key and R.map
+var _curry1 = /* #__PURE__ */require('./internal/_curry1.js');
+var _isArray = /* #__PURE__ */require('./internal/_isArray.js');
+var apply = /* #__PURE__ */require('./apply.js');
+var curryN = /* #__PURE__ */require('./curryN.js');
+var max = /* #__PURE__ */require('./max.js');
+var pluck = /* #__PURE__ */require('./pluck.js');
+var reduce = /* #__PURE__ */require('./reduce.js');
+var keys = /* #__PURE__ */require('./keys.js');
+var values = /* #__PURE__ */require('./values.js'); // Use custom mapValues function to avoid issues with specs that include a "map" key and R.map
 // delegating calls to .map
 function mapValues(fn, obj) {
-    return keys(obj).reduce(function (acc, key) {
+    return _isArray(obj) ? obj.map(fn) : keys(obj).reduce(function (acc, key) {
         acc[key] = fn(obj[key]);
         return acc;
     }, {});
@@ -43,18 +40,15 @@ function mapValues(fn, obj) {
  *      getMetrics(2, 4); // => { sum: 6, nested: { mul: 8 } }
  * @symb R.applySpec({ x: f, y: { z: g } })(a, b) = { x: f(a, b), y: { z: g(a, b) } }
  */
-var applySpec = _curry1(function applySpec(spec) {
-    spec = mapValues(
-        function (v) { return typeof v === 'function' ? v : applySpec(v); },
-        spec
-    );
-
-    return curryN(
-        reduce(max, 0, pluck('length', values(spec))),
-        function () {
-            var args = arguments;
-            return mapValues(function (f) { return apply(f, args); }, spec);
-        }
-    );
+var applySpec = /* #__PURE__ */_curry1(function applySpec(spec) {
+    spec = mapValues(function (v) {
+        return typeof v === 'function' ? v : applySpec(v);
+    }, spec);
+    return curryN(reduce(max, 0, pluck('length', values(spec))), function () {
+        var args = arguments;
+        return mapValues(function (f) {
+            return apply(f, args);
+        }, spec);
+    });
 });
 module.exports = applySpec;

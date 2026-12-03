@@ -1,7 +1,4 @@
-'use strict';
-
-var _curry2 = require('./internal/_curry2');
-
+var _curry2 = /* #__PURE__ */require('./internal/_curry2.js');
 /**
  * Multiplies two numbers. Equivalent to `a * b` but curried.
  *
@@ -22,5 +19,7 @@ var _curry2 = require('./internal/_curry2');
  *      triple(4);       //=> 12
  *      R.multiply(2, 5);  //=> 10
  */
-var multiply = _curry2(function multiply(a, b) { return a * b; });
+var multiply = /* #__PURE__ */_curry2(function multiply(a, b) {
+    return a * b;
+});
 module.exports = multiply;

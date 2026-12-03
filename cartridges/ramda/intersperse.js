@@ -1,8 +1,5 @@
-'use strict';
-
-var _checkForMethod = require('./internal/_checkForMethod');
-var _curry2 = require('./internal/_curry2');
-
+var _checkForMethod = /* #__PURE__ */require('./internal/_checkForMethod.js');
+var _curry2 = /* #__PURE__ */require('./internal/_curry2.js');
 /**
  * Creates a new list with the separator interposed between elements.
  *
@@ -20,15 +17,20 @@ var _curry2 = require('./internal/_curry2');
  *
  *      R.intersperse('a', ['b', 'n', 'n', 's']); //=> ['b', 'a', 'n', 'a', 'n', 'a', 's']
  */
-var intersperse = _curry2(_checkForMethod('intersperse', function intersperse(separator, list) {
-    var out = [];
-    var idx = 0;
+var intersperse = /* #__PURE__ */_curry2(/* #__PURE__ */_checkForMethod('intersperse', function _intersperse(separator, list) {
     var length = list.length;
+    if (length === 0) {
+        return [];
+    }
+    var out = Array(length * 2 - 1);
+    var idx = 0;
     while (idx < length) {
+        var i = idx * 2;
         if (idx === length - 1) {
-            out.push(list[idx]);
+            out[i] = list[idx];
         } else {
-            out.push(list[idx], separator);
+            out[i] = list[idx];
+            out[i + 1] = separator;
         }
         idx += 1;
     }

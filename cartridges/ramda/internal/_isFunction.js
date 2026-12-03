@@ -1,9 +1,5 @@
-'use strict';
-
-module.exports = function _isFunction(x) {
+function _isFunction(x) {
     var type = Object.prototype.toString.call(x);
-    return type === '[object Function]'
-    || type === '[object AsyncFunction]'
-    || type === '[object GeneratorFunction]'
-    || type === '[object AsyncGeneratorFunction]';
-};
+    return type === '[object Function]' || type === '[object AsyncFunction]' || type === '[object GeneratorFunction]' || type === '[object AsyncGeneratorFunction]';
+}
+module.exports = _isFunction;

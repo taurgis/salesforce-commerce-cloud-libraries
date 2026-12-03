@@ -1,8 +1,5 @@
-'use strict';
-
-var _curry1 = require('./internal/_curry1');
-var curryN = require('./curryN');
-
+var _curry1 = /* #__PURE__ */require('./internal/_curry1.js');
+var curryN = /* #__PURE__ */require('./curryN.js');
 /**
  * Returns a curried equivalent of the provided function. The curried function
  * has two unusual capabilities. First, its arguments needn't be provided one
@@ -27,6 +24,9 @@ var curryN = require('./curryN');
  *   - `g(_, 2)(1, 3)`
  *   - `g(_, 2)(_, 3)(1)`
  *
+ * Please note that default parameters don't count towards a [function arity](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function/length)
+ * and therefore `curry` won't work well with those.
+ *
  * @func
  * @memberOf R
  * @since v0.1.0
@@ -38,13 +38,16 @@ var curryN = require('./curryN');
  * @example
  *
  *      const addFourNumbers = (a, b, c, d) => a + b + c + d;
- *
  *      const curriedAddFourNumbers = R.curry(addFourNumbers);
  *      const f = curriedAddFourNumbers(1, 2);
  *      const g = f(3);
  *      g(4); //=> 10
+ *
+ *      // R.curry not working well with default parameters
+ *      const h = R.curry((a, b, c = 2) => a + b + c);
+ *      h(1)(2)(7); //=> Error! (`3` is not a function!)
  */
-var curry = _curry1(function curry(fn) {
+var curry = /* #__PURE__ */_curry1(function curry(fn) {
     return curryN(fn.length, fn);
 });
 module.exports = curry;

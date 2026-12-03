@@ -1,7 +1,4 @@
-'use strict';
-
-var invoker = require('./invoker');
-
+var invoker = /* #__PURE__ */require('./invoker.js');
 /**
  * The upper case version of a string.
  *
@@ -17,5 +14,5 @@ var invoker = require('./invoker');
  *
  *      R.toUpper('abc'); //=> 'ABC'
  */
-var toUpper = invoker(0, 'toUpperCase');
+var toUpper = /* #__PURE__ */invoker(0, 'toUpperCase');
 module.exports = toUpper;

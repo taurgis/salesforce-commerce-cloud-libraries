@@ -1,7 +1,4 @@
-'use strict';
-
-var _isPlaceholder = require('./_isPlaceholder');
-
+var _isPlaceholder = /* #__PURE__ */require('./_isPlaceholder.js');
 /**
  * Optimized internal one-arity curry function.
  *
@@ -10,11 +7,12 @@ var _isPlaceholder = require('./_isPlaceholder');
  * @param {Function} fn The function to curry.
  * @return {Function} The curried function.
  */
-module.exports = function _curry1(fn) {
+function _curry1(fn) {
     return function f1(a) {
         if (arguments.length === 0 || _isPlaceholder(a)) {
             return f1;
         }
         return fn.apply(this, arguments);
     };
-};
+}
+module.exports = _curry1;

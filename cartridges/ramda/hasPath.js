@@ -1,10 +1,6 @@
-'use strict';
-
-var _curry2 = require('./internal/_curry2');
-var _has = require('./internal/_has');
-
-var isNil = require('./isNil');
-
+var _curry2 = /* #__PURE__ */require('./internal/_curry2.js');
+var _has = /* #__PURE__ */require('./internal/_has.js');
+var isNil = /* #__PURE__ */require('./isNil.js');
 /**
  * Returns whether or not a path exists in an object. Only the object's
  * own properties are checked.
@@ -13,7 +9,7 @@ var isNil = require('./isNil');
  * @memberOf R
  * @since v0.26.0
  * @category Object
- * @typedefn Idx = String | Int
+ * @typedefn Idx = String | Int | Symbol
  * @sig [Idx] -> {a} -> Boolean
  * @param {Array} path The path to use.
  * @param {Object} obj The object to check the path in.
@@ -26,7 +22,7 @@ var isNil = require('./isNil');
  *      R.hasPath(['a', 'b'], {a: {c: 2}});         // => false
  *      R.hasPath(['a', 'b'], {});                  // => false
  */
-var hasPath = _curry2(function hasPath(_path, obj) {
+var hasPath = /* #__PURE__ */_curry2(function hasPath(_path, obj) {
     if (_path.length === 0 || isNil(obj)) {
         return false;
     }

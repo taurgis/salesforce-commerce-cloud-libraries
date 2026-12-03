@@ -1,7 +1,4 @@
-'use strict';
-
-var _curry3 = require('./internal/_curry3');
-
+var _curry3 = /* #__PURE__ */require('./internal/_curry3.js');
 /**
  * Makes a descending comparator function out of a function that returns a value
  * that can be compared with `<` and `>`.
@@ -15,7 +12,7 @@ var _curry3 = require('./internal/_curry3');
  * @param {*} a The first item to be compared.
  * @param {*} b The second item to be compared.
  * @return {Number} `-1` if fn(a) > fn(b), `1` if fn(b) > fn(a), otherwise `0`
- * @see R.ascend
+ * @see R.ascend, R.descendNatural, R.ascendNatural
  * @example
  *
  *      const byAge = R.descend(R.prop('age'));
@@ -27,7 +24,7 @@ var _curry3 = require('./internal/_curry3');
  *      const peopleByOldestFirst = R.sort(byAge, people);
  *        //=> [{ name: 'Peter', age: 78 }, { name: 'Emma', age: 70 }, { name: 'Mikhail', age: 62 }]
  */
-var descend = _curry3(function descend(fn, a, b) {
+var descend = /* #__PURE__ */_curry3(function descend(fn, a, b) {
     var aa = fn(a);
     var bb = fn(b);
     return aa > bb ? -1 : aa < bb ? 1 : 0;

@@ -1,8 +1,5 @@
-'use strict';
-
-var _curry2 = require('./internal/_curry2');
-var path = require('./path');
-
+var _curry2 = /* #__PURE__ */require('./internal/_curry2.js');
+var _prop = /* #__PURE__ */require('./internal/_prop.js');
 /**
  * Returns a function that when supplied an object returns the indicated
  * property of that object, if it exists.
@@ -11,12 +8,12 @@ var path = require('./path');
  * @memberOf R
  * @since v0.1.0
  * @category Object
- * @typedefn Idx = String | Int
+ * @typedefn Idx = String | Int | Symbol
  * @sig Idx -> {s: a} -> a | Undefined
  * @param {String|Number} p The property name or array index
  * @param {Object} obj The object to query
  * @return {*} The value at `obj.p`.
- * @see R.path, R.nth
+ * @see R.path, R.props, R.pluck, R.project, R.nth
  * @example
  *
  *      R.prop('x', {x: 100}); //=> 100
@@ -24,6 +21,5 @@ var path = require('./path');
  *      R.prop(0, [100]); //=> 100
  *      R.compose(R.inc, R.prop('x'))({ x: 3 }) //=> 4
  */
-
-var prop = _curry2(function prop(p, obj) { return path([p], obj); });
+var prop = /* #__PURE__ */_curry2(_prop);
 module.exports = prop;

@@ -1,8 +1,5 @@
-'use strict';
-
-var multiply = require('./multiply');
-var reduce = require('./reduce');
-
+var multiply = /* #__PURE__ */require('./multiply.js');
+var reduce = /* #__PURE__ */require('./reduce.js');
 /**
  * Multiplies together all the elements of a list.
  *
@@ -18,5 +15,5 @@ var reduce = require('./reduce');
  *
  *      R.product([2,4,6,8,100,1]); //=> 38400
  */
-var product = reduce(multiply, 1);
+var product = /* #__PURE__ */reduce(multiply, 1);
 module.exports = product;

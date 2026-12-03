@@ -1,8 +1,5 @@
-'use strict';
-
-var _curry1 = require('./internal/_curry1');
-var _toString = require('./internal/_toString');
-
+var _curry1 = /* #__PURE__ */require('./internal/_curry1.js');
+var _toString = /* #__PURE__ */require('./internal/_toString.js');
 /**
  * Returns the string representation of the given value. `eval`'ing the output
  * should result in a value equivalent to the input value. Many of the built-in
@@ -39,5 +36,7 @@ var _toString = require('./internal/_toString');
  *      R.toString({foo: 1, bar: 2, baz: 3}); //=> '{"bar": 2, "baz": 3, "foo": 1}'
  *      R.toString(new Date('2001-02-03T04:05:06Z')); //=> 'new Date("2001-02-03T04:05:06.000Z")'
  */
-var toString = _curry1(function toString(val) { return _toString(val, []); });
+var toString = /* #__PURE__ */_curry1(function toString(val) {
+    return _toString(val, []);
+});
 module.exports = toString;

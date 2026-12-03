@@ -1,7 +1,4 @@
-'use strict';
-
-var _curry2 = require('./internal/_curry2');
-
+var _curry2 = /* #__PURE__ */require('./internal/_curry2.js');
 /**
  * Creates a new list out of the two supplied by pairing up equally-positioned
  * items from both lists. The returned list is truncated to the length of the
@@ -21,10 +18,10 @@ var _curry2 = require('./internal/_curry2');
  *      R.zip([1, 2, 3], ['a', 'b', 'c']); //=> [[1, 'a'], [2, 'b'], [3, 'c']]
  * @symb R.zip([a, b, c], [d, e, f]) = [[a, d], [b, e], [c, f]]
  */
-var zip = _curry2(function zip(a, b) {
-    var rv = [];
-    var idx = 0;
+var zip = /* #__PURE__ */_curry2(function zip(a, b) {
     var len = Math.min(a.length, b.length);
+    var rv = Array(len);
+    var idx = 0;
     while (idx < len) {
         rv[idx] = [a[idx], b[idx]];
         idx += 1;

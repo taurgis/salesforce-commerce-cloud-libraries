@@ -1,9 +1,6 @@
-'use strict';
-
-var _curry3 = require('./internal/_curry3');
-var defaultTo = require('./defaultTo');
-var path = require('./path');
-
+var _curry3 = /* #__PURE__ */require('./internal/_curry3.js');
+var _path = /* #__PURE__ */require('./internal/_path.js');
+var defaultTo = /* #__PURE__ */require('./defaultTo.js');
 /**
  * If the given, non-null object has a value at the given path, returns the
  * value at that path. Otherwise returns the provided default value.
@@ -12,7 +9,7 @@ var path = require('./path');
  * @memberOf R
  * @since v0.18.0
  * @category Object
- * @typedefn Idx = String | Int
+ * @typedefn Idx = String | Int | Symbol
  * @sig a -> [Idx] -> {a} -> a
  * @param {*} d The default value.
  * @param {Array} p The path to use.
@@ -23,7 +20,7 @@ var path = require('./path');
  *      R.pathOr('N/A', ['a', 'b'], {a: {b: 2}}); //=> 2
  *      R.pathOr('N/A', ['a', 'b'], {c: {b: 2}}); //=> "N/A"
  */
-var pathOr = _curry3(function pathOr(d, p, obj) {
-    return defaultTo(d, path(p, obj));
+var pathOr = /* #__PURE__ */_curry3(function pathOr(d, p, obj) {
+    return defaultTo(d, _path(p, obj));
 });
 module.exports = pathOr;

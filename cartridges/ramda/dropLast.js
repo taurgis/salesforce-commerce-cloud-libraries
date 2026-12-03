@@ -1,10 +1,7 @@
-'use strict';
-
-var _curry2 = require('./internal/_curry2');
-var _dispatchable = require('./internal/_dispatchable');
-var _dropLast = require('./internal/_dropLast');
-var _xdropLast = require('./internal/_xdropLast');
-
+var _curry2 = /* #__PURE__ */require('./internal/_curry2.js');
+var _dispatchable = /* #__PURE__ */require('./internal/_dispatchable.js');
+var _dropLast = /* #__PURE__ */require('./internal/_dropLast.js');
+var _xdropLast = /* #__PURE__ */require('./internal/_xdropLast.js');
 /**
  * Returns a list containing all but the last `n` elements of the given `list`.
  *
@@ -28,5 +25,5 @@ var _xdropLast = require('./internal/_xdropLast');
  *      R.dropLast(4, ['foo', 'bar', 'baz']); //=> []
  *      R.dropLast(3, 'ramda');               //=> 'ra'
  */
-var dropLast = _curry2(_dispatchable([], _xdropLast, _dropLast));
+var dropLast = /* #__PURE__ */_curry2(/* #__PURE__ */_dispatchable([], _xdropLast, _dropLast));
 module.exports = dropLast;

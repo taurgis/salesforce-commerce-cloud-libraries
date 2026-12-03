@@ -1,9 +1,6 @@
-'use strict';
-
-var _curry3 = require('./internal/_curry3');
-var concat = require('./concat');
-var differenceWith = require('./differenceWith');
-
+var _curry3 = /* #__PURE__ */require('./internal/_curry3.js');
+var concat = /* #__PURE__ */require('./concat.js');
+var differenceWith = /* #__PURE__ */require('./differenceWith.js');
 /**
  * Finds the set (i.e. no duplicates) of all elements contained in the first or
  * second list, but not both. Duplication is determined according to the value
@@ -26,7 +23,7 @@ var differenceWith = require('./differenceWith');
  *      const l2 = [{a: 3}, {a: 4}, {a: 5}, {a: 6}];
  *      R.symmetricDifferenceWith(eqA, l1, l2); //=> [{a: 1}, {a: 2}, {a: 5}, {a: 6}]
  */
-var symmetricDifferenceWith = _curry3(function symmetricDifferenceWith(pred, list1, list2) {
+var symmetricDifferenceWith = /* #__PURE__ */_curry3(function symmetricDifferenceWith(pred, list1, list2) {
     return concat(differenceWith(pred, list1, list2), differenceWith(pred, list2, list1));
 });
 module.exports = symmetricDifferenceWith;

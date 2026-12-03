@@ -1,10 +1,7 @@
-'use strict';
-
-var _curry1 = require('./internal/_curry1');
-var assoc = require('./assoc');
-var lens = require('./lens');
-var prop = require('./prop');
-
+var _curry1 = /* #__PURE__ */require('./internal/_curry1.js');
+var assoc = /* #__PURE__ */require('./assoc.js');
+var lens = /* #__PURE__ */require('./lens.js');
+var prop = /* #__PURE__ */require('./prop.js');
 /**
  * Returns a lens whose focus is the specified property.
  *
@@ -25,7 +22,7 @@ var prop = require('./prop');
  *      R.set(xLens, 4, {x: 1, y: 2});          //=> {x: 4, y: 2}
  *      R.over(xLens, R.negate, {x: 1, y: 2});  //=> {x: -1, y: 2}
  */
-var lensProp = _curry1(function lensProp(k) {
+var lensProp = /* #__PURE__ */_curry1(function lensProp(k) {
     return lens(prop(k), assoc(k));
 });
 module.exports = lensProp;

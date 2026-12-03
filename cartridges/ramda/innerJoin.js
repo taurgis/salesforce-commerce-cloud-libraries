@@ -1,9 +1,6 @@
-'use strict';
-
-var _includesWith = require('./internal/_includesWith');
-var _curry3 = require('./internal/_curry3');
-var _filter = require('./internal/_filter');
-
+var _includesWith = /* #__PURE__ */require('./internal/_includesWith.js');
+var _curry3 = /* #__PURE__ */require('./internal/_curry3.js');
+var _filter = /* #__PURE__ */require('./internal/_filter.js');
 /**
  * Takes a predicate `pred`, a list `xs`, and a list `ys`, and returns a list
  * `xs'` comprising each of the elements of `xs` which is equal to one or more
@@ -39,7 +36,9 @@ var _filter = require('./internal/_filter');
  *      );
  *      //=> [{id: 456, name: 'Stephen Stills'}, {id: 177, name: 'Neil Young'}]
  */
-var innerJoin = _curry3(function innerJoin(pred, xs, ys) {
-    return _filter(function (x) { return _includesWith(pred, x, ys); }, xs);
+var innerJoin = /* #__PURE__ */_curry3(function innerJoin(pred, xs, ys) {
+    return _filter(function (x) {
+        return _includesWith(pred, x, ys);
+    }, xs);
 });
 module.exports = innerJoin;

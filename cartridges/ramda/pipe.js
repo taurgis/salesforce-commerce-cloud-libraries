@@ -1,10 +1,7 @@
-'use strict';
-
-var _arity = require('./internal/_arity');
-var _pipe = require('./internal/_pipe');
-var reduce = require('./reduce');
-var tail = require('./tail');
-
+var _arity = /* #__PURE__ */require('./internal/_arity.js');
+var _pipe = /* #__PURE__ */require('./internal/_pipe.js');
+var reduce = /* #__PURE__ */require('./reduce.js');
+var tail = /* #__PURE__ */require('./tail.js');
 /**
  * Performs left-to-right function composition. The first argument may have
  * any arity; the remaining arguments must be unary.
@@ -27,13 +24,12 @@ var tail = require('./tail');
  *
  *      f(3, 4); // -(3^4) + 1
  * @symb R.pipe(f, g, h)(a, b) = h(g(f(a, b)))
+ * @symb R.pipe(f, g, h)(a)(b) = h(g(f(a)))(b)
  */
-module.exports = function pipe() {
+function pipe() {
     if (arguments.length === 0) {
         throw new Error('pipe requires at least one argument');
     }
-    return _arity(
-        arguments[0].length,
-        reduce(_pipe, arguments[0], tail(arguments))
-    );
-};
+    return _arity(arguments[0].length, reduce(_pipe, arguments[0], tail(arguments)));
+}
+module.exports = pipe;

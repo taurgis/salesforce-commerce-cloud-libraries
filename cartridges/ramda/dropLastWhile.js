@@ -1,10 +1,7 @@
-'use strict';
-
-var _curry2 = require('./internal/_curry2');
-var _dispatchable = require('./internal/_dispatchable');
-var _dropLastWhile = require('./internal/_dropLastWhile');
-var _xdropLastWhile = require('./internal/_xdropLastWhile');
-
+var _curry2 = /* #__PURE__ */require('./internal/_curry2.js');
+var _dispatchable = /* #__PURE__ */require('./internal/_dispatchable.js');
+var _dropLastWhile = /* #__PURE__ */require('./internal/_dropLastWhile.js');
+var _xdropLastWhile = /* #__PURE__ */require('./internal/_xdropLastWhile.js');
 /**
  * Returns a new list excluding all the tailing elements of a given list which
  * satisfy the supplied predicate function. It passes each value from the right
@@ -32,5 +29,5 @@ var _xdropLastWhile = require('./internal/_xdropLastWhile');
  *
  *      R.dropLastWhile(x => x !== 'd' , 'Ramda'); //=> 'Ramd'
  */
-var dropLastWhile = _curry2(_dispatchable([], _xdropLastWhile, _dropLastWhile));
+var dropLastWhile = /* #__PURE__ */_curry2(/* #__PURE__ */_dispatchable([], _xdropLastWhile, _dropLastWhile));
 module.exports = dropLastWhile;

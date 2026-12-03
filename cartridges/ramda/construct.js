@@ -1,8 +1,5 @@
-'use strict';
-
-var _curry1 = require('./internal/_curry1');
-var constructN = require('./constructN');
-
+var _curry1 = /* #__PURE__ */require('./internal/_curry1.js');
+var constructN = /* #__PURE__ */require('./constructN.js');
 /**
  * Wraps a constructor function inside a curried function that can be called
  * with the same arguments and returns the same type.
@@ -35,7 +32,7 @@ var constructN = require('./constructN');
  *      const sightNewAnimal = R.compose(animalSighting, AnimalConstructor);
  *      R.map(sightNewAnimal, animalTypes); //=> ["It's a Lion!", "It's a Tiger!", "It's a Bear!"]
  */
-var construct = _curry1(function construct(Fn) {
+var construct = /* #__PURE__ */_curry1(function construct(Fn) {
     return constructN(Fn.length, Fn);
 });
 module.exports = construct;

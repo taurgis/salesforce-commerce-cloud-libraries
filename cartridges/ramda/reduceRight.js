@@ -1,7 +1,4 @@
-'use strict';
-
-var _curry3 = require('./internal/_curry3');
-
+var _curry3 = /* #__PURE__ */require('./internal/_curry3.js');
 /**
  * Returns a single item by iterating through the list, successively calling
  * the iterator function and passing it an accumulator value and the current
@@ -11,12 +8,19 @@ var _curry3 = require('./internal/_curry3');
  * right to the left.
  *
  * The iterator function receives two values: *(value, acc)*, while the arguments'
- * order of `reduce`'s iterator function is *(acc, value)*.
+ * order of `reduce`'s iterator function is *(acc, value)*. `reduceRight` may use [`reduced`](#reduced)
+ * to short circuit the iteration.
  *
  * Note: `R.reduceRight` does not skip deleted or unassigned indices (sparse
  * arrays), unlike the native `Array.prototype.reduceRight` method. For more details
  * on this behavior, see:
  * https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduceRight#Description
+ *
+ * Be cautious of mutating and returning the accumulator. If you reuse it across
+ * invocations, it will continue to accumulate onto the same value. The general
+ * recommendation is to always return a new value. If you can't do so for
+ * performance reasons, then be sure to reinitialize the accumulator on each
+ * invocation.
  *
  * @func
  * @memberOf R
@@ -28,7 +32,7 @@ var _curry3 = require('./internal/_curry3');
  * @param {*} acc The accumulator value.
  * @param {Array} list The list to iterate over.
  * @return {*} The final, accumulated value.
- * @see R.reduce, R.addIndex
+ * @see R.reduce, R.addIndex, R.reduced
  * @example
  *
  *      R.reduceRight(R.subtract, 0, [1, 2, 3, 4]) // => (1 - (2 - (3 - (4 - 0)))) = -2
@@ -44,10 +48,14 @@ var _curry3 = require('./internal/_curry3');
  *
  * @symb R.reduceRight(f, a, [b, c, d]) = f(b, f(c, f(d, a)))
  */
-var reduceRight = _curry3(function reduceRight(fn, acc, list) {
+var reduceRight = /* #__PURE__ */_curry3(function reduceRight(fn, acc, list) {
     var idx = list.length - 1;
     while (idx >= 0) {
         acc = fn(list[idx], acc);
+        if (acc && acc['@@transducer/reduced']) {
+            acc = acc['@@transducer/value'];
+            break;
+        }
         idx -= 1;
     }
     return acc;

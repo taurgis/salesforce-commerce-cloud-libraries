@@ -1,5 +1,3 @@
-'use strict';
-
 /**
  * A special placeholder value used to specify "gaps" within curried functions,
  * allowing partial application of any combination of arguments, regardless of
@@ -27,4 +25,6 @@
  *      const greet = R.replace('{name}', R.__, 'Hello, {name}!');
  *      greet('Alice'); //=> 'Hello, Alice!'
  */
-module.exports = { '@@functional/placeholder': true };
+module.exports = {
+    '@@functional/placeholder': true
+};

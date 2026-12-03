@@ -1,7 +1,4 @@
-'use strict';
-
-var _curry2 = require('./internal/_curry2');
-
+var _curry2 = /* #__PURE__ */require('./internal/_curry2.js');
 /**
  * Adds two values.
  *
@@ -19,8 +16,7 @@ var _curry2 = require('./internal/_curry2');
  *      R.add(2, 3);       //=>  5
  *      R.add(7)(10);      //=> 17
  */
-var add = _curry2(function add(a, b) {
+var add = /* #__PURE__ */_curry2(function add(a, b) {
     return Number(a) + Number(b);
 });
-
 module.exports = add;

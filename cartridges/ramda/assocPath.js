@@ -1,12 +1,8 @@
-'use strict';
-
-var _curry3 = require('./internal/_curry3');
-var _has = require('./internal/_has');
-var _isArray = require('./internal/_isArray');
-var _isInteger = require('./internal/_isInteger');
-var assoc = require('./assoc');
-var isNil = require('./isNil');
-
+var _curry3 = /* #__PURE__ */require('./internal/_curry3.js');
+var _isInteger = /* #__PURE__ */require('./internal/_isInteger.js');
+var _assoc = /* #__PURE__ */require('./internal/_assoc.js');
+var isNil = /* #__PURE__ */require('./isNil.js');
+var _prop = /* #__PURE__ */require('./internal/_prop.js');
 /**
  * Makes a shallow clone of an object, setting or overriding the nodes required
  * to create the given path, and placing the specific value at the tail end of
@@ -17,7 +13,7 @@ var isNil = require('./isNil');
  * @memberOf R
  * @since v0.8.0
  * @category Object
- * @typedefn Idx = String | Int
+ * @typedefn Idx = String | Int | Symbol
  * @sig [Idx] -> a -> {a} -> {a}
  * @param {Array} path the path to set
  * @param {*} val The new value
@@ -30,21 +26,21 @@ var isNil = require('./isNil');
  *
  *      // Any missing or non-object keys in path will be overridden
  *      R.assocPath(['a', 'b', 'c'], 42, {a: 5}); //=> {a: {b: {c: 42}}}
+ *      R.assocPath(['a', 1, 'c'], 42, {a: []}); // => {a: [undefined, {c: 42}]}
+ *      R.assocPath(['a', -1], 42, {a: [1, 2]}); // => {a: [1, 42]}
  */
-var assocPath = _curry3(function assocPath(path, val, obj) {
+var assocPath = /* #__PURE__ */_curry3(function assocPath(path, val, obj) {
     if (path.length === 0) {
         return val;
     }
     var idx = path[0];
     if (path.length > 1) {
-        var nextObj = (!isNil(obj) && _has(idx, obj)) ? obj[idx] : _isInteger(path[1]) ? [] : {};
+        var nextObj = _prop(idx, obj);
+        if (isNil(nextObj) || typeof nextObj !== 'object') {
+            nextObj = _isInteger(path[1]) ? [] : {};
+        }
         val = assocPath(Array.prototype.slice.call(path, 1), val, nextObj);
     }
-    if (_isInteger(idx) && _isArray(obj)) {
-        var arr = [].concat(obj);
-        arr[idx] = val;
-        return arr;
-    }
-    return assoc(idx, val, obj);
+    return _assoc(idx, val, obj);
 });
 module.exports = assocPath;

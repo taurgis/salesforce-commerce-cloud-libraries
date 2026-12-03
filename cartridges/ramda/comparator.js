@@ -1,7 +1,4 @@
-'use strict';
-
-var _curry1 = require('./internal/_curry1');
-
+var _curry1 = /* #__PURE__ */require('./internal/_curry1.js');
 /**
  * Makes a comparator function out of a function that reports whether the first
  * element is less than the second.
@@ -25,7 +22,7 @@ var _curry1 = require('./internal/_curry1');
  *      const peopleByIncreasingAge = R.sort(byAge, people);
  *        //=> [{ name: 'Mikhail', age: 62 },{ name: 'Emma', age: 70 }, { name: 'Peter', age: 78 }]
  */
-var comparator = _curry1(function comparator(pred) {
+var comparator = /* #__PURE__ */_curry1(function comparator(pred) {
     return function (a, b) {
         return pred(a, b) ? -1 : pred(b, a) ? 1 : 0;
     };

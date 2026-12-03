@@ -1,38 +1,37 @@
-'use strict';
+var _includes = /* #__PURE__ */require('./_includes.js');
+var _Set = /* #__PURE__ */(function () {
+    function _Set() {
+        this._nativeSet = typeof Set === 'function' ? new Set() : null;
+        this._items = {};
+    }
+    // until we figure out why jsdoc chokes on this
+    // @param item The item to add to the Set
+    // @returns {boolean} true if the item did not exist prior, otherwise false
+    //
+    _Set.prototype.add = function (item) {
+        return !hasOrAdd(item, true, this);
+    };
 
-var _includes = require('./_includes');
+    //
+    // @param item The item to check for existence in the Set
+    // @returns {boolean} true if the item exists in the Set, otherwise false
+    //
+    _Set.prototype.has = function (item) {
+        return hasOrAdd(item, false, this);
+    };
 
-function _Set() {
-    this._nativeSet = typeof Set === 'function' ? new Set() : null;
-    this._items = {};
-}
-
-// until we figure out why jsdoc chokes on this
-// @param item The item to add to the Set
-// @returns {boolean} true if the item did not exist prior, otherwise false
-//
-_Set.prototype.add = function (item) {
-    return !hasOrAdd(item, true, this);
-};
-
-//
-// @param item The item to check for existence in the Set
-// @returns {boolean} true if the item exists in the Set, otherwise false
-//
-_Set.prototype.has = function (item) {
-    return hasOrAdd(item, false, this);
-};
-
-//
-// Combines the logic for checking whether an item is a member of the set and
-// for adding a new item to the set.
-//
-// @param item       The item to check or add to the Set instance.
-// @param shouldAdd  If true, the item will be added to the set if it doesn't
-//                   already exist.
-// @param set        The set instance to check or add to.
-// @return {boolean} true if the item already existed, otherwise false.
-//
+    //
+    // Combines the logic for checking whether an item is a member of the set and
+    // for adding a new item to the set.
+    //
+    // @param item       The item to check or add to the Set instance.
+    // @param shouldAdd  If true, the item will be added to the set if it doesn't
+    //                   already exist.
+    // @param set        The set instance to check or add to.
+    // @return {boolean} true if the item already existed, otherwise false.
+    //
+    return _Set;
+}());
 function hasOrAdd(item, shouldAdd, set) {
     var type = typeof item;
     var prevSize,

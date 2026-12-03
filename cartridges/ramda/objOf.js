@@ -1,7 +1,4 @@
-'use strict';
-
-var _curry2 = require('./internal/_curry2');
-
+var _curry2 = /* #__PURE__ */require('./internal/_curry2.js');
 /**
  * Creates an object containing a single key:value pair.
  *
@@ -22,7 +19,7 @@ var _curry2 = require('./internal/_curry2');
  *      );
  *      matchPhrases(['foo', 'bar', 'baz']); //=> {must: [{match_phrase: 'foo'}, {match_phrase: 'bar'}, {match_phrase: 'baz'}]}
  */
-var objOf = _curry2(function objOf(key, val) {
+var objOf = /* #__PURE__ */_curry2(function objOf(key, val) {
     var obj = {};
     obj[key] = val;
     return obj;

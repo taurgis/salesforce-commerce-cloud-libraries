@@ -1,8 +1,5 @@
-'use strict';
-
-var _curry1 = require('./internal/_curry1');
-var _has = require('./internal/_has');
-
+var _curry1 = /* #__PURE__ */require('./internal/_curry1.js');
+var _toPairs = /* #__PURE__ */require('./internal/_toPairs.js');
 /**
  * Converts an object into an array of key, value arrays. Only the object's
  * own properties are used.
@@ -16,18 +13,10 @@ var _has = require('./internal/_has');
  * @sig {String: *} -> [[String,*]]
  * @param {Object} obj The object to extract from
  * @return {Array} An array of key, value arrays from the object's own properties.
- * @see R.fromPairs
+ * @see R.fromPairs, R.keys, R.values
  * @example
  *
  *      R.toPairs({a: 1, b: 2, c: 3}); //=> [['a', 1], ['b', 2], ['c', 3]]
  */
-var toPairs = _curry1(function toPairs(obj) {
-    var pairs = [];
-    for (var prop in obj) {
-        if (_has(prop, obj)) {
-            pairs[pairs.length] = [prop, obj[prop]];
-        }
-    }
-    return pairs;
-});
+var toPairs = /* #__PURE__ */_curry1(_toPairs);
 module.exports = toPairs;

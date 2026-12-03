@@ -1,8 +1,5 @@
-'use strict';
-
-var _curry2 = require('./internal/_curry2');
-var _isInteger = require('./internal/_isInteger');
-
+var _curry2 = /* #__PURE__ */require('./internal/_curry2.js');
+var _isInteger = /* #__PURE__ */require('./internal/_isInteger.js');
 /**
  * `mathMod` behaves like the modulo operator should mathematically, unlike the
  * `%` operator (and by extension, [`R.modulo`](#modulo)). So while
@@ -36,9 +33,13 @@ var _isInteger = require('./internal/_isInteger');
  *      seventeenMod(4);  //=> 1
  *      seventeenMod(10); //=> 7
  */
-var mathMod = _curry2(function mathMod(m, p) {
-    if (!_isInteger(m)) { return NaN; }
-    if (!_isInteger(p) || p < 1) { return NaN; }
+var mathMod = /* #__PURE__ */_curry2(function mathMod(m, p) {
+    if (!_isInteger(m)) {
+        return NaN;
+    }
+    if (!_isInteger(p) || p < 1) {
+        return NaN;
+    }
     return ((m % p) + p) % p;
 });
 module.exports = mathMod;

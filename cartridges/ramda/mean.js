@@ -1,8 +1,5 @@
-'use strict';
-
-var _curry1 = require('./internal/_curry1');
-var sum = require('./sum');
-
+var _curry1 = /* #__PURE__ */require('./internal/_curry1.js');
+var sum = /* #__PURE__ */require('./sum.js');
 /**
  * Returns the mean of the given list of numbers.
  *
@@ -19,7 +16,7 @@ var sum = require('./sum');
  *      R.mean([2, 7, 9]); //=> 6
  *      R.mean([]); //=> NaN
  */
-var mean = _curry1(function mean(list) {
+var mean = /* #__PURE__ */_curry1(function mean(list) {
     return sum(list) / list.length;
 });
 module.exports = mean;

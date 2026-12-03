@@ -1,12 +1,9 @@
-'use strict';
-
-var _includes = require('./internal/_includes');
-var _curry2 = require('./internal/_curry2');
-
+var _includes = /* #__PURE__ */require('./internal/_includes.js');
+var _curry2 = /* #__PURE__ */require('./internal/_curry2.js');
 /**
  * Returns `true` if the specified value is equal, in [`R.equals`](#equals)
  * terms, to at least one element of the given list; `false` otherwise.
- * Works also with strings.
+ * Also works with strings.
  *
  * @func
  * @memberOf R
@@ -25,5 +22,5 @@ var _curry2 = require('./internal/_curry2');
  *      R.includes([42], [[42]]); //=> true
  *      R.includes('ba', 'banana'); //=>true
  */
-var includes = _curry2(_includes);
+var includes = /* #__PURE__ */_curry2(_includes);
 module.exports = includes;

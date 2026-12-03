@@ -1,7 +1,4 @@
-'use strict';
-
-var _curry2 = require('./internal/_curry2');
-
+var _curry2 = /* #__PURE__ */require('./internal/_curry2.js');
 /**
  * Sorts a list according to a list of comparators.
  *
@@ -13,6 +10,7 @@ var _curry2 = require('./internal/_curry2');
  * @param {Array} functions A list of comparator functions.
  * @param {Array} list The list to sort.
  * @return {Array} A new list sorted according to the comarator functions.
+ * @see R.ascend, R.descend
  * @example
  *
  *      const alice = {
@@ -34,7 +32,7 @@ var _curry2 = require('./internal/_curry2');
  *      ]);
  *      ageNameSort(people); //=> [alice, clara, bob]
  */
-var sortWith = _curry2(function sortWith(fns, list) {
+var sortWith = /* #__PURE__ */_curry2(function sortWith(fns, list) {
     return Array.prototype.slice.call(list, 0).sort(function (a, b) {
         var result = 0;
         var i = 0;

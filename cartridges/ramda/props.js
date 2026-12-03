@@ -1,8 +1,5 @@
-'use strict';
-
-var _curry2 = require('./internal/_curry2');
-var path = require('./path');
-
+var _curry2 = /* #__PURE__ */require('./internal/_curry2.js');
+var prop = /* #__PURE__ */require('./prop.js');
 /**
  * Acts as multiple `prop`: array of keys in, array of values out. Preserves
  * order.
@@ -15,6 +12,7 @@ var path = require('./path');
  * @param {Array} ps The property names to fetch
  * @param {Object} obj The object to query
  * @return {Array} The corresponding values or partially applied function.
+ * @see R.prop, R.pluck, R.project
  * @example
  *
  *      R.props(['x', 'y'], {x: 1, y: 2}); //=> [1, 2]
@@ -23,9 +21,9 @@ var path = require('./path');
  *      const fullName = R.compose(R.join(' '), R.props(['first', 'last']));
  *      fullName({last: 'Bullet-Tooth', age: 33, first: 'Tony'}); //=> 'Tony Bullet-Tooth'
  */
-var props = _curry2(function props(ps, obj) {
+var props = /* #__PURE__ */_curry2(function props(ps, obj) {
     return ps.map(function (p) {
-        return path([p], obj);
+        return prop(p, obj);
     });
 });
 module.exports = props;

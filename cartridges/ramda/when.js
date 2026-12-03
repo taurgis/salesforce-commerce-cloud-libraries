@@ -1,7 +1,4 @@
-'use strict';
-
-var _curry3 = require('./internal/_curry3');
-
+var _curry3 = /* #__PURE__ */require('./internal/_curry3.js');
 /**
  * Tests the final argument by passing it to the given predicate function. If
  * the predicate is satisfied, the function will return the result of calling
@@ -12,7 +9,7 @@ var _curry3 = require('./internal/_curry3');
  * @memberOf R
  * @since v0.18.0
  * @category Logic
- * @sig (a -> Boolean) -> (a -> a) -> a -> a
+ * @sig (a -> Boolean) -> (a -> b) -> a -> a | b
  * @param {Function} pred       A predicate function
  * @param {Function} whenTrueFn A function to invoke when the `condition`
  *                              evaluates to a truthy value.
@@ -30,7 +27,7 @@ var _curry3 = require('./internal/_curry3');
  *      truncate('12345');         //=> '12345'
  *      truncate('0123456789ABC'); //=> '0123456789…'
  */
-var when = _curry3(function when(pred, whenTrueFn, x) {
+var when = /* #__PURE__ */_curry3(function when(pred, whenTrueFn, x) {
     return pred(x) ? whenTrueFn(x) : x;
 });
 module.exports = when;

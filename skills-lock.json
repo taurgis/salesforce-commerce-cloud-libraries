@@ -1,0 +1,280 @@
+{
+  "version": 6,
+  "skills": {
+    "b2c-controllers": {
+      "source": "SalesforceCommerceCloud/b2c-developer-tooling",
+      "sourceType": "github",
+      "computedHash": "3cdd3254cb18efa64435ed5639c5094797747fb219f9f5f2860489b82c5b52e3",
+      "agents": [
+        "claude-code"
+      ],
+      "repoPath": "skills/b2c/skills/b2c-controllers/SKILL.md",
+      "installPath": ".claude/skills/b2c-controllers",
+      "installHash": "d1fef42a3a26984a109026e0bdd0abfd12ae9394d6c8a4954726fb076299a350",
+      "sourceHash": "3cdd3254cb18efa64435ed5639c5094797747fb219f9f5f2860489b82c5b52e3",
+      "resolvedCommit": "542d709cde2ed4b6b0429cc48c238336f0498432"
+    },
+    "b2c-custom-job-steps": {
+      "source": "SalesforceCommerceCloud/b2c-developer-tooling",
+      "sourceType": "github",
+      "computedHash": "4f57124901368240b2e74a03c0366e52ec72662048ad28d5806481d4555340dc",
+      "agents": [
+        "claude-code"
+      ],
+      "repoPath": "skills/b2c/skills/b2c-custom-job-steps/SKILL.md",
+      "installPath": ".claude/skills/b2c-custom-job-steps",
+      "installHash": "633c9d1edc88ba7153fee42ce3b7fef2af879ab5b0ace35bc93303d61773c445",
+      "sourceHash": "4f57124901368240b2e74a03c0366e52ec72662048ad28d5806481d4555340dc",
+      "resolvedCommit": "542d709cde2ed4b6b0429cc48c238336f0498432"
+    },
+    "b2c-hooks": {
+      "source": "SalesforceCommerceCloud/b2c-developer-tooling",
+      "sourceType": "github",
+      "computedHash": "7f57f3a90b8c84a012e0594480e5ac5a738a0fd916f8f8d9722ec0c41e8561c0",
+      "agents": [
+        "claude-code"
+      ],
+      "repoPath": "skills/b2c/skills/b2c-hooks/SKILL.md",
+      "installPath": ".claude/skills/b2c-hooks",
+      "installHash": "ce67bf75fb0fdcaf08a8786b2398f78d34faf4646c50bb8a3cd0c8feab11ab8a",
+      "sourceHash": "7f57f3a90b8c84a012e0594480e5ac5a738a0fd916f8f8d9722ec0c41e8561c0",
+      "resolvedCommit": "542d709cde2ed4b6b0429cc48c238336f0498432"
+    },
+    "b2c-logging": {
+      "source": "SalesforceCommerceCloud/b2c-developer-tooling",
+      "sourceType": "github",
+      "computedHash": "6644a51ead7f5e9f24844abd4d8a9ac93f1866f5d8df53b34002d848a48e64af",
+      "agents": [
+        "claude-code"
+      ],
+      "repoPath": "skills/b2c/skills/b2c-logging/SKILL.md",
+      "installPath": ".claude/skills/b2c-logging",
+      "installHash": "0a9b70ac719acd1a4f23a3d40e5dd50d26788b3be9fee8fac74d985f9cfe426b",
+      "sourceHash": "6644a51ead7f5e9f24844abd4d8a9ac93f1866f5d8df53b34002d848a48e64af",
+      "resolvedCommit": "542d709cde2ed4b6b0429cc48c238336f0498432"
+    },
+    "code-review": {
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "computedHash": "6555ea17457ef9da51f0ee784744eb74fa65c94f628fa4446f32e4b917809c86",
+      "agents": [
+        "claude-code"
+      ],
+      "repoPath": "skills/engineering/code-review/SKILL.md",
+      "installPath": ".claude/skills/code-review",
+      "installHash": "cb984c36386bc53b894cd4c3b1ff87f36cd20e381a5eefdd17c344ffc1549f15",
+      "sourceHash": "6555ea17457ef9da51f0ee784744eb74fa65c94f628fa4446f32e4b917809c86",
+      "resolvedCommit": "793bb190af8077b579b3d0e1b6dcfc5f41c21f6f"
+    },
+    "codebase-design": {
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "computedHash": "b0aa5633d51bfab1bfd0b2d864718e932edf889a11f229adea6346df630110d5",
+      "agents": [
+        "claude-code"
+      ],
+      "repoPath": "skills/engineering/codebase-design/SKILL.md",
+      "installPath": ".claude/skills/codebase-design",
+      "installHash": "c9792a4c6d6c630ca81ee7ef253be2e7d51b5194532d12105e4befc47f290f2a",
+      "sourceHash": "b0aa5633d51bfab1bfd0b2d864718e932edf889a11f229adea6346df630110d5",
+      "resolvedCommit": "793bb190af8077b579b3d0e1b6dcfc5f41c21f6f"
+    },
+    "domain-modeling": {
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "computedHash": "005477a3e2885ad489494d12de5af9ff16a9074a7b83e7937930b1556adef63c",
+      "agents": [
+        "claude-code"
+      ],
+      "repoPath": "skills/engineering/domain-modeling/SKILL.md",
+      "installPath": ".claude/skills/domain-modeling",
+      "installHash": "927177152b4315a6735d605e50b5e63b673ec728bbbdc0b6d2839a14b68619e9",
+      "sourceHash": "005477a3e2885ad489494d12de5af9ff16a9074a7b83e7937930b1556adef63c",
+      "resolvedCommit": "793bb190af8077b579b3d0e1b6dcfc5f41c21f6f"
+    },
+    "grilling": {
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "computedHash": "da49ca2c318a2932e02c3cc2cdb777f6283166dd0ae6a0a59380b3048ac56026",
+      "agents": [
+        "claude-code"
+      ],
+      "repoPath": "skills/productivity/grilling/SKILL.md",
+      "installPath": ".claude/skills/grilling",
+      "installHash": "af1211e34a85b6f2a239c7b377cdae9c55a4998e810538a859093f7ffd35b64f",
+      "sourceHash": "da49ca2c318a2932e02c3cc2cdb777f6283166dd0ae6a0a59380b3048ac56026",
+      "resolvedCommit": "793bb190af8077b579b3d0e1b6dcfc5f41c21f6f"
+    },
+    "handoff": {
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "computedHash": "1831c47f8ceaaf4ac8f1e796acf731b615c3da30d7c87154921929f9a9f556b1",
+      "agents": [
+        "claude-code"
+      ],
+      "repoPath": "skills/productivity/handoff/SKILL.md",
+      "installPath": ".claude/skills/handoff",
+      "installHash": "8e22aa540886050386ddf68705ed32e3173de1b6bcb5a94f2c8313b536016a73",
+      "sourceHash": "1831c47f8ceaaf4ac8f1e796acf731b615c3da30d7c87154921929f9a9f556b1",
+      "resolvedCommit": "793bb190af8077b579b3d0e1b6dcfc5f41c21f6f"
+    },
+    "implement": {
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "computedHash": "04e1a0fd0569e3db5f765d471fc57c5d27120ea874bac7827422fdb372400566",
+      "agents": [
+        "claude-code"
+      ],
+      "repoPath": "skills/engineering/implement/SKILL.md",
+      "installPath": ".claude/skills/implement",
+      "installHash": "d1c30353e994ab956842ff136f06f6302ef64ab46ae68f831a3dd59c24973b6b",
+      "sourceHash": "04e1a0fd0569e3db5f765d471fc57c5d27120ea874bac7827422fdb372400566",
+      "resolvedCommit": "793bb190af8077b579b3d0e1b6dcfc5f41c21f6f"
+    },
+    "implement-spec": {
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "computedHash": "245437f1dceb3bf946de10542cff71cc8a92b0dc740aa6e69d5dd9167f1fa854",
+      "agents": [
+        "claude-code"
+      ],
+      "repoPath": "skills/engineering/implement-spec/SKILL.md",
+      "installPath": ".claude/skills/implement-spec",
+      "installHash": "a88f55f8ce0fbb632cb88a252b66bd60c51bc842651ea0edb4baf5c819bf659d",
+      "sourceHash": "245437f1dceb3bf946de10542cff71cc8a92b0dc740aa6e69d5dd9167f1fa854",
+      "resolvedCommit": "793bb190af8077b579b3d0e1b6dcfc5f41c21f6f"
+    },
+    "prototype": {
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "computedHash": "3346b55325db80538495c260b63206f67a855bf21c15cd600e7c60fb867daa20",
+      "agents": [
+        "claude-code"
+      ],
+      "repoPath": "skills/engineering/prototype/SKILL.md",
+      "installPath": ".claude/skills/prototype",
+      "installHash": "d58b61dd32a5be46f5f7d35341fe75a35c230b7f0a831e3d03dfcaa8c56306ca",
+      "sourceHash": "3346b55325db80538495c260b63206f67a855bf21c15cd600e7c60fb867daa20",
+      "resolvedCommit": "793bb190af8077b579b3d0e1b6dcfc5f41c21f6f"
+    },
+    "research": {
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "computedHash": "6dc8d64638916fabe12c07966f0260d76b5b8d3442d17c954bb24da86a86358a",
+      "agents": [
+        "claude-code"
+      ],
+      "repoPath": "skills/engineering/research/SKILL.md",
+      "installPath": ".claude/skills/research",
+      "installHash": "b128cbaada4453566553494c113e08d812bda22c7273eaf088457dadf186121a",
+      "sourceHash": "6dc8d64638916fabe12c07966f0260d76b5b8d3442d17c954bb24da86a86358a",
+      "resolvedCommit": "793bb190af8077b579b3d0e1b6dcfc5f41c21f6f"
+    },
+    "retro": {
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "computedHash": "a00a8036d6541575e55d6a8d043312ce3236eea43130c10f5de451f8e285d7e7",
+      "agents": [
+        "claude-code"
+      ],
+      "repoPath": "skills/engineering/retro/SKILL.md",
+      "installPath": ".claude/skills/retro",
+      "installHash": "9b80784a1702f84505224907b0642016d1161dff5bbe0d9af837edb81c119c0d",
+      "sourceHash": "a00a8036d6541575e55d6a8d043312ce3236eea43130c10f5de451f8e285d7e7",
+      "resolvedCommit": "793bb190af8077b579b3d0e1b6dcfc5f41c21f6f"
+    },
+    "setup-matt-pocock-skills": {
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "computedHash": "88644e5ff284675844f7c3cf64050b5a1c8948d572d7a1580b600a930563a788",
+      "agents": [
+        "claude-code"
+      ],
+      "repoPath": "skills/engineering/setup-matt-pocock-skills/SKILL.md",
+      "installPath": ".claude/skills/setup-matt-pocock-skills",
+      "installHash": "6b49eedfceb81171e7b088c52eef64492f5c9f7617d2fe5b3bfd32418fe409d2",
+      "sourceHash": "88644e5ff284675844f7c3cf64050b5a1c8948d572d7a1580b600a930563a788",
+      "resolvedCommit": "793bb190af8077b579b3d0e1b6dcfc5f41c21f6f"
+    },
+    "tdd": {
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "computedHash": "f82c22f1f8e1f5872cb0340d139bff66d78731f382c675b2e1202d3220dbb970",
+      "agents": [
+        "claude-code"
+      ],
+      "repoPath": "skills/engineering/tdd/SKILL.md",
+      "installPath": ".claude/skills/tdd",
+      "installHash": "98d1b6133d5e7e590ca3492b4203b0db0855c22194d07bcd18e1eb7b257e5df0",
+      "sourceHash": "f82c22f1f8e1f5872cb0340d139bff66d78731f382c675b2e1202d3220dbb970",
+      "resolvedCommit": "793bb190af8077b579b3d0e1b6dcfc5f41c21f6f"
+    },
+    "to-spec": {
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "computedHash": "d3a0f3534035761b091219f977dadef7240ebcd5bd9bb5f2432e4cafca1ef05c",
+      "agents": [
+        "claude-code"
+      ],
+      "repoPath": "skills/engineering/to-spec/SKILL.md",
+      "installPath": ".claude/skills/to-spec",
+      "installHash": "610380d7d5654a2a3d7b9ca314d7498717ee8baf05badef159708550319d3cf8",
+      "sourceHash": "d3a0f3534035761b091219f977dadef7240ebcd5bd9bb5f2432e4cafca1ef05c",
+      "resolvedCommit": "793bb190af8077b579b3d0e1b6dcfc5f41c21f6f"
+    },
+    "to-tickets": {
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "computedHash": "41cb0407baaec8d8a97e179567eaa3dd932c45b2588894789dd99554de49aaf5",
+      "agents": [
+        "claude-code"
+      ],
+      "repoPath": "skills/engineering/to-tickets/SKILL.md",
+      "installPath": ".claude/skills/to-tickets",
+      "installHash": "5ded23ef67adc327da2a2f4200f9e843265830144539cfd2d2786ae36a587c64",
+      "sourceHash": "41cb0407baaec8d8a97e179567eaa3dd932c45b2588894789dd99554de49aaf5",
+      "resolvedCommit": "793bb190af8077b579b3d0e1b6dcfc5f41c21f6f"
+    },
+    "triage": {
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "computedHash": "7552374f36eb6be49ccd18ecd6258b61dc54665179322c0a7d3e57afd17e01ac",
+      "agents": [
+        "claude-code"
+      ],
+      "repoPath": "skills/engineering/triage/SKILL.md",
+      "installPath": ".claude/skills/triage",
+      "installHash": "533d4018a2413938ce0b1bbda8652405c2a1ef6328b30a1fb28cf40f36572831",
+      "sourceHash": "7552374f36eb6be49ccd18ecd6258b61dc54665179322c0a7d3e57afd17e01ac",
+      "resolvedCommit": "793bb190af8077b579b3d0e1b6dcfc5f41c21f6f"
+    },
+    "wayfinder": {
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "computedHash": "91a56ab6e4995deea9ec657df59d42d9a0b3d7b8e56a758c0ea97f3b76f05340",
+      "agents": [
+        "claude-code"
+      ],
+      "repoPath": "skills/engineering/wayfinder/SKILL.md",
+      "installPath": ".claude/skills/wayfinder",
+      "installHash": "3bb87f3d2079e0ee7f2a277eec235e51591541d0465f0e24fb9e98c211448b64",
+      "sourceHash": "91a56ab6e4995deea9ec657df59d42d9a0b3d7b8e56a758c0ea97f3b76f05340",
+      "resolvedCommit": "793bb190af8077b579b3d0e1b6dcfc5f41c21f6f"
+    },
+    "writing-for-agents": {
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "computedHash": "335bceb7aed8bcfc5f6c1cac7e3751ac4b2a89a29c340bbb3752337c52eb2507",
+      "agents": [
+        "claude-code"
+      ],
+      "repoPath": "skills/productivity/writing-for-agents/SKILL.md",
+      "installPath": ".claude/skills/writing-for-agents",
+      "installHash": "361383ccb871eff0fba0d6f4a7b2fcb54c47f641daaa95f8e235486ff17ea712",
+      "sourceHash": "335bceb7aed8bcfc5f6c1cac7e3751ac4b2a89a29c340bbb3752337c52eb2507",
+      "resolvedCommit": "793bb190af8077b579b3d0e1b6dcfc5f41c21f6f"
+    }
+  },
+  "instructions": {},
+  "customAgents": {}
+}

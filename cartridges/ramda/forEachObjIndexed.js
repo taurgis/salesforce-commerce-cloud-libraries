@@ -1,8 +1,5 @@
-'use strict';
-
-var _curry2 = require('./internal/_curry2');
-var keys = require('./keys');
-
+var _curry2 = /* #__PURE__ */require('./internal/_curry2.js');
+var keys = /* #__PURE__ */require('./keys.js');
 /**
  * Iterate over an input `object`, calling a provided function `fn` for each
  * key and value in the object.
@@ -25,7 +22,7 @@ var keys = require('./keys');
  *      // logs y:2
  * @symb R.forEachObjIndexed(f, {x: a, y: b}) = {x: a, y: b}
  */
-var forEachObjIndexed = _curry2(function forEachObjIndexed(fn, obj) {
+var forEachObjIndexed = /* #__PURE__ */_curry2(function forEachObjIndexed(fn, obj) {
     var keyList = keys(obj);
     var idx = 0;
     while (idx < keyList.length) {

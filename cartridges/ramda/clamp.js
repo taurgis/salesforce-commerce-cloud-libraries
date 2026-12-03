@@ -1,7 +1,4 @@
-'use strict';
-
-var _curry3 = require('./internal/_curry3');
-
+var _curry3 = /* #__PURE__ */require('./internal/_curry3.js');
 /**
  * Restricts a number to be within a range.
  *
@@ -22,14 +19,10 @@ var _curry3 = require('./internal/_curry3');
  *      R.clamp(1, 10, 15) // => 10
  *      R.clamp(1, 10, 4)  // => 4
  */
-var clamp = _curry3(function clamp(min, max, value) {
+var clamp = /* #__PURE__ */_curry3(function clamp(min, max, value) {
     if (min > max) {
         throw new Error('min must not be greater than max in clamp(min, max, value)');
     }
-    return value < min
-        ? min
-        : value > max
-            ? max
-            : value;
+    return value < min ? min : value > max ? max : value;
 });
 module.exports = clamp;

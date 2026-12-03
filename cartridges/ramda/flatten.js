@@ -1,8 +1,5 @@
-'use strict';
-
-var _curry1 = require('./internal/_curry1');
-var _makeFlat = require('./internal/_makeFlat');
-
+var _curry1 = /* #__PURE__ */require('./internal/_curry1.js');
+var _makeFlat = /* #__PURE__ */require('./internal/_makeFlat.js');
 /**
  * Returns a new list by pulling every item out of it (and all its sub-arrays)
  * and putting them in a new array, depth-first.
@@ -20,5 +17,5 @@ var _makeFlat = require('./internal/_makeFlat');
  *      R.flatten([1, 2, [3, 4], 5, [6, [7, 8, [9, [10, 11], 12]]]]);
  *      //=> [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
  */
-var flatten = _curry1(_makeFlat(true));
+var flatten = /* #__PURE__ */_curry1(/* #__PURE__ */_makeFlat(true));
 module.exports = flatten;

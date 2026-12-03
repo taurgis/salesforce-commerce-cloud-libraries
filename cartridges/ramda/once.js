@@ -1,8 +1,5 @@
-'use strict';
-
-var _arity = require('./internal/_arity');
-var _curry1 = require('./internal/_curry1');
-
+var _arity = /* #__PURE__ */require('./internal/_arity.js');
+var _curry1 = /* #__PURE__ */require('./internal/_curry1.js');
 /**
  * Accepts a function `fn` and returns a function that guards invocation of
  * `fn` such that `fn` can only ever be called once, no matter how many times
@@ -22,7 +19,7 @@ var _curry1 = require('./internal/_curry1');
  *      addOneOnce(10); //=> 11
  *      addOneOnce(addOneOnce(50)); //=> 11
  */
-var once = _curry1(function once(fn) {
+var once = /* #__PURE__ */_curry1(function once(fn) {
     var called = false;
     var result;
     return _arity(fn.length, function () {

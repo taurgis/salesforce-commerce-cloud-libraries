@@ -1,8 +1,5 @@
-'use strict';
-
-var _identity = require('./internal/_identity');
-var chain = require('./chain');
-
+var _identity = /* #__PURE__ */require('./internal/_identity.js');
+var chain = /* #__PURE__ */require('./chain.js');
 /**
  * Shorthand for `R.chain(R.identity)`, which removes one level of nesting from
  * any [Chain](https://github.com/fantasyland/fantasy-land#chain).
@@ -20,5 +17,5 @@ var chain = require('./chain');
  *      R.unnest([1, [2], [[3]]]); //=> [1, 2, [3]]
  *      R.unnest([[1, 2], [3, 4], [5, 6]]); //=> [1, 2, 3, 4, 5, 6]
  */
-var unnest = chain(_identity);
+var unnest = /* #__PURE__ */chain(_identity);
 module.exports = unnest;

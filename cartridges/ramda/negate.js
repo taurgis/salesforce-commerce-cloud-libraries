@@ -1,7 +1,4 @@
-'use strict';
-
-var _curry1 = require('./internal/_curry1');
-
+var _curry1 = /* #__PURE__ */require('./internal/_curry1.js');
 /**
  * Negates its argument.
  *
@@ -16,5 +13,7 @@ var _curry1 = require('./internal/_curry1');
  *
  *      R.negate(42); //=> -42
  */
-var negate = _curry1(function negate(n) { return -n; });
+var negate = /* #__PURE__ */_curry1(function negate(n) {
+    return -n;
+});
 module.exports = negate;

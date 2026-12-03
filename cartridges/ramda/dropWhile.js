@@ -1,10 +1,7 @@
-'use strict';
-
-var _curry2 = require('./internal/_curry2');
-var _dispatchable = require('./internal/_dispatchable');
-var _xdropWhile = require('./internal/_xdropWhile');
-var slice = require('./slice');
-
+var _curry2 = /* #__PURE__ */require('./internal/_curry2.js');
+var _dispatchable = /* #__PURE__ */require('./internal/_dispatchable.js');
+var _xdropWhile = /* #__PURE__ */require('./internal/_xdropWhile.js');
+var slice = /* #__PURE__ */require('./slice.js');
 /**
  * Returns a new list excluding the leading elements of a given list which
  * satisfy the supplied predicate function. It passes each value to the supplied
@@ -33,7 +30,7 @@ var slice = require('./slice');
  *
  *      R.dropWhile(x => x !== 'd' , 'Ramda'); //=> 'da'
  */
-var dropWhile = _curry2(_dispatchable(['dropWhile'], _xdropWhile, function dropWhile(pred, xs) {
+var dropWhile = /* #__PURE__ */_curry2(/* #__PURE__ */_dispatchable(['dropWhile'], _xdropWhile, function dropWhile(pred, xs) {
     var idx = 0;
     var len = xs.length;
     while (idx < len && pred(xs[idx])) {

@@ -1,9 +1,6 @@
-'use strict';
-
-var _curry2 = require('./internal/_curry2');
-var concat = require('./concat');
-var difference = require('./difference');
-
+var _curry2 = /* #__PURE__ */require('./internal/_curry2.js');
+var concat = /* #__PURE__ */require('./concat.js');
+var difference = /* #__PURE__ */require('./difference.js');
 /**
  * Finds the set (i.e. no duplicates) of all elements contained in the first or
  * second list, but not both.
@@ -22,7 +19,7 @@ var difference = require('./difference');
  *      R.symmetricDifference([1,2,3,4], [7,6,5,4,3]); //=> [1,2,7,6,5]
  *      R.symmetricDifference([7,6,5,4,3], [1,2,3,4]); //=> [7,6,5,1,2]
  */
-var symmetricDifference = _curry2(function symmetricDifference(list1, list2) {
+var symmetricDifference = /* #__PURE__ */_curry2(function symmetricDifference(list1, list2) {
     return concat(difference(list1, list2), difference(list2, list1));
 });
 module.exports = symmetricDifference;

@@ -1,5 +1,4 @@
-'use strict';
-
-module.exports = function _isNumber(x) {
+function _isNumber(x) {
     return Object.prototype.toString.call(x) === '[object Number]';
-};
+}
+module.exports = _isNumber;

@@ -1,7 +1,4 @@
-'use strict';
-
-var _curry1 = require('./internal/_curry1');
-
+var _curry1 = /* #__PURE__ */require('./internal/_curry1.js');
 /**
  * Transposes the rows and columns of a 2D list.
  * When passed a list of `n` lists of length `x`,
@@ -26,7 +23,7 @@ var _curry1 = require('./internal/_curry1');
  * @symb R.transpose([[a, b], [c, d]]) = [[a, c], [b, d]]
  * @symb R.transpose([[a, b], [c]]) = [[a, c], [b]]
  */
-var transpose = _curry1(function transpose(outerlist) {
+var transpose = /* #__PURE__ */_curry1(function transpose(outerlist) {
     var i = 0;
     var result = [];
     while (i < outerlist.length) {

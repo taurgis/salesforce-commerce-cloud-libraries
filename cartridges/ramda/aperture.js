@@ -1,10 +1,7 @@
-'use strict';
-
-var _aperture = require('./internal/_aperture');
-var _curry2 = require('./internal/_curry2');
-var _dispatchable = require('./internal/_dispatchable');
-var _xaperture = require('./internal/_xaperture');
-
+var _aperture = /* #__PURE__ */require('./internal/_aperture.js');
+var _curry2 = /* #__PURE__ */require('./internal/_curry2.js');
+var _dispatchable = /* #__PURE__ */require('./internal/_dispatchable.js');
+var _xaperture = /* #__PURE__ */require('./internal/_xaperture.js');
 /**
  * Returns a new list, composed of n-tuples of consecutive elements. If `n` is
  * greater than the length of the list, an empty list is returned.
@@ -26,5 +23,5 @@ var _xaperture = require('./internal/_xaperture');
  *      R.aperture(3, [1, 2, 3, 4, 5]); //=> [[1, 2, 3], [2, 3, 4], [3, 4, 5]]
  *      R.aperture(7, [1, 2, 3, 4, 5]); //=> []
  */
-var aperture = _curry2(_dispatchable([], _xaperture, _aperture));
+var aperture = /* #__PURE__ */_curry2(/* #__PURE__ */_dispatchable([], _xaperture, _aperture));
 module.exports = aperture;

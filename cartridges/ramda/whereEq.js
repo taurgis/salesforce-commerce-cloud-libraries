@@ -1,10 +1,7 @@
-'use strict';
-
-var _curry2 = require('./internal/_curry2');
-var equals = require('./equals');
-var map = require('./map');
-var where = require('./where');
-
+var _curry2 = /* #__PURE__ */require('./internal/_curry2.js');
+var equals = /* #__PURE__ */require('./equals.js');
+var map = /* #__PURE__ */require('./map.js');
+var where = /* #__PURE__ */require('./where.js');
 /**
  * Takes a spec object and a test object; returns true if the test satisfies
  * the spec, false otherwise. An object satisfies the spec if, for each of the
@@ -33,7 +30,7 @@ var where = require('./where');
  *      pred({a: 1, b: 2, c: 3});  //=> true
  *      pred({a: 1, b: 1});        //=> false
  */
-var whereEq = _curry2(function whereEq(spec, testObj) {
+var whereEq = /* #__PURE__ */_curry2(function whereEq(spec, testObj) {
     return where(map(equals, spec), testObj);
 });
 module.exports = whereEq;

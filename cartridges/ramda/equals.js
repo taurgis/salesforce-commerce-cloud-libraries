@@ -1,8 +1,5 @@
-'use strict';
-
-var _curry2 = require('./internal/_curry2');
-var _equals = require('./internal/_equals');
-
+var _curry2 = /* #__PURE__ */require('./internal/_curry2.js');
+var _equals = /* #__PURE__ */require('./internal/_equals.js');
 /**
  * Returns `true` if its arguments are equivalent, `false` otherwise. Handles
  * cyclical data structures.
@@ -28,7 +25,7 @@ var _equals = require('./internal/_equals');
  *      const b = {}; b.v = b;
  *      R.equals(a, b); //=> true
  */
-var equals = _curry2(function equals(a, b) {
+var equals = /* #__PURE__ */_curry2(function equals(a, b) {
     return _equals(a, b, [], []);
 });
 module.exports = equals;

@@ -1,8 +1,5 @@
-'use strict';
-
-var _curry1 = require('./internal/_curry1');
-var converge = require('./converge');
-
+var _curry1 = /* #__PURE__ */require('./internal/_curry1.js');
+var converge = /* #__PURE__ */require('./converge.js');
 /**
  * juxt applies a list of functions to a list of values.
  *
@@ -20,7 +17,9 @@ var converge = require('./converge');
  *      getRange(3, 4, 9, -3); //=> [-3, 9]
  * @symb R.juxt([f, g, h])(a, b) = [f(a, b), g(a, b), h(a, b)]
  */
-var juxt = _curry1(function juxt(fns) {
-    return converge(function () { return Array.prototype.slice.call(arguments, 0); }, fns);
+var juxt = /* #__PURE__ */_curry1(function juxt(fns) {
+    return converge(function () {
+        return Array.prototype.slice.call(arguments, 0);
+    }, fns);
 });
 module.exports = juxt;

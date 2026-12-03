@@ -1,11 +1,7 @@
-'use strict';
-
-var _clone = require('./internal/_clone');
-var _curry3 = require('./internal/_curry3');
-var _isTransformer = require('./internal/_isTransformer');
-var _reduce = require('./internal/_reduce');
-var _stepCat = require('./internal/_stepCat');
-
+var _curry3 = /* #__PURE__ */require('./internal/_curry3.js');
+var _isTransformer = /* #__PURE__ */require('./internal/_isTransformer.js');
+var _xReduce = /* #__PURE__ */require('./internal/_xReduce.js');
+var _stepCat = /* #__PURE__ */require('./internal/_stepCat.js');
 /**
  * Transforms the items of the list with the transducer and appends the
  * transformed items to the accumulator using an appropriate iterator function
@@ -45,9 +41,8 @@ var _stepCat = require('./internal/_stepCat');
  *      const intoArray = R.into([]);
  *      intoArray(transducer, numbers); //=> [2, 3]
  */
-var into = _curry3(function into(acc, xf, list) {
-    return _isTransformer(acc)
-        ? _reduce(xf(acc), acc['@@transducer/init'](), list)
-        : _reduce(xf(_stepCat(acc)), _clone(acc, [], [], false), list);
+var into = /* #__PURE__ */_curry3(function into(acc, transducer, list) {
+    var xf = transducer(_isTransformer(acc) ? acc : _stepCat(acc));
+    return _xReduce(xf, xf['@@transducer/init'](), list);
 });
 module.exports = into;

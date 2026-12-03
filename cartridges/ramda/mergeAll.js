@@ -1,10 +1,9 @@
-'use strict';
-
-var _objectAssign = require('./internal/_objectAssign');
-var _curry1 = require('./internal/_curry1');
-
+var _objectAssign = /* #__PURE__ */require('./internal/_objectAssign.js');
+var _curry1 = /* #__PURE__ */require('./internal/_curry1.js');
 /**
- * Merges a list of objects together into one object.
+ * Creates one new object with the own properties from a list of objects.
+ * If a key exists in more than one object, the value from the last
+ * object it exists in will be used.
  *
  * @func
  * @memberOf R
@@ -20,7 +19,7 @@ var _curry1 = require('./internal/_curry1');
  *      R.mergeAll([{foo:1},{foo:2},{bar:2}]); //=> {foo:2,bar:2}
  * @symb R.mergeAll([{ x: 1 }, { y: 2 }, { z: 3 }]) = { x: 1, y: 2, z: 3 }
  */
-var mergeAll = _curry1(function mergeAll(list) {
+var mergeAll = /* #__PURE__ */_curry1(function mergeAll(list) {
     return _objectAssign.apply(null, [{}].concat(list));
 });
 module.exports = mergeAll;

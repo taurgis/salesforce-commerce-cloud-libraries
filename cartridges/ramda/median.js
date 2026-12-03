@@ -1,8 +1,5 @@
-'use strict';
-
-var _curry1 = require('./internal/_curry1');
-var mean = require('./mean');
-
+var _curry1 = /* #__PURE__ */require('./internal/_curry1.js');
+var mean = /* #__PURE__ */require('./mean.js');
 /**
  * Returns the median of the given list of numbers.
  *
@@ -20,7 +17,7 @@ var mean = require('./mean');
  *      R.median([7, 2, 10, 9]); //=> 8
  *      R.median([]); //=> NaN
  */
-var median = _curry1(function median(list) {
+var median = /* #__PURE__ */_curry1(function median(list) {
     var len = list.length;
     if (len === 0) {
         return NaN;

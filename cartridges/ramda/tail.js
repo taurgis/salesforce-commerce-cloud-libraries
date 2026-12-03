@@ -1,9 +1,6 @@
-'use strict';
-
-var _checkForMethod = require('./internal/_checkForMethod');
-var _curry1 = require('./internal/_curry1');
-var slice = require('./slice');
-
+var _checkForMethod = /* #__PURE__ */require('./internal/_checkForMethod.js');
+var _curry1 = /* #__PURE__ */require('./internal/_curry1.js');
+var slice = /* #__PURE__ */require('./slice.js');
 /**
  * Returns all but the first element of the given list or string (or object
  * with a `tail` method).
@@ -31,5 +28,5 @@ var slice = require('./slice');
  *      R.tail('a');    //=> ''
  *      R.tail('');     //=> ''
  */
-var tail = _curry1(_checkForMethod('tail', slice(1, Infinity)));
+var tail = /* #__PURE__ */_curry1(/* #__PURE__ */_checkForMethod('tail', /* #__PURE__ */slice(1, Infinity)));
 module.exports = tail;

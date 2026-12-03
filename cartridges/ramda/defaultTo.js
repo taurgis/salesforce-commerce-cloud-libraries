@@ -1,7 +1,4 @@
-'use strict';
-
-var _curry2 = require('./internal/_curry2');
-
+var _curry2 = /* #__PURE__ */require('./internal/_curry2.js');
 /**
  * Returns the second argument if it is not `null`, `undefined` or `NaN`;
  * otherwise the first argument is returned.
@@ -25,7 +22,7 @@ var _curry2 = require('./internal/_curry2');
  *      // parseInt('string') results in NaN
  *      defaultTo42(parseInt('string')); //=> 42
  */
-var defaultTo = _curry2(function defaultTo(d, v) {
+var defaultTo = /* #__PURE__ */_curry2(function defaultTo(d, v) {
     return v == null || v !== v ? d : v;
 });
 module.exports = defaultTo;

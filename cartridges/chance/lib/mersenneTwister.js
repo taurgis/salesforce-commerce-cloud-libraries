@@ -4,7 +4,7 @@ var MersenneTwister = function (seed) {
     var mersenneTwisterSeed;
     if (seed === undefined) {
         // kept random number same size as time used previously to ensure no unexpected results downstream
-        mersenneTwisterSeed = Math.floor(Math.random() * 10**13);
+        mersenneTwisterSeed = Math.floor(Math.random() * 10 ** 13);
     } else {
         mersenneTwisterSeed = seed;
     }
