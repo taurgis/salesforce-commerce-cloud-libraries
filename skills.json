@@ -1,0 +1,74 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/npm/forward-nexus@3/schemas/skills.schema.json",
+  "schemaVersion": 1,
+  "agents": [
+    "claude-code"
+  ],
+  "skills": {
+    "b2c-controllers": {
+      "source": "SalesforceCommerceCloud/b2c-developer-tooling"
+    },
+    "b2c-custom-job-steps": {
+      "source": "SalesforceCommerceCloud/b2c-developer-tooling"
+    },
+    "b2c-hooks": {
+      "source": "SalesforceCommerceCloud/b2c-developer-tooling"
+    },
+    "b2c-logging": {
+      "source": "SalesforceCommerceCloud/b2c-developer-tooling"
+    },
+    "code-review": {
+      "source": "mattpocock/skills"
+    },
+    "codebase-design": {
+      "source": "mattpocock/skills"
+    },
+    "domain-modeling": {
+      "source": "mattpocock/skills"
+    },
+    "grilling": {
+      "source": "mattpocock/skills"
+    },
+    "handoff": {
+      "source": "mattpocock/skills"
+    },
+    "implement": {
+      "source": "mattpocock/skills"
+    },
+    "implement-spec": {
+      "source": "mattpocock/skills"
+    },
+    "prototype": {
+      "source": "mattpocock/skills"
+    },
+    "research": {
+      "source": "mattpocock/skills"
+    },
+    "retro": {
+      "source": "mattpocock/skills"
+    },
+    "setup-matt-pocock-skills": {
+      "source": "mattpocock/skills"
+    },
+    "tdd": {
+      "source": "mattpocock/skills"
+    },
+    "to-spec": {
+      "source": "mattpocock/skills"
+    },
+    "to-tickets": {
+      "source": "mattpocock/skills"
+    },
+    "triage": {
+      "source": "mattpocock/skills"
+    },
+    "wayfinder": {
+      "source": "mattpocock/skills"
+    },
+    "writing-for-agents": {
+      "source": "mattpocock/skills"
+    }
+  },
+  "instructions": {},
+  "customAgents": {}
+}
