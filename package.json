@@ -24,12 +24,34 @@
   "license": "MIT",
   "homepage": "https://github.com/taurgis/salesforce-commerce-cloud-libraries.git#readme",
   "devDependencies": {
-    "@babel/preset-env": "7.28.0",
+    "@babel/preset-env": "7.29.17",
     "eslint": "8.57.1",
-    "eslint-config-airbnb-base":"15.0.0",
+    "eslint-config-airbnb-base": "15.0.0",
     "eslint-plugin-import": "2.32.0",
     "eslint-plugin-sitegenesis": "1.0.0",
-    "jest": "^30.0.4"
+    "jest": "30.5.2"
+  },
+  "overrides": {
+    "@babel/core": "7.29.17",
+    "ajv@6": "6.15.0",
+    "brace-expansion@1": "1.1.22",
+    "cross-spawn": "7.1.2",
+    "flatted": "3.5.1",
+    "js-yaml@4": "4.3.2",
+    "minimatch@3": "3.1.5",
+    "jest-config": {
+      "glob": "15.0.0"
+    },
+    "jest-runtime": {
+      "glob": "15.0.0"
+    },
+    "@jest/reporters": {
+      "glob": "15.0.0"
+    },
+    "test-exclude": {
+      "glob": "15.0.0",
+      "minimatch": "11.0.10"
+    }
   },
   "pre-commit": [
     "precommit"
