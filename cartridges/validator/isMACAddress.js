@@ -17,7 +17,7 @@ var macAddress64WithDots = /^([0-9a-fA-F]{4}\.){3}([0-9a-fA-F]{4})$/;
 function isMACAddress(str, options) {
     var opts = options;
     assertString(str);
-    if ((opts != null) && opts.eui) {
+    if (opts != null && opts.eui) {
         opts = {
             eui: String(opts.eui),
             no_colons: opts.no_colons,
@@ -25,7 +25,7 @@ function isMACAddress(str, options) {
         };
     }
     /**
-  * @deprecated `no_colons` TODO: remove it in the next major
+  * @deprecated 'no_colons' TODO: remove it in the next major
   */
     if (((opts != null) && opts.no_colons) || ((opts != null) && opts.no_separators)) {
         if (opts.eui === '48') {

@@ -188,7 +188,7 @@ function isMobilePhone(str, locale, options) {
         return false;
     }
     if (Array.isArray(locale)) {
-        return locale.some(key => {
+        return locale.some(function (key) {
             // https://github.com/gotwarlost/istanbul/blob/master/ignoring-code-for-coverage.md#ignoring-code-for-coverage-purposes
             // istanbul ignore else
             if (Object.prototype.hasOwnProperty.call(phones, key)) {
@@ -204,7 +204,7 @@ function isMobilePhone(str, locale, options) {
         return phones[locale].test(str);
     // alias falsey locale as 'any'
     }
-    if (!locale || (locale === 'any')) {
+    if (!locale || locale === 'any') {
         var forInKeys = Object.keys(phones);
         for (var forInIndex = 0; forInIndex < forInKeys.length; forInIndex += 1) {
             var key = forInKeys[forInIndex];
@@ -218,7 +218,7 @@ function isMobilePhone(str, locale, options) {
         }
         return false;
     }
-    throw new Error(`Invalid locale '${locale}'`);
+    throw new Error(("Invalid locale '" + (locale) + ("'")));
 }
 var locales = Object.keys(phones);
 module.exports = isMobilePhone;

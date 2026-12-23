@@ -9,17 +9,17 @@ var assertString = require('./lib/util/assertString');
  * @returns {*} Result of currencyRegex
  */
 function currencyRegex(options) {
-    var decimalDigits = `\\d{${options.digits_after_decimal[0]}}`;
-    options.digits_after_decimal.forEach((digit, index) => {
-        if (index !== 0) decimalDigits = `${decimalDigits}|\\d{${digit}}`;
+    var decimalDigits = ('\\d{' + (options.digits_after_decimal[0]) + ('}'));
+    options.digits_after_decimal.forEach(function (digit, index) {
+        if (index !== 0) decimalDigits = (('' + (decimalDigits) + ('|\\d{')) + (digit) + ('}'));
     });
-    var symbol = `(${options.symbol.replace(/\W/, m => `\\${m}`)})${options.require_symbol ? '' : '?'}`;
+    var symbol = (('(' + (options.symbol.replace(/\W/, function (m) { return ('\\' + (m)); })) + (')')) + (options.require_symbol ? '' : '?'));
     var negative = '-?';
     var wholeDollarAmountWithoutSep = '[1-9]\\d*';
-    var wholeDollarAmountWithSep = `[1-9]\\d{0,2}(\\${options.thousands_separator}\\d{3})*`;
+    var wholeDollarAmountWithSep = ('[1-9]\\d{0,2}(\\' + (options.thousands_separator) + ('\\d{3})*'));
     var validWholeDollarAmounts = ['0', wholeDollarAmountWithoutSep, wholeDollarAmountWithSep];
-    var wholeDollarAmount = `(${validWholeDollarAmounts.join('|')})?`;
-    var decimalAmount = `(\\${options.decimal_separator}(${decimalDigits}))${options.require_decimal ? '' : '?'}`;
+    var wholeDollarAmount = ('(' + (validWholeDollarAmounts.join('|')) + (')?'));
+    var decimalAmount = ((('(\\' + (options.decimal_separator) + ('(')) + (decimalDigits) + ('))')) + (options.require_decimal ? '' : '?'));
     var pattern = wholeDollarAmount + (options.allow_decimal || options.require_decimal ? decimalAmount : '');
 
     // default is negative sign before symbol, but there are two other options (besides parens)
@@ -33,9 +33,9 @@ function currencyRegex(options) {
 
     // South African Rand, for example, uses R 123 (space) and R-123 (no space)
     if (options.allow_negative_sign_placeholder) {
-        pattern = `( (?!\\-))?${pattern}`;
+        pattern = ('( (?!\\-))?' + (pattern));
     } else if (options.allow_space_after_symbol) {
-        pattern = ` ?${pattern}`;
+        pattern = (' ?' + (pattern));
     } else if (options.allow_space_after_digits) {
         pattern += '( (?!$))?';
     }
@@ -46,7 +46,7 @@ function currencyRegex(options) {
     }
     if (options.allow_negatives) {
         if (options.parens_for_negatives) {
-            pattern = `(\\(${pattern}\\)|${pattern})`;
+            pattern = (('(\\(' + (pattern) + ('\\)|')) + (pattern) + (')'));
         } else if (!(options.negative_sign_before_digits || options.negative_sign_after_digits)) {
             pattern = negative + pattern;
         }
@@ -54,7 +54,7 @@ function currencyRegex(options) {
 
     // ensure there's a dollar and/or decimal amount, and that
     // it doesn't start with a space or a negative sign followed by a space
-    return new RegExp(`^(?!-? )(?=.*\\d)${pattern}$`);
+    return new RegExp(('^(?!-? )(?=.*\\d)' + (pattern) + ('$')));
 }
 var defaultCurrencyOptions = {
     symbol: '$',

@@ -10,6 +10,6 @@ var assertString = require('./lib/util/assertString');
  */
 function whitelist(str, chars) {
     assertString(str);
-    return str.replace(new RegExp(`[^${chars}]+`, 'g'), '');
+    return str.replace(new RegExp(('[^' + (chars) + (']+')), 'g'), '');
 }
 module.exports = whitelist;

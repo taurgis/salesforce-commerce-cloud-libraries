@@ -1,9 +1,9 @@
 "use strict";
 
 var _testFunctions = _interopRequireDefault(require("../testFunctions"));
-function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
-describe('isLength', () => {
-  it('should return false for a string with length greater than the max', () => {
+function _interopRequireDefault(e) {return e && e.__esModule ? e : { default: e };}
+describe('isLength', function () {
+  it('should return false for a string with length greater than the max', function () {
     (0, _testFunctions.default)({
       validator: 'isLength',
       args: [{
@@ -12,7 +12,7 @@ describe('isLength', () => {
       invalid: ['test']
     });
   });
-  it('should return true for a string with length equal to the max', () => {
+  it('should return true for a string with length equal to the max', function () {
     (0, _testFunctions.default)({
       validator: 'isLength',
       args: [{
@@ -21,7 +21,7 @@ describe('isLength', () => {
       valid: ['test']
     });
   });
-  it('should correctly calculate the length of a string with presentation sequences', () => {
+  it('should correctly calculate the length of a string with presentation sequences', function () {
     (0, _testFunctions.default)({
       validator: 'isLength',
       args: [{
@@ -54,7 +54,7 @@ describe('isLength', () => {
       valid: ['test\uFE0F\uFE0F\uFE0F\uFE0F\uFE0F\uFE0F']
     });
   });
-  it('should validate strings by length (deprecated api)', () => {
+  it('should validate strings by length (deprecated api)', function () {
     (0, _testFunctions.default)({
       validator: 'isLength',
       args: [2],
@@ -80,7 +80,7 @@ describe('isLength', () => {
       invalid: ['a', 'ab']
     });
   });
-  it('should validate strings by length', () => {
+  it('should validate strings by length', function () {
     (0, _testFunctions.default)({
       validator: 'isLength',
       args: [{
@@ -181,7 +181,7 @@ describe('isLength', () => {
       valid: ['👩🦰👩👩👦👦🏳️🌈', '⏩︎⏩︎⏪︎⏪︎⏭︎⏭︎⏮︎⏮︎']
     });
   });
-  it('should return true if string exactly match min/max bounds', () => {
+  it('should return true if string exactly match min/max bounds', function () {
     (0, _testFunctions.default)({
       validator: 'isLength',
       args: [{
@@ -192,7 +192,7 @@ describe('isLength', () => {
       invalid: ['abcd', 'efgh']
     });
   });
-  it('should count emojis as single character', () => {
+  it('should count emojis as single character', function () {
     (0, _testFunctions.default)({
       validator: 'isLength',
       args: [{
@@ -203,7 +203,7 @@ describe('isLength', () => {
       invalid: ['🚀🚀', '']
     });
   });
-  it('should only allow strings with specific lengths from a list', () => {
+  it('should only allow strings with specific lengths from a list', function () {
     (0, _testFunctions.default)({
       validator: 'isLength',
       args: [{

@@ -108,7 +108,7 @@ function isPostalCode(str, locale) {
         }
         return false;
     }
-    throw new Error(`Invalid locale '${locale}'`);
+    throw new Error(("Invalid locale '" + (locale) + ("'")));
 }
 module.exports = isPostalCode;
 module.exports.locales = locales;

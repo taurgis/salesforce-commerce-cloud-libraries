@@ -12,7 +12,7 @@ function rtrim(str, chars) {
     assertString(str);
     if (chars) {
     // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_Expressions#Escaping
-        var pattern = new RegExp(`[${chars.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}]+$`, 'g');
+        var pattern = new RegExp(('[' + (chars.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')) + (']+$')), 'g');
         return str.replace(pattern, '');
     }
     // Use a faster and more safe than regex trim method https://blog.stevenlevithan.com/archives/faster-trim-javascript

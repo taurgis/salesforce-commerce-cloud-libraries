@@ -30,7 +30,7 @@ function parseMailtoQueryString(queryString) {
             isParseFailed = true;
             break;
         }
-        if (value && (((key === 'cc') || (key === 'bcc')))) {
+        if (value && (key === 'cc' || key === 'bcc')) {
             query[key] = value;
         }
         if (key) {
@@ -59,13 +59,14 @@ function isMailtoURI(url, options) {
     if (!query) {
         return false;
     }
-    return `${to},${query.cc},${query.bcc}`.split(',').every(email => {
-        var emailValue = email;
-        emailValue = trim(emailValue, ' ');
-        if (emailValue) {
-            return isEmail(emailValue, options);
-        }
-        return true;
-    });
+    return ((('' + (to) + (',')) + (query.cc) + (',')) + (query.bcc)).split(',')
+        .every(function (email) {
+            var emailValue = email;
+            emailValue = trim(emailValue, ' ');
+            if (emailValue) {
+                return isEmail(emailValue, options);
+            }
+            return true;
+        });
 }
 module.exports = isMailtoURI;

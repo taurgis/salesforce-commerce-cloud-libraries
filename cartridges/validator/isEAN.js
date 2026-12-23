@@ -33,10 +33,10 @@ var validEanRegex = /^(\d{8}|\d{13}|\d{14})$/;
  * @returns {*} Result of getPositionWeightThroughLengthAndIndex
  */
 function getPositionWeightThroughLengthAndIndex(length, index) {
-    if ((length === LENGTHEAN8) || (length === LENGTHEAN14)) {
-        return (index % 2) === 0 ? 3 : 1;
+    if (length === LENGTHEAN8 || length === LENGTHEAN14) {
+        return index % 2 === 0 ? 3 : 1;
     }
-    return (index % 2) === 0 ? 1 : 3;
+    return index % 2 === 0 ? 1 : 3;
 }
 
 /**
@@ -46,7 +46,7 @@ function getPositionWeightThroughLengthAndIndex(length, index) {
  * @returns {*} Result of calculateCheckDigit
  */
 function calculateCheckDigit(ean) {
-    var checksum = ean.slice(0, -1).split('').map((char, index) => Number(char) * getPositionWeightThroughLengthAndIndex(ean.length, index)).reduce((acc, partialSum) => acc + partialSum, 0);
+    var checksum = ean.slice(0, -1).split('').map(function (char, index) { return Number(char) * getPositionWeightThroughLengthAndIndex(ean.length, index); }).reduce(function (acc, partialSum) { return acc + partialSum; }, 0);
     var remainder = 10 - (checksum % 10);
     return remainder < 10 ? remainder : 0;
 }
@@ -60,6 +60,6 @@ function calculateCheckDigit(ean) {
 function isEAN(str) {
     assertString(str);
     var actualCheckDigit = Number(str.slice(-1));
-    return validEanRegex.test(str) && (actualCheckDigit === calculateCheckDigit(str));
+    return validEanRegex.test(str) && actualCheckDigit === calculateCheckDigit(str);
 }
 module.exports = isEAN;

@@ -8,7 +8,7 @@
  */
 function iso7064Check(str) {
     var checkvalue = 10;
-    for (var i = 0; i < (str.length - 1); i++) {
+    for (var i = 0; i < str.length - 1; i++) {
         checkvalue = (((parseInt(str[i], 10) + checkvalue)) % 10) === 0 ? ((10 * 2) % 11) : ((((parseInt(str[i], 10) + checkvalue)) % 10) * 2) % 11;
     }
     checkvalue = checkvalue === 1 ? 0 : 11 - checkvalue;
@@ -34,7 +34,7 @@ function luhnCheck(str) {
             var product = parseInt(str[i], 10) * 2;
             if (product > 9) {
                 // sum digits of product and add to checksum
-                checksum += product.toString().split('').map(a => parseInt(a, 10)).reduce((a, b) => a + b, 0);
+                checksum += product.toString().split('').map(function (a) { return parseInt(a, 10); }).reduce(function (a, b) { return a + b; }, 0);
             } else {
                 checksum += product;
             }
@@ -43,7 +43,7 @@ function luhnCheck(str) {
         }
         second = !second;
     }
-    return (checksum % 10) === 0;
+    return checksum % 10 === 0;
 }
 
 /*
@@ -62,7 +62,7 @@ function luhnCheck(str) {
 function reverseMultiplyAndSum(digits, base) {
     var total = 0;
     for (var i = 0; i < digits.length; i++) {
-        total += digits[i] * ((base - i));
+        total += digits[i] * (base - i);
     }
     return total;
 }

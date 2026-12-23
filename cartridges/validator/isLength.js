@@ -24,9 +24,9 @@ function isLength(str, options) {
     var presentationSequences = str.match(/[^\uFE0F\uFE0E][\uFE0F\uFE0E]/g) || [];
     var surrogatePairs = str.match(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g) || [];
     var len = str.length - presentationSequences.length - surrogatePairs.length;
-    var isInsideRange = (len >= min) && (((typeof max === 'undefined') || (len <= max)));
+    var isInsideRange = len >= min && (typeof max === 'undefined' || len <= max);
     if (isInsideRange && Array.isArray(options == null ? undefined : options.discreteLengths)) {
-        return options.discreteLengths.some(discreteLen => discreteLen === len);
+        return options.discreteLengths.some(function (discreteLen) { return discreteLen === len; });
     }
     return isInsideRange;
 }

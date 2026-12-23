@@ -101,7 +101,7 @@ var decimal = {
 };
 var englishLocales = ['AU', 'GB', 'HK', 'IN', 'NZ', 'ZA', 'ZM'];
 for (var locale, i = 0; i < englishLocales.length; i++) {
-    locale = `en-${englishLocales[i]}`;
+    locale = ('en-' + (englishLocales[i]));
     alpha[locale] = alpha['en-US'];
     alphanumeric[locale] = alphanumeric['en-US'];
     decimal[locale] = decimal['en-US'];
@@ -110,20 +110,20 @@ for (var locale, i = 0; i < englishLocales.length; i++) {
 // Source: http://www.localeplanet.com/java/
 var arabicLocales = ['AE', 'BH', 'DZ', 'EG', 'IQ', 'JO', 'KW', 'LB', 'LY', 'MA', 'QM', 'QA', 'SA', 'SD', 'SY', 'TN', 'YE'];
 for (var arabicLocale, arabicIndex = 0; arabicIndex < arabicLocales.length; arabicIndex++) {
-    arabicLocale = `ar-${arabicLocales[arabicIndex]}`;
+    arabicLocale = ('ar-' + (arabicLocales[arabicIndex]));
     alpha[arabicLocale] = alpha.ar;
     alphanumeric[arabicLocale] = alphanumeric.ar;
     decimal[arabicLocale] = decimal.ar;
 }
 var farsiLocales = ['IR', 'AF'];
 for (var locale2, i2 = 0; i2 < farsiLocales.length; i2++) {
-    locale2 = `fa-${farsiLocales[i2]}`;
+    locale2 = ('fa-' + (farsiLocales[i2]));
     alphanumeric[locale2] = alphanumeric.fa;
     decimal[locale2] = decimal.ar;
 }
 var bengaliLocales = ['BD', 'IN'];
 for (var locale3, i3 = 0; i3 < bengaliLocales.length; i3++) {
-    locale3 = `bn-${bengaliLocales[i3]}`;
+    locale3 = ('bn-' + (bengaliLocales[i3]));
     alpha[locale3] = alpha.bn;
     alphanumeric[locale3] = alphanumeric.bn;
     decimal[locale3] = decimal['en-US'];

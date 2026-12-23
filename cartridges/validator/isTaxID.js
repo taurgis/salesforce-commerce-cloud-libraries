@@ -27,23 +27,23 @@ function bgBgCheck(tin) {
     var month = parseInt(tin.slice(2, 4), 10);
     if (month > 40) {
         month -= 40;
-        centuryYear = `20${centuryYear}`;
+        centuryYear = ('20' + (centuryYear));
     } else if (month > 20) {
         month -= 20;
-        centuryYear = `18${centuryYear}`;
+        centuryYear = ('18' + (centuryYear));
     } else {
-        centuryYear = `19${centuryYear}`;
+        centuryYear = ('19' + (centuryYear));
     }
     if (month < 10) {
-        month = `0${month}`;
+        month = ('0' + (month));
     }
-    var date = `${centuryYear}/${month}/${tin.slice(4, 6)}`;
+    var date = ((('' + (centuryYear) + ('/')) + (month) + ('/')) + (tin.slice(4, 6)));
     if (!isDate(date, 'YYYY/MM/DD')) {
         return false;
     }
 
     // split digits into an array for further processing
-    var digits = tin.split('').map(a => parseInt(a, 10));
+    var digits = tin.split('').map(function (a) { return parseInt(a, 10); });
 
     // Calculate checksum by multiplying digits with fixed values
     var multipLookup = [2, 4, 8, 5, 10, 9, 7, 3, 6];
@@ -51,7 +51,7 @@ function bgBgCheck(tin) {
     for (var i = 0; i < multipLookup.length; i++) {
         checksum += digits[i] * multipLookup[i];
     }
-    checksum = (checksum % 11) === 10 ? 0 : checksum % 11;
+    checksum = checksum % 11 === 10 ? 0 : checksum % 11;
     return checksum === digits[9];
 }
 
@@ -63,9 +63,9 @@ function bgBgCheck(tin) {
  */
 function isCanadianSIN(input) {
     var digitsArray = input.split('');
-    var even = digitsArray.filter((value, idx) => idx % 2).map(i => Number(i) * 2).join('').split('');
-    var total = digitsArray.filter((value, idx) => !(idx % 2)).concat(even).map(i => Number(i)).reduce((acc, cur) => acc + cur);
-    return (total % 10) === 0;
+    var even = digitsArray.filter(function (value, idx) { return idx % 2; }).map(function (i) { return Number(i) * 2; }).join('').split('');
+    var total = digitsArray.filter(function (value, idx) { return !(idx % 2); }).concat(even).map(function (i) { return Number(i); }).reduce(function (acc, cur) { return acc + cur; });
+    return total % 10 === 0;
 }
 
 /*
@@ -73,8 +73,8 @@ function isCanadianSIN(input) {
  * (Rodné číslo (RČ), persons only)
  * Checks if birth date (first six digits) is valid and divisibility by 11
  * Material not in DG TAXUD document sourced from:
- * -`https://lorenc.info/3MA381/overeni-spravnosti-rodneho-cisla.htm`
- * -`https://www.mvcr.cz/clanek/rady-a-sluzby-dokumenty-rodne-cislo.aspx`
+ * -'https://lorenc.info/3MA381/overeni-spravnosti-rodneho-cisla.htm'
+ * -'https://www.mvcr.cz/clanek/rady-a-sluzby-dokumenty-rodne-cislo.aspx'
  */
 /**
  * csCzCheck.
@@ -90,16 +90,16 @@ function csCzCheck(tin) {
     var fullYear = parseInt(tinValue.slice(0, 2), 10);
     if (tinValue.length === 10) {
         if (fullYear < 54) {
-            fullYear = `20${fullYear}`;
+            fullYear = ('20' + (fullYear));
         } else {
-            fullYear = `19${fullYear}`;
+            fullYear = ('19' + (fullYear));
         }
     } else {
         if (tinValue.slice(6) === '000') {
             return false;
         } // Three-zero serial not assigned before 1954
         if (fullYear < 54) {
-            fullYear = `19${fullYear}`;
+            fullYear = ('19' + (fullYear));
         } else {
             return false; // No 18XX years seen in any of the resources
         }
@@ -122,22 +122,22 @@ function csCzCheck(tin) {
         month -= 20;
     }
     if (month < 10) {
-        month = `0${month}`;
+        month = ('0' + (month));
     }
 
     // Check date validity
-    var date = `${fullYear}/${month}/${tinValue.slice(4, 6)}`;
+    var date = ((('' + (fullYear) + ('/')) + (month) + ('/')) + (tinValue.slice(4, 6)));
     if (!isDate(date, 'YYYY/MM/DD')) {
         return false;
     }
 
     // Verify divisibility by 11
     if (tinValue.length === 10) {
-        if ((parseInt(tinValue, 10) % 11) !== 0) {
+        if (parseInt(tinValue, 10) % 11 !== 0) {
             // Some numbers up to and including 1985 are still valid if
             // check (last) digit equals 0 and modulo of first 9 digits equals 10
             var checkdigit = parseInt(tinValue.slice(0, 9), 10) % 11;
-            if ((parseInt(fullYear, 10) < 1986) && (checkdigit === 10)) {
+            if (parseInt(fullYear, 10) < 1986 && checkdigit === 10) {
                 if (parseInt(tinValue.slice(9), 10) !== 0) {
                     return false;
                 }
@@ -178,13 +178,13 @@ function deAtCheck(tin) {
  */
 function deDeCheck(tin) {
     // Split digits into an array for further processing
-    var digits = tin.split('').map(a => parseInt(a, 10));
+    var digits = tin.split('').map(function (a) { return parseInt(a, 10); });
 
     // Fill array with strings of number positions
     var occurrences = [];
-    for (var i = 0; i < (digits.length - 1); i++) {
+    for (var i = 0; i < digits.length - 1; i++) {
         occurrences.push('');
-        for (var j = 0; j < (digits.length - 1); j++) {
+        for (var j = 0; j < digits.length - 1; j++) {
             if (digits[i] === digits[j]) {
                 occurrences[i] += j;
             }
@@ -192,17 +192,17 @@ function deDeCheck(tin) {
     }
 
     // Remove digits with one occurrence and test for only one duplicate/triplicate
-    occurrences = occurrences.filter(a => a.length > 1);
-    if ((occurrences.length !== 2) && (occurrences.length !== 3)) {
+    occurrences = occurrences.filter(function (a) { return a.length > 1; });
+    if (occurrences.length !== 2 && occurrences.length !== 3) {
         return false;
     }
 
     // In case of triplicate value only two digits are allowed next to each other
     if (occurrences[0].length === 3) {
-        var tripLocations = occurrences[0].split('').map(a => parseInt(a, 10));
+        var tripLocations = occurrences[0].split('').map(function (a) { return parseInt(a, 10); });
         var recurrent = 0; // Amount of neighbor occurrences
-        for (var iAgain1 = 0; iAgain1 < (tripLocations.length - 1); iAgain1++) {
-            if ((tripLocations[iAgain1] + 1) === tripLocations[iAgain1 + 1]) {
+        for (var iAgain1 = 0; iAgain1 < tripLocations.length - 1; iAgain1++) {
+            if (tripLocations[iAgain1] + 1 === tripLocations[iAgain1 + 1]) {
                 recurrent += 1;
             }
         }
@@ -237,21 +237,21 @@ function dkDkCheck(tin) {
         case '1':
         case '2':
         case '3':
-            year = `19${year}`;
+            year = ('19' + (year));
             break;
         case '4':
         case '9':
             if (year < 37) {
-                year = `20${year}`;
+                year = ('20' + (year));
             } else {
-                year = `19${year}`;
+                year = ('19' + (year));
             }
             break;
         default:
             if (year < 37) {
-                year = `20${year}`;
+                year = ('20' + (year));
             } else if (year > 58) {
-                year = `18${year}`;
+                year = ('18' + (year));
             } else {
                 return false;
             }
@@ -262,13 +262,13 @@ function dkDkCheck(tin) {
         year = [year.slice(0, 2), '0', year.slice(2)].join('');
     }
     // Check date validity
-    var date = `${year}/${tinValue.slice(2, 4)}/${tinValue.slice(0, 2)}`;
+    var date = ((('' + (year) + ('/')) + (tinValue.slice(2, 4)) + ('/')) + (tinValue.slice(0, 2)));
     if (!isDate(date, 'YYYY/MM/DD')) {
         return false;
     }
 
     // Split digits into an array for further processing
-    var digits = tinValue.split('').map(a => parseInt(a, 10));
+    var digits = tinValue.split('').map(function (a) { return parseInt(a, 10); });
     var checksum = 0;
     var weight = 4;
     // Multiply by weight and add to checksum
@@ -283,7 +283,7 @@ function dkDkCheck(tin) {
     if (checksum === 1) {
         return false;
     }
-    return checksum === 0 ? digits[9] === 0 : digits[9] === (11 - checksum);
+    return checksum === 0 ? digits[9] === 0 : digits[9] === 11 - checksum;
 }
 
 /*
@@ -299,7 +299,7 @@ function dkDkCheck(tin) {
  */
 function elCyCheck(tin) {
     // split digits into an array for further processing
-    var digits = tin.slice(0, 8).split('').map(a => parseInt(a, 10));
+    var digits = tin.slice(0, 8).split('').map(function (a) { return parseInt(a, 10); });
     var checksum = 0;
     // add digits in even places
     for (var i = 1; i < digits.length; i += 2) {
@@ -311,7 +311,7 @@ function elCyCheck(tin) {
         if (digits[i2] < 2) {
             checksum += 1 - digits[i2];
         } else {
-            checksum += (2 * ((digits[i2] - 2))) + 5;
+            checksum += 2 * (digits[i2] - 2) + 5;
             if (digits[i2] > 4) {
                 checksum += 2;
             }
@@ -325,7 +325,7 @@ function elCyCheck(tin) {
  * (Arithmos Forologikou Mitroou (AFM/ΑΦΜ), persons/entities)
  * Verify TIN validity by calculating check (last) digit
  * Algorithm not in DG TAXUD document- sourced from:
- * - `http://epixeirisi.gr/%CE%9A%CE%A1%CE%99%CE%A3%CE%99%CE%9C%CE%91-%CE%98%CE%95%CE%9C%CE%91%CE%A4%CE%91-%CE%A6%CE%9F%CE%A1%CE%9F%CE%9B%CE%9F%CE%93%CE%99%CE%91%CE%A3-%CE%9A%CE%91%CE%99-%CE%9B%CE%9F%CE%93%CE%99%CE%A3%CE%A4%CE%99%CE%9A%CE%97%CE%A3/23791/%CE%91%CF%81%CE%B9%CE%B8%CE%BC%CF%8C%CF%82-%CE%A6%CE%BF%CF%81%CE%BF%CE%BB%CE%BF%CE%B3%CE%B9%CE%BA%CE%BF%CF%8D-%CE%9C%CE%B7%CF%84%CF%81%CF%8E%CE%BF%CF%85`
+ * - 'http://epixeirisi.gr/%CE%9A%CE%A1%CE%99%CE%A3%CE%99%CE%9C%CE%91-%CE%98%CE%95%CE%9C%CE%91%CE%A4%CE%91-%CE%A6%CE%9F%CE%A1%CE%9F%CE%9B%CE%9F%CE%93%CE%99%CE%91%CE%A3-%CE%9A%CE%91%CE%99-%CE%9B%CE%9F%CE%93%CE%99%CE%A3%CE%A4%CE%99%CE%9A%CE%97%CE%A3/23791/%CE%91%CF%81%CE%B9%CE%B8%CE%BC%CF%8C%CF%82-%CE%A6%CE%BF%CF%81%CE%BF%CE%BB%CE%BF%CE%B3%CE%B9%CE%BA%CE%BF%CF%8D-%CE%9C%CE%B7%CF%84%CF%81%CF%8E%CE%BF%CF%85'
  */
 /**
  * elGrCheck.
@@ -335,12 +335,12 @@ function elCyCheck(tin) {
  */
 function elGrCheck(tin) {
     // split digits into an array for further processing
-    var digits = tin.split('').map(a => parseInt(a, 10));
+    var digits = tin.split('').map(function (a) { return parseInt(a, 10); });
     var checksum = 0;
     for (var i = 0; i < 8; i++) {
-        checksum += digits[i] * (2 ** ((8 - i)));
+        checksum += digits[i] * 2 ** (8 - i);
     }
-    return (checksum % 11 % 10) === digits[8];
+    return checksum % 11 % 10 === digits[8];
 }
 
 /*
@@ -361,9 +361,9 @@ function elGrCheck(tin) {
  * @returns {*} Result of enIeCheck
  */
 function enIeCheck(tin) {
-    var checksum = algorithms.reverseMultiplyAndSum(tin.split('').slice(0, 7).map(a => parseInt(a, 10)), 8);
-    if ((tin.length === 9) && (tin[8] !== 'W')) {
-        checksum += ((tin[8].charCodeAt(0) - 64)) * 9;
+    var checksum = algorithms.reverseMultiplyAndSum(tin.split('').slice(0, 7).map(function (a) { return parseInt(a, 10); }), 8);
+    if (tin.length === 9 && tin[8] !== 'W') {
+        checksum += (tin[8].charCodeAt(0) - 64) * 9;
     }
     checksum %= 23;
     if (checksum === 0) {
@@ -469,7 +469,7 @@ function esEsCheck(tin) {
     var chars = tin.toUpperCase().split('');
 
     // Replace initial letter if needed
-    if (isNaN(parseInt(chars[0], 10)) && (chars.length > 1)) {
+    if (isNaN(parseInt(chars[0], 10)) && chars.length > 1) {
         var leadReplace = 0;
         switch (chars[0]) {
             case 'Y':
@@ -500,7 +500,7 @@ function esEsCheck(tin) {
  * (Isikukood (IK), persons only)
  * Checks if birth date (century digit and six following) is valid and calculates check (last) digit
  * Material not in DG TAXUD document sourced from:
- * - `https://www.oecd.org/tax/automatic-exchange/crs-implementation-and-assistance/tax-identification-numbers/Estonia-TIN.pdf`
+ * - 'https://www.oecd.org/tax/automatic-exchange/crs-implementation-and-assistance/tax-identification-numbers/Estonia-TIN.pdf'
  */
 /**
  * etEeCheck.
@@ -515,24 +515,24 @@ function etEeCheck(tin) {
     switch (centuryDigit) {
         case '1':
         case '2':
-            fullYear = `18${fullYear}`;
+            fullYear = ('18' + (fullYear));
             break;
         case '3':
         case '4':
-            fullYear = `19${fullYear}`;
+            fullYear = ('19' + (fullYear));
             break;
         default:
-            fullYear = `20${fullYear}`;
+            fullYear = ('20' + (fullYear));
             break;
     }
     // Check date validity
-    var date = `${fullYear}/${tin.slice(3, 5)}/${tin.slice(5, 7)}`;
+    var date = ((('' + (fullYear) + ('/')) + (tin.slice(3, 5)) + ('/')) + (tin.slice(5, 7)));
     if (!isDate(date, 'YYYY/MM/DD')) {
         return false;
     }
 
     // Split digits into an array for further processing
-    var digits = tin.split('').map(a => parseInt(a, 10));
+    var digits = tin.split('').map(function (a) { return parseInt(a, 10); });
     var checksum = 0;
     var weight = 1;
     // Multiply by weight and add to checksum
@@ -544,7 +544,7 @@ function etEeCheck(tin) {
         }
     }
     // Do again if modulo 11 of checksum is 10
-    if ((checksum % 11) === 10) {
+    if (checksum % 11 === 10) {
         checksum = 0;
         weight = 3;
         for (var i3 = 0; i3 < 10; i3++) {
@@ -554,11 +554,11 @@ function etEeCheck(tin) {
                 weight = 1;
             }
         }
-        if ((checksum % 11) === 10) {
+        if (checksum % 11 === 10) {
             return digits[10] === 0;
         }
     }
-    return (checksum % 11) === digits[10];
+    return checksum % 11 === digits[10];
 }
 
 /*
@@ -579,17 +579,17 @@ function fiFiCheck(tin) {
     var centurySymbol = tin.slice(6, 7);
     switch (centurySymbol) {
         case '+':
-            fullYear = `18${fullYear}`;
+            fullYear = ('18' + (fullYear));
             break;
         case '-':
-            fullYear = `19${fullYear}`;
+            fullYear = ('19' + (fullYear));
             break;
         default:
-            fullYear = `20${fullYear}`;
+            fullYear = ('20' + (fullYear));
             break;
     }
     // Check date validity
-    var date = `${fullYear}/${tin.slice(2, 4)}/${tin.slice(0, 2)}`;
+    var date = ((('' + (fullYear) + ('/')) + (tin.slice(2, 4)) + ('/')) + (tin.slice(0, 2)));
     if (!isDate(date, 'YYYY/MM/DD')) {
         return false;
     }
@@ -617,9 +617,9 @@ function fiFiCheck(tin) {
  */
 function frBeCheck(tin) {
     // Zero month/day value is acceptable
-    if ((tin.slice(2, 4) !== '00') || (tin.slice(4, 6) !== '00')) {
+    if (tin.slice(2, 4) !== '00' || tin.slice(4, 6) !== '00') {
     // Extract date from first six digits of TIN
-        var date = `${tin.slice(0, 2)}/${tin.slice(2, 4)}/${tin.slice(4, 6)}`;
+        var date = ((('' + (tin.slice(0, 2)) + ('/')) + (tin.slice(2, 4)) + ('/')) + (tin.slice(4, 6)));
         if (!isDate(date, 'YY/MM/DD')) {
             return false;
         }
@@ -627,7 +627,7 @@ function frBeCheck(tin) {
     var checksum = 97 - (parseInt(tin.slice(0, 9), 10) % 97);
     var checkdigits = parseInt(tin.slice(9, 11), 10);
     if (checksum !== checkdigits) {
-        checksum = 97 - (parseInt(`2${tin.slice(0, 9)}`, 10) % 97);
+        checksum = 97 - (parseInt('2' + tin.slice(0, 9), 10) % 97);
         if (checksum !== checkdigits) {
             return false;
         }
@@ -667,7 +667,7 @@ function frFrCheck(tin) {
  */
 function frLuCheck(tin) {
     // Extract date and check validity
-    var date = `${tin.slice(0, 4)}/${tin.slice(4, 6)}/${tin.slice(6, 8)}`;
+    var date = ((('' + (tin.slice(0, 4)) + ('/')) + (tin.slice(4, 6)) + ('/')) + (tin.slice(6, 8)));
     if (!isDate(date, 'YYYY/MM/DD')) {
         return false;
     }
@@ -677,7 +677,7 @@ function frLuCheck(tin) {
         return false;
     }
     // Remove Luhn check digit and run Verhoeff check
-    return algorithms.verhoeffCheck(`${tin.slice(0, 11)}${tin[12]}`);
+    return algorithms.verhoeffCheck((('' + (tin.slice(0, 11))) + (tin[12])));
 }
 
 /*
@@ -708,12 +708,12 @@ function hrHrCheck(tin) {
  */
 function huHuCheck(tin) {
     // split digits into an array for further processing
-    var digits = tin.split('').map(a => parseInt(a, 10));
+    var digits = tin.split('').map(function (a) { return parseInt(a, 10); });
     var checksum = 8;
     for (var i = 1; i < 9; i++) {
-        checksum += digits[i] * ((i + 1));
+        checksum += digits[i] * (i + 1);
     }
-    return (checksum % 11) === digits[9];
+    return checksum % 11 === digits[9];
 }
 
 /*
@@ -747,7 +747,7 @@ function itItNameCheck(name) {
     for (var i = 0; i < 3; i++) {
         if (!vowelflag && /[AEIOU]/.test(name[i])) {
             vowelflag = true;
-        } else if (!xflag && vowelflag && (name[i] === 'X')) {
+        } else if (!xflag && vowelflag && name[i] === 'X') {
             xflag = true;
         } else if (i > 0) {
             if (vowelflag && !xflag) {
@@ -771,7 +771,7 @@ function itItNameCheck(name) {
  * Verify name, birth date and codice catastale validity
  * and calculate check character.
  * Material not in DG-TAXUD document sourced from:
- * `https://en.wikipedia.org/wiki/Italian_fiscal_code`
+ * 'https://en.wikipedia.org/wiki/Italian_fiscal_code'
  */
 /**
  * itItCheck.
@@ -833,16 +833,16 @@ function itItCheck(tin) {
         day -= 40;
     }
     if (day < 10) {
-        day = `0${day}`;
+        day = ('0' + (day));
     }
-    var date = `${chars[6]}${chars[7]}/${month}/${day}`;
+    var date = (((('' + (chars[6])) + (chars[7]) + ('/')) + (month) + ('/')) + (day));
     if (!isDate(date, 'YY/MM/DD')) {
         return false;
     }
 
     // Calculate check character by adding up even and odd characters as numbers
     var checksum = 0;
-    for (var i4 = 1; i4 < (chars.length - 1); i4 += 2) {
+    for (var i4 = 1; i4 < chars.length - 1; i4 += 2) {
         var charToInt = parseInt(chars[i4], 10);
         if (isNaN(charToInt)) {
             charToInt = chars[i4].charCodeAt(0) - 65;
@@ -880,13 +880,13 @@ function itItCheck(tin) {
         0: 1,
         1: 0
     };
-    for (var i5 = 0; i5 < (chars.length - 1); i5 += 2) {
+    for (var i5 = 0; i5 < chars.length - 1; i5 += 2) {
         var charToIntAgain2 = 0;
         if (chars[i5] in oddConvert) {
             charToIntAgain2 = oddConvert[chars[i5]];
         } else {
             var multiplier = parseInt(chars[i5], 10);
-            charToIntAgain2 = (2 * multiplier) + 1;
+            charToIntAgain2 = 2 * multiplier + 1;
             if (multiplier > 4) {
                 charToIntAgain2 += 2;
             }
@@ -905,7 +905,7 @@ function itItCheck(tin) {
  * Check validity of birth date and calculate check (last) digit
  * Support only for old format numbers (not starting with '32', issued before 2017/07/01)
  * Material not in DG TAXUD document sourced from:
- * `https://boot.ritakafija.lv/forums/index.php?/topic/88314-personas-koda-algoritms-%C4%8Deksumma/`
+ * 'https://boot.ritakafija.lv/forums/index.php?/topic/88314-personas-koda-algoritms-%C4%8Deksumma/'
  */
 /**
  * lvLvCheck.
@@ -926,17 +926,17 @@ function lvLvCheck(tin) {
             var fullYear = tinValue.slice(4, 6);
             switch (tinValue[6]) {
                 case '0':
-                    fullYear = `18${fullYear}`;
+                    fullYear = ('18' + (fullYear));
                     break;
                 case '1':
-                    fullYear = `19${fullYear}`;
+                    fullYear = ('19' + (fullYear));
                     break;
                 default:
-                    fullYear = `20${fullYear}`;
+                    fullYear = ('20' + (fullYear));
                     break;
             }
             // Check date validity
-            var date = `${fullYear}/${tinValue.slice(2, 4)}/${day}`;
+            var date = ((('' + (fullYear) + ('/')) + (tinValue.slice(2, 4)) + ('/')) + (day));
             if (!isDate(date, 'YYYY/MM/DD')) {
                 return false;
             }
@@ -945,10 +945,10 @@ function lvLvCheck(tin) {
         // Calculate check digit
         var checksum = 1101;
         var multipLookup = [1, 6, 3, 7, 9, 10, 5, 8, 4, 2];
-        for (var i = 0; i < (tinValue.length - 1); i++) {
+        for (var i = 0; i < tinValue.length - 1; i++) {
             checksum -= parseInt(tinValue[i], 10) * multipLookup[i];
         }
-        return parseInt(tinValue[10], 10) === (checksum % 11);
+        return parseInt(tinValue[10], 10) === checksum % 11;
     }
     return true;
 }
@@ -1009,7 +1009,7 @@ function mtMtCheck(tin) {
  * @returns {*} Result of nlNlCheck
  */
 function nlNlCheck(tin) {
-    return (algorithms.reverseMultiplyAndSum(tin.split('').slice(0, 8).map(a => parseInt(a, 10)), 9) % 11) === parseInt(tin[8], 10);
+    return algorithms.reverseMultiplyAndSum(tin.split('').slice(0, 8).map(function (a) { return parseInt(a, 10); }), 9) % 11 === parseInt(tin[8], 10);
 }
 
 /*
@@ -1045,26 +1045,26 @@ function plPlCheck(tin) {
     var fullYear = tin.slice(0, 2);
     var month = parseInt(tin.slice(2, 4), 10);
     if (month > 80) {
-        fullYear = `18${fullYear}`;
+        fullYear = ('18' + (fullYear));
         month -= 80;
     } else if (month > 60) {
-        fullYear = `22${fullYear}`;
+        fullYear = ('22' + (fullYear));
         month -= 60;
     } else if (month > 40) {
-        fullYear = `21${fullYear}`;
+        fullYear = ('21' + (fullYear));
         month -= 40;
     } else if (month > 20) {
-        fullYear = `20${fullYear}`;
+        fullYear = ('20' + (fullYear));
         month -= 20;
     } else {
-        fullYear = `19${fullYear}`;
+        fullYear = ('19' + (fullYear));
     }
     // Add leading zero to month if needed
     if (month < 10) {
-        month = `0${month}`;
+        month = ('0' + (month));
     }
     // Check date validity
-    var date = `${fullYear}/${month}/${tin.slice(4, 6)}`;
+    var date = ((('' + (fullYear) + ('/')) + (month) + ('/')) + (tin.slice(4, 6)));
     if (!isDate(date, 'YYYY/MM/DD')) {
         return false;
     }
@@ -1072,7 +1072,7 @@ function plPlCheck(tin) {
     // Calculate last digit by multiplying with odd one-digit numbers except 5
     var checksumAgain3 = 0;
     var multiplier = 1;
-    for (var i6 = 0; i6 < (tin.length - 1); i6++) {
+    for (var i6 = 0; i6 < tin.length - 1; i6++) {
         checksumAgain3 += (parseInt(tin[i6], 10) * multiplier) % 10;
         multiplier += 2;
         if (multiplier > 10) {
@@ -1162,13 +1162,13 @@ function ptBrCheck(tin) {
         sum = 0;
         if (
         // Reject known invalid CPFs
-            (tinValue === '11111111111') || (tinValue === '22222222222') || (tinValue === '33333333333') || (tinValue === '44444444444') || (tinValue === '55555555555') || (tinValue === '66666666666') || (tinValue === '77777777777') || (tinValue === '88888888888') || (tinValue === '99999999999') || (tinValue === '00000000000')) return false;
-        for (var i = 1; i <= 9; i++) sum += parseInt(tinValue.substring(i - 1, i), 10) * ((11 - i));
+            tinValue === '11111111111' || tinValue === '22222222222' || tinValue === '33333333333' || tinValue === '44444444444' || tinValue === '55555555555' || tinValue === '66666666666' || tinValue === '77777777777' || tinValue === '88888888888' || tinValue === '99999999999' || tinValue === '00000000000') return false;
+        for (var i = 1; i <= 9; i++) sum += parseInt(tinValue.substring(i - 1, i), 10) * (11 - i);
         remainder = (sum * 10) % 11;
         if (remainder === 10) remainder = 0;
         if (remainder !== parseInt(tinValue.substring(9, 10), 10)) return false;
         sum = 0;
-        for (var i8 = 1; i8 <= 10; i8++) sum += parseInt(tinValue.substring(i8 - 1, i8), 10) * ((12 - i8));
+        for (var i8 = 1; i8 <= 10; i8++) sum += parseInt(tinValue.substring(i8 - 1, i8), 10) * (12 - i8);
         remainder = (sum * 10) % 11;
         if (remainder === 10) remainder = 0;
         if (remainder !== parseInt(tinValue.substring(10, 11), 10)) return false;
@@ -1191,7 +1191,7 @@ function ptBrCheck(tin) {
  * @returns {*} Result of ptPtCheck
  */
 function ptPtCheck(tin) {
-    var checksum = 11 - (algorithms.reverseMultiplyAndSum(tin.split('').slice(0, 8).map(a => parseInt(a, 10)), 9) % 11);
+    var checksum = 11 - (algorithms.reverseMultiplyAndSum(tin.split('').slice(0, 8).map(function (a) { return parseInt(a, 10); }), 9) % 11);
     if (checksum > 9) {
         return parseInt(tin[8], 10) === 0;
     }
@@ -1204,7 +1204,7 @@ function ptPtCheck(tin) {
  * persons only)
  * Verify CNP validity by calculating check (last) digit (test not found for CIF)
  * Material not in DG TAXUD document sourced from:
- * `https://en.wikipedia.org/wiki/National_identification_number#Romania`
+ * 'https://en.wikipedia.org/wiki/National_identification_number#Romania'
  */
 /**
  * roRoCheck.
@@ -1220,21 +1220,21 @@ function roRoCheck(tin) {
         switch (tin[0]) {
             case '1':
             case '2':
-                fullYear = `19${fullYear}`;
+                fullYear = ('19' + (fullYear));
                 break;
             case '3':
             case '4':
-                fullYear = `18${fullYear}`;
+                fullYear = ('18' + (fullYear));
                 break;
             case '5':
             case '6':
-                fullYear = `20${fullYear}`;
+                fullYear = ('20' + (fullYear));
                 break;
             default:
         }
 
         // Check date validity
-        var date = `${fullYear}/${tin.slice(3, 5)}/${tin.slice(5, 7)}`;
+        var date = ((('' + (fullYear) + ('/')) + (tin.slice(3, 5)) + ('/')) + (tin.slice(5, 7)));
         if (date.length === 8) {
             if (!isDate(date, 'YY/MM/DD')) {
                 return false;
@@ -1244,16 +1244,16 @@ function roRoCheck(tin) {
         }
 
         // Calculate check digit
-        var digits = tin.split('').map(a => parseInt(a, 10));
+        var digits = tin.split('').map(function (a) { return parseInt(a, 10); });
         var multipliers = [2, 7, 9, 1, 4, 6, 3, 5, 8, 2, 7, 9];
         var checksum = 0;
         for (var i = 0; i < multipliers.length; i++) {
             checksum += digits[i] * multipliers[i];
         }
-        if ((checksum % 11) === 10) {
+        if (checksum % 11 === 10) {
             return digits[12] === 1;
         }
-        return digits[12] === (checksum % 11);
+        return digits[12] === checksum % 11;
     }
     return true;
 }
@@ -1285,9 +1285,9 @@ function skSkCheck(tin) {
             return false;
         }
         if (fullYear < 10) {
-            fullYear = `190${fullYear}`;
+            fullYear = ('190' + (fullYear));
         } else {
-            fullYear = `19${fullYear}`;
+            fullYear = ('19' + (fullYear));
         }
 
         // Extract month from TIN and normalize
@@ -1296,11 +1296,11 @@ function skSkCheck(tin) {
             month -= 50;
         }
         if (month < 10) {
-            month = `0${month}`;
+            month = ('0' + (month));
         }
 
         // Check date validity
-        var date = `${fullYear}/${month}/${tinValue.slice(4, 6)}`;
+        var date = ((('' + (fullYear) + ('/')) + (month) + ('/')) + (tinValue.slice(4, 6)));
         if (!isDate(date, 'YYYY/MM/DD')) {
             return false;
         }
@@ -1320,7 +1320,7 @@ function skSkCheck(tin) {
  * @returns {*} Result of slSiCheck
  */
 function slSiCheck(tin) {
-    var checksum = 11 - (algorithms.reverseMultiplyAndSum(tin.split('').slice(0, 7).map(a => parseInt(a, 10)), 8) % 11);
+    var checksum = 11 - (algorithms.reverseMultiplyAndSum(tin.split('').slice(0, 7).map(function (a) { return parseInt(a, 10); }), 8) % 11);
     if (checksum === 10) {
         return parseInt(tin[7], 10) === 0;
     }
@@ -1353,21 +1353,21 @@ function svSeCheck(tin) {
         fullYear = tin.slice(0, 4);
     } else {
         fullYear = tin.slice(0, 2);
-        if ((tin.length === 11) && (day < 60)) {
+        if (tin.length === 11 && day < 60) {
             // Extract full year from centenarian symbol
             // Should work just fine until year 10000 or so
             var currentYear = new Date().getFullYear().toString();
             var currentCentury = parseInt(currentYear.slice(0, 2), 10);
             currentYear = parseInt(currentYear, 10);
             if (tin[6] === '-') {
-                if (parseInt(`${currentCentury}${fullYear}`, 10) > currentYear) {
-                    fullYear = `${currentCentury - 1}${fullYear}`;
+                if (parseInt((('' + (currentCentury)) + (fullYear)), 10) > currentYear) {
+                    fullYear = (('' + (currentCentury - 1)) + (fullYear));
                 } else {
-                    fullYear = `${currentCentury}${fullYear}`;
+                    fullYear = (('' + (currentCentury)) + (fullYear));
                 }
             } else {
-                fullYear = `${currentCentury - 1}${fullYear}`;
-                if ((currentYear - parseInt(fullYear, 10)) < 100) {
+                fullYear = (('' + (currentCentury - 1)) + (fullYear));
+                if (currentYear - parseInt(fullYear, 10) < 100) {
                     return false;
                 }
             }
@@ -1379,9 +1379,9 @@ function svSeCheck(tin) {
         day -= 60;
     }
     if (day < 10) {
-        day = `0${day}`;
+        day = ('0' + (day));
     }
-    var date = `${fullYear}/${month}/${day}`;
+    var date = ((('' + (fullYear) + ('/')) + (month) + ('/')) + (day));
     if (date.length === 8) {
         if (!isDate(date, 'YY/MM/DD')) {
             return false;
@@ -1400,13 +1400,13 @@ function svSeCheck(tin) {
  */
 function ukUaCheck(tin) {
     // Calculate check digit
-    var digits = tin.split('').map(a => parseInt(a, 10));
+    var digits = tin.split('').map(function (a) { return parseInt(a, 10); });
     var multipliers = [-1, 5, 7, 9, 4, 6, 10, 5, 7];
     var checksum = 0;
     for (var i = 0; i < multipliers.length; i++) {
         checksum += digits[i] * multipliers[i];
     }
-    return (checksum % 11) === 10 ? digits[9] === 0 : digits[9] === (checksum % 11);
+    return checksum % 11 === 10 ? digits[9] === 0 : digits[9] === checksum % 11;
 }
 
 // Locale lookup objects
@@ -1522,7 +1522,7 @@ sanitizeRegexes['nl-BE'] = sanitizeRegexes['fr-BE'];
  * @returns {*} Result of isTaxID
  */
 function isTaxID(str) {
-    var locale = (arguments.length > 1) && (arguments[1] !== undefined) ? arguments[1] : 'en-US';
+    var locale = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 'en-US';
     assertString(str);
     // Copy TIN to avoid replacement if sanitized
     var strcopy = str.slice(0);
@@ -1539,6 +1539,6 @@ function isTaxID(str) {
         // Fallthrough; not all locales have algorithmic checks
         return true;
     }
-    throw new Error(`Invalid locale '${locale}'`);
+    throw new Error(("Invalid locale '" + (locale) + ("'")));
 }
 module.exports = isTaxID;

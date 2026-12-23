@@ -49,15 +49,15 @@ function isDate(input, options) {
     } else {
         optionsValue = merge(optionsValue, defaultDateOptions);
     }
-    if ((typeof input === 'string') && isValidFormat(optionsValue.format)) {
-        if (optionsValue.strictMode && (input.length !== optionsValue.format.length)) return false;
-        var formatDelimiter = find(optionsValue.delimiters, delimiter => optionsValue.format.indexOf(delimiter) !== -1);
-        var dateDelimiter = optionsValue.strictMode ? formatDelimiter : find(optionsValue.delimiters, delimiter => input.indexOf(delimiter) !== -1);
+    if (typeof input === 'string' && isValidFormat(optionsValue.format)) {
+        if (optionsValue.strictMode && input.length !== optionsValue.format.length) return false;
+        var formatDelimiter = find(optionsValue.delimiters, function (delimiter) { return optionsValue.format.indexOf(delimiter) !== -1; });
+        var dateDelimiter = optionsValue.strictMode ? formatDelimiter : find(optionsValue.delimiters, function (delimiter) { return input.indexOf(delimiter) !== -1; });
         var dateAndFormat = zip(input.split(dateDelimiter), optionsValue.format.toLowerCase().split(formatDelimiter));
         var dateObj = {};
         for (var forOfIndex = 0; forOfIndex < dateAndFormat.length; forOfIndex += 1) {
             var [dateWord, formatWord] = dateAndFormat[forOfIndex];
-            if (!dateWord || !formatWord || (dateWord.length !== formatWord.length)) {
+            if (!dateWord || !formatWord || dateWord.length !== formatWord.length) {
                 return false;
             }
             dateObj[formatWord.charAt(0)] = dateWord;
@@ -75,23 +75,23 @@ function isDate(input, options) {
             }
             var currentYearLastTwoDigits = new Date().getFullYear() % 100;
             if (parsedYear < currentYearLastTwoDigits) {
-                fullYear = `20${dateObj.y}`;
+                fullYear = ('20' + (dateObj.y));
             } else {
-                fullYear = `19${dateObj.y}`;
+                fullYear = ('19' + (dateObj.y));
             }
         }
         var month = dateObj.m;
         if (dateObj.m.length === 1) {
-            month = `0${dateObj.m}`;
+            month = ('0' + (dateObj.m));
         }
         var day = dateObj.d;
         if (dateObj.d.length === 1) {
-            day = `0${dateObj.d}`;
+            day = ('0' + (dateObj.d));
         }
-        return new Date(`${fullYear}-${month}-${day}T00:00:00.000Z`).getUTCDate() === +dateObj.d;
+        return new Date(((('' + (fullYear) + ('-')) + (month) + ('-')) + (day) + ('T00:00:00.000Z'))).getUTCDate() === +dateObj.d;
     }
     if (!optionsValue.strictMode) {
-        return (Object.prototype.toString.call(input) === '[object Date]') && isFinite(input);
+        return Object.prototype.toString.call(input) === '[object Date]' && isFinite(input);
     }
     return false;
 }

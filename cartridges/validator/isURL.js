@@ -22,14 +22,14 @@ host_whitelist - if set to an array of strings or regexp, and the domain matches
 host_blacklist - if set to an array of strings or regexp, and the domain matches any of the strings
                  defined in it, the validation fails.
 allow_trailing_dot - if set to true, the validator will allow the domain to end with
-                     a `.` character.
+                     a '.' character.
 allow_protocol_relative_urls - if set to true protocol relative URLs will be allowed.
 allow_fragments - if set to false isURL will return false if fragments are present.
 allow_query_components - if set to false isURL will return false if query components are present.
 disallow_auth - if set to true, the validator will fail if the URL contains an authentication
-                                component, e.g. `http://username:password@example.com`
-validate_length - if set to false isURL will skip string length validation. `max_allowed_length`
-                                    will be ignored if this is set as `false`.
+                                component, e.g. 'http://username:password@example.com'
+validate_length - if set to false isURL will skip string length validation. 'max_allowed_length'
+                                    will be ignored if this is set as 'false'.
 max_allowed_length - if set, isURL will not allow URLs longer than the specified value (default is
                      2084 that IE maximum URL length).
 
@@ -69,13 +69,13 @@ function isURL(url, options) {
         return false;
     }
     optionsValue = merge(optionsValue, defaultUrlOptions);
-    if (optionsValue.validate_length && (urlValue.length > optionsValue.max_allowed_length)) {
+    if (optionsValue.validate_length && urlValue.length > optionsValue.max_allowed_length) {
         return false;
     }
     if (!optionsValue.allow_fragments && includes(urlValue, '#')) {
         return false;
     }
-    if (!optionsValue.allow_query_components && ((includes(urlValue, '?') || includes(urlValue, '&')))) {
+    if (!optionsValue.allow_query_components && (includes(urlValue, '?') || includes(urlValue, '&'))) {
         return false;
     }
     var protocol;
@@ -92,15 +92,15 @@ function isURL(url, options) {
     urlValue = split.shift();
 
     // Replaced the 'split("://")' logic with a regex to match the protocol.
-    // This correctly identifies schemes like `javascript:` which don't use `//`.
+    // This correctly identifies schemes like 'javascript:' which don't use '//'.
     // However, we need to be careful not to confuse authentication credentials (user:password@host)
     // with protocols. A colon before an @ symbol might be part of auth, not a protocol separator.
     var protocolMatch = urlValue.match(/^([a-z][a-z0-9+\-.]*):/i);
     var hadExplicitProtocol = false;
-    var cleanUpProtocol = potentialProtocol => {
+    var cleanUpProtocol = function (potentialProtocol) {
         hadExplicitProtocol = true;
         protocol = potentialProtocol.toLowerCase();
-        if (optionsValue.require_valid_protocol && (optionsValue.protocols.indexOf(protocol) === -1)) {
+        if (optionsValue.require_valid_protocol && optionsValue.protocols.indexOf(protocol) === -1) {
             // The identified protocol is not in the allowed list.
             return false;
         }
@@ -114,9 +114,9 @@ function isURL(url, options) {
 
         // Check if what follows looks like authentication credentials (user:password@host)
         // rather than a protocol. This happens when:
-        // 1. There's no `//` after the colon (protocols like `http://` have this)
-        // 2. There's an `@` symbol before any `/`
-        // 3. The part before `@` contains only valid auth characters (alphanumeric, -, _, ., %, :)
+        // 1. There's no '//' after the colon (protocols like 'http://' have this)
+        // 2. There's an '@' symbol before any '/'
+        // 3. The part before '@' contains only valid auth characters (alphanumeric, -, _, ., %, :)
         var startsWithSlashes = afterColon.slice(0, 2) === '//';
         if (!startsWithSlashes) {
             var firstSlashPosition = afterColon.indexOf('/');
@@ -137,7 +137,7 @@ function isURL(url, options) {
                         return false;
                     }
 
-                    // Don't consume the colon; let the auth parsing handle it later
+                    // Don't consume the colon; allow the auth parsing to handle it later
                 } else {
                     // This looks like a malicious protocol (e.g., javascript:alert();@host)
                     // or URL-encoded protocol handler (e.g., javascript:%61%6c%65%72%74%28%31%29@host)
@@ -156,7 +156,7 @@ function isURL(url, options) {
                     if (optionsValue.require_protocol) {
                         return false;
                     }
-                    // Don't consume anything; let it be parsed as hostname:port
+                    // Don't consume anything; allow it to be parsed as hostname:port
                 } else {
                     // This is definitely a protocol
                     urlValue = cleanUpProtocol(potentialProtocol);
@@ -190,7 +190,7 @@ function isURL(url, options) {
     }
     split = urlValue.split('/');
     urlValue = split.shift();
-    if ((urlValue === '') && !optionsValue.require_host) {
+    if (urlValue === '' && !optionsValue.require_host) {
         return true;
     }
     split = urlValue.split('@');
@@ -202,11 +202,11 @@ function isURL(url, options) {
             return false;
         }
         auth = split.shift();
-        if ((auth.indexOf(':') >= 0) && (auth.split(':').length > 2)) {
+        if (auth.indexOf(':') >= 0 && auth.split(':').length > 2) {
             return false;
         }
         var [user, password] = auth.split(':');
-        if ((user === '') && (password === '')) {
+        if (user === '' && password === '') {
             return false;
         }
     }
@@ -225,9 +225,9 @@ function isURL(url, options) {
             portStr = split.join(':');
         }
     }
-    if ((portStr !== null) && (portStr.length > 0)) {
+    if (portStr !== null && portStr.length > 0) {
         port = parseInt(portStr, 10);
-        if (!/^[0-9]+$/.test(portStr) || (port <= 0) || (port > 65535)) {
+        if (!/^[0-9]+$/.test(portStr) || port <= 0 || port > 65535) {
             return false;
         }
     } else if (optionsValue.require_port) {
@@ -236,10 +236,10 @@ function isURL(url, options) {
     if (optionsValue.host_whitelist) {
         return checkHost(host, optionsValue.host_whitelist);
     }
-    if ((host === '') && !optionsValue.require_host) {
+    if (host === '' && !optionsValue.require_host) {
         return true;
     }
-    if (!isIP(host) && !isFQDN(host, optionsValue) && ((!ipv6 || !isIP(ipv6, 6)))) {
+    if (!isIP(host) && !isFQDN(host, optionsValue) && (!ipv6 || !isIP(ipv6, 6))) {
         return false;
     }
     host = host || ipv6;

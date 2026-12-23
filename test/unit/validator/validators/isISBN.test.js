@@ -1,9 +1,9 @@
 "use strict";
 
 var _testFunctions = _interopRequireDefault(require("../testFunctions"));
-function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
-describe('isISBN', () => {
-  it('should validate ISBNs', () => {
+function _interopRequireDefault(e) {return e && e.__esModule ? e : { default: e };}
+describe('isISBN', function () {
+  it('should validate ISBNs', function () {
     (0, _testFunctions.default)({
       validator: 'isISBN',
       args: [{
@@ -33,8 +33,8 @@ describe('isISBN', () => {
       invalid: ['340101319X', '9784873113685']
     });
   });
-  describe('(legacy syntax)', () => {
-    it('should validate ISBNs', () => {
+  describe('(legacy syntax)', function () {
+    it('should validate ISBNs', function () {
       (0, _testFunctions.default)({
         validator: 'isISBN',
         args: [10],

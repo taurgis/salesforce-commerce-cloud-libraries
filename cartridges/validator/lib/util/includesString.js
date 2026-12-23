@@ -1,4 +1,4 @@
 'use strict';
 
-var includes = (str, val) => str.indexOf(val) !== -1;
+var includes = function (str, val) { return str.indexOf(val) !== -1; };
 module.exports = includes;

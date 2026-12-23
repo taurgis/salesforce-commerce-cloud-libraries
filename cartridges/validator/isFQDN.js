@@ -24,12 +24,12 @@ function isFQDN(str, options) {
     optionsValue = merge(optionsValue, defaultFqdnOptions);
 
     /* Remove the optional trailing dot before checking validity */
-    if (optionsValue.allow_trailing_dot && (strValue[strValue.length - 1] === '.')) {
+    if (optionsValue.allow_trailing_dot && strValue[strValue.length - 1] === '.') {
         strValue = strValue.substring(0, strValue.length - 1);
     }
 
     /* Remove the optional wildcard before checking validity */
-    if ((optionsValue.allow_wildcard === true) && (strValue.indexOf('*.') === 0)) {
+    if (optionsValue.allow_wildcard === true && strValue.indexOf('*.') === 0) {
         strValue = strValue.substring(2);
     }
     var parts = strValue.split('.');
@@ -53,8 +53,8 @@ function isFQDN(str, options) {
     if (!optionsValue.allow_numeric_tld && /^\d+$/.test(tld)) {
         return false;
     }
-    return parts.every(part => {
-        if ((part.length > 63) && !optionsValue.ignore_max_length) {
+    return parts.every(function (part) {
+        if (part.length > 63 && !optionsValue.ignore_max_length) {
             return false;
         }
         if (!/^[a-z_\u00a1-\uffff0-9-]+$/i.test(part)) {

@@ -25,7 +25,7 @@ var lengths = {
  */
 function isHash(str, algorithm) {
     assertString(str);
-    var hash = new RegExp(`^[a-fA-F0-9]{${lengths[algorithm]}}$`);
+    var hash = new RegExp(('^[a-fA-F0-9]{' + (lengths[algorithm]) + ('}$')));
     return hash.test(str);
 }
 module.exports = isHash;

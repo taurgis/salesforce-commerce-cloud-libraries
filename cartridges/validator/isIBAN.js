@@ -98,7 +98,7 @@ var ibanRegexThroughCountryCode = {
  * @returns {*} Result of hasOnlyValidCountryCodes
  */
 function hasOnlyValidCountryCodes(countryCodeArray) {
-    var countryCodeArrayFilteredWithObjectIbanCode = countryCodeArray.filter(countryCode => !(countryCode in ibanRegexThroughCountryCode));
+    var countryCodeArrayFilteredWithObjectIbanCode = countryCodeArray.filter(function (countryCode) { return !(countryCode in ibanRegexThroughCountryCode); });
     return countryCodeArrayFilteredWithObjectIbanCode.length === 0;
 }
 
@@ -141,8 +141,8 @@ function hasValidIbanFormat(str, options) {
 function hasValidIbanChecksum(str) {
     var strippedStr = str.replace(/[^A-Z0-9]+/gi, '').toUpperCase(); // Keep only digits and A-Z latin alphabetic
     var rearranged = strippedStr.slice(4) + strippedStr.slice(0, 4);
-    var alphaCapsReplacedWithDigits = rearranged.replace(/[A-Z]/g, char => char.charCodeAt(0) - 55);
-    var remainder = alphaCapsReplacedWithDigits.match(/\d{1,7}/g).reduce((acc, value) => Number(acc + value) % 97, '');
+    var alphaCapsReplacedWithDigits = rearranged.replace(/[A-Z]/g, function (char) { return char.charCodeAt(0) - 55; });
+    var remainder = alphaCapsReplacedWithDigits.match(/\d{1,7}/g).reduce(function (acc, value) { return Number(acc + value) % 97; }, '');
     return remainder === 1;
 }
 /**
@@ -152,7 +152,7 @@ function hasValidIbanChecksum(str) {
  * @returns {*} Result of isIBAN
  */
 function isIBAN(str) {
-    var options = (arguments.length > 1) && (arguments[1] !== undefined) ? arguments[1] : {};
+    var options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
     assertString(str);
     return hasValidIbanFormat(str, options) && hasValidIbanChecksum(str);
 }

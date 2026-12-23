@@ -15,8 +15,10 @@ function isJWT(str) {
     if (len !== 3) {
         return false;
     }
-    return dotSplit.reduce((acc, currElem) => acc && isBase64(currElem, {
-        urlSafe: true
-    }), true);
+    return dotSplit.reduce(function (acc, currElem) {
+        return acc && isBase64(currElem, {
+            urlSafe: true
+        });
+    }, true);
 }
 module.exports = isJWT;

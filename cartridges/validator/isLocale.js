@@ -15,7 +15,7 @@ var extlang = '([A-Za-z]{3}(-[A-Za-z]{3}){0,2})';
     / 4ALPHA              ; or reserved for future use
     / 5*8ALPHA            ; or registered language subtag
  */
-var language = `(([a-zA-Z]{2,3}(-${extlang})?)|([a-zA-Z]{5,8}))`;
+var language = ('(([a-zA-Z]{2,3}(-' + (extlang) + (')?)|([a-zA-Z]{5,8}))'));
 
 /*
     = 4ALPHA              ; ISO 15924 code
@@ -48,7 +48,7 @@ var singleton = '(\\d|[A-W]|[Y-Z]|[a-w]|[y-z])';
                                                 ; Single alphanumerics
                                                 ; "x" reserved for private use
  */
-var extension = `(${singleton}(-[A-Za-z0-9]{2,8})+)`;
+var extension = ('(' + (singleton) + ('(-[A-Za-z0-9]{2,8})+)'));
 
 /*
     = "x" 1*("-" (1*8alphanum))
@@ -73,7 +73,7 @@ var regular = '((art-lojban)|(cel-gaulish)|(no-bok)|(no-nyn)|(zh-guoyu)|(zh-hakk
     / regular             ; during the RFC 3066 era
 
  */
-var grandfathered = `(${irregular}|${regular})`;
+var grandfathered = (('(' + (irregular) + ('|')) + (regular) + (')'));
 
 /*
     RFC 5646 defines delimitation of subtags via a hyphen:
@@ -95,14 +95,14 @@ var delimiter = '(-|_)';
         *("-" extension)
         ["-" privateuse]
  */
-var langtag = `${language}(${delimiter}${script})?(${delimiter}${region})?(${delimiter}${variant})*(${delimiter}${extension})*(${delimiter}${privateuse})?`;
+var langtag = ((((((((((('' + (language) + ('(')) + (delimiter)) + (script) + (')?(')) + (delimiter)) + (region) + (')?(')) + (delimiter)) + (variant) + (')*(')) + (delimiter)) + (extension) + (')*(')) + (delimiter)) + (privateuse) + (')?'));
 
 /*
     Regex implementation based on BCP RFC 5646
     Tags for Identifying Languages
     https://www.rfc-editor.org/rfc/rfc5646.html
  */
-var languageTagRegex = new RegExp(`(^${privateuse}$)|(^${grandfathered}$)|(^${langtag}$)`);
+var languageTagRegex = new RegExp(((('(^' + (privateuse) + ('$)|(^')) + (grandfathered) + ('$)|(^')) + (langtag) + ('$)')));
 /**
  * isLocale.
  *

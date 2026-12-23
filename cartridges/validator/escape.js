@@ -13,6 +13,6 @@ function escape(str) {
         .replace(/>/g, '&gt;')
         .replace(/\//g, '&#x2F;')
         .replace(/\\/g, '&#x5C;')
-        .replace(/`/g, '&#96;');
+        .replace(/\x60/g, '&#96;');
 }
 module.exports = escape;

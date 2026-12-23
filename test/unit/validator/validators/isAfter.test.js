@@ -1,9 +1,9 @@
 "use strict";
 
 var _testFunctions = _interopRequireDefault(require("../testFunctions"));
-function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
-describe('isAfter', () => {
-  it('should validate dates against a start date', () => {
+function _interopRequireDefault(e) {return e && e.__esModule ? e : { default: e };}
+describe('isAfter', function () {
+  it('should validate dates against a start date', function () {
     (0, _testFunctions.default)({
       validator: 'isAfter',
       args: [{
@@ -53,8 +53,8 @@ describe('isAfter', () => {
       valid: ['2100-08-04', new Date(Date.now() + 86400000).toString()]
     });
   });
-  describe('(legacy syntax)', () => {
-    it('should validate dates against a start date', () => {
+  describe('(legacy syntax)', function () {
+    it('should validate dates against a start date', function () {
       (0, _testFunctions.default)({
         validator: 'isAfter',
         args: ['2011-08-03'],

@@ -12,7 +12,7 @@ function unescape(str) {
     return str.replace(/&quot;/g, '"').replace(/&#x27;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>')
         .replace(/&#x2F;/g, '/')
         .replace(/&#x5C;/g, '\\')
-        .replace(/&#96;/g, '`')
+        .replace(/&#96;/g, '\x60')
         .replace(/&amp;/g, '&');
     // &amp; replacement has to be the last one to prevent
     // bugs with intermediate strings containing escape sequences

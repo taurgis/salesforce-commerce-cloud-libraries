@@ -1,9 +1,9 @@
 "use strict";
 
 var _testFunctions = _interopRequireDefault(require("../testFunctions"));
-function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
-describe('isFQDN', () => {
-  it('should validate domain names.', () => {
+function _interopRequireDefault(e) {return e && e.__esModule ? e : { default: e };}
+describe('isFQDN', function () {
+  it('should validate domain names.', function () {
     (0, _testFunctions.default)({
       validator: 'isFQDN',
       args: [],

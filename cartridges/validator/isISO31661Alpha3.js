@@ -14,12 +14,10 @@ var alpha3CountryCode = /^[a-zA-Z]{3}$/;
  * @returns {*} Result of isISO31661Alpha3
  */
 function isISO31661Alpha3(str) {
-    var options = (arguments.length > 1) && (arguments[1] !== undefined) ? arguments[1] : {};
+    var options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
     assertString(str);
-    var {
-        userAssignedCodes
-    } = options;
-    var validUserAssignedCodes = (userAssignedCodes || []).reduce((accumulator, userAssignedCode) => {
+    var userAssignedCodes = options.userAssignedCodes;
+    var validUserAssignedCodes = (userAssignedCodes || []).reduce(function (accumulator, userAssignedCode) {
         if (alpha3CountryCode.test(userAssignedCode)) {
             accumulator.push(userAssignedCode.toUpperCase());
         }

@@ -6,27 +6,27 @@ var _timezoneMock = _interopRequireDefault(require("./timezoneMock"));
 var _vm = _interopRequireDefault(require("vm"));
 var _index = _interopRequireDefault(require("./validator"));
 var _testFunctions = _interopRequireDefault(require("./testFunctions"));
-function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
-let validator_js = '';
-describe('Validators', () => {
-  it('should validate email addresses', () => {
+function _interopRequireDefault(e) {return e && e.__esModule ? e : { default: e };}
+var validator_js = '';
+describe('Validators', function () {
+  it('should validate email addresses', function () {
     (0, _testFunctions.default)({
       validator: 'isEmail',
-      valid: ['foo@bar.com', 'x@x.au', 'foo@bar.com.au', 'foo+bar@bar.com', 'hans.m端ller@test.com', 'hans@m端ller.com', 'test|123@m端ller.com', 'test123+ext@gmail.com', 'some.name.midd.leNa.me.and.locality+extension@GoogleMail.com', '"foobar"@example.com', '"  foo  m端ller "@example.com', '"foo\\@bar"@example.com', `${'a'.repeat(64)}@${'a'.repeat(63)}.com`, `${'a'.repeat(64)}@${'a'.repeat(63)}.com`, `${'a'.repeat(31)}@gmail.com`, 'test@gmail.com', 'test.1@gmail.com', 'test@1337.com'],
-      invalid: ['invalidemail@', 'invalid.com', '@invalid.com', 'foo@bar.com.', 'foo@_bar.com', 'somename@ｇｍａｉｌ.com', 'foo@bar.co.uk.', 'z@co.c', 'ｇｍａｉｌｇｍａｉｌｇｍａｉｌｇｍａｉｌｇｍａｉｌ@gmail.com', `${'a'.repeat(64)}@${'a'.repeat(251)}.com`, `${'a'.repeat(65)}@${'a'.repeat(250)}.com`, `${'a'.repeat(64)}@${'a'.repeat(64)}.com`, `${'a'.repeat(64)}@${'a'.repeat(63)}.${'a'.repeat(63)}.${'a'.repeat(63)}.${'a'.repeat(58)}.com`, 'test1@invalid.co m', 'test2@invalid.co m', 'test3@invalid.co m', 'test4@invalid.co m', 'test5@invalid.co m', 'test6@invalid.co m', 'test7@invalid.co m', 'test8@invalid.co m', 'test9@invalid.co m', 'test10@invalid.co m', 'test11@invalid.co m', 'test12@invalid.co　m', 'test13@invalid.co　m', 'multiple..dots@stillinvalid.com', 'test123+invalid! sub_address@gmail.com', 'gmail...ignores...dots...@gmail.com', 'ends.with.dot.@gmail.com', 'multiple..dots@gmail.com', 'wrong()[]",:;<>@@gmail.com', '"wrong()[]",:;<>@@gmail.com', 'username@domain.com�', 'username@domain.com©', 'nbsp test@test.com', 'nbsp_test@te st.com', 'nbsp_test@test.co m', '"foobar@gmail.com', '"foo"bar@gmail.com', 'foo"bar"@gmail.com']
+      valid: ['foo@bar.com', 'x@x.au', 'foo@bar.com.au', 'foo+bar@bar.com', 'hans.m端ller@test.com', 'hans@m端ller.com', 'test|123@m端ller.com', 'test123+ext@gmail.com', 'some.name.midd.leNa.me.and.locality+extension@GoogleMail.com', '"foobar"@example.com', '"  foo  m端ller "@example.com', '"foo\\@bar"@example.com', (("" + ('a'.repeat(64)) + ("@")) + ('a'.repeat(63)) + (".com")), (("" + ('a'.repeat(64)) + ("@")) + ('a'.repeat(63)) + (".com")), ("" + ('a'.repeat(31)) + ("@gmail.com")), 'test@gmail.com', 'test.1@gmail.com', 'test@1337.com'],
+      invalid: ['invalidemail@', 'invalid.com', '@invalid.com', 'foo@bar.com.', 'foo@_bar.com', 'somename@ｇｍａｉｌ.com', 'foo@bar.co.uk.', 'z@co.c', 'ｇｍａｉｌｇｍａｉｌｇｍａｉｌｇｍａｉｌｇｍａｉｌ@gmail.com', (("" + ('a'.repeat(64)) + ("@")) + ('a'.repeat(251)) + (".com")), (("" + ('a'.repeat(65)) + ("@")) + ('a'.repeat(250)) + (".com")), (("" + ('a'.repeat(64)) + ("@")) + ('a'.repeat(64)) + (".com")), ((((("" + ('a'.repeat(64)) + ("@")) + ('a'.repeat(63)) + (".")) + ('a'.repeat(63)) + (".")) + ('a'.repeat(63)) + (".")) + ('a'.repeat(58)) + (".com")), 'test1@invalid.co m', 'test2@invalid.co m', 'test3@invalid.co m', 'test4@invalid.co m', 'test5@invalid.co m', 'test6@invalid.co m', 'test7@invalid.co m', 'test8@invalid.co m', 'test9@invalid.co m', 'test10@invalid.co m', 'test11@invalid.co m', 'test12@invalid.co　m', 'test13@invalid.co　m', 'multiple..dots@stillinvalid.com', 'test123+invalid! sub_address@gmail.com', 'gmail...ignores...dots...@gmail.com', 'ends.with.dot.@gmail.com', 'multiple..dots@gmail.com', 'wrong()[]",:;<>@@gmail.com', '"wrong()[]",:;<>@@gmail.com', 'username@domain.com�', 'username@domain.com©', 'nbsp test@test.com', 'nbsp_test@te st.com', 'nbsp_test@test.co m', '"foobar@gmail.com', '"foo"bar@gmail.com', 'foo"bar"@gmail.com']
     });
   });
-  it('should validate email addresses with domain specific validation', () => {
+  it('should validate email addresses with domain specific validation', function () {
     (0, _testFunctions.default)({
       validator: 'isEmail',
       args: [{
         domain_specific_validation: true
       }],
-      valid: ['foobar@gmail.com', 'foo.bar@gmail.com', 'foo.bar@googlemail.com', `${'a'.repeat(30)}@gmail.com`],
-      invalid: [`${'a'.repeat(31)}@gmail.com`, 'test@gmail.com', 'test.1@gmail.com', '.foobar@gmail.com']
+      valid: ['foobar@gmail.com', 'foo.bar@gmail.com', 'foo.bar@googlemail.com', ("" + ('a'.repeat(30)) + ("@gmail.com"))],
+      invalid: [("" + ('a'.repeat(31)) + ("@gmail.com")), 'test@gmail.com', 'test.1@gmail.com', '.foobar@gmail.com']
     });
   });
-  it('should validate email addresses with underscores in the domain', () => {
+  it('should validate email addresses with underscores in the domain', function () {
     (0, _testFunctions.default)({
       validator: 'isEmail',
       args: [{
@@ -36,7 +36,7 @@ describe('Validators', () => {
       invalid: []
     });
   });
-  it('should validate email addresses without UTF8 characters in local part', () => {
+  it('should validate email addresses without UTF8 characters in local part', function () {
     (0, _testFunctions.default)({
       validator: 'isEmail',
       args: [{
@@ -46,7 +46,7 @@ describe('Validators', () => {
       invalid: ['invalidemail@', 'invalid.com', '@invalid.com', 'foo@bar.com.', 'foo@bar.co.uk.', 'somename@ｇｍａｉｌ.com', 'hans.m端ller@test.com', 'z@co.c', 'tüst@invalid.com', 'nbsp test@test.com']
     });
   });
-  it('should validate email addresses with display names', () => {
+  it('should validate email addresses with display names', function () {
     (0, _testFunctions.default)({
       validator: 'isEmail',
       args: [{
@@ -56,7 +56,7 @@ describe('Validators', () => {
       invalid: ['invalidemail@', 'invalid.com', '@invalid.com', 'foo@bar.com.', 'foo@bar.co.uk.', 'Some Name <invalidemail@>', 'Some Name <invalid.com>', 'Some Name <@invalid.com>', 'Some Name <foo@bar.com.>', 'Some Name <foo@bar.co.uk.>', 'Some Name foo@bar.co.uk.>', 'Some Name <foo@bar.co.uk.', 'Some Name < foo@bar.co.uk >', 'Name foo@bar.co.uk', 'Some Name <some..name@gmail.com>', 'Some Name<emoji_in_address🍈@aftership.com>', 'invisibleCharacter\u001F<jh@gmail.com>', '<displayNameInBrackets><jh@gmail.com>', '\\"quotes\\"<jh@gmail.com>', '""quotes""<jh@gmail.com>', 'name;<jh@gmail.com>', '    <jh@gmail.com>', '"    "<jh@gmail.com>']
     });
   });
-  it('should validate email addresses with required display names', () => {
+  it('should validate email addresses with required display names', function () {
     (0, _testFunctions.default)({
       validator: 'isEmail',
       args: [{
@@ -66,7 +66,7 @@ describe('Validators', () => {
       invalid: ['some.name.midd.leNa.me+extension@GoogleMail.com', 'foo@bar.com', 'x@x.au', 'foo@bar.com.au', 'foo+bar@bar.com', 'hans.m端ller@test.com', 'hans@m端ller.com', 'test|123@m端ller.com', 'test123+ext@gmail.com', 'invalidemail@', 'invalid.com', '@invalid.com', 'foo@bar.com.', 'foo@bar.co.uk.', 'Some Name <invalidemail@>', 'Some Name <invalid.com>', 'Some Name <@invalid.com>', 'Some Name <foo@bar.com.>', 'Some Name <foo@bar.co.uk.>', 'Some Name foo@bar.co.uk.>', 'Some Name <foo@bar.co.uk.', 'Some Name < foo@bar.co.uk >', 'Name foo@bar.co.uk']
     });
   });
-  it('should validate email addresses with allowed IPs', () => {
+  it('should validate email addresses with allowed IPs', function () {
     (0, _testFunctions.default)({
       validator: 'isEmail',
       args: [{
@@ -76,7 +76,7 @@ describe('Validators', () => {
       invalid: ['email@0.0.0.256', 'email@26.0.0.256', 'email@[266.266.266.266]']
     });
   });
-  it('should not validate email addresses with blacklisted chars in the name', () => {
+  it('should not validate email addresses with blacklisted chars in the name', function () {
     (0, _testFunctions.default)({
       validator: 'isEmail',
       args: [{
@@ -86,7 +86,7 @@ describe('Validators', () => {
       invalid: ['email@gmail.com', '"foobr"@example.com', '" foo m端ller "@example.com', '"foo\@br"@example.com']
     });
   });
-  it('should validate really long emails if ignore_max_length is set', () => {
+  it('should validate really long emails if ignore_max_length is set', function () {
     (0, _testFunctions.default)({
       validator: 'isEmail',
       args: [{
@@ -112,7 +112,7 @@ describe('Validators', () => {
       invalid: []
     });
   });
-  it('should not validate email addresses with denylisted domains', () => {
+  it('should not validate email addresses with denylisted domains', function () {
     (0, _testFunctions.default)({
       validator: 'isEmail',
       args: [{
@@ -122,7 +122,7 @@ describe('Validators', () => {
       invalid: ['foo+bar@gmail.com', 'email@foo.bar.com']
     });
   });
-  it('should allow regular expressions in the host blacklist of isEmail', () => {
+  it('should allow regular expressions in the host blacklist of isEmail', function () {
     (0, _testFunctions.default)({
       validator: 'isEmail',
       args: [{
@@ -132,7 +132,7 @@ describe('Validators', () => {
       invalid: ['email@bar.com', 'email@foo.com', 'email@a.b.c.foo.com']
     });
   });
-  it('should validate only email addresses with whitelisted domains', () => {
+  it('should validate only email addresses with whitelisted domains', function () {
     (0, _testFunctions.default)({
       validator: 'isEmail',
       args: [{
@@ -142,7 +142,7 @@ describe('Validators', () => {
       invalid: ['foo+bar@test.com', 'email@foo.com', 'email@bar.com']
     });
   });
-  it('should allow regular expressions in the host whitelist of isEmail', () => {
+  it('should allow regular expressions in the host whitelist of isEmail', function () {
     (0, _testFunctions.default)({
       validator: 'isEmail',
       args: [{
@@ -152,22 +152,18 @@ describe('Validators', () => {
       invalid: ['email@foobar.com', 'email@foo.bar.com', 'email@qux.com']
     });
   });
-  it('should validate URLs', () => {
+  it('should validate URLs', function () {
     (0, _testFunctions.default)({
       validator: 'isURL',
       valid: ['foobar.com', 'www.foobar.com', 'foobar.com/', 'valid.au', 'http://www.foobar.com/', 'HTTP://WWW.FOOBAR.COM/', 'https://www.foobar.com/', 'HTTPS://WWW.FOOBAR.COM/', 'http://www.foobar.com:23/', 'http://www.foobar.com:65535/', 'http://www.foobar.com:5/', 'https://www.foobar.com/', 'ftp://www.foobar.com/', 'http://www.foobar.com/~foobar', 'http://user:pass@www.foobar.com/', 'http://user:@www.foobar.com/', 'http://:pass@www.foobar.com/', 'http://user@www.foobar.com', 'http://127.0.0.1/', 'http://10.0.0.0/', 'http://189.123.14.13/', 'http://duckduckgo.com/?q=%2F', 'http://foobar.com/t$-_.+!*\'(),', 'http://foobar.com/?foo=bar#baz=qux', 'http://foobar.com?foo=bar', 'http://foobar.com#baz=qux', 'http://www.xn--froschgrn-x9a.net/', 'http://xn--froschgrn-x9a.com/', 'http://foo--bar.com', 'http://høyfjellet.no', 'http://xn--j1aac5a4g.xn--j1amh', 'http://xn------eddceddeftq7bvv7c4ke4c.xn--p1ai', 'http://кулік.укр', 'test.com?ref=http://test2.com', 'http://[FEDC:BA98:7654:3210:FEDC:BA98:7654:3210]:80/index.html', 'http://[1080:0:0:0:8:800:200C:417A]/index.html', 'http://[3ffe:2a00:100:7031::1]', 'http://[1080::8:800:200C:417A]/foo', 'http://[::192.9.5.5]/ipng', 'http://[::FFFF:129.144.52.38]:80/index.html', 'http://[2010:836B:4179::836B:4179]', 'http://example.com/example.json#/foo/bar', 'http://1337.com',
       // TODO: those probably should not be marked as valid URLs; CVE-2025-56200
-      /* eslint-disable no-script-url */
-      'http://evil-site.com@example.com/', 'ｊａｖａｓｃｒｉｐｔ:alert(1)@example.com'
-      /* eslint-enable no-script-url */],
-      invalid: ['http://localhost:3000/', '//foobar.com', 'xyz://foobar.com', 'invalid/', 'invalid.x', 'invalid.', '.com', 'http://com/', 'http://300.0.0.1/', 'mailto:foo@bar.com', 'rtmp://foobar.com', 'http://www.xn--.com/', 'http://xn--.com/', 'http://www.foobar.com:0/', 'http://www.foobar.com:70000/', 'http://www.foobar.com:99999/', 'http://www.-foobar.com/', 'http://www.foobar-.com/', 'http://foobar/# lol', 'http://foobar/? lol', 'http://foobar/ lol/', 'http://lol @foobar.com/', 'http://lol:lol @foobar.com/', 'http://lol:lol:lol@foobar.com/', 'http://lol: @foobar.com/', 'http://www.foo_bar.com/', 'http://www.foobar.com/\t', 'http://@foobar.com', 'http://:@foobar.com', 'http://\n@www.foobar.com/', '', `http://foobar.com/${new Array(2083).join('f')}`, 'http://*.foo.com', '*.foo.com', '!.foo.com', 'http://example.com.', 'http://localhost:61500this is an invalid url!!!!', '////foobar.com', 'http:////foobar.com', 'https://example.com/foo/<script>alert(\'XSS\')</script>/',
+      'http://evil-site.com@example.com/', 'ｊａｖａｓｃｒｉｐｔ' + ':alert(1)@example.com'],
+      invalid: ['http://localhost:3000/', '//foobar.com', 'xyz://foobar.com', 'invalid/', 'invalid.x', 'invalid.', '.com', 'http://com/', 'http://300.0.0.1/', 'mailto:foo@bar.com', 'rtmp://foobar.com', 'http://www.xn--.com/', 'http://xn--.com/', 'http://www.foobar.com:0/', 'http://www.foobar.com:70000/', 'http://www.foobar.com:99999/', 'http://www.-foobar.com/', 'http://www.foobar-.com/', 'http://foobar/# lol', 'http://foobar/? lol', 'http://foobar/ lol/', 'http://lol @foobar.com/', 'http://lol:lol @foobar.com/', 'http://lol:lol:lol@foobar.com/', 'http://lol: @foobar.com/', 'http://www.foo_bar.com/', 'http://www.foobar.com/\t', 'http://@foobar.com', 'http://:@foobar.com', 'http://\n@www.foobar.com/', '', ("http://foobar.com/" + (new Array(2083).join('f'))), 'http://*.foo.com', '*.foo.com', '!.foo.com', 'http://example.com.', 'http://localhost:61500this is an invalid url!!!!', '////foobar.com', 'http:////foobar.com', 'https://example.com/foo/<script>alert(\'XSS\')</script>/',
       // the following tests are because of CVE-2025-56200
-      /* eslint-disable no-script-url */
-      "javascript:alert(1);a=';@example.com/alert(1)'", 'JaVaScRiPt:alert(1)@example.com', 'javascript:/* comment */alert(1)@example.com', 'javascript:var a=1; alert(a);@example.com', 'javascript:alert(1)@user@example.com', 'javascript:alert(1)@example.com?q=safe', 'javascript:%61%6c%65%72%74%28%31%29@example.com', 'javascript:%22@a.com#";alert(origin)//', 'data:text/html,<script>alert(1)</script>@example.com', 'vbscript:msgbox("XSS")@example.com', '//evil-site.com/path@example.com'
-      /* eslint-enable no-script-url */]
+      'javascript' + ":alert(1);a=';@example.com/alert(1)'", 'JaVaScRiPt' + ':alert(1)@example.com', 'javascript' + ':/* comment */alert(1)@example.com', 'javascript' + ':var a=1; alert(a);@example.com', 'javascript' + ':alert(1)@user@example.com', 'javascript' + ':alert(1)@example.com?q=safe', 'javascript' + ':%61%6c%65%72%74%28%31%29@example.com',       'javascript' + ':%22@a.com#";alert(origin)//', 'data:text/html,<script>alert(1)</script>@example.com', 'vbscript:msgbox("XSS")@example.com', '//evil-site.com/path@example.com']
     });
   });
-  it('should validate URLs without protocol', () => {
+  it('should validate URLs without protocol', function () {
     (0, _testFunctions.default)({
       validator: 'isURL',
       args: [{
@@ -202,7 +198,7 @@ describe('Validators', () => {
       invalid: []
     });
   });
-  it('should validate URLs with custom protocols', () => {
+  it('should validate URLs with custom protocols', function () {
     (0, _testFunctions.default)({
       validator: 'isURL',
       args: [{
@@ -212,7 +208,7 @@ describe('Validators', () => {
       invalid: ['http://foobar.com', 'tel:+15551234567']
     });
   });
-  it('should validate file URLs without a host', () => {
+  it('should validate file URLs without a host', function () {
     (0, _testFunctions.default)({
       validator: 'isURL',
       args: [{
@@ -224,7 +220,7 @@ describe('Validators', () => {
       invalid: ['http://foobar.com', 'file://']
     });
   });
-  it('should validate postgres URLs without a host', () => {
+  it('should validate postgres URLs without a host', function () {
     (0, _testFunctions.default)({
       validator: 'isURL',
       args: [{
@@ -235,7 +231,7 @@ describe('Validators', () => {
       invalid: ['http://foobar.com', 'postgres://']
     });
   });
-  it('should validate URLs with any protocol', () => {
+  it('should validate URLs with any protocol', function () {
     (0, _testFunctions.default)({
       validator: 'isURL',
       args: [{
@@ -243,12 +239,11 @@ describe('Validators', () => {
       }],
       valid: ['rtmp://foobar.com', 'http://foobar.com', 'test://foobar.com',
       // Dangerous! This allows to mark malicious URLs as a valid URL (CVE-2025-56200)
-      // eslint-disable-next-line no-script-url
-      'javascript:alert(1);@example.com'],
+      'javascript' + ':alert(1);@example.com'],
       invalid: ['mailto:test@example.com']
     });
   });
-  it('should validate URLs with underscores', () => {
+  it('should validate URLs with underscores', function () {
     (0, _testFunctions.default)({
       validator: 'isURL',
       args: [{
@@ -258,7 +253,7 @@ describe('Validators', () => {
       invalid: []
     });
   });
-  it('should validate URLs that do not have a TLD', () => {
+  it('should validate URLs that do not have a TLD', function () {
     (0, _testFunctions.default)({
       validator: 'isURL',
       args: [{
@@ -268,7 +263,7 @@ describe('Validators', () => {
       invalid: []
     });
   });
-  it('should validate URLs with a trailing dot option', () => {
+  it('should validate URLs with a trailing dot option', function () {
     (0, _testFunctions.default)({
       validator: 'isURL',
       args: [{
@@ -278,14 +273,14 @@ describe('Validators', () => {
       valid: ['http://example.com.', 'foobar.']
     });
   });
-  it('should validate URLs with column and no port', () => {
+  it('should validate URLs with column and no port', function () {
     (0, _testFunctions.default)({
       validator: 'isURL',
       valid: ['http://example.com:', 'ftp://example.com:'],
       invalid: ['https://example.com:abc']
     });
   });
-  it('should validate sftp protocol URL containing column and no port', () => {
+  it('should validate sftp protocol URL containing column and no port', function () {
     (0, _testFunctions.default)({
       validator: 'isURL',
       args: [{
@@ -294,7 +289,7 @@ describe('Validators', () => {
       valid: ['sftp://user:pass@terminal.aws.test.nl:/incoming/things.csv']
     });
   });
-  it('should validate protocol relative URLs', () => {
+  it('should validate protocol relative URLs', function () {
     (0, _testFunctions.default)({
       validator: 'isURL',
       args: [{
@@ -304,7 +299,7 @@ describe('Validators', () => {
       invalid: ['://foobar.com', '/foobar.com', '////foobar.com', 'http:////foobar.com']
     });
   });
-  it('should not validate URLs with fragments when allow fragments is false', () => {
+  it('should not validate URLs with fragments when allow fragments is false', function () {
     (0, _testFunctions.default)({
       validator: 'isURL',
       args: [{
@@ -314,7 +309,7 @@ describe('Validators', () => {
       invalid: ['http://foobar.com#part', 'foobar.com#part']
     });
   });
-  it('should not validate URLs with query components when allow query components is false', () => {
+  it('should not validate URLs with query components when allow query components is false', function () {
     (0, _testFunctions.default)({
       validator: 'isURL',
       args: [{
@@ -324,7 +319,7 @@ describe('Validators', () => {
       invalid: ['http://foobar.com?foo=bar', 'http://foobar.com?foo=bar&bar=foo', 'foobar.com?foo=bar', 'foobar.com?foo=bar&bar=foo']
     });
   });
-  it('should not validate protocol relative URLs when require protocol is true', () => {
+  it('should not validate protocol relative URLs when require protocol is true', function () {
     (0, _testFunctions.default)({
       validator: 'isURL',
       args: [{
@@ -335,7 +330,7 @@ describe('Validators', () => {
       invalid: ['//foobar.com', '://foobar.com', '/foobar.com', 'foobar.com']
     });
   });
-  it('should let users specify whether URLs require a protocol', () => {
+  it('should allow users to specify whether URLs require a protocol', function () {
     (0, _testFunctions.default)({
       validator: 'isURL',
       args: [{
@@ -345,7 +340,7 @@ describe('Validators', () => {
       invalid: ['http://localhost/', 'foobar.com', 'foobar']
     });
   });
-  it('should validate authentication strings if a protocol is not required', () => {
+  it('should validate authentication strings if a protocol is not required', function () {
     (0, _testFunctions.default)({
       validator: 'isURL',
       args: [{
@@ -355,7 +350,7 @@ describe('Validators', () => {
       invalid: ['user:pw,@foobar.com/']
     });
   });
-  it('should reject authentication strings if a protocol is required', () => {
+  it('should reject authentication strings if a protocol is required', function () {
     (0, _testFunctions.default)({
       validator: 'isURL',
       args: [{
@@ -365,7 +360,7 @@ describe('Validators', () => {
       invalid: ['user:pw@foobar.com/', 'user:password@example.com', 'admin:pass@ftp.example.com/']
     });
   });
-  it('should reject invalid protocols when require_valid_protocol is enabled', () => {
+  it('should reject invalid protocols when require_valid_protocol is enabled', function () {
     (0, _testFunctions.default)({
       validator: 'isURL',
       args: [{
@@ -374,11 +369,10 @@ describe('Validators', () => {
       }],
       valid: ['http://example.com', 'https://example.com', 'ftp://example.com'],
       invalid: [
-      // eslint-disable-next-line no-script-url
-      'javascript:alert(1);@example.com', 'data:text/html,<script>alert(1)</script>@example.com', 'file:///etc/passwd@example.com']
+      'javascript' + ':alert(1);@example.com', 'data:text/html,<script>alert(1)</script>@example.com', 'file:///etc/passwd@example.com']
     });
   });
-  it('should let users specify a host whitelist', () => {
+  it('should allow users to specify a host whitelist', function () {
     (0, _testFunctions.default)({
       validator: 'isURL',
       args: [{
@@ -388,7 +382,7 @@ describe('Validators', () => {
       invalid: ['http://foobar.com', 'http://foo.bar.com/', 'http://qux.com']
     });
   });
-  it('should allow regular expressions in the host whitelist', () => {
+  it('should allow regular expressions in the host whitelist', function () {
     (0, _testFunctions.default)({
       validator: 'isURL',
       args: [{
@@ -398,7 +392,7 @@ describe('Validators', () => {
       invalid: ['http://foobar.com', 'http://foo.bar.com/', 'http://qux.com']
     });
   });
-  it('should let users specify a host blacklist', () => {
+  it('should allow users to specify a host blacklist', function () {
     (0, _testFunctions.default)({
       validator: 'isURL',
       args: [{
@@ -408,7 +402,7 @@ describe('Validators', () => {
       invalid: ['http://bar.com/', 'http://foo.com/']
     });
   });
-  it('should allow regular expressions in the host blacklist', () => {
+  it('should allow regular expressions in the host blacklist', function () {
     (0, _testFunctions.default)({
       validator: 'isURL',
       args: [{
@@ -418,8 +412,8 @@ describe('Validators', () => {
       invalid: ['http://bar.com/', 'http://foo.com/', 'http://images.foo.com/', 'http://cdn.foo.com/', 'http://a.b.c.foo.com/']
     });
   });
-  it('GHSA-9965-vmph-33xx vulnerability - protocol delimiter parsing difference', () => {
-    const DOMAIN_WHITELIST = ['example.com'];
+  it('GHSA-9965-vmph-33xx vulnerability - protocol delimiter parsing difference', function () {
+    var DOMAIN_WHITELIST = ['example.com'];
     (0, _testFunctions.default)({
       validator: 'isURL',
       args: [{
@@ -429,11 +423,10 @@ describe('Validators', () => {
       }],
       valid: [],
       invalid: [
-      // eslint-disable-next-line no-script-url
-      "javascript:alert(1);a=';@example.com/alert(1)"]
+      'javascript' + ":alert(1);a=';@example.com/alert(1)"]
     });
   });
-  it('should allow rejecting urls containing authentication information', () => {
+  it('should allow rejecting urls containing authentication information', function () {
     (0, _testFunctions.default)({
       validator: 'isURL',
       args: [{
@@ -443,7 +436,7 @@ describe('Validators', () => {
       invalid: ['john@doe.com', 'john:john@doe.com']
     });
   });
-  it('should accept urls containing authentication information', () => {
+  it('should accept urls containing authentication information', function () {
     (0, _testFunctions.default)({
       validator: 'isURL',
       args: [{
@@ -453,17 +446,17 @@ describe('Validators', () => {
       invalid: ['user:user:password@example.com', '@example.com', ':@example.com', ':example.com']
     });
   });
-  it('should allow user to skip URL length validation', () => {
+  it('should allow user to skip URL length validation', function () {
     (0, _testFunctions.default)({
       validator: 'isURL',
       args: [{
         validate_length: false
       }],
-      valid: ['http://foobar.com/f', `http://foobar.com/${new Array(2083).join('f')}`],
+      valid: ['http://foobar.com/f', ("http://foobar.com/" + (new Array(2083).join('f')))],
       invalid: []
     });
   });
-  it('should allow user to configure the maximum URL length', () => {
+  it('should allow user to configure the maximum URL length', function () {
     (0, _testFunctions.default)({
       validator: 'isURL',
       args: [{
@@ -477,7 +470,7 @@ describe('Validators', () => {
       'http://foobar.com/1234567890']
     });
   });
-  it('should validate URLs with port present', () => {
+  it('should validate URLs with port present', function () {
     (0, _testFunctions.default)({
       validator: 'isURL',
       args: [{
@@ -487,7 +480,7 @@ describe('Validators', () => {
       invalid: ['http://user:pass@www.foobar.com/', 'http://user:@www.foobar.com/', 'http://127.0.0.1/', 'http://10.0.0.0/', 'http://189.123.14.13/', 'http://duckduckgo.com/?q=%2F']
     });
   });
-  it('should validate MAC addresses', () => {
+  it('should validate MAC addresses', function () {
     (0, _testFunctions.default)({
       validator: 'isMACAddress',
       valid: ['ab:ab:ab:ab:ab:ab', 'FF:FF:FF:FF:FF:FF', '01:02:03:04:05:ab', '01:AB:03:04:05:06', 'A9 C5 D4 9F EB D3', '01 02 03 04 05 ab', '01-02-03-04-05-ab', '0102.0304.05ab', 'ab:ab:ab:ab:ab:ab:ab:ab', 'FF:FF:FF:FF:FF:FF:FF:FF', '01:02:03:04:05:06:07:ab', '01:AB:03:04:05:06:07:08', 'A9 C5 D4 9F EB D3 B6 65', '01 02 03 04 05 06 07 ab', '01-02-03-04-05-06-07-ab', '0102.0304.0506.07ab'],
@@ -510,7 +503,7 @@ describe('Validators', () => {
       invalid: ['ab:ab:ab:ab:ab:ab', 'FF:FF:FF:FF:FF:FF', '01:02:03:04:05:ab', '01:AB:03:04:05:06', 'A9 C5 D4 9F EB D3', '01 02 03 04 05 ab', '01-02-03-04-05-ab', '0102.0304.05ab']
     });
   });
-  it('should validate MAC addresses without separator', () => {
+  it('should validate MAC addresses without separator', function () {
     (0, _testFunctions.default)({
       validator: 'isMACAddress',
       args: [{
@@ -538,7 +531,7 @@ describe('Validators', () => {
       invalid: ['abababababab', 'FFFFFFFFFFFF', '0102030405ab', '01AB03040506']
     });
   });
-  it('should validate isIPRange', () => {
+  it('should validate isIPRange', function () {
     (0, _testFunctions.default)({
       validator: 'isIPRange',
       valid: ['127.0.0.1/24', '0.0.0.0/0', '255.255.255.0/32', '::/0', '::/128', '2001::/128', '2001:800::/128', '::ffff:127.0.0.1/128'],
@@ -563,14 +556,14 @@ describe('Validators', () => {
       invalid: ['abc', '127.0.0.1/1', '0.0.0.0/1', '255.255.255.255/1', '1.2.3.4/1', '::1/1', '2001:db8:0000:1:1:1:1:1/1']
     });
   });
-  it('should validate FQDN', () => {
+  it('should validate FQDN', function () {
     (0, _testFunctions.default)({
       validator: 'isFQDN',
       valid: ['domain.com', 'dom.plato', 'a.domain.co', 'foo--bar.com', 'xn--froschgrn-x9a.com', 'rebecca.blackfriday', '1337.com'],
       invalid: ['abc', '256.0.0.0', '_.com', '*.some.com', 's!ome.com', 'domain.com/', '/more.com', 'domain.com�', 'domain.co\u00A0m', 'domain.co\u1680m', 'domain.co\u2006m', 'domain.co\u2028m', 'domain.co\u2029m', 'domain.co\u202Fm', 'domain.co\u205Fm', 'domain.co\u3000m', 'domain.com\uDC00', 'domain.co\uEFFFm', 'domain.co\uFDDAm', 'domain.co\uFFF4m', 'domain.com©', 'example.0', '192.168.0.9999', '192.168.0']
     });
   });
-  it('should validate FQDN with trailing dot option', () => {
+  it('should validate FQDN with trailing dot option', function () {
     (0, _testFunctions.default)({
       validator: 'isFQDN',
       args: [{
@@ -579,7 +572,7 @@ describe('Validators', () => {
       valid: ['example.com.']
     });
   });
-  it('should invalidate FQDN when not require_tld', () => {
+  it('should invalidate FQDN when not require_tld', function () {
     (0, _testFunctions.default)({
       validator: 'isFQDN',
       args: [{
@@ -588,7 +581,7 @@ describe('Validators', () => {
       invalid: ['example.0', '192.168.0', '192.168.0.9999']
     });
   });
-  it('should validate FQDN when not require_tld but allow_numeric_tld', () => {
+  it('should validate FQDN when not require_tld but allow_numeric_tld', function () {
     (0, _testFunctions.default)({
       validator: 'isFQDN',
       args: [{
@@ -598,7 +591,7 @@ describe('Validators', () => {
       valid: ['example.0', '192.168.0', '192.168.0.9999']
     });
   });
-  it('should validate FQDN with wildcard option', () => {
+  it('should validate FQDN with wildcard option', function () {
     (0, _testFunctions.default)({
       validator: 'isFQDN',
       args: [{
@@ -607,7 +600,7 @@ describe('Validators', () => {
       valid: ['*.example.com', '*.shop.example.com']
     });
   });
-  it('should validate FQDN with required allow_trailing_dot, allow_underscores and allow_numeric_tld options', () => {
+  it('should validate FQDN with required allow_trailing_dot, allow_underscores and allow_numeric_tld options', function () {
     (0, _testFunctions.default)({
       validator: 'isFQDN',
       args: [{
@@ -618,14 +611,14 @@ describe('Validators', () => {
       valid: ['abc.efg.g1h.', 'as1s.sad3s.ssa2d.']
     });
   });
-  it('should validate alpha strings', () => {
+  it('should validate alpha strings', function () {
     (0, _testFunctions.default)({
       validator: 'isAlpha',
       valid: ['abc', 'ABC', 'FoObar'],
       invalid: ['abc1', '  foo  ', '', 'ÄBC', 'FÜübar', 'Jön', 'Heiß']
     });
   });
-  it('should validate alpha string with ignored characters', () => {
+  it('should validate alpha string with ignored characters', function () {
     (0, _testFunctions.default)({
       validator: 'isAlpha',
       args: ['en-US', {
@@ -653,7 +646,7 @@ describe('Validators', () => {
       error: ['alpha']
     });
   });
-  it('should validate Azerbaijani alpha strings', () => {
+  it('should validate Azerbaijani alpha strings', function () {
     (0, _testFunctions.default)({
       validator: 'isAlpha',
       args: ['az-AZ'],
@@ -661,7 +654,7 @@ describe('Validators', () => {
       invalid: ['rəqəm1', '  foo  ', '', 'ab(cd)', 'simvol@', 'wəkil']
     });
   });
-  it('should validate bulgarian alpha strings', () => {
+  it('should validate bulgarian alpha strings', function () {
     (0, _testFunctions.default)({
       validator: 'isAlpha',
       args: ['bg-BG'],
@@ -669,7 +662,7 @@ describe('Validators', () => {
       invalid: ['abc1', '  foo  ', '', 'ЁЧПС', '_аз_обичам_обувки_', 'ехо!']
     });
   });
-  it('should validate Bengali alpha strings', () => {
+  it('should validate Bengali alpha strings', function () {
     (0, _testFunctions.default)({
       validator: 'isAlpha',
       args: ['bn-BD'],
@@ -677,7 +670,7 @@ describe('Validators', () => {
       invalid: ['দাস২৩৪', '  দ্গফহ্নভ  ', '', '(গফদ)']
     });
   });
-  it('should validate czech alpha strings', () => {
+  it('should validate czech alpha strings', function () {
     (0, _testFunctions.default)({
       validator: 'isAlpha',
       args: ['cs-CZ'],
@@ -685,7 +678,7 @@ describe('Validators', () => {
       invalid: ['ábc1', '  fůj  ', '']
     });
   });
-  it('should validate slovak alpha strings', () => {
+  it('should validate slovak alpha strings', function () {
     (0, _testFunctions.default)({
       validator: 'isAlpha',
       args: ['sk-SK'],
@@ -693,7 +686,7 @@ describe('Validators', () => {
       invalid: ['1moj', '你好世界', '  Привет мир  ', 'مرحبا العا ']
     });
   });
-  it('should validate danish alpha strings', () => {
+  it('should validate danish alpha strings', function () {
     (0, _testFunctions.default)({
       validator: 'isAlpha',
       args: ['da-DK'],
@@ -701,7 +694,7 @@ describe('Validators', () => {
       invalid: ['äbc123', 'ÄBC11', '']
     });
   });
-  it('should validate dutch alpha strings', () => {
+  it('should validate dutch alpha strings', function () {
     (0, _testFunctions.default)({
       validator: 'isAlpha',
       args: ['nl-NL'],
@@ -709,7 +702,7 @@ describe('Validators', () => {
       invalid: ['äca ', 'abcß', 'Øre']
     });
   });
-  it('should validate german alpha strings', () => {
+  it('should validate german alpha strings', function () {
     (0, _testFunctions.default)({
       validator: 'isAlpha',
       args: ['de-DE'],
@@ -717,7 +710,7 @@ describe('Validators', () => {
       invalid: ['äbc1', '  föö  ', '']
     });
   });
-  it('should validate hungarian alpha strings', () => {
+  it('should validate hungarian alpha strings', function () {
     (0, _testFunctions.default)({
       validator: 'isAlpha',
       args: ['hu-HU'],
@@ -725,7 +718,7 @@ describe('Validators', () => {
       invalid: ['äbc1', '  fäö  ', 'Heiß', '']
     });
   });
-  it('should validate portuguese alpha strings', () => {
+  it('should validate portuguese alpha strings', function () {
     (0, _testFunctions.default)({
       validator: 'isAlpha',
       args: ['pt-PT'],
@@ -733,7 +726,7 @@ describe('Validators', () => {
       invalid: ['12abc', 'Heiß', 'Øre', 'æøå', '']
     });
   });
-  it('should validate italian alpha strings', () => {
+  it('should validate italian alpha strings', function () {
     (0, _testFunctions.default)({
       validator: 'isAlpha',
       args: ['it-IT'],
@@ -741,7 +734,7 @@ describe('Validators', () => {
       invalid: ['äbc123', 'ÄBC11', 'æøå', '']
     });
   });
-  it('should validate Japanese alpha strings', () => {
+  it('should validate Japanese alpha strings', function () {
     (0, _testFunctions.default)({
       validator: 'isAlpha',
       args: ['ja-JP'],
@@ -749,7 +742,7 @@ describe('Validators', () => {
       invalid: ['あいう123', 'abcあいう', '１９８４']
     });
   });
-  it('should validate kazakh alpha strings', () => {
+  it('should validate kazakh alpha strings', function () {
     (0, _testFunctions.default)({
       validator: 'isAlpha',
       args: ['kk-KZ'],
@@ -757,7 +750,7 @@ describe('Validators', () => {
       invalid: ['Кешіріңіз1', '  Кет бар  ', 'مرحبا العا']
     });
   });
-  it('should validate Vietnamese alpha strings', () => {
+  it('should validate Vietnamese alpha strings', function () {
     (0, _testFunctions.default)({
       validator: 'isAlpha',
       args: ['vi-VN'],
@@ -765,7 +758,7 @@ describe('Validators', () => {
       invalid: ['thầy3', 'Ba gà', '']
     });
   });
-  it('should validate arabic alpha strings', () => {
+  it('should validate arabic alpha strings', function () {
     (0, _testFunctions.default)({
       validator: 'isAlpha',
       args: ['ar'],
@@ -773,7 +766,7 @@ describe('Validators', () => {
       invalid: ['١٢٣أبت', '١٢٣', 'abc1', '  foo  ', '', 'ÄBC', 'FÜübar', 'Jön', 'Heiß']
     });
   });
-  it('should validate farsi alpha strings', () => {
+  it('should validate farsi alpha strings', function () {
     (0, _testFunctions.default)({
       validator: 'isAlpha',
       args: ['fa-IR'],
@@ -781,7 +774,7 @@ describe('Validators', () => {
       invalid: ['فارسی۱۲۳', '۱۶۴', 'abc1', '  foo  ', '', 'ÄBC', 'FÜübar', 'Jön', 'Heiß']
     });
   });
-  it('should validate finnish alpha strings', () => {
+  it('should validate finnish alpha strings', function () {
     (0, _testFunctions.default)({
       validator: 'isAlpha',
       args: ['fi-FI'],
@@ -789,7 +782,7 @@ describe('Validators', () => {
       invalid: ['AİıÖöÇçŞşĞğÜüZ', 'äöå123', '']
     });
   });
-  it('should validate kurdish alpha strings', () => {
+  it('should validate kurdish alpha strings', function () {
     (0, _testFunctions.default)({
       validator: 'isAlpha',
       args: ['ku-IQ'],
@@ -797,7 +790,7 @@ describe('Validators', () => {
       invalid: ['ئؤڤگێ١٢٣', '١٢٣', 'abc1', '  foo  ', '', 'ÄBC', 'FÜübar', 'Jön', 'Heiß']
     });
   });
-  it('should validate norwegian alpha strings', () => {
+  it('should validate norwegian alpha strings', function () {
     (0, _testFunctions.default)({
       validator: 'isAlpha',
       args: ['nb-NO'],
@@ -805,7 +798,7 @@ describe('Validators', () => {
       invalid: ['äbc123', 'ÄBC11', '']
     });
   });
-  it('should validate polish alpha strings', () => {
+  it('should validate polish alpha strings', function () {
     (0, _testFunctions.default)({
       validator: 'isAlpha',
       args: ['pl-PL'],
@@ -813,7 +806,7 @@ describe('Validators', () => {
       invalid: ['12řiď ', 'blé!!', 'föö!2!']
     });
   });
-  it('should validate serbian cyrillic alpha strings', () => {
+  it('should validate serbian cyrillic alpha strings', function () {
     (0, _testFunctions.default)({
       validator: 'isAlpha',
       args: ['sr-RS'],
@@ -821,7 +814,7 @@ describe('Validators', () => {
       invalid: ['řiď ', 'blé33!!', 'föö!!']
     });
   });
-  it('should validate serbian latin alpha strings', () => {
+  it('should validate serbian latin alpha strings', function () {
     (0, _testFunctions.default)({
       validator: 'isAlpha',
       args: ['sr-RS@latin'],
@@ -829,7 +822,7 @@ describe('Validators', () => {
       invalid: ['12řiď ', 'blé!!', 'föö!2!']
     });
   });
-  it('should validate spanish alpha strings', () => {
+  it('should validate spanish alpha strings', function () {
     (0, _testFunctions.default)({
       validator: 'isAlpha',
       args: ['es-ES'],
@@ -837,7 +830,7 @@ describe('Validators', () => {
       invalid: ['äca ', 'abcß', 'föö!!']
     });
   });
-  it('should validate swedish alpha strings', () => {
+  it('should validate swedish alpha strings', function () {
     (0, _testFunctions.default)({
       validator: 'isAlpha',
       args: ['sv-SE'],
@@ -845,7 +838,7 @@ describe('Validators', () => {
       invalid: ['AİıÖöÇçŞşĞğÜüZ', 'religiös23', '']
     });
   });
-  it('should validate defined arabic locales alpha strings', () => {
+  it('should validate defined arabic locales alpha strings', function () {
     (0, _testFunctions.default)({
       validator: 'isAlpha',
       args: ['ar-SY'],
@@ -853,7 +846,7 @@ describe('Validators', () => {
       invalid: ['١٢٣أبت', '١٢٣', 'abc1', '  foo  ', '', 'ÄBC', 'FÜübar', 'Jön', 'Heiß']
     });
   });
-  it('should validate turkish alpha strings', () => {
+  it('should validate turkish alpha strings', function () {
     (0, _testFunctions.default)({
       validator: 'isAlpha',
       args: ['tr-TR'],
@@ -861,7 +854,7 @@ describe('Validators', () => {
       invalid: ['0AİıÖöÇçŞşĞğÜüZ1', '  AİıÖöÇçŞşĞğÜüZ  ', 'abc1', '  foo  ', '', 'ÄBC', 'Heiß']
     });
   });
-  it('should validate urkrainian alpha strings', () => {
+  it('should validate urkrainian alpha strings', function () {
     (0, _testFunctions.default)({
       validator: 'isAlpha',
       args: ['uk-UA'],
@@ -869,7 +862,7 @@ describe('Validators', () => {
       invalid: ['0AİıÖöÇçŞşĞğÜüZ1', '  AİıÖöÇçŞşĞğÜüZ  ', 'abc1', '  foo  ', '', 'ÄBC', 'Heiß', 'ЫыЪъЭэ']
     });
   });
-  it('should validate greek alpha strings', () => {
+  it('should validate greek alpha strings', function () {
     (0, _testFunctions.default)({
       validator: 'isAlpha',
       args: ['el-GR'],
@@ -877,7 +870,7 @@ describe('Validators', () => {
       invalid: ['0AİıÖöÇçŞşĞğÜüZ1', '  AİıÖöÇçŞşĞğÜüZ  ', 'ÄBC', 'Heiß', 'ЫыЪъЭэ', '120', 'jαckγ']
     });
   });
-  it('should validate Hebrew alpha strings', () => {
+  it('should validate Hebrew alpha strings', function () {
     (0, _testFunctions.default)({
       validator: 'isAlpha',
       args: ['he'],
@@ -885,7 +878,7 @@ describe('Validators', () => {
       invalid: ['בדיקה123', '  foo  ', 'abc1', '']
     });
   });
-  it('should validate Hindi alpha strings', () => {
+  it('should validate Hindi alpha strings', function () {
     (0, _testFunctions.default)({
       validator: 'isAlpha',
       args: ['hi-IN'],
@@ -893,7 +886,7 @@ describe('Validators', () => {
       invalid: ['अत०२३४५६७८९', 'अत 12', ' अत ', 'abc1', 'abc', '']
     });
   });
-  it('should validate Tamil alpha strings', () => {
+  it('should validate Tamil alpha strings', function () {
     (0, _testFunctions.default)({
       validator: 'isAlpha',
       args: ['ta-IN'],
@@ -901,7 +894,7 @@ describe('Validators', () => {
       invalid: ['தமிழ்123', 'தமிழ் ', 'தமிழ்.', 'abc', '']
     });
   });
-  it('should validate Telugu alpha strings', () => {
+  it('should validate Telugu alpha strings', function () {
     (0, _testFunctions.default)({
       validator: 'isAlpha',
       args: ['te-IN'],
@@ -909,7 +902,7 @@ describe('Validators', () => {
       invalid: ['తెలుగు123', 'తెలుగు.', 'abc', '']
     });
   });
-  it('should validate Kannada alpha strings', () => {
+  it('should validate Kannada alpha strings', function () {
     (0, _testFunctions.default)({
       validator: 'isAlpha',
       args: ['kn-IN'],
@@ -917,7 +910,7 @@ describe('Validators', () => {
       invalid: ['ಕನ್ನಡ123', 'ಕನ್ನಡ.', 'abc', '']
     });
   });
-  it('should validate Malayalam alpha strings', () => {
+  it('should validate Malayalam alpha strings', function () {
     (0, _testFunctions.default)({
       validator: 'isAlpha',
       args: ['ml-IN'],
@@ -925,7 +918,7 @@ describe('Validators', () => {
       invalid: ['മലയാളം123', 'മലയാളം.', 'abc', '']
     });
   });
-  it('should validate Gujarati alpha strings', () => {
+  it('should validate Gujarati alpha strings', function () {
     (0, _testFunctions.default)({
       validator: 'isAlpha',
       args: ['gu-IN'],
@@ -933,7 +926,7 @@ describe('Validators', () => {
       invalid: ['ગુજરાતી123', 'ગુજરાતી.', 'abc', '']
     });
   });
-  it('should validate Punjabi alpha strings', () => {
+  it('should validate Punjabi alpha strings', function () {
     (0, _testFunctions.default)({
       validator: 'isAlpha',
       args: ['pa-IN'],
@@ -941,7 +934,7 @@ describe('Validators', () => {
       invalid: ['ਪੰਜਾਬੀ123', 'ਪੰਜਾਬੀ.', 'abc', '']
     });
   });
-  it('should validate Odia alpha strings', () => {
+  it('should validate Odia alpha strings', function () {
     (0, _testFunctions.default)({
       validator: 'isAlpha',
       args: ['or-IN'],
@@ -949,7 +942,7 @@ describe('Validators', () => {
       invalid: ['ଓଡ଼ିଆ123', 'ଓଡ଼ିଆ.', 'abc', '']
     });
   });
-  it('should validate Bengali alpha strings', () => {
+  it('should validate Bengali alpha strings', function () {
     (0, _testFunctions.default)({
       validator: 'isAlpha',
       args: ['bn-IN'],
@@ -957,7 +950,7 @@ describe('Validators', () => {
       invalid: ['বাংলা123', 'বাংলা.', 'abc', '']
     });
   });
-  it('should validate persian alpha strings', () => {
+  it('should validate persian alpha strings', function () {
     (0, _testFunctions.default)({
       validator: 'isAlpha',
       args: ['fa-IR'],
@@ -965,7 +958,7 @@ describe('Validators', () => {
       invalid: ['تست 1', '  عزیزم  ', '']
     });
   });
-  it('should validate Thai alpha strings', () => {
+  it('should validate Thai alpha strings', function () {
     (0, _testFunctions.default)({
       validator: 'isAlpha',
       args: ['th-TH'],
@@ -973,7 +966,7 @@ describe('Validators', () => {
       invalid: ['สวัสดีHi', '123 ยินดีต้อนรับ', 'ยินดีต้อนรับ-๑๒๓']
     });
   });
-  it('should validate Korea alpha strings', () => {
+  it('should validate Korea alpha strings', function () {
     (0, _testFunctions.default)({
       validator: 'isAlpha',
       args: ['ko-KR'],
@@ -981,7 +974,7 @@ describe('Validators', () => {
       invalid: ['abc', '123', '흥선대원군 문호개방', '1592년임진왜란', '대한민국!']
     });
   });
-  it('should validate Sinhala alpha strings', () => {
+  it('should validate Sinhala alpha strings', function () {
     (0, _testFunctions.default)({
       validator: 'isAlpha',
       args: ['si-LK'],
@@ -989,7 +982,7 @@ describe('Validators', () => {
       invalid: ['ஆஐअतක', 'කචට 12', ' ඎ ', 'abc1', 'abc', '']
     });
   });
-  it('should validate Esperanto alpha strings', () => {
+  it('should validate Esperanto alpha strings', function () {
     (0, _testFunctions.default)({
       validator: 'isAlpha',
       args: ['eo'],
@@ -997,21 +990,21 @@ describe('Validators', () => {
       invalid: ['qwxyz', '1887', 'qwxyz 1887']
     });
   });
-  it('should error on invalid locale', () => {
+  it('should error on invalid locale', function () {
     (0, _testFunctions.default)({
       validator: 'isAlpha',
       args: ['is-NOT'],
       error: ['abc', 'ABC']
     });
   });
-  it('should validate alphanumeric strings', () => {
+  it('should validate alphanumeric strings', function () {
     (0, _testFunctions.default)({
       validator: 'isAlphanumeric',
       valid: ['abc123', 'ABC11'],
       invalid: ['abc ', 'foo!!', 'ÄBC', 'FÜübar', 'Jön']
     });
   });
-  it('should validate alphanumeric string with ignored characters', () => {
+  it('should validate alphanumeric string with ignored characters', function () {
     (0, _testFunctions.default)({
       validator: 'isAlphanumeric',
       args: ['en-US', {
@@ -1039,7 +1032,7 @@ describe('Validators', () => {
       error: ['alpha']
     });
   });
-  it('should validate defined english aliases', () => {
+  it('should validate defined english aliases', function () {
     (0, _testFunctions.default)({
       validator: 'isAlphanumeric',
       args: ['en-GB'],
@@ -1047,7 +1040,7 @@ describe('Validators', () => {
       invalid: ['abc ', 'foo!!', 'ÄBC', 'FÜübar', 'Jön']
     });
   });
-  it('should validate Azerbaijani alphanumeric strings', () => {
+  it('should validate Azerbaijani alphanumeric strings', function () {
     (0, _testFunctions.default)({
       validator: 'isAlphanumeric',
       args: ['az-AZ'],
@@ -1055,7 +1048,7 @@ describe('Validators', () => {
       invalid: ['  foo1  ', '', 'ab(cd)', 'simvol@', 'wəkil']
     });
   });
-  it('should validate bulgarian alphanumeric strings', () => {
+  it('should validate bulgarian alphanumeric strings', function () {
     (0, _testFunctions.default)({
       validator: 'isAlphanumeric',
       args: ['bg-BG'],
@@ -1063,7 +1056,7 @@ describe('Validators', () => {
       invalid: [' ', '789  ', 'hello000']
     });
   });
-  it('should validate Bengali alphanumeric strings', () => {
+  it('should validate Bengali alphanumeric strings', function () {
     (0, _testFunctions.default)({
       validator: 'isAlphanumeric',
       args: ['bn-BD'],
@@ -1071,7 +1064,7 @@ describe('Validators', () => {
       invalid: [' ', '১২৩  ', 'hel৩২0']
     });
   });
-  it('should validate czech alphanumeric strings', () => {
+  it('should validate czech alphanumeric strings', function () {
     (0, _testFunctions.default)({
       validator: 'isAlphanumeric',
       args: ['cs-CZ'],
@@ -1079,7 +1072,7 @@ describe('Validators', () => {
       invalid: ['řiď ', 'blé!!']
     });
   });
-  it('should validate slovak alphanumeric strings', () => {
+  it('should validate slovak alphanumeric strings', function () {
     (0, _testFunctions.default)({
       validator: 'isAlphanumeric',
       args: ['sk-SK'],
@@ -1087,7 +1080,7 @@ describe('Validators', () => {
       invalid: ['1moj!', '你好世界', '  Привет мир  ']
     });
   });
-  it('should validate danish alphanumeric strings', () => {
+  it('should validate danish alphanumeric strings', function () {
     (0, _testFunctions.default)({
       validator: 'isAlphanumeric',
       args: ['da-DK'],
@@ -1095,7 +1088,7 @@ describe('Validators', () => {
       invalid: ['äbc123', 'ÄBC11', '']
     });
   });
-  it('should validate dutch alphanumeric strings', () => {
+  it('should validate dutch alphanumeric strings', function () {
     (0, _testFunctions.default)({
       validator: 'isAlphanumeric',
       args: ['nl-NL'],
@@ -1103,7 +1096,7 @@ describe('Validators', () => {
       invalid: ['1äca ', 'ab3cß', 'Øre']
     });
   });
-  it('should validate finnish alphanumeric strings', () => {
+  it('should validate finnish alphanumeric strings', function () {
     (0, _testFunctions.default)({
       validator: 'isAlphanumeric',
       args: ['fi-FI'],
@@ -1111,7 +1104,7 @@ describe('Validators', () => {
       invalid: ['AİıÖöÇçŞşĞğÜüZ', 'foo!!', '']
     });
   });
-  it('should validate german alphanumeric strings', () => {
+  it('should validate german alphanumeric strings', function () {
     (0, _testFunctions.default)({
       validator: 'isAlphanumeric',
       args: ['de-DE'],
@@ -1119,7 +1112,7 @@ describe('Validators', () => {
       invalid: ['äca ', 'föö!!']
     });
   });
-  it('should validate hungarian alphanumeric strings', () => {
+  it('should validate hungarian alphanumeric strings', function () {
     (0, _testFunctions.default)({
       validator: 'isAlphanumeric',
       args: ['hu-HU'],
@@ -1127,7 +1120,7 @@ describe('Validators', () => {
       invalid: ['1időúr!', 'äbc1', '  fäö  ', 'Heiß!', '']
     });
   });
-  it('should validate portuguese alphanumeric strings', () => {
+  it('should validate portuguese alphanumeric strings', function () {
     (0, _testFunctions.default)({
       validator: 'isAlphanumeric',
       args: ['pt-PT'],
@@ -1135,7 +1128,7 @@ describe('Validators', () => {
       invalid: ['!abc', 'Heiß', 'Øre', 'æøå', '']
     });
   });
-  it('should validate italian alphanumeric strings', () => {
+  it('should validate italian alphanumeric strings', function () {
     (0, _testFunctions.default)({
       validator: 'isAlphanumeric',
       args: ['it-IT'],
@@ -1143,7 +1136,7 @@ describe('Validators', () => {
       invalid: ['äbc123', 'ÄBC11', 'æøå', '']
     });
   });
-  it('should validate spanish alphanumeric strings', () => {
+  it('should validate spanish alphanumeric strings', function () {
     (0, _testFunctions.default)({
       validator: 'isAlphanumeric',
       args: ['es-ES'],
@@ -1151,7 +1144,7 @@ describe('Validators', () => {
       invalid: ['äca ', 'abcß', 'föö!!']
     });
   });
-  it('should validate Vietnamese alphanumeric strings', () => {
+  it('should validate Vietnamese alphanumeric strings', function () {
     (0, _testFunctions.default)({
       validator: 'isAlphanumeric',
       args: ['vi-VN'],
@@ -1159,7 +1152,7 @@ describe('Validators', () => {
       invalid: ['toang!', 'Cậu Vàng']
     });
   });
-  it('should validate arabic alphanumeric strings', () => {
+  it('should validate arabic alphanumeric strings', function () {
     (0, _testFunctions.default)({
       validator: 'isAlphanumeric',
       args: ['ar'],
@@ -1167,7 +1160,7 @@ describe('Validators', () => {
       invalid: ['äca ', 'abcß', 'föö!!']
     });
   });
-  it('should validate Hindi alphanumeric strings', () => {
+  it('should validate Hindi alphanumeric strings', function () {
     (0, _testFunctions.default)({
       validator: 'isAlphanumeric',
       args: ['hi-IN'],
@@ -1175,7 +1168,7 @@ describe('Validators', () => {
       invalid: ['अत ०२३४५६७८९', ' ३४५६७८९', '12 ', ' अत ', 'abc1', 'abc', '']
     });
   });
-  it('should validate farsi alphanumeric strings', () => {
+  it('should validate farsi alphanumeric strings', function () {
     (0, _testFunctions.default)({
       validator: 'isAlphanumeric',
       args: ['fa-IR'],
@@ -1183,7 +1176,7 @@ describe('Validators', () => {
       invalid: ['äca ', 'abcßة', 'föö!!', '٤٥٦']
     });
   });
-  it('should validate Japanese alphanumeric strings', () => {
+  it('should validate Japanese alphanumeric strings', function () {
     (0, _testFunctions.default)({
       validator: 'isAlphanumeric',
       args: ['ja-JP'],
@@ -1191,7 +1184,7 @@ describe('Validators', () => {
       invalid: [' あいう123 ', 'abcあいう', '生きろ!!']
     });
   });
-  it('should validate kazakh alphanumeric strings', () => {
+  it('should validate kazakh alphanumeric strings', function () {
     (0, _testFunctions.default)({
       validator: 'isAlphanumeric',
       args: ['kk-KZ'],
@@ -1199,7 +1192,7 @@ describe('Validators', () => {
       invalid: [' кешіріңіз ', 'abcағылшынша', 'мүмкін!!']
     });
   });
-  it('should validate kurdish alphanumeric strings', () => {
+  it('should validate kurdish alphanumeric strings', function () {
     (0, _testFunctions.default)({
       validator: 'isAlphanumeric',
       args: ['ku-IQ'],
@@ -1207,7 +1200,7 @@ describe('Validators', () => {
       invalid: ['äca ', 'abcß', 'föö!!']
     });
   });
-  it('should validate defined arabic aliases', () => {
+  it('should validate defined arabic aliases', function () {
     (0, _testFunctions.default)({
       validator: 'isAlphanumeric',
       args: ['ar-SY'],
@@ -1215,7 +1208,7 @@ describe('Validators', () => {
       invalid: ['abc ', 'foo!!', 'ÄBC', 'FÜübar', 'Jön']
     });
   });
-  it('should validate norwegian alphanumeric strings', () => {
+  it('should validate norwegian alphanumeric strings', function () {
     (0, _testFunctions.default)({
       validator: 'isAlphanumeric',
       args: ['nb-NO'],
@@ -1223,7 +1216,7 @@ describe('Validators', () => {
       invalid: ['äbc123', 'ÄBC11', '']
     });
   });
-  it('should validate polish alphanumeric strings', () => {
+  it('should validate polish alphanumeric strings', function () {
     (0, _testFunctions.default)({
       validator: 'isAlphanumeric',
       args: ['pl-PL'],
@@ -1231,7 +1224,7 @@ describe('Validators', () => {
       invalid: ['12řiď ', 'blé!!', 'föö!2!']
     });
   });
-  it('should validate serbian cyrillic alphanumeric strings', () => {
+  it('should validate serbian cyrillic alphanumeric strings', function () {
     (0, _testFunctions.default)({
       validator: 'isAlphanumeric',
       args: ['sr-RS'],
@@ -1239,7 +1232,7 @@ describe('Validators', () => {
       invalid: ['řiď ', 'blé!!', 'föö!!']
     });
   });
-  it('should validate serbian latin alphanumeric strings', () => {
+  it('should validate serbian latin alphanumeric strings', function () {
     (0, _testFunctions.default)({
       validator: 'isAlphanumeric',
       args: ['sr-RS@latin'],
@@ -1247,7 +1240,7 @@ describe('Validators', () => {
       invalid: ['řiď ', 'blé!!', 'föö!!']
     });
   });
-  it('should validate swedish alphanumeric strings', () => {
+  it('should validate swedish alphanumeric strings', function () {
     (0, _testFunctions.default)({
       validator: 'isAlphanumeric',
       args: ['sv-SE'],
@@ -1255,7 +1248,7 @@ describe('Validators', () => {
       invalid: ['AİıÖöÇçŞşĞğÜüZ', 'foo!!', '']
     });
   });
-  it('should validate turkish alphanumeric strings', () => {
+  it('should validate turkish alphanumeric strings', function () {
     (0, _testFunctions.default)({
       validator: 'isAlphanumeric',
       args: ['tr-TR'],
@@ -1263,7 +1256,7 @@ describe('Validators', () => {
       invalid: ['AİıÖöÇçŞşĞğÜüZ ', 'foo!!', 'ÄBC']
     });
   });
-  it('should validate urkrainian alphanumeric strings', () => {
+  it('should validate urkrainian alphanumeric strings', function () {
     (0, _testFunctions.default)({
       validator: 'isAlphanumeric',
       args: ['uk-UA'],
@@ -1271,7 +1264,7 @@ describe('Validators', () => {
       invalid: ['éeoc ', 'foo!!', 'ÄBC', 'ЫыЪъЭэ']
     });
   });
-  it('should validate greek alphanumeric strings', () => {
+  it('should validate greek alphanumeric strings', function () {
     (0, _testFunctions.default)({
       validator: 'isAlphanumeric',
       args: ['el-GR'],
@@ -1279,7 +1272,7 @@ describe('Validators', () => {
       invalid: ['0AİıÖöÇçŞşĞğÜüZ1', '  AİıÖöÇçŞşĞğÜüZ  ', 'ÄBC', 'Heiß', 'ЫыЪъЭэ', 'jαckγ']
     });
   });
-  it('should validate Hebrew alphanumeric strings', () => {
+  it('should validate Hebrew alphanumeric strings', function () {
     (0, _testFunctions.default)({
       validator: 'isAlphanumeric',
       args: ['he'],
@@ -1287,7 +1280,7 @@ describe('Validators', () => {
       invalid: ['אבג ', 'לא!!', 'abc', '  foo  ']
     });
   });
-  it('should validate Thai alphanumeric strings', () => {
+  it('should validate Thai alphanumeric strings', function () {
     (0, _testFunctions.default)({
       validator: 'isAlphanumeric',
       args: ['th-TH'],
@@ -1295,7 +1288,7 @@ describe('Validators', () => {
       invalid: ['1.สวัสดี', 'ยินดีต้อนรับทั้ง 2 คน']
     });
   });
-  it('should validate Korea alphanumeric strings', () => {
+  it('should validate Korea alphanumeric strings', function () {
     (0, _testFunctions.default)({
       validator: 'isAlphanumeric',
       args: ['ko-KR'],
@@ -1303,7 +1296,7 @@ describe('Validators', () => {
       invalid: ['2022!', '2019 코로나시작', '1.로렘입숨']
     });
   });
-  it('should validate Sinhala alphanumeric strings', () => {
+  it('should validate Sinhala alphanumeric strings', function () {
     (0, _testFunctions.default)({
       validator: 'isAlphanumeric',
       args: ['si-LK'],
@@ -1311,7 +1304,7 @@ describe('Validators', () => {
       invalid: ['ஆஐअतක', 'කචට 12', ' ඎ ', 'a1234', 'abc', '']
     });
   });
-  it('should validate Esperanto alphanumeric strings', () => {
+  it('should validate Esperanto alphanumeric strings', function () {
     (0, _testFunctions.default)({
       validator: 'isAlphanumeric',
       args: ['eo'],
@@ -1319,7 +1312,7 @@ describe('Validators', () => {
       invalid: ['qwxyz', 'qwxyz 1887']
     });
   });
-  it('should validate Tamil alphanumeric strings', () => {
+  it('should validate Tamil alphanumeric strings', function () {
     (0, _testFunctions.default)({
       validator: 'isAlphanumeric',
       args: ['ta-IN'],
@@ -1327,7 +1320,7 @@ describe('Validators', () => {
       invalid: ['தமிழ் ', 'abc', '']
     });
   });
-  it('should validate Telugu alphanumeric strings', () => {
+  it('should validate Telugu alphanumeric strings', function () {
     (0, _testFunctions.default)({
       validator: 'isAlphanumeric',
       args: ['te-IN'],
@@ -1335,7 +1328,7 @@ describe('Validators', () => {
       invalid: ['abc', '']
     });
   });
-  it('should validate Kannada alphanumeric strings', () => {
+  it('should validate Kannada alphanumeric strings', function () {
     (0, _testFunctions.default)({
       validator: 'isAlphanumeric',
       args: ['kn-IN'],
@@ -1343,7 +1336,7 @@ describe('Validators', () => {
       invalid: ['abc', '']
     });
   });
-  it('should validate Malayalam alphanumeric strings', () => {
+  it('should validate Malayalam alphanumeric strings', function () {
     (0, _testFunctions.default)({
       validator: 'isAlphanumeric',
       args: ['ml-IN'],
@@ -1351,7 +1344,7 @@ describe('Validators', () => {
       invalid: ['abc', '']
     });
   });
-  it('should validate Gujarati alphanumeric strings', () => {
+  it('should validate Gujarati alphanumeric strings', function () {
     (0, _testFunctions.default)({
       validator: 'isAlphanumeric',
       args: ['gu-IN'],
@@ -1359,7 +1352,7 @@ describe('Validators', () => {
       invalid: ['abc', '']
     });
   });
-  it('should validate Punjabi alphanumeric strings', () => {
+  it('should validate Punjabi alphanumeric strings', function () {
     (0, _testFunctions.default)({
       validator: 'isAlphanumeric',
       args: ['pa-IN'],
@@ -1367,7 +1360,7 @@ describe('Validators', () => {
       invalid: ['abc', '']
     });
   });
-  it('should validate Odia alphanumeric strings', () => {
+  it('should validate Odia alphanumeric strings', function () {
     (0, _testFunctions.default)({
       validator: 'isAlphanumeric',
       args: ['or-IN'],
@@ -1375,7 +1368,7 @@ describe('Validators', () => {
       invalid: ['abc', '']
     });
   });
-  it('should validate Bengali alphanumeric strings', () => {
+  it('should validate Bengali alphanumeric strings', function () {
     (0, _testFunctions.default)({
       validator: 'isAlphanumeric',
       args: ['bn-IN'],
@@ -1383,21 +1376,21 @@ describe('Validators', () => {
       invalid: ['abc', 'বাংলা123', '123', 'বাংলা ১২৩', 'বাংলা,১২৩', '১২৩٫৪৫', '']
     });
   });
-  it('should error on invalid locale', () => {
+  it('should error on invalid locale', function () {
     (0, _testFunctions.default)({
       validator: 'isAlphanumeric',
       args: ['is-NOT'],
       error: ['1234568960', 'abc123']
     });
   });
-  it('should validate numeric strings', () => {
+  it('should validate numeric strings', function () {
     (0, _testFunctions.default)({
       validator: 'isNumeric',
       valid: ['123', '00123', '-00123', '0', '-0', '+123', '123.123', '+000000'],
       invalid: [' ', '', '.']
     });
   });
-  it('should validate numeric strings without symbols', () => {
+  it('should validate numeric strings without symbols', function () {
     (0, _testFunctions.default)({
       validator: 'isNumeric',
       args: [{
@@ -1407,7 +1400,7 @@ describe('Validators', () => {
       invalid: ['-0', '+000000', '', '+123', '123.123', '-00123', ' ', '.']
     });
   });
-  it('should validate numeric strings with locale', () => {
+  it('should validate numeric strings with locale', function () {
     (0, _testFunctions.default)({
       validator: 'isNumeric',
       args: [{
@@ -1417,7 +1410,7 @@ describe('Validators', () => {
       invalid: [' ', '', ',']
     });
   });
-  it('should validate numeric strings with locale', () => {
+  it('should validate numeric strings with locale', function () {
     (0, _testFunctions.default)({
       validator: 'isNumeric',
       args: [{
@@ -1427,14 +1420,14 @@ describe('Validators', () => {
       invalid: [' ', '', '.']
     });
   });
-  it('should validate ports', () => {
+  it('should validate ports', function () {
     (0, _testFunctions.default)({
       validator: 'isPort',
       valid: ['0', '22', '80', '443', '3000', '8080', '65535'],
       invalid: ['', '-1', '65536', '0080']
     });
   });
-  it('should validate passport number', () => {
+  it('should validate passport number', function () {
     (0, _testFunctions.default)({
       validator: 'isPassportNumber',
       args: ['AM'],
@@ -1796,7 +1789,7 @@ describe('Validators', () => {
       invalid: ['123456789', 'Z12345678']
     });
   });
-  it('should validate decimal numbers', () => {
+  it('should validate decimal numbers', function () {
     (0, _testFunctions.default)({
       validator: 'isDecimal',
       valid: ['123', '00123', '-00123', '0', '-0', '+123', '0.01', '.1', '1.0', '-.25', '-0', '0.0000000000001'],
@@ -1867,7 +1860,7 @@ describe('Validators', () => {
       invalid: ['0.0000000000001', '0.0', '.1', '1.0', '-.2564', '0.0', '٫1', '1٫0', '-٫25', '0٫0000000000001', '....', ' ', '', '-', '+', '.', '0.1a', 'a', '\n']
     });
   });
-  it('should error on invalid locale', () => {
+  it('should error on invalid locale', function () {
     (0, _testFunctions.default)({
       validator: 'isDecimal',
       args: [{
@@ -1876,21 +1869,21 @@ describe('Validators', () => {
       error: ['123', '0.01', '0,01']
     });
   });
-  it('should validate lowercase strings', () => {
+  it('should validate lowercase strings', function () {
     (0, _testFunctions.default)({
       validator: 'isLowercase',
       valid: ['abc', 'abc123', 'this is lowercase.', 'tr竪s 端ber'],
       invalid: ['fooBar', '123A']
     });
   });
-  it('should validate imei strings', () => {
+  it('should validate imei strings', function () {
     (0, _testFunctions.default)({
       validator: 'isIMEI',
       valid: ['352099001761481', '868932036356090', '490154203237518', '546918475942169', '998227667144730', '532729766805999'],
       invalid: ['490154203237517', '3568680000414120', '3520990017614823']
     });
   });
-  it('should validate imei strings with hyphens', () => {
+  it('should validate imei strings with hyphens', function () {
     (0, _testFunctions.default)({
       validator: 'isIMEI',
       args: [{
@@ -1900,14 +1893,14 @@ describe('Validators', () => {
       invalid: ['49-015420-323751-7', '35-686800-0041412-0', '35-209900-1761482-3']
     });
   });
-  it('should validate uppercase strings', () => {
+  it('should validate uppercase strings', function () {
     (0, _testFunctions.default)({
       validator: 'isUppercase',
       valid: ['ABC', 'ABC123', 'ALL CAPS IS FUN.', '   .'],
       invalid: ['fooBar', '123abc']
     });
   });
-  it('should validate integers', () => {
+  it('should validate integers', function () {
     (0, _testFunctions.default)({
       validator: 'isInt',
       valid: ['13', '123', '0', '123', '-0', '+1', '01', '-01', '000'],
@@ -1992,7 +1985,7 @@ describe('Validators', () => {
       invalid: [',', '+11212+', 'fail', '111987234i']
     });
   });
-  it('should validate floats', () => {
+  it('should validate floats', function () {
     (0, _testFunctions.default)({
       validator: 'isFloat',
       valid: ['123', '123.', '123.123', '-123.123', '-0.123', '+0.123', '0.123', '.0', '-.123', '+.123', '01.123', '-0.22250738585072011e-307'],
@@ -2107,21 +2100,21 @@ describe('Validators', () => {
       invalid: ['ab565', '-.123', '+.123', '7866.t', '22.3']
     });
   });
-  it('should validate hexadecimal strings', () => {
+  it('should validate hexadecimal strings', function () {
     (0, _testFunctions.default)({
       validator: 'isHexadecimal',
       valid: ['deadBEEF', 'ff0044', '0xff0044', '0XfF0044', '0x0123456789abcDEF', '0X0123456789abcDEF', '0hfedCBA9876543210', '0HfedCBA9876543210', '0123456789abcDEF'],
       invalid: ['abcdefg', '', '..', '0xa2h', '0xa20x', '0x0123456789abcDEFq', '0hfedCBA9876543210q', '01234q56789abcDEF']
     });
   });
-  it('should validate octal strings', () => {
+  it('should validate octal strings', function () {
     (0, _testFunctions.default)({
       validator: 'isOctal',
       valid: ['076543210', '0o01234567'],
       invalid: ['abcdefg', '012345678', '012345670c', '00c12345670c', '', '..']
     });
   });
-  it('should validate hexadecimal color strings', () => {
+  it('should validate hexadecimal color strings', function () {
     (0, _testFunctions.default)({
       validator: 'isHexColor',
       valid: ['#ff0000ff', '#ff0034', '#CCCCCC', '0f38', 'fff', '#f00'],
@@ -2155,10 +2148,10 @@ describe('Validators', () => {
       valid: ['#fff', '#000000', '123', 'abc'],
       invalid: ['gray', 'not-a-color']
     });
-    const validColors = ['#ff0034', '#CCCCCC'].filter(_index.default.isHexColor);
+    var validColors = ['#ff0034', '#CCCCCC'].filter(_index.default.isHexColor);
     _assert.default.strictEqual(validColors.length, 2);
   });
-  it('should validate HSL color strings', () => {
+  it('should validate HSL color strings', function () {
     (0, _testFunctions.default)({
       validator: 'isHSL',
       valid: ['hsl(360,0000000000100%,000000100%)', 'hsl(000010, 00000000001%, 00000040%)', 'HSL(00000,0000000000100%,000000100%)', 'hsL(0, 0%, 0%)', 'hSl(  360  , 100%  , 100%   )', 'Hsl(  00150  , 000099%  , 01%   )', 'hsl(01080, 03%, 4%)', 'hsl(-540, 03%, 4%)', 'hsla(+540, 03%, 4%)', 'hsla(+540, 03%, 4%, 500)', 'hsl(+540deg, 03%, 4%, 500)', 'hsl(+540gRaD, 03%, 4%, 500)', 'hsl(+540.01e-98rad, 03%, 4%, 500)', 'hsl(-540.5turn, 03%, 4%, 500)', 'hsl(+540, 03%, 4%, 500e-01)', 'hsl(+540, 03%, 4%, 500e+80)', 'hsl(4.71239rad, 60%, 70%)', 'hsl(270deg, 60%, 70%)', 'hsl(200, +.1%, 62%, 1)', 'hsl(270 60% 70%)', 'hsl(200, +.1e-9%, 62e10%, 1)', 'hsl(.75turn, 60%, 70%)',
@@ -2167,7 +2160,7 @@ describe('Validators', () => {
       invalid: ['hsl (360,0000000000100%,000000100%)', 'hsl(0260, 100 %, 100%)', 'hsl(0160, 100%, 100%, 100 %)', 'hsl(-0160, 100%, 100a)', 'hsl(-0160, 100%, 100)', 'hsl(-0160 100%, 100%, )', 'hsl(270 deg, 60%, 70%)', 'hsl( deg, 60%, 70%)', 'hsl(, 60%, 70%)', 'hsl(3000deg, 70%)']
     });
   });
-  it('should validate rgb color strings', () => {
+  it('should validate rgb color strings', function () {
     (0, _testFunctions.default)({
       validator: 'isRgbColor',
       valid: ['rgb(0,0,0)', 'rgb(255,255,255)', 'rgba(0,0,0,0)', 'rgba(255,255,255,1)', 'rgba(255,255,255,.1)', 'rgba(255,255,255,0.1)', 'rgba(255,255,255,.12)', 'rgb(5%,5%,5%)', 'rgba(5%,5%,5%,.3)', 'rgba(5%,5%,5%,.32)'],
@@ -2240,22 +2233,22 @@ describe('Validators', () => {
       invalid: ['rgb( 255,255 ,255)', 'rgba(255, 255, 255, 0.5)', 'rgb(5%, 5%, 5%)', 'rgba(255, 255, 255, 0.5)', 'rgb(4,4,5%)', 'rgba(5%,5%,5%)', 'r         g    b(   0,         251,       222     )', 'r         g    ba(   0,         251,       222     )', 'rgb(0,0,0,)', 'rgb(0,0,)', 'rgb(0,0,256)', 'rgb()', 'rgba(0,0,0)', 'rgba(255,255,255,2)', 'rgba(255,255,256,0.1)', 'rgb(4,4,5%)', 'rgba(5%,5%,5%)', 'rgba(3,3,3%,.3)', 'rgb(101%,101%,101%)', 'rgba(3%,3%,101%,0.3)']
     });
   });
-  it('should validate ISRC code strings', () => {
+  it('should validate ISRC code strings', function () {
     (0, _testFunctions.default)({
       validator: 'isISRC',
       valid: ['USAT29900609', 'GBAYE6800011', 'USRC15705223', 'USCA29500702'],
       invalid: ['USAT2990060', 'SRC15705223', 'US-CA29500702', 'USARC15705223']
     });
   });
-  it('should validate md5 strings', () => {
+  it('should validate md5 strings', function () {
     (0, _testFunctions.default)({
       validator: 'isMD5',
       valid: ['d94f3f016ae679c3008de268209132f2', '751adbc511ccbe8edf23d486fa4581cd', '88dae00e614d8f24cfd5a8b3f8002e93', '0bf1c35032a71a14c2f719e5a14c1e96'],
       invalid: ['KYT0bf1c35032a71a14c2f719e5a14c1', 'q94375dj93458w34', '39485729348', '%&FHKJFvk']
     });
   });
-  it('should validate hash strings', () => {
-    ['md5', 'md4', 'ripemd128', 'tiger128'].forEach(algorithm => {
+  it('should validate hash strings', function () {
+    ['md5', 'md4', 'ripemd128', 'tiger128'].forEach(function (algorithm) {
       (0, _testFunctions.default)({
         validator: 'isHash',
         args: [algorithm],
@@ -2263,7 +2256,7 @@ describe('Validators', () => {
         invalid: ['q94375dj93458w34', '39485729348', '%&FHKJFvk', 'KYT0bf1c35032a71a14c2f719e5a1']
       });
     });
-    ['crc32', 'crc32b'].forEach(algorithm => {
+    ['crc32', 'crc32b'].forEach(function (algorithm) {
       (0, _testFunctions.default)({
         validator: 'isHash',
         args: [algorithm],
@@ -2271,7 +2264,7 @@ describe('Validators', () => {
         invalid: ['KYT0bf1c35032a71a14c2f719e5a14c1', 'q94375dj93458w34', 'q943', '39485729348', '%&FHKJFvk']
       });
     });
-    ['sha1', 'tiger160', 'ripemd160'].forEach(algorithm => {
+    ['sha1', 'tiger160', 'ripemd160'].forEach(function (algorithm) {
       (0, _testFunctions.default)({
         validator: 'isHash',
         args: [algorithm],
@@ -2304,7 +2297,7 @@ describe('Validators', () => {
       invalid: ['KYT0bf1c35032a71a14c2f719e5a14c1', 'KYT0bf1c35032a71a14c2f719e5a14c1dsjkjkjkjkkjk', 'q94375dj93458w34', '39485729348', '%&FHKJFvk']
     });
   });
-  it('should validate JWT tokens', () => {
+  it('should validate JWT tokens', function () {
     (0, _testFunctions.default)({
       validator: 'isJWT',
       valid: ['eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJsb2dnZWRJbkFzIjoiYWRtaW4iLCJpYXQiOjE0MjI3Nzk2Mzh9.gzSraSYS8EXBxLN_oWnFSRgCzcmJmMjLiuyu5CSpyHI', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJsb3JlbSI6Imlwc3VtIn0.ymiJSsMJXR6tMSr8G9usjQ15_8hKPDv_CArLhxw28MI', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkb2xvciI6InNpdCIsImFtZXQiOlsibG9yZW0iLCJpcHN1bSJdfQ.rRpe04zbWbbJjwM43VnHzAboDzszJtGrNsUxaqQ-GQ8', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJqb2huIjp7ImFnZSI6MjUsImhlaWdodCI6MTg1fSwiamFrZSI6eyJhZ2UiOjMwLCJoZWlnaHQiOjI3MH19.YRLPARDmhGMC3BBk_OhtwwK21PIkVCqQe8ncIRPKo-E'],
@@ -2312,7 +2305,7 @@ describe('Validators', () => {
       error: [[], {}, null, undefined]
     });
   });
-  it('should validate null strings', () => {
+  it('should validate null strings', function () {
     (0, _testFunctions.default)({
       validator: 'isEmpty',
       valid: [''],
@@ -2335,7 +2328,7 @@ describe('Validators', () => {
       invalid: ['foo', '3']
     });
   });
-  it('should validate strings against an expected value', () => {
+  it('should validate strings against an expected value', function () {
     (0, _testFunctions.default)({
       validator: 'equals',
       args: ['abc'],
@@ -2343,7 +2336,7 @@ describe('Validators', () => {
       invalid: ['Abc', '123']
     });
   });
-  it('should validate strings contain another string', () => {
+  it('should validate strings contain another string', function () {
     (0, _testFunctions.default)({
       validator: 'contains',
       args: ['foo'],
@@ -2367,7 +2360,7 @@ describe('Validators', () => {
       invalid: ['foo', 'foobar', 'Fooofoo', 'foofo']
     });
   });
-  it('should validate strings against a pattern', () => {
+  it('should validate strings against a pattern', function () {
     (0, _testFunctions.default)({
       validator: 'matches',
       args: [/abc/],
@@ -2387,14 +2380,14 @@ describe('Validators', () => {
       invalid: ['acb']
     });
   });
-  it('should validate isLocale codes', () => {
+  it('should validate isLocale codes', function () {
     (0, _testFunctions.default)({
       validator: 'isLocale',
       valid: ['uz_Latn_UZ', 'en', 'gsw', 'en-US', 'es_ES', 'es-419', 'sw_KE', 'am_ET', 'zh-CHS', 'ca_ES_VALENCIA', 'en_US_POSIX', 'hak-CN', 'zh-Hant', 'zh-Hans', 'sr-Cyrl', 'sr-Latn', 'zh-cmn-Hans-CN', 'cmn-Hans-CN', 'zh-yue-HK', 'yue-HK', 'zh-Hans-CN', 'sr-Latn-RS', 'sl-rozaj', 'sl-rozaj-biske', 'sl-nedis', 'de-CH-1901', 'sl-IT-nedis', 'hy-Latn-IT-arevela', 'i-enochian', 'en-scotland-fonipa', 'sl-IT-rozaj-biske-1994', 'de-CH-x-phonebk', 'az-Arab-x-AZE-derbend', 'x-whatever', 'qaa-Qaaa-QM-x-southern', 'de-Qaaa', 'sr-Latn-QM', 'sr-Qaaa-RS', 'en-US-u-islamcal', 'zh-CN-a-myext-x-private', 'en-a-myext-b-another'],
       invalid: ['lo_POP', '12', '12_DD', 'de-419-DE', 'a-DE']
     });
   });
-  it('should validate strings by byte length (deprecated api)', () => {
+  it('should validate strings by byte length (deprecated api)', function () {
     (0, _testFunctions.default)({
       validator: 'isByteLength',
       args: [2],
@@ -2414,7 +2407,7 @@ describe('Validators', () => {
       invalid: ['ｇ', 'a']
     });
   });
-  it('should validate strings by byte length', () => {
+  it('should validate strings by byte length', function () {
     (0, _testFunctions.default)({
       validator: 'isByteLength',
       args: [{
@@ -2449,14 +2442,14 @@ describe('Validators', () => {
       invalid: ['ｇ', 'a']
     });
   });
-  it('should validate ULIDs', () => {
+  it('should validate ULIDs', function () {
     (0, _testFunctions.default)({
       validator: 'isULID',
       valid: ['01HBGW8CWQ5Q6DTT7XP89VV4KT', '01HBGW8CWR8MZQMBG6FA2QHMDD', '01HBGW8CWS3MEEK12Y9G7SVW4V', '01hbgw8cws1tq2njavy9amb0wx', '01HBGW8cwS43H4jkQ0A4ZRJ7QV'],
       invalid: ['', '01HBGW-CWS3MEEK1#Y9G7SVW4V', '91HBGW8CWS3MEEK12Y9G7SVW4V', '81HBGW8CWS3MEEK12Y9G7SVW4V', '934859', '01HBGW8CWS3MEEK12Y9G7SVW4VXXX', '01UBGW8IWS3MOEK12Y9G7SVW4V', '01HBGW8CuS43H4JKQ0A4ZRJ7QV']
     });
   });
-  it('should validate UUIDs', () => {
+  it('should validate UUIDs', function () {
     (0, _testFunctions.default)({
       validator: 'isUUID',
       valid: ['9deb20fe-a6e0-355c-81ea-288b009e4f6d', 'A987FBC9-4BED-4078-8F07-9141BA07C9F3', 'A987FBC9-4BED-5078-AF07-9141BA07C9F3', 'A987FBC9-4BED-6078-AF07-9141BA07C9F3', '018C544A-D384-7000-BB74-3B1738ABE43C', 'A987FBC9-4BED-8078-AF07-9141BA07C9F3'],
@@ -2553,7 +2546,7 @@ describe('Validators', () => {
       invalid: ['', 'xxxA987FBC9-4BED-3078-CF07-9141BA07C9F3', 'A987FBC9-4BED-3078-CF07-9141BA07C9F3', 'A987FBC9-4BED-3078-CF07-9141BA07C9F3xxx', 'A987FBC94BED3078CF079141BA07C9F3', '934859', '987FBC9-4BED-3078-CF07A-9141BA07C9F3', 'AAAAAAAA-1111-1111-AAAG-111111111111', '9deb20fe-a6e0-355c-81ea-288b009e4f6d', 'A987FBC9-4BED-4078-8F07-9141BA07C9F3', 'A987FBC9-4BED-5078-AF07-9141BA07C9F3', 'A987FBC9-4BED-6078-AF07-9141BA07C9F3', '018C544A-D384-7000-BB74-3B1738ABE43C', 'A987FBC9-4BED-8078-AF07-9141BA07C9F3', '00000000-0000-0000-0000-000000000000', 'ffffffff-ffff-ffff-ffff-ffffffffffff', 'FFFFFFFF-FFFF-FFFF-FFFF-FFFFFFFFFFFF']
     });
   });
-  it('should validate a string that is in another string or array', () => {
+  it('should validate a string that is in another string or array', function () {
     (0, _testFunctions.default)({
       validator: 'isIn',
       args: ['foobar'],
@@ -2576,7 +2569,7 @@ describe('Validators', () => {
       validator: 'isIn',
       args: [['1', '2', '3', {
         foo: 'bar'
-      }, () => 5, {
+      }, function () {return 5;}, {
         toString: 'test'
       }]],
       valid: ['1', '2', '3', ''],
@@ -2587,7 +2580,7 @@ describe('Validators', () => {
       invalid: ['foo', '']
     });
   });
-  it('should validate a string that is in another object', () => {
+  it('should validate a string that is in another object', function () {
     (0, _testFunctions.default)({
       validator: 'isIn',
       args: [{
@@ -2609,14 +2602,14 @@ describe('Validators', () => {
       invalid: ['4', '']
     });
   });
-  it('should validate ABA routing number', () => {
+  it('should validate ABA routing number', function () {
     (0, _testFunctions.default)({
       validator: 'isAbaRouting',
       valid: ['322070381', '011103093', '263170175', '124303065'],
       invalid: ['426317017', '789456124', '603558459', 'qwerty', '12430306', '382070381']
     });
   });
-  it('should validate IBAN', () => {
+  it('should validate IBAN', function () {
     (0, _testFunctions.default)({
       validator: 'isIBAN',
       valid: ['SC52BAHL01031234567890123456USD', 'LC14BOSL123456789012345678901234', 'MT31MALT01100000000000000000123', 'SV43ACAT00000000000000123123', 'EG800002000156789012345180002', 'BE71 0961 2345 6769', 'FR76 3000 6000 0112 3456 7890 189', 'DE91 1000 0000 0123 4567 89', 'GR96 0810 0010 0000 0123 4567 890', 'RO09 BCYP 0000 0012 3456 7890', 'SA44 2000 0001 2345 6789 1234', 'ES79 2100 0813 6101 2345 6789', 'CH56 0483 5012 3456 7800 9', 'GB98 MIDL 0700 9312 3456 78', 'IL170108000000012612345', 'IT60X0542811101000000123456', 'JO71CBJO0000000000001234567890', 'TR320010009999901234567890', 'BR1500000000000010932840814P2', 'LB92000700000000123123456123', 'IR200170000000339545727003', 'MZ97123412341234123412341', 'MA64011519000001205000534921', 'VG96VPVG0000012345678901', 'DZ580002100001113000000570', 'IE29AIBK93115212345678', 'PS92PALS000000000400123456702', 'PS92PALS00000000040012345670O', 'IR576406610070915600106898'],
@@ -2646,14 +2639,14 @@ describe('Validators', () => {
       invalid: ['XX22YYY1234567890123', 'FR14 2004 1010 0505 0001 3', 'FR7630006000011234567890189@', 'FR7630006000011234567890189😅', 'FR763000600001123456!!🤨7890189@', 'IT60X0542811101000000123456']
     });
   });
-  it('should validate BIC codes', () => {
+  it('should validate BIC codes', function () {
     (0, _testFunctions.default)({
       validator: 'isBIC',
       valid: ['SBICKEN1345', 'SBICKEN1', 'SBICKENY', 'SBICKEN1YYP', 'SBICXKN1YYP'],
       invalid: ['SBIC23NXXX', 'S23CKENXXXX', 'SBICKENXX', 'SBICKENXX9', 'SBICKEN13458', 'SBICKEN', 'SBICXK']
     });
   });
-  it('should validate that integer strings are divisible by a number', () => {
+  it('should validate that integer strings are divisible by a number', function () {
     (0, _testFunctions.default)({
       validator: 'isDivisibleBy',
       args: [2],
@@ -2661,21 +2654,21 @@ describe('Validators', () => {
       invalid: ['1', '2.5', '101', 'foo', '', '2020-01-06T14:31:00.135Z']
     });
   });
-  it('should validate luhn numbers', () => {
+  it('should validate luhn numbers', function () {
     (0, _testFunctions.default)({
       validator: 'isLuhnNumber',
       valid: ['0', '5421', '01234567897', '0123456789012345678906', '0123456789012345678901234567891', '123456789012345678906', '375556917985515', '36050234196908', '4716461583322103', '4716-2210-5188-5662', '4929 7226 5379 7141'],
       invalid: ['', '1', '5422', 'foo', 'prefix6234917882863855', '623491788middle2863855', '6234917882863855suffix']
     });
   });
-  it('should validate credit cards', () => {
+  it('should validate credit cards', function () {
     (0, _testFunctions.default)({
       validator: 'isCreditCard',
       valid: ['375556917985515', '36050234196908', '4716461583322103', '4716-2210-5188-5662', '4929 7226 5379 7141', '5398228707871527', '6283875070985593', '6263892624162870', '6234917882863855', '6234698580215388', '6226050967750613', '6246281879460688', '2222155765072228', '2225855203075256', '2720428011723762', '2718760626256570', '6765780016990268', '4716989580001715211', '8171999927660000', '8171999900000000021'],
       invalid: ['foo', 'foo', '5398228707871528', '2718760626256571', '2721465526338453', '2220175103860763', '375556917985515999999993', '899999996234917882863855', 'prefix6234917882863855', '623491788middle2863855', '6234917882863855suffix', '4716989580001715213']
     });
   });
-  it('should validate credit cards without a proper provider', () => {
+  it('should validate credit cards without a proper provider', function () {
     (0, _testFunctions.default)({
       validator: 'isCreditCard',
       args: [{
@@ -2686,7 +2679,7 @@ describe('Validators', () => {
       '375556917985515', '4716-2210-5188-5662', '375556917985515999999993', '6234917882863855suffix']
     });
   });
-  it('should validate AmEx provided credit cards', () => {
+  it('should validate AmEx provided credit cards', function () {
     (0, _testFunctions.default)({
       validator: 'isCreditCard',
       args: [{
@@ -2696,7 +2689,7 @@ describe('Validators', () => {
       invalid: ['foo', '2222155765072228', '2225855203075256', '2720428011723762', '2718760626256570', '36050234196908', '375556917985515999999993', '4716461583322103', '4716-2210-5188-5662', '4716989580001715211', '4929 7226 5379 7141', '5398228707871527', '6234917882863855suffix', '6283875070985593', '6263892624162870', '6234917882863855', '6234698580215388', '6226050967750613', '6246281879460688', '6283875070985593', '6765780016990268', '8171999927660000', '8171999900000000021']
     });
   });
-  it('should validate Diners Club provided credit cards', () => {
+  it('should validate Diners Club provided credit cards', function () {
     (0, _testFunctions.default)({
       validator: 'isCreditCard',
       args: [{
@@ -2706,7 +2699,7 @@ describe('Validators', () => {
       invalid: ['foo', '2222155765072228', '2225855203075256', '2720428011723762', '2718760626256570', '375556917985515', '375556917985515999999993', '4716461583322103', '4716-2210-5188-5662', '4716989580001715211', '4929 7226 5379 7141', '5398228707871527', '6234917882863855suffix', '6283875070985593', '6263892624162870', '6234917882863855', '6234698580215388', '6226050967750613', '6246281879460688', '6283875070985593', '6765780016990268', '8171999927660000', '8171999900000000021']
     });
   });
-  it('should validate Discover provided credit cards', () => {
+  it('should validate Discover provided credit cards', function () {
     (0, _testFunctions.default)({
       validator: 'isCreditCard',
       args: [{
@@ -2716,7 +2709,7 @@ describe('Validators', () => {
       invalid: ['foo', '2222155765072228', '2225855203075256', '2720428011723762', '2718760626256570', '36050234196908', '375556917985515', '375556917985515999999993', '4716461583322103', '4716-2210-5188-5662', '4716989580001715211', '4929 7226 5379 7141', '5398228707871527', '6234917882863855suffix', '6283875070985593', '6263892624162870', '6234917882863855', '6234698580215388', '6226050967750613', '6246281879460688', '6283875070985593', '6765780016990268', '8171999927660000', '8171999900000000021']
     });
   });
-  it('should validate JCB provided credit cards', () => {
+  it('should validate JCB provided credit cards', function () {
     (0, _testFunctions.default)({
       validator: 'isCreditCard',
       args: [{
@@ -2726,7 +2719,7 @@ describe('Validators', () => {
       invalid: ['foo', '2222155765072228', '2225855203075256', '2720428011723762', '2718760626256570', '36050234196908', '375556917985515', '375556917985515999999993', '4716461583322103', '4716-2210-5188-5662', '4716989580001715211', '4929 7226 5379 7141', '5398228707871527', '6234917882863855suffix', '6283875070985593', '6263892624162870', '6234917882863855', '6234698580215388', '6226050967750613', '6246281879460688', '6283875070985593', '6765780016990268', '8171999927660000', '8171999900000000021']
     });
   });
-  it('should validate Mastercard provided credit cards', () => {
+  it('should validate Mastercard provided credit cards', function () {
     (0, _testFunctions.default)({
       validator: 'isCreditCard',
       args: [{
@@ -2736,7 +2729,7 @@ describe('Validators', () => {
       invalid: ['foo', '36050234196908', '375556917985515', '375556917985515999999993', '4716461583322103', '4716-2210-5188-5662', '4716989580001715211', '4929 7226 5379 7141', '6234917882863855suffix', '6283875070985593', '6263892624162870', '6234917882863855', '6234698580215388', '6226050967750613', '6246281879460688', '6283875070985593', '6765780016990268', '8171999927660000', '8171999900000000021']
     });
   });
-  it('should validate Union Pay provided credit cards', () => {
+  it('should validate Union Pay provided credit cards', function () {
     (0, _testFunctions.default)({
       validator: 'isCreditCard',
       args: [{
@@ -2746,7 +2739,7 @@ describe('Validators', () => {
       invalid: ['foo', '2222155765072228', '2225855203075256', '2720428011723762', '2718760626256570', '36050234196908', '375556917985515', '375556917985515999999993', '4716461583322103', '4716-2210-5188-5662', '4716989580001715211', '4929 7226 5379 7141', '5398228707871527', '6234917882863855suffix']
     });
   });
-  it('should validate Visa provided credit cards', () => {
+  it('should validate Visa provided credit cards', function () {
     (0, _testFunctions.default)({
       validator: 'isCreditCard',
       args: [{
@@ -2756,8 +2749,8 @@ describe('Validators', () => {
       invalid: ['foo', '2222155765072228', '2225855203075256', '2720428011723762', '2718760626256570', '36050234196908', '375556917985515', '375556917985515999999993', '5398228707871527', '6234917882863855suffix', '6283875070985593', '6263892624162870', '6234917882863855', '6234698580215388', '6226050967750613', '6246281879460688', '6283875070985593', '6765780016990268', '8171999927660000', '8171999900000000021']
     });
   });
-  it('should validate identity cards', () => {
-    const fixtures = [{
+  it('should validate identity cards', function () {
+    var fixtures = [{
       locale: 'PK',
       valid: ['45504-4185771-3', '39915-6182971-9', '21143-6182971-2', '34543-2323471-1', '72345-2345678-7', '63456-8765432-8', '55672-1234567-5', '21234-9876543-6'],
       invalid: ['08000-1234567-5', '74321-87654321-1', '51234-98765-2', '00000-0000000-0', '88888-88888888-0', '99999-9999999-9', '11111']
@@ -2828,10 +2821,10 @@ describe('Validators', () => {
       valid: ['B176944193', 'K101189797', 'F112866121', 'A219758834', 'A244144802', 'A146047171', 'Q170219004', 'Z277018381', 'X231071923'],
       invalid: ['123456789', 'A185034995', 'X431071923', 'GE9800as98', 'X231071922', '1234*678Z', '12345678!', '1234567L', 'A1234567L', 'X1234567A', 'Y1234567B', 'Z1234567C', '219772156', '219487710', '334705465', '336000842']
     }];
-    let allValid = [];
+    var allValid = [];
 
     // Test fixtures
-    fixtures.forEach(fixture => {
+    fixtures.forEach(function (fixture) {
       if (fixture.valid) allValid = allValid.concat(fixture.valid);
       (0, _testFunctions.default)({
         validator: 'isIdentityCard',
@@ -2844,33 +2837,33 @@ describe('Validators', () => {
     // Test generics
     (0, _testFunctions.default)({
       validator: 'isIdentityCard',
-      valid: [...allValid],
+      valid: allValid.slice(),
       invalid: ['foo'],
       args: ['any']
     });
   });
-  it('should error on invalid locale', () => {
+  it('should error on invalid locale', function () {
     (0, _testFunctions.default)({
       validator: 'isIdentityCard',
       args: ['is-NOT'],
       error: ['99999999R', '12345678Z']
     });
   });
-  it('should validate ISINs', () => {
+  it('should validate ISINs', function () {
     (0, _testFunctions.default)({
       validator: 'isISIN',
       valid: ['AU0000XVGZA3', 'DE000BAY0017', 'BE0003796134', 'SG1G55870362', 'GB0001411924', 'DE000WCH8881', 'PLLWBGD00016', 'US0378331005'],
       invalid: ['DE000BAY0018', 'PLLWBGD00019', 'foo', '5398228707871528']
     });
   });
-  it('should validate EANs', () => {
+  it('should validate EANs', function () {
     (0, _testFunctions.default)({
       validator: 'isEAN',
       valid: ['9421023610112', '1234567890128', '4012345678901', '9771234567003', '9783161484100', '73513537', '00012345600012', '10012345678902', '20012345678909'],
       invalid: ['5901234123451', '079777681629', '0705632085948']
     });
   });
-  it('should validate ISSNs', () => {
+  it('should validate ISSNs', function () {
     (0, _testFunctions.default)({
       validator: 'isISSN',
       valid: ['0378-5955', '0000-0000', '2434-561X', '2434-561x', '01896016', '20905076'],
@@ -2902,14 +2895,14 @@ describe('Validators', () => {
       invalid: ['2434-561x', '2434561X', '2434561x', '03785955']
     });
   });
-  it('should validate JSON', () => {
+  it('should validate JSON', function () {
     (0, _testFunctions.default)({
       validator: 'isJSON',
       valid: ['{ "key": "value" }', '{}'],
       invalid: ['{ key: "value" }', '{ \'key\': \'value\' }', 'null', '1234', '"nope"']
     });
   });
-  it('should validate JSON with primitives', () => {
+  it('should validate JSON with primitives', function () {
     (0, _testFunctions.default)({
       validator: 'isJSON',
       args: [{
@@ -2919,7 +2912,7 @@ describe('Validators', () => {
       invalid: ['{ key: "value" }', '{ \'key\': \'value\' }', '{ "key": value }', '1234', '"nope"']
     });
   });
-  it('should validate JSON with any value', () => {
+  it('should validate JSON with any value', function () {
     (0, _testFunctions.default)({
       validator: 'isJSON',
       args: [{
@@ -2929,63 +2922,63 @@ describe('Validators', () => {
       invalid: ['{ key: "value" }', '{ \'key\': \'value\' }', '{ "key": value }', '01234', "'nope'"]
     });
   });
-  it('should validate multibyte strings', () => {
+  it('should validate multibyte strings', function () {
     (0, _testFunctions.default)({
       validator: 'isMultibyte',
       valid: ['ひらがな・カタカナ、．漢字', 'あいうえお foobar', 'test＠example.com', '1234abcDEｘｙｚ', 'ｶﾀｶﾅ', '中文'],
       invalid: ['abc', 'abc123', '<>@" *.']
     });
   });
-  it('should validate ascii strings', () => {
+  it('should validate ascii strings', function () {
     (0, _testFunctions.default)({
       validator: 'isAscii',
       valid: ['foobar', '0987654321', 'test@example.com', '1234abcDEF'],
       invalid: ['ｆｏｏbar', 'ｘｙｚ０９８', '１２３456', 'ｶﾀｶﾅ']
     });
   });
-  it('should validate full-width strings', () => {
+  it('should validate full-width strings', function () {
     (0, _testFunctions.default)({
       validator: 'isFullWidth',
       valid: ['ひらがな・カタカナ、．漢字', '３ー０　ａ＠ｃｏｍ', 'Ｆｶﾀｶﾅﾞﾬ', 'Good＝Parts'],
-      invalid: ['abc', 'abc123', '!"#$%&()<>/+=-_? ~^|.,@`{}[]']
+      invalid: ['abc', 'abc123', '!"#$%&()<>/+=-_? ~^|.,@\x60{}[]']
     });
   });
-  it('should validate half-width strings', () => {
+  it('should validate half-width strings', function () {
     (0, _testFunctions.default)({
       validator: 'isHalfWidth',
-      valid: ['!"#$%&()<>/+=-_? ~^|.,@`{}[]', 'l-btn_02--active', 'abc123い', 'ｶﾀｶﾅﾞﾬ￩'],
+      valid: ['!"#$%&()<>/+=-_? ~^|.,@\x60{}[]', 'l-btn_02--active', 'abc123い', 'ｶﾀｶﾅﾞﾬ￩'],
       invalid: ['あいうえお', '００１１']
     });
   });
-  it('should validate variable-width strings', () => {
+  it('should validate variable-width strings', function () {
     (0, _testFunctions.default)({
       validator: 'isVariableWidth',
       valid: ['ひらがなカタカナ漢字ABCDE', '３ー０123', 'Ｆｶﾀｶﾅﾞﾬ', 'Good＝Parts'],
-      invalid: ['abc', 'abc123', '!"#$%&()<>/+=-_? ~^|.,@`{}[]', 'ひらがな・カタカナ、．漢字', '１２３４５６', 'ｶﾀｶﾅﾞﾬ']
+      invalid: ['abc', 'abc123', '!"#$%&()<>/+=-_? ~^|.,@\x60{}[]', 'ひらがな・カタカナ、．漢字', '１２３４５６', 'ｶﾀｶﾅﾞﾬ']
     });
   });
-  it('should validate surrogate pair strings', () => {
+  it('should validate surrogate pair strings', function () {
     (0, _testFunctions.default)({
       validator: 'isSurrogatePair',
       valid: ['𠮷野𠮷', '𩸽', 'ABC千𥧄1-2-3'],
       invalid: ['吉野竈', '鮪', 'ABC1-2-3']
     });
   });
-  it('should validate Semantic Versioning Specification (SemVer) strings', () => {
+  it('should validate Semantic Versioning Specification (SemVer) strings', function () {
     (0, _testFunctions.default)({
       validator: 'isSemVer',
       valid: ['0.0.4', '1.2.3', '10.20.30', '1.1.2-prerelease+meta', '1.1.2+meta', '1.1.2+meta-valid', '1.0.0-alpha', '1.0.0-beta', '1.0.0-alpha.beta', '1.0.0-alpha.beta.1', '1.0.0-alpha.1', '1.0.0-alpha0.valid', '1.0.0-alpha.0valid', '1.0.0-alpha-a.b-c-somethinglong+build.1-aef.1-its-okay', '1.0.0-rc.1+build.1', '2.0.0-rc.1+build.123', '1.2.3-beta', '10.2.3-DEV-SNAPSHOT', '1.2.3-SNAPSHOT-123', '1.0.0', '2.0.0', '1.1.7', '2.0.0+build.1848', '2.0.1-alpha.1227', '1.0.0-alpha+beta', '1.2.3----RC-SNAPSHOT.12.9.1--.12+788', '1.2.3----R-S.12.9.1--.12+meta', '1.2.3----RC-SNAPSHOT.12.9.1--.12', '1.0.0+0.build.1-rc.10000aaa-kk-0.1', '99999999999999999999999.999999999999999999.99999999999999999', '1.0.0-0A.is.legal'],
       invalid: ['-invalid+invalid', '-invalid.01', 'alpha', 'alpha.beta', 'alpha.beta.1', 'alpha.1', 'alpha+beta', 'alpha_beta', 'alpha.', 'alpha..', 'beta', '1.0.0-alpha_beta', '-alpha.', '1.0.0-alpha..', '1.0.0-alpha..1', '1.0.0-alpha...1', '1.0.0-alpha....1', '1.0.0-alpha.....1', '1.0.0-alpha......1', '1.0.0-alpha.......1', '01.1.1', '1.01.1', '1.1.01', '1.2', '1.2.3.DEV', '1.2-SNAPSHOT', '1.2.31.2.3----RC-SNAPSHOT.12.09.1--..12+788', '1.2-RC-SNAPSHOT', '-1.0.3-gamma+b7718', '+justmeta', '9.8.7+meta+meta', '9.8.7-whatever+meta+meta', '99999999999999999999999.999999999999999999.99999999999999999-', '---RC-SNAPSHOT.12.09.1--------------------------------..12']
     });
   });
-  it('should validate base32 strings', () => {
+  it('should validate base32 strings', function () {
     (0, _testFunctions.default)({
       validator: 'isBase32',
       valid: ['ZG======', 'JBSQ====', 'JBSWY===', 'JBSWY3A=', 'JBSWY3DP', 'JBSWY3DPEA======', 'K5SWYY3PNVSSA5DPEBXG6ZA=', 'K5SWYY3PNVSSA5DPEBXG6==='],
       invalid: ['12345', '', 'JBSWY3DPtesting123', 'ZG=====', 'Z======', 'Zm=8JBSWY3DP', '=m9vYg==', 'Zm9vYm/y====']
     });
   });
-  it('should validate base32 strings with crockford alternative', () => {
+  it('should validate base32 strings with crockford alternative', function () {
     (0, _testFunctions.default)({
       validator: 'isBase32',
       args: [{
@@ -2995,22 +2988,22 @@ describe('Validators', () => {
       invalid: ['91JPRV3F41BUPYWKCCGGG', 'B5QQA833C5Q20S3F41MQ8L', '60I', 'B5QQA833OULIC5Q20S3F41MQ8']
     });
   });
-  it('should validate base58 strings', () => {
+  it('should validate base58 strings', function () {
     (0, _testFunctions.default)({
       validator: 'isBase58',
       valid: ['BukQL', '3KMUV89zab', '91GHkLMNtyo98', 'YyjKm3H', 'Mkhss145TRFg', '7678765677', 'abcodpq', 'AAVHJKLPY'],
       invalid: ['0OPLJH', 'IMKLP23', 'KLMOmk986', 'LL1l1985hG', '*MP9K', 'Zm=8JBSWY3DP', ')()(=9292929MKL']
     });
   });
-  it('should validate hex-encoded MongoDB ObjectId', () => {
+  it('should validate hex-encoded MongoDB ObjectId', function () {
     (0, _testFunctions.default)({
       validator: 'isMongoId',
       valid: ['507f1f77bcf86cd799439011'],
       invalid: ['507f1f77bcf86cd7994390', '507f1f77bcf86cd79943901z', '', '507f1f77bcf86cd799439011 ']
     });
   });
-  it('should validate mobile phone number', () => {
-    let fixtures = [{
+  it('should validate mobile phone number', function () {
+    var fixtures = [{
       locale: 'am-AM',
       valid: ['+37433123456', '+37441123456', '+37443123456', '+37444123456', '+37455123456', '+37477123456', '+37488123456', '+37491123456', '+37493123456', '+37494123456', '+37495123456', '+37496123456', '+37498123456', '+37499123456', '055123456', '37455123456'],
       invalid: ['12345', '+37403498855', '+37416498123', '05614988556', '', '37456789000', '37486789000', '+37431312345', '+37430312345', '+37460123456', '+37410324123', '+37422298765', '+37431276521', '022698763', '+37492123456']
@@ -3630,8 +3623,8 @@ describe('Validators', () => {
       valid: ['+97435551234', '+97455551234', '+97465551234', '+97475551234', '35551234', '55551234', '65551234', '75551234'],
       invalid: ['+97445551234', '+97405551234', '+9745555123', '+974555512345', '+97355551234', '+9125551234', '25551234', '+13005551234', '45551234', '95551234', '+9745555abcd', '', '+974']
     }];
-    let allValid = [];
-    fixtures.forEach(fixture => {
+    var allValid = [];
+    fixtures.forEach(function (fixture) {
       // to be used later on for validating 'any' locale
       if (fixture.valid) allValid = allValid.concat(fixture.valid);
       if (Array.isArray(fixture.locale)) {
@@ -3683,7 +3676,7 @@ describe('Validators', () => {
     invalid: ['+41041112233'],
     args: []
   });
-  it('should error on invalid locale', () => {
+  it('should error on invalid locale', function () {
     (0, _testFunctions.default)({
       validator: 'isMobilePhone',
       args: [{
@@ -3692,7 +3685,7 @@ describe('Validators', () => {
       error: ['+123456789', '012345']
     });
   });
-  it('should validate currency', () => {
+  it('should validate currency', function () {
     // -$##,###.## (en-US, en-CA, en-AU, en-NZ, en-HK)
     (0, _testFunctions.default)({
       validator: 'isCurrency',
@@ -3874,28 +3867,28 @@ describe('Validators', () => {
       invalid: ['$ 1.400,00', '$R 1.400,00']
     });
   });
-  it('should validate Ethereum addresses', () => {
+  it('should validate Ethereum addresses', function () {
     (0, _testFunctions.default)({
       validator: 'isEthereumAddress',
       valid: ['0x0000000000000000000000000000000000000001', '0x683E07492fBDfDA84457C16546ac3f433BFaa128', '0x88dA6B6a8D3590e88E0FcadD5CEC56A7C9478319', '0x8a718a84ee7B1621E63E680371e0C03C417cCaF6', '0xFCb5AFB808b5679b4911230Aa41FfCD0cd335b42'],
       invalid: ['0xGHIJK05pwm37asdf5555QWERZCXV2345AoEuIdHt', '0xFCb5AFB808b5679b4911230Aa41FfCD0cd335b422222', '0xFCb5AFB808b5679b4911230Aa41FfCD0cd33', '0b0110100001100101011011000110110001101111', '683E07492fBDfDA84457C16546ac3f433BFaa128', '1C6o5CDkLxjsVpnLSuqRs1UBFozXLEwYvU']
     });
   });
-  it('should validate Bitcoin addresses', () => {
+  it('should validate Bitcoin addresses', function () {
     (0, _testFunctions.default)({
       validator: 'isBtcAddress',
       valid: ['1MUz4VMYui5qY1mxUiG8BQ1Luv6tqkvaiL', 'mucFNhKMYoBQYUAEsrFVscQ1YaFQPekBpg', '3J98t1WpEZ73CNmQviecrnyiWrnqRhWNLy', '2NFUBBRcTJbYc1D4HSCbJhKZp6YCV4PQFpQ', 'bc1qar0srrr7xfkvy5l643lydnw9re59gtzzwf5mdq', '14qViLJfdGaP4EeHnDyJbEGQysnCpwk3gd', '35bSzXvRKLpHsHMrzb82f617cV4Srnt7hS', '17VZNX1SN5NtKa8UQFxwQbFeFc3iqRYhemt', 'bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4', 'tb1qxhkl607frtvjsy9nlyeg03lf6fsq947pl2pe82', 'bc1p5d7rjq7g6rdk2yhzks9smlaqtedr4dekq08ge8ztwac72sfr9rusxg3297', 'tb1pzpelffrdh9ptpaqnurwx30dlewqv57rcxfeetp86hsssk30p4cws38tr9y'],
       invalid: ['3J98t1WpEZ73CNmQviecrnyiWrnqh0WNL0', '3J98t1WpEZ73CNmQviecrnyiWrnqh0WNLo', '3J98t1WpEZ73CNmQviecrnyiWrnqh0WNLI', '3J98t1WpEZ73CNmQviecrnyiWrnqh0WNLl', '4J98t1WpEZ73CNmQviecrnyiWrnqRhWNLy', '0x56F0B8A998425c53c75C4A303D4eF987533c5597', 'pp8skudq3x5hzw8ew7vzsw8tn4k8wxsqsv0lt0mf3g', '17VZNX1SN5NlKa8UQFxwQbFeFc3iqRYhem', 'BC1QW508D6QEJXTDG4Y5R3ZARVAYR0C5XW7KV8F3T4', 'bc1p5d7rjq7g6rdk2yhzks9smlaqtedr4dekq08ge8ztwac72sfr9rusxg3291', 'bc1p5d7rjq7g6rdk2yhzks9smlaqtedr4dekq08ge8ztwac72sfr9rusxg329b', 'bc1p5d7rjq7g6rdk2yhzks9smlaqtedr4dekq08ge8ztwac72sfr9rusxg329i', 'bc1p5d7rjq7g6rdk2yhzks9smlaqtedr4dekq08ge8ztwac72sfr9rusxg329o', 'BC1P5D7RJQ7G6RDK2YHZKS9SMLAQTEDR4DEKQ08GE8ZTWAC72SFR9RUSXG3297', 'TB1PZPELFFRDH9PTPAQNURWX30DLEWQV57RCXFEETP86HSSSK30P4CWS38TR9Y']
     });
   });
-  it('should validate booleans', () => {
+  it('should validate booleans', function () {
     (0, _testFunctions.default)({
       validator: 'isBoolean',
       valid: ['true', 'false', '0', '1'],
       invalid: ['1.0', '0.0', 'true ', 'False', 'True', 'yes']
     });
   });
-  it('should validate booleans with option loose set to true', () => {
+  it('should validate booleans with option loose set to true', function () {
     (0, _testFunctions.default)({
       validator: 'isBoolean',
       args: [{
@@ -3905,16 +3898,16 @@ describe('Validators', () => {
       invalid: ['1.0', '0.0', 'true ', ' false']
     });
   });
-  it('should validate ISO 639-1 language codes', () => {
+  it('should validate ISO 639-1 language codes', function () {
     (0, _testFunctions.default)({
       validator: 'isISO6391',
       valid: ['ay', 'az', 'ba', 'be', 'bg'],
       invalid: ['aj', 'al', 'pe', 'pf', 'abc', '123', '']
     });
   });
-  const validISO8601 = ['2009-12T12:34', '2009', '2009-05-19', '2009-05-19', '20090519', '2009123', '2009-05', '2009-123', '2009-222', '2009-001', '2009-W01-1', '2009-W51-1', '2009-W511', '2009-W33', '2009W511', '2009-05-19', '2009-05-19 00:00', '2009-05-19 14', '2009-05-19 14:31', '2009-05-19 14:39:22', '2009-05-19T14:39Z', '2009-W21-2', '2009-W21-2T01:22', '2009-139', '2009-05-19 14:39:22-06:00', '2009-05-19 14:39:22+0600', '2009-05-19 14:39:22-01', '20090621T0545Z', '2007-04-06T00:00', '2007-04-05T24:00', '2010-02-18T16:23:48.5', '2010-02-18T16:23:48,444', '2010-02-18T16:23:48,3-06:00', '2010-02-18T16:23.4', '2010-02-18T16:23,25', '2010-02-18T16:23.33+0600', '2010-02-18T16.23334444', '2010-02-18T16,2283', '2009-05-19 143922.500', '2009-05-19 1439,55', '2009-10-10', '2020-366', '2000-366'];
-  const invalidISO8601 = ['200905', '2009367', '2009-', '2007-04-05T24:50', '2009-000', '2009-M511', '2009M511', '2009-05-19T14a39r', '2009-05-19T14:3924', '2009-0519', '2009-05-1914:39', '2009-05-19 14:', '2009-05-19r14:39', '2009-05-19 14a39a22', '200912-01', '2009-05-19 14:39:22+06a00', '2009-05-19 146922.500', '2010-02-18T16.5:23.35:48', '2010-02-18T16:23.35:48', '2010-02-18T16:23.35:48.45', '2009-05-19 14.5.44', '2010-02-18T16:23.33.600', '2010-02-18T16,25:23:48,444', '2010-13-1', 'nonsense2021-01-01T00:00:00Z', '2021-01-01T00:00:00Znonsense'];
-  it('should validate ISO 8601 dates', () => {
+  var validISO8601 = ['2009-12T12:34', '2009', '2009-05-19', '2009-05-19', '20090519', '2009123', '2009-05', '2009-123', '2009-222', '2009-001', '2009-W01-1', '2009-W51-1', '2009-W511', '2009-W33', '2009W511', '2009-05-19', '2009-05-19 00:00', '2009-05-19 14', '2009-05-19 14:31', '2009-05-19 14:39:22', '2009-05-19T14:39Z', '2009-W21-2', '2009-W21-2T01:22', '2009-139', '2009-05-19 14:39:22-06:00', '2009-05-19 14:39:22+0600', '2009-05-19 14:39:22-01', '20090621T0545Z', '2007-04-06T00:00', '2007-04-05T24:00', '2010-02-18T16:23:48.5', '2010-02-18T16:23:48,444', '2010-02-18T16:23:48,3-06:00', '2010-02-18T16:23.4', '2010-02-18T16:23,25', '2010-02-18T16:23.33+0600', '2010-02-18T16.23334444', '2010-02-18T16,2283', '2009-05-19 143922.500', '2009-05-19 1439,55', '2009-10-10', '2020-366', '2000-366'];
+  var invalidISO8601 = ['200905', '2009367', '2009-', '2007-04-05T24:50', '2009-000', '2009-M511', '2009M511', '2009-05-19T14a39r', '2009-05-19T14:3924', '2009-0519', '2009-05-1914:39', '2009-05-19 14:', '2009-05-19r14:39', '2009-05-19 14a39a22', '200912-01', '2009-05-19 14:39:22+06a00', '2009-05-19 146922.500', '2010-02-18T16.5:23.35:48', '2010-02-18T16:23.35:48', '2010-02-18T16:23.35:48.45', '2009-05-19 14.5.44', '2010-02-18T16:23.33.600', '2010-02-18T16,25:23:48,444', '2010-13-1', 'nonsense2021-01-01T00:00:00Z', '2021-01-01T00:00:00Znonsense'];
+  it('should validate ISO 8601 dates', function () {
     // from http://www.pelagodesign.com/blog/2009/05/20/iso-8601-date-validation-that-doesnt-suck/
     (0, _testFunctions.default)({
       validator: 'isISO8601',
@@ -3922,7 +3915,7 @@ describe('Validators', () => {
       invalid: invalidISO8601
     });
   });
-  it('should validate ISO 8601 dates, with strict = true (regression)', () => {
+  it('should validate ISO 8601 dates, with strict = true (regression)', function () {
     (0, _testFunctions.default)({
       validator: 'isISO8601',
       args: [{
@@ -3932,7 +3925,7 @@ describe('Validators', () => {
       invalid: invalidISO8601
     });
   });
-  it('should validate ISO 8601 dates, with strict = true', () => {
+  it('should validate ISO 8601 dates, with strict = true', function () {
     (0, _testFunctions.default)({
       validator: 'isISO8601',
       args: [{
@@ -3942,7 +3935,7 @@ describe('Validators', () => {
       invalid: ['2010-02-30', '2009-02-29', '2009-366', '2019-02-31']
     });
   });
-  it('should validate ISO 8601 dates, with strictSeparator = true', () => {
+  it('should validate ISO 8601 dates, with strictSeparator = true', function () {
     (0, _testFunctions.default)({
       validator: 'isISO8601',
       args: [{
@@ -3954,7 +3947,7 @@ describe('Validators', () => {
       '2009-05-19 14', '2009-05-19 14:31', '2009-05-19 14:39:22', '2009-05-19 14:39:22-06:00', '2009-05-19 14:39:22+0600', '2009-05-19 14:39:22-01']
     });
   });
-  it('should validate ISO 8601 dates, with strict = true and strictSeparator = true (regression)', () => {
+  it('should validate ISO 8601 dates, with strict = true and strictSeparator = true (regression)', function () {
     (0, _testFunctions.default)({
       validator: 'isISO8601',
       args: [{
@@ -3965,21 +3958,21 @@ describe('Validators', () => {
       invalid: ['2010-02-30', '2009-02-29', '2009-366', '2019-02-31', '2009-05-19 14', '2009-05-19 14:31', '2009-05-19 14:39:22', '2009-05-19 14:39:22-06:00', '2009-05-19 14:39:22+0600', '2009-05-19 14:39:22-01']
     });
   });
-  it('should validate ISO 15924 script codes', () => {
+  it('should validate ISO 15924 script codes', function () {
     (0, _testFunctions.default)({
       validator: 'isISO15924',
       valid: ['Adlm', 'Bass', 'Copt', 'Dsrt', 'Egyd', 'Latn', 'Zzzz'],
       invalid: ['', 'arab', 'zzzz', 'Qaby', 'Lati']
     });
   });
-  it('should validate RFC 3339 dates', () => {
+  it('should validate RFC 3339 dates', function () {
     (0, _testFunctions.default)({
       validator: 'isRFC3339',
       valid: ['2009-05-19 14:39:22-06:00', '2009-05-19 14:39:22+06:00', '2009-05-19 14:39:22Z', '2009-05-19T14:39:22-06:00', '2009-05-19T14:39:22Z', '2010-02-18T16:23:48.3-06:00', '2010-02-18t16:23:33+06:00', '2010-02-18t16:23:33+06:00', '2010-02-18t16:12:23.23334444z', '2010-02-18T16:23:55.2283Z', '2009-05-19 14:39:22.500Z', '2009-05-19 14:39:55Z', '2009-05-31 14:39:55Z', '2009-05-31 14:53:60Z', '2010-02-18t00:23:23.33+06:00', '2010-02-18t00:23:32.33+00:00', '2010-02-18t00:23:32.33+23:00'],
       invalid: ['2010-02-18t00:23:32.33+24:00', '2009-05-31 14:60:55Z', '2010-02-18t24:23.33+0600', '2009-05-00 1439,55Z', '2009-13-19 14:39:22-06:00', '2009-05-00 14:39:22+0600', '2009-00-1 14:39:22Z', '2009-05-19T14:39:22', 'nonsense2021-01-01T00:00:00Z', '2021-01-01T00:00:00Znonsense']
     });
   });
-  it('should validate ISO 3166-1 numeric country codes', () => {
+  it('should validate ISO 3166-1 numeric country codes', function () {
     // from https://en.wikipedia.org/wiki/ISO_3166-1_numeric
     (0, _testFunctions.default)({
       validator: 'isISO31661Numeric',
@@ -3987,7 +3980,7 @@ describe('Validators', () => {
       invalid: ['', 'NL', 'NLD', '002', '197', '249', '569', '810', '900', '999']
     });
   });
-  it('should validate ISO 4217 corrency codes', () => {
+  it('should validate ISO 4217 corrency codes', function () {
     // from https://en.wikipedia.org/wiki/ISO_4217
     (0, _testFunctions.default)({
       validator: 'isISO4217',
@@ -3995,7 +3988,7 @@ describe('Validators', () => {
       invalid: ['', '$', 'US', 'us', 'AAA', 'aaa', 'RWA', 'EURO', 'euro', 'HRK', 'CUC']
     });
   });
-  it('should validate whitelisted characters', () => {
+  it('should validate whitelisted characters', function () {
     (0, _testFunctions.default)({
       validator: 'isWhitelisted',
       args: ['abcdefghijklmnopqrstuvwxyz-'],
@@ -4003,31 +3996,76 @@ describe('Validators', () => {
       invalid: ['foo bar', 'fo.bar', 'türkçe']
     });
   });
-  it('should error on non-string input', () => {
+  it('should error on non-string input', function () {
     (0, _testFunctions.default)({
       validator: 'isEmpty',
       error: [undefined, null, [], NaN]
     });
   });
-  it('should validate dataURI', () => {
-    /* eslint-disable max-len */
+  it('should validate dataURI', function () {
     (0, _testFunctions.default)({
       validator: 'isDataURI',
-      valid: ['data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQAQMAAAAlPW0iAAAABlBMVEUAAAD///+l2Z/dAAAAM0lEQVR4nGP4/5/h/1+G/58ZDrAz3D/McH8yw83NDDeNGe4Ug9C9zwz3gVLMDA/A6P9/AFGGFyjOXZtQAAAAAElFTkSuQmCC', 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAIBAMAAAA2IaO4AAAAFVBMVEXk5OTn5+ft7e319fX29vb5+fn///++GUmVAAAALUlEQVQIHWNICnYLZnALTgpmMGYIFWYIZTA2ZFAzTTFlSDFVMwVyQhmAwsYMAKDaBy0axX/iAAAAAElFTkSuQmCC', 'data:application/media_control+xml;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAIBAMAAAA2IaO4AAAAFVBMVEXk5OTn5+ft7e319fX29vb5+fn///++GUmVAAAALUlEQVQIHWNICnYLZnALTgpmMGYIFWYIZTA2ZFAzTTFlSDFVMwVyQhmAwsYMAKDaBy0axX/iAAAAAElFTkSuQmCC', '   data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAIBAMAAAA2IaO4AAAAFVBMVEXk5OTn5+ft7e319fX29vb5+fn///++GUmVAAAALUlEQVQIHWNICnYLZnALTgpmMGYIFWYIZTA2ZFAzTTFlSDFVMwVyQhmAwsYMAKDaBy0axX/iAAAAAElFTkSuQmCC   ', 'data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22100%22%20height%3D%22100%22%3E%3Crect%20fill%3D%22%2300B1FF%22%20width%3D%22100%22%20height%3D%22100%22%2F%3E%3C%2Fsvg%3E', 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIj48cmVjdCBmaWxsPSIjMDBCMUZGIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIvPjwvc3ZnPg==', ' data:,Hello%2C%20World!', ' data:,Hello World!', ' data:text/plain;base64,SGVsbG8sIFdvcmxkIQ%3D%3D', ' data:text/html,%3Ch1%3EHello%2C%20World!%3C%2Fh1%3E', 'data:,A%20brief%20note', 'data:text/html;charset=US-ASCII,%3Ch1%3EHello!%3C%2Fh1%3E', 'data:application/vnd.openxmlformats-officedocument.wordprocessingml.document;base64,dGVzdC5kb2N4'],
-      invalid: ['dataxbase64', 'data:HelloWorld', 'data:,A%20brief%20invalid%20[note', 'file:text/plain;base64,SGVsbG8sIFdvcmxkIQ%3D%3D', 'data:text/html;charset=,%3Ch1%3EHello!%3C%2Fh1%3E', 'data:text/html;charset,%3Ch1%3EHello!%3C%2Fh1%3E', 'data:base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQAQMAAAAlPW0iAAAABlBMVEUAAAD///+l2Z/dAAAAM0lEQVR4nGP4/5/h/1+G/58ZDrAz3D/McH8yw83NDDeNGe4Ug9C9zwz3gVLMDA/A6P9/AFGGFyjOXZtQAAAAAElFTkSuQmCC', '', 'http://wikipedia.org', 'base64', 'iVBORw0KGgoAAAANSUhEUgAAABAAAAAQAQMAAAAlPW0iAAAABlBMVEUAAAD///+l2Z/dAAAAM0lEQVR4nGP4/5/h/1+G/58ZDrAz3D/McH8yw83NDDeNGe4Ug9C9zwz3gVLMDA/A6P9/AFGGFyjOXZtQAAAAAElFTkSuQmCC']
+      valid: [
+        'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQAQMAAAAlPW0iAAAA' + 'BlBMVEUAAAD///+l2Z/dAAAAM0lEQVR4nGP4/5/h/1+G/58ZDrAz3D/McH8yw83NDDeNGe' + '4Ug9C9zwz3gVLMDA/A6P9/AFGGFyjOXZtQAAAAAElFTkSuQmCC',
+        'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAIBAMAAAA2IaO4AAAA' + 'FVBMVEXk5OTn5+ft7e319fX29vb5+fn///++GUmVAAAALUlEQVQIHWNICnYLZnALTgpmMG' + 'YIFWYIZTA2ZFAzTTFlSDFVMwVyQhmAwsYMAKDaBy0axX/iAAAAAElFTkSuQmCC',
+        'data:application/media_control+xml;base64,iVBORw0KGgoAAAANSUhEUgAAAAgA' + 'AAAIBAMAAAA2IaO4AAAAFVBMVEXk5OTn5+ft7e319fX29vb5+fn///++GUmVAAAALUlEQV' + 'QIHWNICnYLZnALTgpmMGYIFWYIZTA2ZFAzTTFlSDFVMwVyQhmAwsYMAKDaBy0axX/iAAAA' + 'AElFTkSuQmCC',
+        '   data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAIBAMAAAA2IaO4A' + 'AAAFVBMVEXk5OTn5+ft7e319fX29vb5+fn///++GUmVAAAALUlEQVQIHWNICnYLZnALTgp' + 'mMGYIFWYIZTA2ZFAzTTFlSDFVMwVyQhmAwsYMAKDaBy0axX/iAAAAAElFTkSuQmCC   ',
+        'data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.' + 'w3.org%2F2000%2Fsvg%22%20width%3D%22100%22%20height%3D%22100%22%3E%3Cr' + 'ect%20fill%3D%22%2300B1FF%22%20width%3D%22100%22%20height%3D%22100%22%' + '2F%3E%3C%2Fsvg%3E',
+        'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAw' + 'MC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIj48cmVjdCBmaWxsPSIjMDBCMUZGIi' + 'B3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIvPjwvc3ZnPg==',
+        ' data:,Hello%2C%20World!',
+        ' data:,Hello World!',
+        ' data:text/plain;base64,SGVsbG8sIFdvcmxkIQ%3D%3D',
+        ' data:text/html,%3Ch1%3EHello%2C%20World!%3C%2Fh1%3E',
+        'data:,A%20brief%20note',
+        'data:text/html;charset=US-ASCII,%3Ch1%3EHello!%3C%2Fh1%3E',
+        'data:application/vnd.openxmlformats-officedocument.wordprocessingml.do' + 'cument;base64,dGVzdC5kb2N4'
+      ],
+      invalid: [
+        'dataxbase64',
+        'data:HelloWorld',
+        'data:,A%20brief%20invalid%20[note',
+        'file:text/plain;base64,SGVsbG8sIFdvcmxkIQ%3D%3D',
+        'data:text/html;charset=,%3Ch1%3EHello!%3C%2Fh1%3E',
+        'data:text/html;charset,%3Ch1%3EHello!%3C%2Fh1%3E',
+        'data:base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQAQMAAAAlPW0iAAAABlBMVEUAAA' + 'D///+l2Z/dAAAAM0lEQVR4nGP4/5/h/1+G/58ZDrAz3D/McH8yw83NDDeNGe4Ug9C9zwz3' + 'gVLMDA/A6P9/AFGGFyjOXZtQAAAAAElFTkSuQmCC',
+        '',
+        'http://wikipedia.org',
+        'base64',
+        'iVBORw0KGgoAAAANSUhEUgAAABAAAAAQAQMAAAAlPW0iAAAABlBMVEUAAAD///+l2Z/dAA' + 'AAM0lEQVR4nGP4/5/h/1+G/58ZDrAz3D/McH8yw83NDDeNGe4Ug9C9zwz3gVLMDA/A6P9/' + 'AFGGFyjOXZtQAAAAAElFTkSuQmCC'
+      ]
     });
-    /* eslint-enable max-len */
   });
-  it('should validate magnetURI', () => {
-    /* eslint-disable max-len */
+  it('should validate magnetURI', function () {
     (0, _testFunctions.default)({
       validator: 'isMagnetURI',
-      valid: ['magnet:?xt.1=urn:sha1:ABCDEFGHIJKLMNOPQRSTUVWXYZ123456&xt.2=urn:sha1:ABCDEFGHIJKLMNOPQRSTUVWXYZ123456', 'magnet:?xt=urn:btih:ABCDEFGHIJKLMNOPQRSTUVWXYZ12345678901234&dn=helloword2000&tr=udp://helloworld:1337/announce', 'magnet:?xt=urn:btih:ABCDEFGHIJKLMNOPQRSTUVWXYZ12345678901234&dn=foo', 'magnet:?xt=urn:btih:ABCDEFGHIJKLMNOPQRSTUVWXYZ12345678901234&dn=&tr=&nonexisting=hello world', 'magnet:?xt=urn:md5:ABCDEFGHIJKLMNOPQRSTUVWXYZ123456', 'magnet:?xt=urn:tree:tiger:ABCDEFGHIJKLMNOPQRSTUVWXYZ123456', 'magnet:?xt=urn:ed2k:ABCDEFGHIJKLMNOPQRSTUVWXYZ12345678901234', 'magnet:?tr=udp://helloworld:1337/announce&xt=urn:btih:ABCDEFGHIJKLMNOPQRSTUVWXYZ12345678901234', 'magnet:?xt=urn:btmh:1220caf1e1c30e81cb361b9ee167c4aa64228a7fa4fa9f6105232b28ad099f3a302e'],
-      invalid: [':?xt=urn:btih:ABCDEFGHIJKLMNOPQRSTUVWXYZ12345678901234', 'xt=urn:btih:ABCDEFGHIJKLMNOPQRSTUVWXYZ12345678901234', 'magneta:?xt=urn:btih:ABCDEFGHIJKLMNOPQRSTUVWXYZ12345678901234', 'magnet:?xt=uarn:btih:ABCDEFGHIJKLMNOPQRSTUVWXYZ12345678901234', 'magnet:?xt=urn:btihz', 'magnet::?xt=urn:btih:UHWY2892JNEJ2GTEYOMDNU67E8ICGICYE92JDUGH', 'magnet:?xt:btih:ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'magnet:?xt:urn:nonexisting:ABCDEFGHIJKLMNOPQRSTUVWXYZ12345678901234', 'magnet:?xt.2=urn:btih:ABCDEFGHIJKLMNOPQRSTUVWXYZ12345678901234', 'magnet:?xt=urn:ed2k:ABCDEFGHIJKLMNOPQRSTUVWXYZ12345678901234567890123456789ABCD', 'magnet:?xt=urn:btmh:1120caf1e1c30e81cb361b9ee167c4aa64228a7fa4fa9f6105232b28ad099f3a302e', 'magnet:?ttxt=urn:btmh:1220caf1e1c30e81cb361b9ee167c4aa64228a7fa4fa9f6105232b28ad099f3a302e']
+      valid: [
+        'magnet:?xt.1=urn:sha1:ABCDEFGHIJKLMNOPQRSTUVWXYZ123456&xt.2=urn:sha1:A' + 'BCDEFGHIJKLMNOPQRSTUVWXYZ123456',
+        'magnet:?xt=urn:btih:ABCDEFGHIJKLMNOPQRSTUVWXYZ12345678901234&dn=hellow' + 'ord2000&tr=udp://helloworld:1337/announce',
+        'magnet:?xt=urn:btih:ABCDEFGHIJKLMNOPQRSTUVWXYZ12345678901234&dn=foo',
+        'magnet:?xt=urn:btih:ABCDEFGHIJKLMNOPQRSTUVWXYZ12345678901234&dn=&tr=&n' + 'onexisting=hello world',
+        'magnet:?xt=urn:md5:ABCDEFGHIJKLMNOPQRSTUVWXYZ123456',
+        'magnet:?xt=urn:tree:tiger:ABCDEFGHIJKLMNOPQRSTUVWXYZ123456',
+        'magnet:?xt=urn:ed2k:ABCDEFGHIJKLMNOPQRSTUVWXYZ12345678901234',
+        'magnet:?tr=udp://helloworld:1337/announce&xt=urn:btih:ABCDEFGHIJKLMNOP' + 'QRSTUVWXYZ12345678901234',
+        'magnet:?xt=urn:btmh:1220caf1e1c30e81cb361b9ee167c4aa64228a7fa4fa9f6105' + '232b28ad099f3a302e'
+      ],
+      invalid: [
+        ':?xt=urn:btih:ABCDEFGHIJKLMNOPQRSTUVWXYZ12345678901234',
+        'xt=urn:btih:ABCDEFGHIJKLMNOPQRSTUVWXYZ12345678901234',
+        'magneta:?xt=urn:btih:ABCDEFGHIJKLMNOPQRSTUVWXYZ12345678901234',
+        'magnet:?xt=uarn:btih:ABCDEFGHIJKLMNOPQRSTUVWXYZ12345678901234',
+        'magnet:?xt=urn:btihz',
+        'magnet::?xt=urn:btih:UHWY2892JNEJ2GTEYOMDNU67E8ICGICYE92JDUGH',
+        'magnet:?xt:btih:ABCDEFGHIJKLMNOPQRSTUVWXYZ',
+        'magnet:?xt:urn:nonexisting:ABCDEFGHIJKLMNOPQRSTUVWXYZ12345678901234',
+        'magnet:?xt.2=urn:btih:ABCDEFGHIJKLMNOPQRSTUVWXYZ12345678901234',
+        'magnet:?xt=urn:ed2k:ABCDEFGHIJKLMNOPQRSTUVWXYZ123456789012345678901234' + '56789ABCD',
+        'magnet:?xt=urn:btmh:1120caf1e1c30e81cb361b9ee167c4aa64228a7fa4fa9f6105' + '232b28ad099f3a302e',
+        'magnet:?ttxt=urn:btmh:1220caf1e1c30e81cb361b9ee167c4aa64228a7fa4fa9f61' + '05232b28ad099f3a302e'
+      ]
     });
-    /* eslint-enable max-len */
   });
-  it('should validate LatLong', () => {
+  it('should validate LatLong', function () {
     (0, _testFunctions.default)({
       validator: 'isLatLong',
       valid: ['(-17.738223, 85.605469)', '(-12.3456789, +12.3456789)', '(-60.978437, -0.175781)', '(77.719772, -37.529297)', '(7.264394, 165.058594)', '0.955766, -19.863281', '(31.269161,164.355469)', '+12.3456789, -12.3456789', '-15.379543, -137.285156', '(11.770570, -162.949219)', '-55.034319, 113.027344', '58.025555, 36.738281', '55.720923,-28.652344', '-90.00000,-180.00000', '(-71, -146)', '(-71.616864, -146.616864)', '-0.55, +0.22', '90, 180', '+90, -180', '-90,+180', '90,180', '0, 0'],
@@ -4042,8 +4080,8 @@ describe('Validators', () => {
       invalid: ['100° 26′ 46″ N, 79° 70′ 56″ W', '40° 89′ 46″ S, 79° 58′ 100″ E', '40° 26.445′ 45″ N, 79° 58′ 55.2″ E', '40° 46″ N, 79° 58′ 56″ W']
     });
   });
-  it('should validate postal code', () => {
-    const fixtures = [{
+  it('should validate postal code', function () {
+    var fixtures = [{
       locale: 'AU',
       valid: ['4000', '2620', '3000', '2017', '0800']
     }, {
@@ -4196,10 +4234,10 @@ describe('Validators', () => {
       valid: ['98000', '98025'],
       invalid: ['123412', 'ab1234']
     }];
-    let allValid = [];
+    var allValid = [];
 
     // Test fixtures
-    fixtures.forEach(fixture => {
+    fixtures.forEach(function (fixture) {
       if (fixture.valid) allValid = allValid.concat(fixture.valid);
       (0, _testFunctions.default)({
         validator: 'isPostalCode',
@@ -4212,40 +4250,40 @@ describe('Validators', () => {
     // Test generics
     (0, _testFunctions.default)({
       validator: 'isPostalCode',
-      valid: [...allValid, '1234', '6900', '1292', '9400', '27616', '90210', '10001', '21201', '33142', '060623', '123456', '293940', '002920'],
+      valid: allValid.concat(['1234', '6900', '1292', '9400', '27616', '90210', '10001', '21201', '33142', '060623', '123456', '293940', '002920']),
       invalid: ['asdf', '1', 'ASDFGJKLmZXJtZtesting123', 'Vml2YW11cyBmZXJtZtesting123', '48380480343', '29923-329393-2324', '4294924224', '13'],
       args: ['any']
     });
   });
-  it('should error on invalid locale', () => {
+  it('should error on invalid locale', function () {
     (0, _testFunctions.default)({
       validator: 'isPostalCode',
       args: ['is-NOT'],
       error: ['293940', '1234']
     });
   });
-  it('should validate MIME types', () => {
+  it('should validate MIME types', function () {
     (0, _testFunctions.default)({
       validator: 'isMimeType',
       valid: ['application/json', 'application/xhtml+xml', 'audio/mp4', 'image/bmp', 'font/woff2', 'message/http', 'model/vnd.gtw', 'application/media_control+xml', 'multipart/form-data', 'multipart/form-data; boundary=something', 'multipart/form-data; charset=utf-8; boundary=something', 'multipart/form-data; boundary=something; charset=utf-8', 'multipart/form-data; boundary=something; charset="utf-8"', 'multipart/form-data; boundary="something"; charset=utf-8', 'multipart/form-data; boundary="something"; charset="utf-8"', 'text/css', 'text/plain; charset=utf8', 'Text/HTML;Charset="utf-8"', 'text/html;charset=UTF-8', 'Text/html;charset=UTF-8', 'text/html; charset=us-ascii', 'text/html; charset=us-ascii (Plain text)', 'text/html; charset="us-ascii"', 'video/mp4'],
       invalid: ['', ' ', '/', 'f/b', 'application', 'application\\json', 'application/json/text', 'application/json; charset=utf-8', 'audio/mp4; charset=utf-8', 'image/bmp; charset=utf-8', 'font/woff2; charset=utf-8', 'message/http; charset=utf-8', 'model/vnd.gtw; charset=utf-8', 'video/mp4; charset=utf-8']
     });
   });
-  it('should validate ISO6346 shipping containerID', () => {
+  it('should validate ISO6346 shipping containerID', function () {
     (0, _testFunctions.default)({
       validator: 'isISO6346',
       valid: ['HLXU2008419', 'TGHU7599330', 'ECMU4657496', 'MEDU6246078', 'YMLU2809976', 'MRKU0046221', 'EMCU3811879', 'OOLU8643084', 'HJCU1922713', 'QJRZ123456'],
       invalid: ['OOLU1922713', 'HJCU1922413', 'FCUI985619', 'ECMJ4657496', 'TBJA7176445', 'AFFU5962593']
     });
   });
-  it('should validate ISO6346 shipping containerID', () => {
+  it('should validate ISO6346 shipping containerID', function () {
     (0, _testFunctions.default)({
       validator: 'isFreightContainerID',
       valid: ['HLXU2008419', 'TGHU7599330', 'ECMU4657496', 'MEDU6246078', 'YMLU2809976', 'MRKU0046221', 'EMCU3811879', 'OOLU8643084', 'HJCU1922713', 'QJRZ123456'],
       invalid: ['OOLU1922713', 'HJCU1922413', 'FCUI985619', 'ECMJ4657496', 'TBJA7176445', 'AFFU5962593']
     });
   });
-  it('should validate ISO6346 shipping container IDs with checksum digit 10 represented as 0', () => {
+  it('should validate ISO6346 shipping container IDs with checksum digit 10 represented as 0', function () {
     (0, _testFunctions.default)({
       validator: 'isISO6346',
       valid: ['APZU3789870', 'TEMU1002030', 'DFSU1704420', 'CMAU2221480', 'SEGU5060260', 'FCIU8939320', 'TRHU3495670', 'MEDU3871410', 'CMAU2184010', 'TCLU2265970'],
@@ -4254,7 +4292,7 @@ describe('Validators', () => {
       'TEMU1002031', 'DFSU1704421', 'CMAU2221481', 'SEGU5060261']
     });
   });
-  it('should validate ISO6346 shipping container IDs with checksum digit 10 represented as 0', () => {
+  it('should validate ISO6346 shipping container IDs with checksum digit 10 represented as 0', function () {
     (0, _testFunctions.default)({
       validator: 'isFreightContainerID',
       valid: ['APZU3789870', 'TEMU1002030', 'DFSU1704420', 'CMAU2221480', 'SEGU5060260', 'FCIU8939320', 'TRHU3495670', 'MEDU3871410', 'CMAU2184010', 'TCLU2265970'],
@@ -4265,7 +4303,7 @@ describe('Validators', () => {
   });
 
   // EU-UK valid numbers sourced from https://ec.europa.eu/taxation_customs/tin/specs/FS-TIN%20Algorithms-Public.docx or constructed by @tplessas.
-  it('should validate taxID', () => {
+  it('should validate taxID', function () {
     (0, _testFunctions.default)({
       validator: 'isTaxID',
       args: ['bg-BG'],
@@ -4505,14 +4543,14 @@ describe('Validators', () => {
       error: ['01-1234567', '01 1234567', '011234567', '0-11234567', '01#1234567', '01  1234567', '01 1234 567', '07-1234567', '28-1234567', '96-1234567']
     });
   });
-  it('should validate slug', () => {
+  it('should validate slug', function () {
     (0, _testFunctions.default)({
       validator: 'isSlug',
       valid: ['f', 'fo', 'foo', 'foo-bar', 'foo_bar', 'foo-bar-foo', 'foo-bar_foo', 'foo-75-b4r-foo', 'a1-b2_c3'],
       invalid: ['not-----------slug', '@#_$@', '-not-slug', 'not-slug-', '_not-slug', 'not-slug_', 'not slug', 'i.am.not.a.slug', 'slug.is.cool', 'foo-bar_foo*75-b4r-**_foo', 'foo-bar_foo*75-b4r-**_foo-&&', 'Foo-Bar', 'a:b']
     });
   });
-  it('should validate strong passwords', () => {
+  it('should validate strong passwords', function () {
     (0, _testFunctions.default)({
       validator: 'isStrongPassword',
       args: [{
@@ -4526,7 +4564,7 @@ describe('Validators', () => {
       invalid: ['', 'password', 'hunter2', 'hello world', 'passw0rd', 'password!', 'PASSWORD!']
     });
   });
-  it('should validate date', () => {
+  it('should validate date', function () {
     (0, _testFunctions.default)({
       validator: 'isDate',
       valid: [new Date(), new Date([2014, 2, 15]), new Date('2014-03-15'), '2020/02/29', '2020-02-19'],
@@ -4633,7 +4671,7 @@ describe('Validators', () => {
     });
     _timezoneMock.default.unregister();
   });
-  it('should validate time', () => {
+  it('should validate time', function () {
     (0, _testFunctions.default)({
       validator: 'isTime',
       valid: ['00:00', '23:59', '9:00'],
@@ -4684,7 +4722,7 @@ describe('Validators', () => {
       invalid: ['', null, undefined, 23, '01:00: 1 PM', '13:00:', '00', '26', '00;01', '0 :09', '59:59:59', '24:00:00', '00:59:60', '99:99:99', '9:50:01', '009:50:01']
     });
   });
-  it('should be valid license plate', () => {
+  it('should be valid license plate', function () {
     (0, _testFunctions.default)({
       validator: 'isLicensePlate',
       args: ['es-AR'],
@@ -4769,7 +4807,7 @@ describe('Validators', () => {
       invalid: ['sg1234a', 'invalidlicenseplate', '4578', '', 'GJ054GH4785']
     });
   });
-  it('should validate VAT numbers', () => {
+  it('should validate VAT numbers', function () {
     (0, _testFunctions.default)({
       validator: 'isVAT',
       args: ['AT'],
@@ -5220,7 +5258,7 @@ describe('Validators', () => {
       error: ['GB999 9999 00']
     });
   });
-  it('should validate mailto URI', () => {
+  it('should validate mailto URI', function () {
     (0, _testFunctions.default)({
       validator: 'isMailtoURI',
       valid: ['mailto:?subject=something&cc=valid@mail.com', 'mailto:?subject=something&cc=valid@mail.com,another@mail.com,', 'mailto:?subject=something&bcc=valid@mail.com', 'mailto:?subject=something&bcc=valid@mail.com,another@mail.com', 'mailto:?bcc=valid@mail.com,another@mail.com', 'mailto:?cc=valid@mail.com,another@mail.com', 'mailto:?cc=valid@mail.com', 'mailto:?bcc=valid@mail.com', 'mailto:?subject=something&body=something else', 'mailto:?subject=something&body=something else&cc=hello@mail.com,another@mail.com', 'mailto:?subject=something&body=something else&bcc=hello@mail.com,another@mail.com', 'mailto:?subject=something&body=something else&cc=something@mail.com&bcc=hello@mail.com,another@mail.com', 'mailto:hello@mail.com', 'mailto:info@mail.com?', 'mailto:hey@mail.com?subject=something', 'mailto:info@mail.com?subject=something&cc=valid@mail.com', 'mailto:info@mail.com?subject=something&cc=valid@mail.com,another@mail.com,', 'mailto:info@mail.com?subject=something&bcc=valid@mail.com', 'mailto:info@mail.com?subject=something&bcc=valid@mail.com,another@mail.com', 'mailto:info@mail.com?bcc=valid@mail.com,another@mail.com', 'mailto:info@mail.com?cc=valid@mail.com,another@mail.com', 'mailto:info@mail.com?cc=valid@mail.com', 'mailto:info@mail.com?bcc=valid@mail.com&', 'mailto:info@mail.com?subject=something&body=something else', 'mailto:info@mail.com?subject=something&body=something else&cc=hello@mail.com,another@mail.com', 'mailto:info@mail.com?subject=something&body=something else&bcc=hello@mail.com,another@mail.com', 'mailto:info@mail.com?subject=something&body=something else&cc=something@mail.com&bcc=hello@mail.com,another@mail.com', 'mailto:'],

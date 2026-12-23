@@ -6,7 +6,7 @@ var arrayFrom = require('./lib/util/arrayFrom');
 var upperCaseRegex = /^[A-Z]$/;
 var lowerCaseRegex = /^[a-z]$/;
 var numberRegex = /^[0-9]$/;
-var symbolRegex = /^[-#!$@£%^&*()_+|~=`{}[\]:";'<>?,./\\ ]$/;
+var symbolRegex = /^[-#!$@£%^&*()_+|~=\x60{}[\]:";'<>?,./\\ ]$/;
 var defaultOptions = {
     minLength: 8,
     minLowercase: 1,
@@ -33,7 +33,7 @@ var defaultOptions = {
  */
 function countChars(str) {
     var result = {};
-    arrayFrom(str).forEach(char => {
+    arrayFrom(str).forEach(function (char) {
         var curVal = result[char];
         if (curVal) {
             result[char] += 1;
@@ -61,7 +61,7 @@ function analyzePassword(password) {
         numberCount: 0,
         symbolCount: 0
     };
-    Object.keys(charMap).forEach(char => {
+    Object.keys(charMap).forEach(function (char) {
     /* istanbul ignore else */
         if (upperCaseRegex.test(char)) {
             analysis.uppercaseCount += charMap[char];
@@ -85,7 +85,7 @@ function analyzePassword(password) {
 function scorePassword(analysis, scoringOptions) {
     var points = 0;
     points += analysis.uniqueChars * scoringOptions.pointsPerUnique;
-    points += ((analysis.length - analysis.uniqueChars)) * scoringOptions.pointsPerRepeat;
+    points += (analysis.length - analysis.uniqueChars) * scoringOptions.pointsPerRepeat;
     if (analysis.lowercaseCount > 0) {
         points += scoringOptions.pointsForContainingLower;
     }
@@ -107,13 +107,13 @@ function scorePassword(analysis, scoringOptions) {
  * @returns {*} Result of isStrongPassword
  */
 function isStrongPassword(str) {
-    var options = (arguments.length > 1) && (arguments[1] !== undefined) ? arguments[1] : null;
+    var options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : null;
     assertString(str);
     var analysis = analyzePassword(str);
     options = merge(options || {}, defaultOptions);
     if (options.returnScore) {
         return scorePassword(analysis, options);
     }
-    return (analysis.length >= options.minLength) && (analysis.lowercaseCount >= options.minLowercase) && (analysis.uppercaseCount >= options.minUppercase) && (analysis.numberCount >= options.minNumbers) && (analysis.symbolCount >= options.minSymbols);
+    return analysis.length >= options.minLength && analysis.lowercaseCount >= options.minLowercase && analysis.uppercaseCount >= options.minUppercase && analysis.numberCount >= options.minNumbers && analysis.symbolCount >= options.minSymbols;
 }
 module.exports = isStrongPassword;

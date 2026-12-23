@@ -2,25 +2,25 @@
 
 var _util = require("util");
 var _index = _interopRequireDefault(require("./validator"));
-function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
+function _interopRequireDefault(e) {return e && e.__esModule ? e : { default: e };}
 function test(options) {
-  let args = options.args || [];
+  var args = options.args || [];
   args.unshift(null);
-  Object.keys(options.expect).forEach(input => {
+  Object.keys(options.expect).forEach(function (input) {
     args[0] = input;
-    let result = _index.default[options.sanitizer](...args);
-    let expected = options.expect[input];
+    var result = _index.default[options.sanitizer].apply(null, args);
+    var expected = options.expect[input];
     if (isNaN(result) && !result.length && isNaN(expected)) {
       return;
     }
     if (result !== expected) {
-      let warning = (0, _util.format)('validator.%s(%s) returned "%s" but should have returned "%s"', options.sanitizer, args.join(', '), result, expected);
+      var warning = (0, _util.format)('validator.%s(%s) returned "%s" but should have returned "%s"', options.sanitizer, args.join(', '), result, expected);
       throw new Error(warning);
     }
   });
 }
-describe('Sanitizers', () => {
-  it('should sanitize boolean strings', () => {
+describe('Sanitizers', function () {
+  it('should sanitize boolean strings', function () {
     test({
       sanitizer: 'toBoolean',
       expect: {
@@ -56,7 +56,7 @@ describe('Sanitizers', () => {
       }
     });
   });
-  it('should trim whitespace', () => {
+  it('should trim whitespace', function () {
     test({
       sanitizer: 'trim',
       expect: {
@@ -79,7 +79,7 @@ describe('Sanitizers', () => {
       }
     });
   });
-  it('should trim custom characters', () => {
+  it('should trim custom characters', function () {
     test({
       sanitizer: 'trim',
       args: ['01'],
@@ -116,7 +116,7 @@ describe('Sanitizers', () => {
       }
     });
   });
-  it('should convert strings to integers', () => {
+  it('should convert strings to integers', function () {
     test({
       sanitizer: 'toInt',
       expect: {
@@ -134,7 +134,7 @@ describe('Sanitizers', () => {
       }
     });
   });
-  it('should convert strings to floats', () => {
+  it('should convert strings to floats', function () {
     test({
       sanitizer: 'toFloat',
       expect: {
@@ -147,29 +147,29 @@ describe('Sanitizers', () => {
       }
     });
   });
-  it('should escape HTML', () => {
+  it('should escape HTML', function () {
     test({
       sanitizer: 'escape',
       expect: {
         '<script> alert("xss&fun"); </script>': '&lt;script&gt; alert(&quot;xss&amp;fun&quot;); &lt;&#x2F;script&gt;',
         "<script> alert('xss&fun'); </script>": '&lt;script&gt; alert(&#x27;xss&amp;fun&#x27;); &lt;&#x2F;script&gt;',
-        'Backtick: `': 'Backtick: &#96;',
+        'Backtick: \x60': 'Backtick: &#96;',
         'Backslash: \\': 'Backslash: &#x5C;'
       }
     });
   });
-  it('should unescape HTML', () => {
+  it('should unescape HTML', function () {
     test({
       sanitizer: 'unescape',
       expect: {
         '&lt;script&gt; alert(&quot;xss&amp;fun&quot;); &lt;&#x2F;script&gt;': '<script> alert("xss&fun"); </script>',
         '&lt;script&gt; alert(&#x27;xss&amp;fun&#x27;); &lt;&#x2F;script&gt;': "<script> alert('xss&fun'); </script>",
-        'Backtick: &#96;': 'Backtick: `',
+        'Backtick: &#96;': 'Backtick: \x60',
         'Escaped string: &amp;lt;': 'Escaped string: &lt;'
       }
     });
   });
-  it('should remove control characters (<32 and 127)', () => {
+  it('should remove control characters (<32 and 127)', function () {
     // Check basic functionality
     test({
       sanitizer: 'stripLow',
@@ -201,7 +201,7 @@ describe('Sanitizers', () => {
       }
     });
   });
-  it('should sanitize a string based on a whitelist', () => {
+  it('should sanitize a string based on a whitelist', function () {
     test({
       sanitizer: 'whitelist',
       args: ['abc'],
@@ -213,7 +213,7 @@ describe('Sanitizers', () => {
       }
     });
   });
-  it('should sanitize a string based on a blacklist', () => {
+  it('should sanitize a string based on a blacklist', function () {
     test({
       sanitizer: 'blacklist',
       args: ['abc'],
@@ -225,7 +225,7 @@ describe('Sanitizers', () => {
       }
     });
   });
-  it('should score passwords', () => {
+  it('should score passwords', function () {
     test({
       sanitizer: 'isStrongPassword',
       args: [{
@@ -246,7 +246,7 @@ describe('Sanitizers', () => {
       }
     });
   });
-  it('should score passwords with default options', () => {
+  it('should score passwords with default options', function () {
     test({
       sanitizer: 'isStrongPassword',
       expect: {
@@ -259,7 +259,7 @@ describe('Sanitizers', () => {
       }
     });
   });
-  it('should normalize an email based on domain', () => {
+  it('should normalize an email based on domain', function () {
     test({
       sanitizer: 'normalizeEmail',
       expect: {

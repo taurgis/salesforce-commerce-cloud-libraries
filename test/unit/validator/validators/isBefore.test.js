@@ -1,10 +1,10 @@
 "use strict";
 
 var _testFunctions = _interopRequireDefault(require("../testFunctions"));
-function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
-describe('isBefore', () => {
-  describe('should validate dates a given end date', () => {
-    describe('new syntax', () => {
+function _interopRequireDefault(e) {return e && e.__esModule ? e : { default: e };}
+describe('isBefore', function () {
+  describe('should validate dates a given end date', function () {
+    describe('new syntax', function () {
       (0, _testFunctions.default)({
         validator: 'isBefore',
         args: [{
@@ -37,7 +37,7 @@ describe('isBefore', () => {
         invalid: ['invalid date', '1999-12-31']
       });
     });
-    describe('legacy syntax', () => {
+    describe('legacy syntax', function () {
       (0, _testFunctions.default)({
         validator: 'isBefore',
         args: ['08/04/2011'],
@@ -63,8 +63,8 @@ describe('isBefore', () => {
       });
     });
   });
-  describe('should validate dates a default end date', () => {
-    describe('new syntax', () => {
+  describe('should validate dates a default end date', function () {
+    describe('new syntax', function () {
       (0, _testFunctions.default)({
         validator: 'isBefore',
         valid: ['2000-08-04', new Date(0).toString(), new Date(Date.now() - 86400000).toString()],
@@ -97,7 +97,7 @@ describe('isBefore', () => {
         valid: ['1999-06-07']
       });
     });
-    describe('legacy syntax', () => {
+    describe('legacy syntax', function () {
       (0, _testFunctions.default)({
         validator: 'isBefore',
         valid: ['2000-08-04', new Date(0).toString(), new Date(Date.now() - 86400000).toString()],
@@ -123,7 +123,7 @@ describe('isBefore', () => {
       });
     });
   });
-  it('records the isBefore cases above', () => {
+  it('records the isBefore cases above', function () {
     expect(true).toBe(true);
   });
 });

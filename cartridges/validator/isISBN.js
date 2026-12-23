@@ -15,7 +15,7 @@ function isISBN(isbn, options) {
     assertString(isbn);
 
     // For backwards compatibility:
-    // isISBN(str [, version]), i.e. `options` could be used as argument for the legacy `version`
+    // isISBN(str [, version]), i.e. 'options' could be used as argument for the legacy 'version'
     var version = String((options == null ? undefined : options.version) || options);
     if (!(((options != null) && options.version) || options)) {
         return isISBN(isbn, {
@@ -30,15 +30,15 @@ function isISBN(isbn, options) {
         if (!possibleIsbn10.test(sanitizedIsbn)) {
             return false;
         }
-        for (var i = 0; i < (version - 1); i++) {
-            checksum += ((i + 1)) * sanitizedIsbn.charAt(i);
+        for (var i = 0; i < version - 1; i++) {
+            checksum += (i + 1) * sanitizedIsbn.charAt(i);
         }
         if (sanitizedIsbn.charAt(9) === 'X') {
             checksum += 10 * 10;
         } else {
             checksum += 10 * sanitizedIsbn.charAt(9);
         }
-        if ((checksum % 11) === 0) {
+        if (checksum % 11 === 0) {
             return true;
         }
     } else if (version === '13') {

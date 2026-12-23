@@ -12,7 +12,7 @@ var cards = {
     unionpay: /^(6[27][0-9]{14}|^(81[0-9]{14,17}))$/,
     visa: /^(?:4[0-9]{12})(?:[0-9]{3,6})?$/
 };
-var allCards = (() => {
+var allCards = (function () {
     var tmpCardsArray = [];
     var forInKeys = Object.keys(cards);
     for (var forInIndex = 0; forInIndex < forInKeys.length; forInIndex += 1) {
@@ -23,7 +23,7 @@ var allCards = (() => {
         }
     }
     return tmpCardsArray;
-})();
+}());
 /**
  * isCreditCard.
  *
@@ -31,21 +31,19 @@ var allCards = (() => {
  * @returns {*} Result of isCreditCard
  */
 function isCreditCard(card) {
-    var options = (arguments.length > 1) && (arguments[1] !== undefined) ? arguments[1] : {};
+    var options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
     assertString(card);
-    var {
-        provider
-    } = options;
+    var provider = options.provider;
     var sanitized = card.replace(/[- ]+/g, '');
-    if (provider && (provider.toLowerCase() in cards)) {
+    if (provider && provider.toLowerCase() in cards) {
     // specific provider in the list
         if (!cards[provider.toLowerCase()].test(sanitized)) {
             return false;
         }
     } else if (provider && !(provider.toLowerCase() in cards)) {
     /* specific provider not in the list */
-        throw new Error(`${provider} is not a valid credit card provider.`);
-    } else if (!allCards.some(cardProvider => cardProvider.test(sanitized))) {
+        throw new Error(('' + provider + ' is not a valid credit card provider.'));
+    } else if (!allCards.some(function (cardProvider) { return cardProvider.test(sanitized); })) {
     // no specific provider
         return false;
     }
