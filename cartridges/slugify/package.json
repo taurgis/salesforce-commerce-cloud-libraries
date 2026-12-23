@@ -1,0 +1,7 @@
+{
+  "name": "slugify",
+  "version": "1.6.9",
+  "description": "URL slug helper, ported for Salesforce B2C Commerce Rhino",
+  "license": "MIT",
+  "main": "slugify.js"
+}

@@ -399,6 +399,16 @@ var suites = {
             named: attempt('big.js/Big', function () { return typeof require('big.js/Big'); })
         };
     },
+    slugify: function () {
+        var slugify = require('*/slugify');
+        return {
+            basic: slugify('foo bar baz') === 'foo-bar-baz',
+            accent: slugify('Crème') === 'Creme',
+            locale: slugify('Äpfel', { locale: 'de' }) === 'AEpfel',
+            strict: slugify('foo_bar!', { strict: true }) === 'foobar',
+            named: attempt('slugify/slugify', function () { return typeof require('slugify/slugify'); })
+        };
+    },
     rhinodb: function () {
         var RhinoDB = require('*/db');
         var db = new RhinoDB({

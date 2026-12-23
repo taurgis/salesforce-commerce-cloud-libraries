@@ -13,6 +13,7 @@ var libraries = [
     ['validator', 'validatorCases'],
     ['semver', 'semverCases'],
     ['bigJs', 'bigJsCases'],
+    ['slugify', 'slugifyCases'],
     ['rhinodb', 'rhinoDbCases']
 ];
 
