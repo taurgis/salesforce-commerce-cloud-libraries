@@ -371,6 +371,23 @@ var suites = {
             named: attempt('validator/isEmail', function () { return typeof require('validator/isEmail'); })
         };
     },
+    semver: function () {
+        var valid = require('*/valid');
+        var compare = require('*/compare');
+        var satisfies = require('*/satisfies');
+        var inc = require('*/inc');
+        var SemVer = require('*/SemVer');
+        return {
+            valid: valid('1.2.3') === '1.2.3',
+            invalid: valid('1.2') === null,
+            compare: compare('1.2.3', '1.2.4') === -1,
+            satisfies: satisfies('1.2.3', '^1.0.0') === true,
+            rejects: satisfies('2.0.0', '^1.0.0') === false,
+            inc: inc('1.2.3', 'patch') === '1.2.4',
+            parsed: new SemVer('1.2.3').version === '1.2.3',
+            named: attempt('semver/valid', function () { return typeof require('semver/valid'); })
+        };
+    },
     rhinodb: function () {
         var RhinoDB = require('*/db');
         var db = new RhinoDB({
