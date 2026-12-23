@@ -12,7 +12,7 @@ function extend(customMap) {
     var keys;
     var i;
     if (customMap === null || customMap === undefined) {
-        throw new TypeError('Cannot convert undefined or null to object');
+        return;
     }
     keys = Object.keys(customMap);
     for (i = 0; i < keys.length; i += 1) {

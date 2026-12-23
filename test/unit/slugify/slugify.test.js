@@ -46,4 +46,11 @@ describe('slugify', function () {
         }
         expect(slugify('unicode ♥ is ☢')).toBe('unicode-love-is');
     });
+
+    test('extend ignores null and undefined', function () {
+        expect(slugify.extend(null)).toBeUndefined();
+        expect(slugify.extend(undefined)).toBeUndefined();
+        expect(slugify('foo bar')).toBe('foo-bar');
+        expect(charMap['é']).toBe('e');
+    });
 });
