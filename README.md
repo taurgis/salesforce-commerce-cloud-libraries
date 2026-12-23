@@ -24,6 +24,7 @@ With this project I hope to convert some of these libraries to work with Salesfo
 - big.js
 - slugify
 - json-logic-js
+- fast-json-patch
 
 ## Setting up the libraries in your project ##
 
@@ -64,6 +65,7 @@ _____
 | big.js | https://github.com/MikeMcl/big.js | 7.0.1 | Exact decimal arithmetic. Use `require('big.js/Big')`. The constructor and prototype methods keep the upstream API, including `plus`/`add`, `minus`/`sub`, and `times`/`mul`. Helpers live in `internal/`. The UMD and ESM builds are not included. |
 | slugify | https://github.com/simov/slugify | 1.6.9 | Use `require('slugify/slugify')`. The charMap and locale tables are separate modules. `extend` updates the shared charMap. `Object.assign` is rewritten. When `String.prototype.normalize` is missing, a Latin combining-mark composer runs first. The TypeScript declarations are not included. |
 | json-logic-js | https://github.com/jwadhams/json-logic-js | 2.0.5 | Use `require('json-logic-js/logic')`. `apply`, `add_operation`, `rm_operation`, `is_logic`, `truthy`, `get_operator`, `get_values`, `uses_data`, and `rule_like` are separate modules. Each built-in operation is its own file. The `==` and `!=` operators use a local loose-equality helper. The UMD wrapper and the remote test downloader are not included. |
+| fast-json-patch | https://github.com/Starcounter-Jack/JSON-Patch | 3.2.0 | Use `require('fast-json-patch/index')`. The common path loads the entry and `core.js`: apply, validate, compare, and the path helpers. `observe`, `unobserve`, and `generate` load `duplex.js` on first use. SFCC has no timers, so `observe` stores a snapshot and `generate` is called explicitly. |
 
 ## Version notes
 
@@ -172,6 +174,15 @@ ___
 var jsonLogic = require('json-logic-js/logic');
 
 jsonLogic.apply({ '>': [{ var: 'cart.total' }, 50] }, { cart: { total: 75 } });
+```
+___
+
+``` javascript
+var jsonpatch = require('fast-json-patch/index');
+
+jsonpatch.applyPatch({ firstName: 'Albert' }, [
+    { op: 'replace', path: '/firstName', value: 'Joachim' }
+]);
 ```
 ___
 

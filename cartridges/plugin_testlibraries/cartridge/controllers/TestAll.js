@@ -15,6 +15,7 @@ var libraries = [
     ['bigJs', 'bigJsCases'],
     ['slugify', 'slugifyCases'],
     ['jsonLogic', 'jsonLogicCases'],
+    ['fastJsonPatch', 'fastJsonPatchCases'],
     ['rhinodb', 'rhinoDbCases']
 ];
 

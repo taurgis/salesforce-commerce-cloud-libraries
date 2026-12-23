@@ -1,0 +1,7 @@
+{
+  "name": "fast-json-patch",
+  "version": "3.2.0",
+  "description": "JSON Patch (RFC 6902) apply, validate, compare, and observe, ported for Salesforce B2C Commerce Rhino",
+  "license": "MIT",
+  "main": "index.js"
+}
