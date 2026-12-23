@@ -116,6 +116,16 @@ var suites = {
             before: moment('2010-10-18').isBefore('2010-10-19'),
             format: moment('2019-12-05').format('YYYY-MM-DD'),
             utc: moment.utc('2008-09-15T15:53:00').format('HH:mm'),
+            duration: moment.duration(90, 'minutes').asHours(),
+            week: moment('2014-09-01').isoWeek(),
+            relative: moment('2014-09-01').from(moment('2014-09-03')),
+            locale: (function () {
+                var previous = moment.locale();
+                moment.locale('nl');
+                var value = moment('2019-12-05').format('MMMM');
+                moment.locale(previous);
+                return value;
+            }()),
             named: attempt('moment/moment', function () { return typeof require('moment/moment'); })
         };
     },

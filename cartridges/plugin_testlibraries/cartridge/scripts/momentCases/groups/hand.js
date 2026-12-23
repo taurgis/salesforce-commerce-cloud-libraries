@@ -161,6 +161,22 @@ function cases() {
             }
         },
         {
+            name: 'locale.nl',
+            label: 'Dutch locale loads on demand',
+            input: "moment.locale('nl'); moment('2019-12-05').format('MMMM')",
+            run: function () {
+                var moment = require('moment/moment');
+                var previous = moment.locale();
+                moment.locale('nl');
+                var value = moment('2019-12-05').format('MMMM');
+                moment.locale(previous);
+                return value;
+            },
+            expected: function () {
+                return 'december';
+            }
+        },
+        {
             name: 'normalizeUnits',
             label: 'normalizeUnits maps days to day',
             input: "moment.normalizeUnits('days')",

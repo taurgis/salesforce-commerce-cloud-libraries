@@ -23,7 +23,7 @@ var moment = require('moment/moment');
 
 Adaptations to keep:
 
-- **Moment.** The upstream UMD build, with the export branch replaced by `module.exports = factory()` and `/* eslint-disable */` at the top.
+- **Moment.** Modular CommonJS sources from Moment 2.31.0 `src/lib`, one concern per file under `lib/`. Use `require('moment/moment')`. English is built in (`lib/locale/en.js`). Other locales live in `locale/` and load when `moment.locale(name)` asks for them. Duration, relative time, calendar, week, era, and weekday units load on first use through `lib/optional.js`.
 - **ramda.** The published CommonJS sources, one function per file, `require('./add.js')`.
 - **lodash.** The modular files, plus the SFCC-only helpers (`getCustomAttribute`, `setCustomAttribute`, `cloneJSON`, `defaultToAny`, `eqDeep`, `everyValue`, `filterObject`, `mapKey`, `mapObject`, `mapValue`, `someValues`) and the `dw/util/HashMap` and `HashSet` fallbacks.
 - **date-fns.** Flat modules (`addDays.js`, not `addDays/index.js`) and `serverOffSet.js`, which calls `dw/system/Site`. No `@babel/runtime`.
