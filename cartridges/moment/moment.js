@@ -1958,7 +1958,6 @@ function loadCalendar() {
  */
 warnSink = function (message) {
     var Logger;
-    var sink;
     try {
         Logger = require('dw/system/Logger');
     } catch (err) {
@@ -1966,13 +1965,6 @@ warnSink = function (message) {
     }
     if (Logger && typeof Logger.warn === 'function') {
         Logger.warn(String(message));
-        return;
-    }
-    if (typeof console !== 'undefined') {
-        sink = console;
-        if (typeof sink.warn === 'function') {
-            sink.warn(message);
-        }
     }
 };
 
@@ -3810,12 +3802,15 @@ function deprecate(msg, fn) {
                 arg = '';
                 if (typeof arguments[i] === 'object') {
                     arg += '\n[' + i + '] ';
-                    var ownKeys6 = Object.keys(arguments[0]);
-                    var ownIndex6;
-                    for (ownIndex6 = 0; ownIndex6 < ownKeys6.length; ownIndex6++) {
-                        key = ownKeys6[ownIndex6];
-                        if (hasOwnProp(arguments[0], key)) {
-                            arg += key + ': ' + arguments[0][key] + ', ';
+                    // for-in on null or undefined enumerates nothing. Object.keys throws.
+                    if (arguments[0] != null) {
+                        var ownKeys6 = Object.keys(arguments[0]);
+                        var ownIndex6;
+                        for (ownIndex6 = 0; ownIndex6 < ownKeys6.length; ownIndex6++) {
+                            key = ownKeys6[ownIndex6];
+                            if (hasOwnProp(arguments[0], key)) {
+                                arg += key + ': ' + arguments[0][key] + ', ';
+                            }
                         }
                     }
                     arg = arg.slice(0, -2); // Remove trailing comma and space

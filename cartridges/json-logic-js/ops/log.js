@@ -32,11 +32,8 @@ function log(a) {
     if (Logger) {
         message = typeof a === 'string' ? a : String(a);
         Logger.debug(message);
-    } else if (typeof console !== 'undefined') {
-        var sink = console;
-        if (typeof sink.log === 'function') {
-            sink.log(a);
-        }
+    } else if (typeof console !== 'undefined' && typeof console.log === 'function') {
+        console.log(a);
     }
     return a;
 }

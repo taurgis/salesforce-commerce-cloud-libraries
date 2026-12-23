@@ -54,6 +54,14 @@ describe('moment compatibility', function () {
         expect(moment.isMoment(moment())).toBe(true);
     });
 
+    test('moment.lang(null) does not throw', function () {
+        var previous = moment.locale();
+        expect(function () {
+            moment.lang(null);
+        }).not.toThrow();
+        moment.locale(previous);
+    });
+
     test('locale switching loads Dutch', function () {
         var previous = moment.locale();
         moment.locale('nl');
