@@ -6,6 +6,10 @@
 
 var moment = require('../moment.js');
 
+var fieldMonthsNominativeEl = '_monthsNominativeEl';
+var fieldMonthsGenitiveEl = '_monthsGenitiveEl';
+var fieldCalendarEl = '_calendarEl';
+
 /**
  * isFunction.
  * @param {*} input - input value
@@ -29,15 +33,15 @@ module.exports = moment.defineLocale('el', {
         ),
     months: function (momentToFormat, format) {
         if (!momentToFormat) {
-            return this.uMonthsNominativeEl;
+            return this[fieldMonthsNominativeEl];
         } if (
             typeof format === 'string'
             && /D/.test(format.substring(0, format.indexOf('MMMM')))
         ) {
             // if there is a day number before 'MMMM'
-            return this.uMonthsGenitiveEl[momentToFormat.month()];
+            return this[fieldMonthsGenitiveEl][momentToFormat.month()];
         }
-        return this.uMonthsNominativeEl[momentToFormat.month()];
+        return this[fieldMonthsNominativeEl][momentToFormat.month()];
     },
     monthsShort: 'Ιαν_Φεβ_Μαρ_Απρ_Μαϊ_Ιουν_Ιουλ_Αυγ_Σεπ_Οκτ_Νοε_Δεκ'.split('_'),
     weekdays: 'Κυριακή_Δευτέρα_Τρίτη_Τετάρτη_Πέμπτη_Παρασκευή_Σάββατο'.split(
@@ -79,7 +83,7 @@ module.exports = moment.defineLocale('el', {
         sameElse: 'L'
     },
     calendar: function (key, mom) {
-        var output = this.uCalendarEl[key];
+        var output = this[fieldCalendarEl][key];
         var hours = mom && mom.hours();
         if (isFunction(output)) {
             output = output.apply(mom);
