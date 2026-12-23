@@ -1,11 +1,11 @@
 'use strict';
 
 // parse out just the options we care about
-const looseOption = Object.freeze({
+var looseOption = Object.freeze({
     loose: true
 });
-const emptyOpts = Object.freeze({});
-const parseOptions = options => {
+var emptyOpts = Object.freeze({});
+var parseOptions = function (options) {
     if (!options) {
         return emptyOpts;
     }

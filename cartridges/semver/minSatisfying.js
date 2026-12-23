@@ -1,17 +1,17 @@
 'use strict';
 
-const SemVer = require('./SemVer.js');
-const Range = require('./Range.js');
-const minSatisfying = (versions, range, options) => {
-    let min = null;
-    let minSV = null;
-    let rangeObj = null;
+var SemVer = require('./SemVer.js');
+var Range = require('./Range.js');
+var minSatisfying = function (versions, range, options) {
+    var min = null;
+    var minSV = null;
+    var rangeObj = null;
     try {
         rangeObj = new Range(range, options);
     } catch (er) {
         return null;
     }
-    versions.forEach(v => {
+    versions.forEach(function (v) {
         if (rangeObj.test(v)) {
             // satisfies(v, range, options)
             if (!min || minSV.compare(v) === 1) {

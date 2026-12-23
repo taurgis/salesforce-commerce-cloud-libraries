@@ -5,11 +5,10 @@
 // on no match.
 // Positions count from zero. An end of 3 means characters 0, 1, and 2 were read;
 // range.slice(start, end) gives the matched text, not a converted number.
-const {
-    MAX_LENGTH,
-    MAX_SAFE_BUILD_LENGTH,
-    WHITESPACE_CHARACTERS
-} = require('./constants.js');
+var constants = require('./constants.js');
+var MAX_LENGTH = constants.MAX_LENGTH;
+var MAX_SAFE_BUILD_LENGTH = constants.MAX_SAFE_BUILD_LENGTH;
+var WHITESPACE_CHARACTERS = constants.WHITESPACE_CHARACTERS;
 
 /**
  * Remembers the last two rows of digits so their characters need not be reread.
@@ -23,8 +22,8 @@ const {
  */
 
 // One entry per UTF-16 code unit keeps membership checks constant-time.
-const whitespace = [];
-for (let whitespaceIndex = 0; whitespaceIndex < WHITESPACE_CHARACTERS.length; whitespaceIndex++) {
+var whitespace = [];
+for (var whitespaceIndex = 0; whitespaceIndex < WHITESPACE_CHARACTERS.length; whitespaceIndex++) {
     whitespace[WHITESPACE_CHARACTERS[whitespaceIndex].charCodeAt(0)] = 1;
 }
 
@@ -37,7 +36,7 @@ for (let whitespaceIndex = 0; whitespaceIndex < WHITESPACE_CHARACTERS.length; wh
  * @example isWhitespace(' ') // true
  * @example isWhitespace('1') // false
  */
-const isWhitespace = char => char !== undefined && whitespace[char.charCodeAt(0)] === 1;
+var isWhitespace = function (char) { return char !== undefined && whitespace[char.charCodeAt(0)] === 1; };
 
 /**
  * Checks for v, =, or whitespace before the version number.
@@ -49,7 +48,7 @@ const isWhitespace = char => char !== undefined && whitespace[char.charCodeAt(0)
  * @example isVersionPrefix('=') // true
  * @example isVersionPrefix('>') // false
  */
-const isVersionPrefix = char => char === 'v' || char === '=' || isWhitespace(char);
+var isVersionPrefix = function (char) { return char === 'v' || char === '=' || isWhitespace(char); };
 
 /**
  * Checks whether a character is one of the digits 0 through 9.
@@ -59,7 +58,7 @@ const isVersionPrefix = char => char === 'v' || char === '=' || isWhitespace(cha
  * @example isDigit('7') // true
  * @example isDigit('.') // false
  */
-const isDigit = char => char !== undefined && char >= '0' && char <= '9';
+var isDigit = function (char) { return char !== undefined && char >= '0' && char <= '9'; };
 
 /**
  * Checks whether a character is an English letter, uppercase or lowercase.
@@ -69,7 +68,7 @@ const isDigit = char => char !== undefined && char >= '0' && char <= '9';
  * @example isLetter('b') // true
  * @example isLetter('7') // false
  */
-const isLetter = char => char !== undefined && ((char >= 'a' && char <= 'z') || (char >= 'A' && char <= 'Z'));
+var isLetter = function (char) { return char !== undefined && ((char >= 'a' && char <= 'z') || (char >= 'A' && char <= 'Z')); };
 
 /**
  * Checks for a letter, digit, or hyphen: the characters allowed inside
@@ -80,7 +79,7 @@ const isLetter = char => char !== undefined && ((char >= 'a' && char <= 'z') || 
  * @example isIdentifierCharacter('-') // true
  * @example isIdentifierCharacter('.') // false; dots separate identifiers
  */
-const isIdentifierCharacter = char => isDigit(char) || isLetter(char) || char === '-';
+var isIdentifierCharacter = function (char) { return isDigit(char) || isLetter(char) || char === '-'; };
 
 /**
  * Checks whether a version component can begin here: with a digit or
@@ -91,7 +90,7 @@ const isIdentifierCharacter = char => isDigit(char) || isLetter(char) || char ==
  * @example isVersionStart('x') // true
  * @example isVersionStart('v') // false; v belongs to the prefix
  */
-const isVersionStart = char => isDigit(char) || char === 'x' || char === 'X' || char === '*';
+var isVersionStart = function (char) { return isDigit(char) || char === 'x' || char === 'X' || char === '*'; };
 
 /**
  * Finds the end of a row of digits, but returns no more than limit digits.
@@ -105,7 +104,7 @@ const isVersionStart = char => isDigit(char) || char === 'x' || char === 'X' || 
  * @example findDigitsEndIndex('123abc', 0, 10, digitRuns) // 3, pointing at a
  * @example findDigitsEndIndex('123abc', 0, 2, digitRuns) // 2, pointing at the unread 3
  */
-const findDigitsEndIndex = (range, start, limit, digitRuns) => {
+var findDigitsEndIndex = function (range, start, limit, digitRuns) {
     if (!isDigit(range[start])) {
         return start;
     }
@@ -115,7 +114,7 @@ const findDigitsEndIndex = (range, start, limit, digitRuns) => {
     if (start >= digitRuns.previousStart && start < digitRuns.previousEnd) {
         return Math.min(start + limit, digitRuns.previousEnd);
     }
-    let end = start + 1;
+    var end = start + 1;
     while (isDigit(range[end])) {
         end++;
     }
@@ -140,7 +139,7 @@ const findDigitsEndIndex = (range, start, limit, digitRuns) => {
  * @example findVersionNumberEndIndex('012', 0, false, digitRuns) // 1
  * @example findVersionNumberEndIndex('012', 0, true, digitRuns) // 3
  */
-const findVersionNumberEndIndex = (range, start, loose, digitRuns) => {
+var findVersionNumberEndIndex = function (range, start, loose, digitRuns) {
     if (!loose && range[start] === '0') {
         return start + 1;
     }
@@ -160,12 +159,12 @@ const findVersionNumberEndIndex = (range, start, loose, digitRuns) => {
  * @example findPrereleaseIdentifierEndIndex('beta.1', 0, false, digitRuns) // 4, at the dot
  * @example findPrereleaseIdentifierEndIndex('001beta', 0, false, digitRuns) // 7
  */
-const findPrereleaseIdentifierEndIndex = (range, start, loose, digitRuns) => {
-    const digitsEnd = findDigitsEndIndex(range, start, MAX_LENGTH, digitRuns);
+var findPrereleaseIdentifierEndIndex = function (range, start, loose, digitRuns) {
+    var digitsEnd = findDigitsEndIndex(range, start, MAX_LENGTH, digitRuns);
     // The legacy regex tries a nonnumeric identifier before a numeric one.
     if (isLetter(range[digitsEnd]) || range[digitsEnd] === '-') {
-        let end = digitsEnd + 1;
-        const limit = end + MAX_SAFE_BUILD_LENGTH;
+        var end = digitsEnd + 1;
+        var limit = end + MAX_SAFE_BUILD_LENGTH;
         while (end < limit && isIdentifierCharacter(range[end])) {
             end++;
         }
@@ -186,13 +185,13 @@ const findPrereleaseIdentifierEndIndex = (range, start, loose, digitRuns) => {
  * @example findPrereleaseEndIndex('-beta.1+sha', 0, false, digitRuns) // 7, at the plus
  * @example findPrereleaseEndIndex('beta', 0, false, digitRuns) // 0; no opening hyphen
  */
-const findPrereleaseEndIndex = (range, start, loose, digitRuns) => {
-    const hyphen = range[start] === '-';
+var findPrereleaseEndIndex = function (range, start, loose, digitRuns) {
+    var hyphen = range[start] === '-';
     if (!loose && !hyphen) {
         return start;
     }
-    const identifierStart = start + (hyphen ? 1 : 0);
-    let end = findPrereleaseIdentifierEndIndex(range, identifierStart, loose, digitRuns);
+    var identifierStart = start + (hyphen ? 1 : 0);
+    var end = findPrereleaseIdentifierEndIndex(range, identifierStart, loose, digitRuns);
     if (end === identifierStart) {
         if (!loose || !hyphen) {
             return start;
@@ -201,7 +200,7 @@ const findPrereleaseEndIndex = (range, start, loose, digitRuns) => {
         end = findPrereleaseIdentifierEndIndex(range, start, loose, digitRuns);
     }
     while (range[end] === '.') {
-        const next = findPrereleaseIdentifierEndIndex(range, end + 1, loose, digitRuns);
+        var next = findPrereleaseIdentifierEndIndex(range, end + 1, loose, digitRuns);
         if (next === end + 1) {
             break;
         }
@@ -220,8 +219,8 @@ const findPrereleaseEndIndex = (range, start, loose, digitRuns) => {
  * @example findBuildIdentifierEndIndex('sha.123', 0) // 3, at the dot
  * @example findBuildIdentifierEndIndex('001', 0) // 3; leading zeros are allowed
  */
-const findBuildIdentifierEndIndex = (range, start) => {
-    let end = start;
+var findBuildIdentifierEndIndex = function (range, start) {
+    var end = start;
     while (end - start < MAX_SAFE_BUILD_LENGTH && isIdentifierCharacter(range[end])) {
         end++;
     }
@@ -238,16 +237,16 @@ const findBuildIdentifierEndIndex = (range, start) => {
  * @example findBuildEndIndex('+sha.123 <2', 0) // 8, at the space
  * @example findBuildEndIndex('+', 0) // 0; a plus sign alone is not a match
  */
-const findBuildEndIndex = (range, start) => {
+var findBuildEndIndex = function (range, start) {
     if (range[start] !== '+') {
         return start;
     }
-    let end = findBuildIdentifierEndIndex(range, start + 1);
+    var end = findBuildIdentifierEndIndex(range, start + 1);
     if (end === start + 1) {
         return start;
     }
     while (range[end] === '.') {
-        const next = findBuildIdentifierEndIndex(range, end + 1);
+        var next = findBuildIdentifierEndIndex(range, end + 1);
         if (next === end + 1) {
             break;
         }
@@ -267,10 +266,10 @@ const findBuildEndIndex = (range, start) => {
  * @example findLooseFullVersionEndIndex('1.2.3-beta+sha <2', 0, digitRuns) // 14
  * @example findLooseFullVersionEndIndex('1.2', 0, digitRuns) // 0; needs three numbers
  */
-const findLooseFullVersionEndIndex = (range, start, digitRuns) => {
-    let end = start;
-    for (let component = 0; component < 3; component++) {
-        const next = findVersionNumberEndIndex(range, end, true, digitRuns);
+var findLooseFullVersionEndIndex = function (range, start, digitRuns) {
+    var end = start;
+    for (var component = 0; component < 3; component++) {
+        var next = findVersionNumberEndIndex(range, end, true, digitRuns);
         if (next === end) {
             return start;
         }
@@ -282,7 +281,7 @@ const findLooseFullVersionEndIndex = (range, start, digitRuns) => {
             end++;
         }
     }
-    const prereleaseEnd = findPrereleaseEndIndex(range, end, true, digitRuns);
+    var prereleaseEnd = findPrereleaseEndIndex(range, end, true, digitRuns);
     return findBuildEndIndex(range, prereleaseEnd);
 };
 
@@ -297,7 +296,7 @@ const findLooseFullVersionEndIndex = (range, start, digitRuns) => {
  * @example findPartialVersionComponentEndIndex('2.x', 0, digitRuns) // 1, at the dot
  * @example findPartialVersionComponentEndIndex('2.x', 2, digitRuns) // 3, after x
  */
-const findPartialVersionComponentEndIndex = (range, start, digitRuns) => {
+var findPartialVersionComponentEndIndex = function (range, start, digitRuns) {
     if (isDigit(range[start])) {
         return findVersionNumberEndIndex(range, start, false, digitRuns);
     }
@@ -315,19 +314,19 @@ const findPartialVersionComponentEndIndex = (range, start, digitRuns) => {
  * @example findPartialVersionEndIndex('1.x <2', 0, digitRuns) // 3, at the space
  * @example findPartialVersionEndIndex('1.', 0, digitRuns) // 1; the trailing dot is unread
  */
-const findPartialVersionEndIndex = (range, start, digitRuns) => {
-    let end = findPartialVersionComponentEndIndex(range, start, digitRuns);
-    for (let component = 0; component < 2; component++) {
+var findPartialVersionEndIndex = function (range, start, digitRuns) {
+    var end = findPartialVersionComponentEndIndex(range, start, digitRuns);
+    for (var component = 0; component < 2; component++) {
         if (range[end] !== '.') {
             return end;
         }
-        const next = findPartialVersionComponentEndIndex(range, end + 1, digitRuns);
+        var next = findPartialVersionComponentEndIndex(range, end + 1, digitRuns);
         if (next === end + 1) {
             return end;
         }
         end = next;
     }
-    const prereleaseEnd = findPrereleaseEndIndex(range, end, false, digitRuns);
+    var prereleaseEnd = findPrereleaseEndIndex(range, end, false, digitRuns);
     return findBuildEndIndex(range, prereleaseEnd);
 };
 
@@ -343,8 +342,8 @@ const findPartialVersionEndIndex = (range, start, digitRuns) => {
  * @example findVersionEndIndex('1.2.3 <2', 0, digitRuns) // 5, at the space
  * @example findVersionEndIndex('1.x <2', 0, digitRuns) // 3, at the space
  */
-const findVersionEndIndex = (range, start, digitRuns) => {
-    const fullVersionEnd = findLooseFullVersionEndIndex(range, start, digitRuns);
+var findVersionEndIndex = function (range, start, digitRuns) {
+    var fullVersionEnd = findLooseFullVersionEndIndex(range, start, digitRuns);
     return fullVersionEnd !== start ? fullVersionEnd : findPartialVersionEndIndex(range, start, digitRuns);
 };
 
@@ -359,8 +358,8 @@ const findVersionEndIndex = (range, start, digitRuns) => {
  * @example findRemovableWhitespaceIndex(' > 1', 0) // 2; keep the space at position 0
  * @example findRemovableWhitespaceIndex('>1', 0) // -1
  */
-const findRemovableWhitespaceIndex = (range, matchStart) => {
-    let position = matchStart;
+var findRemovableWhitespaceIndex = function (range, matchStart) {
+    var position = matchStart;
     if (isWhitespace(range[position])) {
         position++;
     }
@@ -384,19 +383,19 @@ const findRemovableWhitespaceIndex = (range, matchStart) => {
  * @example trimComparatorWhitespace('> 1.2.3 < 2') // '>1.2.3 <2'
  * @example trimComparatorWhitespace('> invalid') // '> invalid'
  */
-const trimComparatorWhitespace = range => {
-    let result = '';
-    let copyFrom = 0;
-    let cursor = 0;
-    const digitRuns = {
+var trimComparatorWhitespace = function (range) {
+    var result = '';
+    var copyFrom = 0;
+    var cursor = 0;
+    var digitRuns = {
         start: -1,
         end: -1,
         previousStart: -1,
         previousEnd: -1
     };
     while (cursor < range.length) {
-        const matchStart = cursor;
-        let skipCandidate = false;
+        var matchStart = cursor;
+        var skipCandidate = false;
         if (range[cursor] === '<' || range[cursor] === '>') {
             cursor++;
         } else if (!isVersionPrefix(range[cursor]) && !isVersionStart(range[cursor])) {
@@ -409,7 +408,7 @@ const trimComparatorWhitespace = range => {
                 cursor++;
             }
             if (isVersionStart(range[cursor])) {
-                const whitespacePosition = findRemovableWhitespaceIndex(range, matchStart);
+                var whitespacePosition = findRemovableWhitespaceIndex(range, matchStart);
                 if (whitespacePosition !== -1) {
                     result += range.slice(copyFrom, whitespacePosition);
                     copyFrom = whitespacePosition + 1;

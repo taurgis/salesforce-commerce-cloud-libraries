@@ -1,7 +1,7 @@
 'use strict';
 
-const Range = require('./Range.js');
+var Range = require('./Range.js');
 
 // Mostly just for testing and legacy API reasons
-const toComparators = (range, options) => new Range(range, options).set.map(comp => comp.map(c => c.value).join(' ').trim().split(' '));
+var toComparators = function (range, options) { return new Range(range, options).set.map(function (comp) { return comp.map(function (c) { return c.value; }).join(' ').trim().split(' '); }); };
 module.exports = toComparators;

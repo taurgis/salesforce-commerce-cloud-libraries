@@ -1,5 +1,5 @@
 'use strict';
 
-const SemVer = require('./SemVer.js');
-const patch = (a, loose) => new SemVer(a, loose).patch;
+var SemVer = require('./SemVer.js');
+var patch = function (a, loose) { return new SemVer(a, loose).patch; };
 module.exports = patch;

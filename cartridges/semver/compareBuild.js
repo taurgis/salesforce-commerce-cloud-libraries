@@ -1,9 +1,9 @@
 'use strict';
 
-const SemVer = require('./SemVer.js');
-const compareBuild = (a, b, loose) => {
-    const versionA = new SemVer(a, loose);
-    const versionB = new SemVer(b, loose);
+var SemVer = require('./SemVer.js');
+var compareBuild = function (a, b, loose) {
+    var versionA = new SemVer(a, loose);
+    var versionB = new SemVer(b, loose);
     return versionA.compare(versionB) || versionA.compareBuild(versionB);
 };
 module.exports = compareBuild;

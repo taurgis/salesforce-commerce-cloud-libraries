@@ -1,7 +1,7 @@
 'use strict';
 
-const Range = require('./Range.js');
-const validRange = (range, options) => {
+var Range = require('./Range.js');
+var validRange = function (range, options) {
     try {
     // Return '*' instead of '' so that truthiness works.
     // This will throw if it's invalid anyway

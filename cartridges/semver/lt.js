@@ -1,5 +1,5 @@
 'use strict';
 
-const compare = require('./compare.js');
-const lt = (a, b, loose) => compare(a, b, loose) < 0;
+var compare = require('./compare.js');
+var lt = function (a, b, loose) { return compare(a, b, loose) < 0; };
 module.exports = lt;

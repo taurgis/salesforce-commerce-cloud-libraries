@@ -1,5 +1,5 @@
 'use strict';
 
-const SemVer = require('./SemVer.js');
-const minor = (a, loose) => new SemVer(a, loose).minor;
+var SemVer = require('./SemVer.js');
+var minor = function (a, loose) { return new SemVer(a, loose).minor; };
 module.exports = minor;

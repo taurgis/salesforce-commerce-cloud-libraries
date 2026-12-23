@@ -1,17 +1,17 @@
 'use strict';
 
-const SemVer = require('./SemVer.js');
-const Range = require('./Range.js');
-const maxSatisfying = (versions, range, options) => {
-    let max = null;
-    let maxSV = null;
-    let rangeObj = null;
+var SemVer = require('./SemVer.js');
+var Range = require('./Range.js');
+var maxSatisfying = function (versions, range, options) {
+    var max = null;
+    var maxSV = null;
+    var rangeObj = null;
     try {
         rangeObj = new Range(range, options);
     } catch (er) {
         return null;
     }
-    versions.forEach(v => {
+    versions.forEach(function (v) {
         if (rangeObj.test(v)) {
             // satisfies(v, range, options)
             if (!max || maxSV.compare(v) === -1) {
