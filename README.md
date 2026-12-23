@@ -19,6 +19,7 @@ With this project I hope to convert some of these libraries to work with Salesfo
 - chance
 - ramda
 - jsPDF
+- validator
 
 ## Setting up the libraries in your project ##
 
@@ -54,6 +55,7 @@ _____
 | chance | https://github.com/chancejs/chancejs | 1.1.0 | `natural({ exclude })` matches the 1.1.13 numeric-sort fix. The rest of 1.1.13 (emoji, music genre, birthday age bounds, country data) is not ported. Use `require('chance/integer')` and the other per-function modules. There is no `chance.js`.
 | ramda | https://github.com/ramda/ramda | 0.32.0 | A practical functional library for JavaScript programmers. Updated from 0.26.1. This is the latest release.
 | jsPDF | https://github.com/parallax/jsPDF | 1.5.3 | `addImage` data-URL parsing no longer uses the ReDoS regular expressions (CVE-2021-23353, GHSA-w532-jxjh-hjhj). PNG is supported via `libs/png.js` (PNG.js, Devon Govett, MIT, from jsPDF 1.5.3 `src/libs/png.js`) and `libs/zlib.js` (pdf.js inflate, Mozilla, MIT, from jsPDF 1.5.3 `src/libs/zlib.js`). Text leading defaults to 1.15, `maxWidth` keeps existing line breaks, and justified text resets word spacing. `addJS` and link/annotation strings escape parentheses (GHSA-9vjf-qc39-jprp and the 4.2.1 free-text color injection). `jsPDF.version` in the source is still the upstream placeholder `0.0.0`. 4.x uses `class`. The Node file-read issue CVE-2025-68428 does not apply: this port has no filesystem `loadFile`. |
+| validator | https://github.com/validatorjs/validator.js | 13.15.35 | One module per function. Use `require('validator/isEmail')`, `require('validator/isURL')`, and the other validators and sanitizers. Default parameters, `Set`, `Array.from`, and the regex `s` flag on the Italian identity-card check are rewritten for Rhino. The browser bundle and the AMD/window loader tests are not included. |
 
 ## Version notes
 
@@ -123,6 +125,15 @@ ___
 var add = require('ramda/add');
 
 add(4)(6)
+```
+___
+
+``` javascript
+var isEmail = require('validator/isEmail');
+var isIBAN = require('validator/isIBAN');
+
+isEmail('name@example.com');
+isIBAN('DE89370400440532013000');
 ```
 ___
 

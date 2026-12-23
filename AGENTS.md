@@ -2,7 +2,7 @@
 
 JavaScript libraries ported to run as Salesforce B2C Commerce cartridges on the Rhino engine. Each library under `cartridges/` is its own cartridge. `cartridges/plugin_testlibraries` is a normal cartridge with controllers that call them. RhinoDB (`cartridges/rhinodb`) is original code, not an upstream port.
 
-There is no build step and no conversion script. `npm test` runs the lodash Jest files. `npm run lint` runs ESLint on `cartridges/`.
+There is no build step and no conversion script. `npm test` runs the Jest files under `test/unit`. `npm run lint` runs ESLint on `cartridges/`.
 
 ## How a library is required
 
@@ -30,6 +30,7 @@ Adaptations to keep:
 - **fast-xml-parser.** The 3.x sources, with default parameters already rewritten out.
 - **chance.** One module per function. `wp8ANID2.js` calls `dw/crypto/Encoding` and `dw/util/Bytes`. There is no `chance.js`.
 - **jsPDF.** The console-to-`dw/system/Logger` shim, the plugin files, and `dw/crypto/Encoding.fromBase64` in `plugins/addImage.js`.
+- **validator.** One module per function at the cartridge root, for example `require('validator/isEmail')`. Internals live in `lib/`.
 
 ## Testing on SFCC Kite
 
@@ -44,7 +45,7 @@ pnpm -s kite run \
   --json
 ```
 
-Suites are `lodash`, `moment`, `dateFns`, `fastXml`, `chance`, `ramda`, `jsPDF`, and `rhinodb`. Lodash's Jest files run through `test/kite/cartridge/scripts/lodashSuite.js`; pass `--param start=` and `--param count=`. Put one library cartridge on the path at a time, because `add.js` exists in both lodash and ramda.
+Suites are `lodash`, `moment`, `dateFns`, `fastXml`, `chance`, `ramda`, `jsPDF`, `validator`, and `rhinodb`. Lodash's Jest files run through `test/kite/cartridge/scripts/lodashSuite.js`; pass `--param start=` and `--param count=`. Put one library cartridge on the path at a time, because `add.js` exists in both lodash and ramda.
 
 ## Rhino limits
 

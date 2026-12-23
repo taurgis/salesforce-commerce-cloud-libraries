@@ -10,6 +10,7 @@ var libraries = [
     ['chance', 'chanceCases'],
     ['fastXml', 'fastXmlCases'],
     ['jsPDF', 'jsPdfCases'],
+    ['validator', 'validatorCases'],
     ['rhinodb', 'rhinoDbCases']
 ];
 
