@@ -1,38 +1,23 @@
 'use strict';
 
-var coreMoment = require('../moment');
-var x1 = { exports: {} };
-var x2 = { exports: {} };
-var fieldCalendar = '_calendar';
-var defaultCalendar;
-var v1n0 = require('../moment').momentModules['lib/utils/is-function.js'];
-/**
- * v1n1.
- * @param {*} key - value
- * @param {*} mom - value
- * @param {*} now - value
- * @returns {*} result
- */
-function v1n1(key, mom, now) {
-    var output = this[fieldCalendar][key] || this[fieldCalendar].sameElse;
-    return v1n0(output) ? output.call(mom, now) : output;
-}
-defaultCalendar = {
-    sameDay: '[Today at] LT',
-    nextDay: '[Tomorrow at] LT',
-    nextWeek: 'dddd [at] LT',
-    lastDay: '[Yesterday at] LT',
-    lastWeek: '[Last] dddd [at] LT',
-    sameElse: 'L'
-};
-x1.exports.calendar = v1n1;
-x1.exports.defaultCalendar = defaultCalendar;
-var createLocal = require('../moment').momentModules['lib/create/local.js'].createLocal;
-var cloneWithOffset = require('../moment').momentModules['lib/units/offset.js'].cloneWithOffset;
-var v2n0 = require('../moment').momentModules['lib/utils/is-function.js'];
-var hooks = require('../moment').momentModules['lib/utils/hooks.js'].hooks;
-var isMomentInput = require('../moment').momentModules['lib/utils/is-moment-input.js'].isMomentInput;
-var isCalendarSpec = require('../moment').momentModules['lib/utils/is-calendar-spec.js'];
+var moment = require('../moment');
+
+var I = moment.momentInternals;
+
+var cloneWithOffset = I.cloneWithOffset;
+
+var createLocal = I.createLocal;
+
+var hooks = I.hooks;
+
+var isCalendarSpec = I.isCalendarSpec;
+
+var isFunction = I.isFunction;
+
+var isMomentInput = I.isMomentInput;
+
+/* moment/calendar.js */
+
 /**
  * getCalendarFormat.
  * @param {*} myMoment - value
@@ -45,33 +30,42 @@ function getCalendarFormat(myMoment, now) {
         if (diff < -6) {
             return ('sameElse');
         }
-        if (diff < -1) {
-            return ('lastWeek');
-        }
-        if (diff < 0) {
-            return ('lastDay');
-        }
-        if (diff < 1) {
-            return ('sameDay');
-        }
-        if (diff < 2) {
-            return ('nextDay');
-        }
-        if (diff < 7) {
-            return ('nextWeek');
-        }
-        return ('sameElse');
+        return ((function () {
+            if (diff < -1) {
+                return ('lastWeek');
+            }
+            return ((function () {
+                if (diff < 0) {
+                    return ('lastDay');
+                }
+                return ((function () {
+                    if (diff < 1) {
+                        return ('sameDay');
+                    }
+                    return ((function () {
+                        if (diff < 2) {
+                            return ('nextDay');
+                        }
+                        return (diff < 7
+                            ? 'nextWeek'
+                            : 'sameElse');
+                    }.call(this)));
+                }.call(this)));
+            }.call(this)));
+        }.call(this)));
     }.call(this));
 }
+
 /**
- * v2n1.
+ * calendar.
  * @param {*} time - value
  * @param {*} formats - value
  * @returns {*} result
  */
-function v2n1(time, formats) {
+function calendar(time, formats) {
     var timeLocal = time;
     var formatsLocal = formats;
+    // Support for single parameter, formats only overload to the calendar function
     if (arguments.length === 1) {
         if (!arguments[0]) {
             timeLocal = undefined;
@@ -84,44 +78,22 @@ function v2n1(time, formats) {
             timeLocal = undefined;
         }
     }
+    // We want to compare the start of today, vs this.
+    // Getting start-of-today depends on whether we're local/utc/offset or not.
     var now = timeLocal || createLocal();
     var sod = cloneWithOffset(now, this).startOf('day');
-    var format = hooks.calendarFormat(this, sod) || 'sameElse';
+    var formatInner = hooks.calendarFormat(this, sod) || 'sameElse';
     var output = formatsLocal
-            && (v2n0(formatsLocal[format])
-                ? formatsLocal[format].call(this, now)
-                : formatsLocal[format]);
+            && (isFunction(formatsLocal[formatInner])
+                ? formatsLocal[formatInner].call(this, now)
+                : formatsLocal[formatInner]);
+
     return this.format(
-        output || this.localeData().calendar(format, this, createLocal(now))
+        output || this.localeData().calendar(formatInner, this, createLocal(now))
     );
 }
-x2.exports.getCalendarFormat = getCalendarFormat;
-x2.exports.calendar = v2n1;
-v1n0 = require('../moment').momentModules['lib/utils/is-function.js'];
-createLocal = require('../moment').momentModules['lib/create/local.js'].createLocal;
-cloneWithOffset = require('../moment').momentModules['lib/units/offset.js'].cloneWithOffset;
-v2n0 = require('../moment').momentModules['lib/utils/is-function.js'];
-hooks = require('../moment').momentModules['lib/utils/hooks.js'].hooks;
-isMomentInput = require('../moment').momentModules['lib/utils/is-moment-input.js'].isMomentInput;
-isCalendarSpec = require('../moment').momentModules['lib/utils/is-calendar-spec.js'];
-var merged = {};
-var mergeIndex;
-var mergeKeys;
-var mergeKey;
-mergeKeys = Object.keys(x1.exports);
-for (mergeIndex = 0; mergeIndex < mergeKeys.length; mergeIndex++) {
-    mergeKey = mergeKeys[mergeIndex];
-    merged[mergeKey] = x1.exports[mergeKey];
-}
-mergeKeys = Object.keys(x2.exports);
-for (mergeIndex = 0; mergeIndex < mergeKeys.length; mergeIndex++) {
-    mergeKey = mergeKeys[mergeIndex];
-    merged[mergeKey] = x2.exports[mergeKey];
-}
-module.exports = merged;
-module.exports.localeCalendar = x1.exports.calendar;
-module.exports.calendar = x2.exports.calendar;
-module.exports.getCalendarFormat = x2.exports.getCalendarFormat;
-if (!coreMoment) {
-    throw new Error('moment core missing');
-}
+
+module.exports = {
+    calendar: calendar,
+    getCalendarFormat: getCalendarFormat
+};

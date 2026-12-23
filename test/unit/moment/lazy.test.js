@@ -37,6 +37,9 @@ describe('moment laziness', function () {
         var formatted = moment('2024-03-15T10:30:00Z').utc().add(2, 'days').format('YYYY-MM-DD HH:mm');
         expect(formatted).toBe('2024-03-17 10:30');
         expect(loadedMomentFiles()).toEqual(['moment.js']);
+
+        moment('2024-03-15T10:30:00Z').add({ days: 2 });
+        expect(loadedMomentFiles()).toEqual(['moment.js']);
     });
 
     test('duration, custom format, week, calendar, and locales load on first use', function () {

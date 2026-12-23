@@ -1,85 +1,389 @@
 'use strict';
 
-var coreMoment = require('../moment');
-var x1 = { exports: {} };
-var x2 = { exports: {} };
-var x3 = { exports: {} };
-var x4 = { exports: {} };
-var x5 = { exports: {} };
-var fieldA = '_a';
-var fieldFullWeekdaysParse = '_fullWeekdaysParse';
-var v1n0 = '_locale';
-var fieldMinWeekdaysParse = '_minWeekdaysParse';
-var fieldShortWeekdaysParse = '_shortWeekdaysParse';
-var v1n1 = '_strict';
-var v1n2 = '_week';
-var fieldWeekdays = '_weekdays';
-var fieldWeekdaysMin = '_weekdaysMin';
-var fieldWeekdaysMinRegex = '_weekdaysMinRegex';
-var fieldWeekdaysMinStrictRegex = '_weekdaysMinStrictRegex';
-var fieldWeekdaysParse = '_weekdaysParse';
-var fieldWeekdaysParseExact = '_weekdaysParseExact';
-var fieldWeekdaysRegex = '_weekdaysRegex';
-var fieldWeekdaysShort = '_weekdaysShort';
-var fieldWeekdaysShortRegex = '_weekdaysShortRegex';
-var fieldWeekdaysShortStrictRegex = '_weekdaysShortStrictRegex';
-var fieldWeekdaysStrictRegex = '_weekdaysStrictRegex';
-var defaultLocaleWeekdays;
-var defaultLocaleWeekdaysShort;
-var defaultLocaleWeekdaysMin;
-var defaultWeekdaysRegex;
-var defaultWeekdaysShortRegex;
-var defaultWeekdaysMinRegex;
-var weekdaysParseProperties;
-var v1n3 = require('../moment').momentModules['lib/parse/regex.js'].addRegexToken;
-var v1n4 = require('../moment').momentModules['lib/parse/regex.js'].match1to2;
-var match5to6 = require('../moment').momentModules['lib/parse/regex.js'].match5to6;
-var matchWord = require('../moment').momentModules['lib/parse/regex.js'].matchWord;
-var v1n5 = require('../moment').momentModules['lib/parse/regex.js'].regexEscape;
-var v1n6 = require('../moment').momentModules['lib/parse/token.js'].addWeekParseToken;
-var HOUR = require('../moment').momentModules['lib/units/constants.js'].HOUR;
-var MINUTE = require('../moment').momentModules['lib/units/constants.js'].MINUTE;
-var v1n7 = require('../moment').momentModules['lib/utils/to-int.js'];
-var zeroFill = require('../moment').momentModules['lib/utils/zero-fill.js'];
-var isArray = require('../moment').momentModules['lib/utils/is-array.js'];
-var indexOf = require('../moment').momentModules['lib/utils/index-of.js'];
-var v1n8 = require('../moment').momentModules['lib/utils/has-own-prop.js'];
-var v1n9 = require('../moment').momentModules['lib/create/parsing-flags.js'];
-var get;
-var v1n10;
 var createUTC;
+var regexEscape;
+var fieldWeekdaysRegex;
+var fieldWeekdaysShortRegex;
+var fieldWeekdaysMinRegex;
+var fieldWeekdaysStrictRegex;
+var fieldWeekdaysShortStrictRegex;
+var fieldWeekdaysMinStrictRegex;
+var fieldEraYearOrdinalRegex;
+var matchUnsigned;
+var fieldErasRegex;
+var fieldErasNameRegex;
+var fieldErasAbbrRegex;
+var fieldErasNarrowRegex;
+var firstWeekOffset;
+var daysInYear;
+var weekOfYear;
+var dayOfYearFromWeeks;
+var createUTCDate;
+
+var computeWeekdaysParse;
+
+var matchEraAbbr;
+
+var matchEraName;
+
+var matchEraNarrow;
+
+var matchEraYearOrdinal;
+
+var computeErasParse;
+
+var weeksInYear;
+
+var getSetWeekYearHelper;
+
+var setWeekAll;
+
+/**
+ * computeWeekdaysParse.
+ */
+computeWeekdaysParse = function () {
+    /**
+     * cmpLenRev.
+     * @param {*} a - value
+     * @param {*} b - value
+     * @returns {*} result
+     */
+    function cmpLenRev(a, b) {
+        return b.length - a.length;
+    }
+
+    var minPieces = [];
+    var shortPieces = [];
+    var longPieces = [];
+    var mixedPieces = [];
+    var i;
+    var mom;
+    var minp;
+    var shortp;
+    var longp;
+    for (i = 0; i < 7; i++) {
+        // make the regex if we don't have it already
+        mom = createUTC([2000, 1]).day(i);
+        minp = regexEscape(this.weekdaysMin(mom, ''));
+        shortp = regexEscape(this.weekdaysShort(mom, ''));
+        longp = regexEscape(this.weekdays(mom, ''));
+        minPieces.push(minp);
+        shortPieces.push(shortp);
+        longPieces.push(longp);
+        mixedPieces.push(minp);
+        mixedPieces.push(shortp);
+        mixedPieces.push(longp);
+    }
+    // Sorting makes sure if one weekday (or abbr) is a prefix of another it
+    // will match the longer piece.
+    minPieces.sort(cmpLenRev);
+    shortPieces.sort(cmpLenRev);
+    longPieces.sort(cmpLenRev);
+    mixedPieces.sort(cmpLenRev);
+
+    this[fieldWeekdaysRegex] = new RegExp('^(' + mixedPieces.join('|') + ')', 'i');
+    this[fieldWeekdaysShortRegex] = this[fieldWeekdaysRegex];
+    this[fieldWeekdaysMinRegex] = this[fieldWeekdaysRegex];
+
+    this[fieldWeekdaysStrictRegex] = new RegExp(
+        '^(' + longPieces.join('|') + ')',
+        'i'
+    );
+    this[fieldWeekdaysShortStrictRegex] = new RegExp(
+        '^(' + shortPieces.join('|') + ')',
+        'i'
+    );
+    this[fieldWeekdaysMinStrictRegex] = new RegExp(
+        '^(' + minPieces.join('|') + ')',
+        'i'
+    );
+};
+
+/**
+ * matchEraAbbr.
+ * @param {*} isStrict - value
+ * @param {*} localeInner - value
+ * @returns {*} result
+ */
+matchEraAbbr = function (isStrict, localeInner) {
+    return localeInner.erasAbbrRegex(isStrict);
+};
+
+/**
+ * matchEraName.
+ * @param {*} isStrict - value
+ * @param {*} localeInner - value
+ * @returns {*} result
+ */
+matchEraName = function (isStrict, localeInner) {
+    return localeInner.erasNameRegex(isStrict);
+};
+
+/**
+ * matchEraNarrow.
+ * @param {*} isStrict - value
+ * @param {*} localeInner - value
+ * @returns {*} result
+ */
+matchEraNarrow = function (isStrict, localeInner) {
+    return localeInner.erasNarrowRegex(isStrict);
+};
+
+/**
+ * matchEraYearOrdinal.
+ * @param {*} isStrict - value
+ * @param {*} localeInner - value
+ * @returns {*} result
+ */
+matchEraYearOrdinal = function (isStrict, localeInner) {
+    return localeInner[fieldEraYearOrdinalRegex] || matchUnsigned;
+};
+
+/**
+ * computeErasParse.
+ */
+computeErasParse = function () {
+    var abbrPieces = [];
+    var namePieces = [];
+    var narrowPieces = [];
+    var mixedPieces = [];
+    var i;
+    var l;
+    var erasName;
+    var erasAbbr;
+    var erasNarrow;
+    var eras = this.eras();
+
+    for (i = 0, l = eras.length; i < l; ++i) {
+        erasName = regexEscape(eras[i].name);
+        erasAbbr = regexEscape(eras[i].abbr);
+        erasNarrow = regexEscape(eras[i].narrow);
+
+        namePieces.push(erasName);
+        abbrPieces.push(erasAbbr);
+        narrowPieces.push(erasNarrow);
+        mixedPieces.push(erasName);
+        mixedPieces.push(erasAbbr);
+        mixedPieces.push(erasNarrow);
+    }
+
+    this[fieldErasRegex] = new RegExp('^(' + mixedPieces.join('|') + ')', 'i');
+    this[fieldErasNameRegex] = new RegExp('^(' + namePieces.join('|') + ')', 'i');
+    this[fieldErasAbbrRegex] = new RegExp('^(' + abbrPieces.join('|') + ')', 'i');
+    this[fieldErasNarrowRegex] = new RegExp(
+        '^(' + narrowPieces.join('|') + ')',
+        'i'
+    );
+};
+
+/**
+ * weeksInYear.
+ * @param {*} year - value
+ * @param {*} dow - value
+ * @param {*} doy - value
+ * @returns {*} result
+ */
+weeksInYear = function (year, dow, doy) {
+    var weekOffset = firstWeekOffset(year, dow, doy);
+    var weekOffsetNext = firstWeekOffset(year + 1, dow, doy);
+    return (daysInYear(year) - weekOffset + weekOffsetNext) / 7;
+};
+
+/**
+ * getSetWeekYearHelper.
+ * @param {*} input - value
+ * @param {*} week - value
+ * @param {*} weekday - value
+ * @param {*} dow - value
+ * @param {*} doy - value
+ * @returns {*} result
+ */
+getSetWeekYearHelper = function (input, week, weekday, dow, doy) {
+    var weekLocal = week;
+    var weeksTarget;
+    if (input == null) {
+        return weekOfYear(this, dow, doy).year;
+    }
+    weeksTarget = weeksInYear(input, dow, doy);
+    if (weekLocal > weeksTarget) {
+        weekLocal = weeksTarget;
+    }
+    return setWeekAll.call(this, input, weekLocal, weekday, dow, doy);
+};
+
+/**
+ * setWeekAll.
+ * @param {*} weekYear - value
+ * @param {*} week - value
+ * @param {*} weekday - value
+ * @param {*} dow - value
+ * @param {*} doy - value
+ * @returns {*} result
+ */
+setWeekAll = function (weekYear, week, weekday, dow, doy) {
+    var dayOfYearData = dayOfYearFromWeeks(weekYear, week, weekday, dow, doy);
+    var date = createUTCDate(dayOfYearData.year, 0, dayOfYearData.dayOfYear);
+
+    this.year(date.getUTCFullYear());
+    this.month(date.getUTCMonth());
+    this.date(date.getUTCDate());
+    return this;
+};
+
+var fieldA = '_a';
+
+fieldEraYearOrdinalRegex = '_eraYearOrdinalRegex';
+
+var fieldEras = '_eras';
+
+fieldErasAbbrRegex = '_erasAbbrRegex';
+
+fieldErasNameRegex = '_erasNameRegex';
+
+fieldErasNarrowRegex = '_erasNarrowRegex';
+
+fieldErasRegex = '_erasRegex';
+
+var fieldFullWeekdaysParse = '_fullWeekdaysParse';
+
+var fieldLocale = '_locale';
+
+var fieldMinWeekdaysParse = '_minWeekdaysParse';
+
+var fieldShortWeekdaysParse = '_shortWeekdaysParse';
+
+var fieldStrict = '_strict';
+
+var fieldWeek = '_week';
+
+var fieldWeekdays = '_weekdays';
+
+var fieldWeekdaysMin = '_weekdaysMin';
+
+fieldWeekdaysMinRegex = '_weekdaysMinRegex';
+
+fieldWeekdaysMinStrictRegex = '_weekdaysMinStrictRegex';
+
+var fieldWeekdaysParse = '_weekdaysParse';
+
+var fieldWeekdaysParseExact = '_weekdaysParseExact';
+
+fieldWeekdaysRegex = '_weekdaysRegex';
+
+var fieldWeekdaysShort = '_weekdaysShort';
+
+fieldWeekdaysShortRegex = '_weekdaysShortRegex';
+
+fieldWeekdaysShortStrictRegex = '_weekdaysShortStrictRegex';
+
+fieldWeekdaysStrictRegex = '_weekdaysStrictRegex';
+
+var moment = require('../moment');
+
+var I = moment.momentInternals;
+
+var HOUR = I.HOUR;
+
+var MINUTE = I.MINUTE;
+
+var YEAR = I.YEAR;
+
+var addFormatToken = I.addFormatToken;
+
+var addParseToken = I.addParseToken;
+
+var addRegexToken = I.addRegexToken;
+
+var addWeekParseToken = I.addWeekParseToken;
+
+createUTC = I.createUTC;
+
+createUTCDate = I.createUTCDate;
+
+daysInYear = I.daysInYear;
+
+var get = I.get;
+
+var getLocale = I.getLocale;
+
+var getParsingFlags = I.getParsingFlags;
+
+var hasOwnProp = I.hasOwnProp;
+
+var hooks = I.hooks;
+
+var indexOf = I.indexOf;
+
+var isArray = I.isArray;
+
+var match1to2 = I.match1to2;
+
+var match1to2NoLeadingZero = I.match1to2NoLeadingZero;
+
+var match1to4 = I.match1to4;
+
+var match1to6 = I.match1to6;
+
+var match2 = I.match2;
+
+var match4 = I.match4;
+
+var match5to6 = I.match5to6;
+
+var match6 = I.match6;
+
+var matchSigned = I.matchSigned;
+
+matchUnsigned = I.matchUnsigned;
+
+var matchWord = I.matchWord;
+
+regexEscape = I.regexEscape;
+
+var toInt = I.toInt;
+
+var zeroFill = I.zeroFill;
+
+// HELPERS
+
 /**
  * parseWeekday.
  * @param {*} input - value
- * @param {*} locale - value
+ * @param {*} localeInner - value
  * @returns {*} result
  */
-function parseWeekday(input, locale) {
+function parseWeekday(input, localeInner) {
     var inputLocal = input;
     if (typeof inputLocal !== 'string') {
         return inputLocal;
     }
+
     if (!isNaN(inputLocal)) {
         return parseInt(inputLocal, 10);
     }
-    inputLocal = locale.weekdaysParse(inputLocal);
+
+    inputLocal = localeInner.weekdaysParse(inputLocal);
     if (typeof inputLocal === 'number') {
         return inputLocal;
     }
+
     return null;
 }
+
 /**
  * parseIsoWeekday.
  * @param {*} input - value
- * @param {*} locale - value
+ * @param {*} localeInner - value
  * @returns {*} result
  */
-function parseIsoWeekday(input, locale) {
+function parseIsoWeekday(input, localeInner) {
     if (typeof input === 'string') {
-        return locale.weekdaysParse(input) % 7 || 7;
+        return localeInner.weekdaysParse(input) % 7 || 7;
     }
     return isNaN(input) ? null : input;
 }
+
+// LOCALES
 /**
  * shiftWeekdays.
  * @param {*} ws - value
@@ -89,46 +393,70 @@ function parseIsoWeekday(input, locale) {
 function shiftWeekdays(ws, n) {
     return ws.slice(n, 7).concat(ws.slice(0, n));
 }
+
+var defaultWeekdaysRegex = matchWord;
+
+var defaultWeekdaysShortRegex = matchWord;
+
+var defaultWeekdaysMinRegex = matchWord;
+
+var weekdaysParseProperties = [
+    'weekdaysParse',
+    'fullWeekdaysParse',
+    'shortWeekdaysParse',
+    'minWeekdaysParse',
+    'weekdaysRegex',
+    'weekdaysShortRegex',
+    'weekdaysMinRegex',
+    'weekdaysStrictRegex',
+    'weekdaysShortStrictRegex',
+    'weekdaysMinStrictRegex'
+];
+
 /**
  * clearWeekdaysParseCache.
- * @param {*} locale - value
+ * @param {*} localeInner - value
  * @param {*} config - value
  */
-function clearWeekdaysParseCache(locale, config) {
-    var localeLocal = locale;
+function clearWeekdaysParseCache(localeInner, config) {
+    var localeLocal = localeInner;
     var i; var
         prop;
     for (i = 0; i < weekdaysParseProperties.length; i++) {
         prop = weekdaysParseProperties[i];
-        if (!v1n8(config, prop)) {
+        if (!hasOwnProp(config, prop)) {
             delete localeLocal['_' + prop];
         }
     }
 }
+
 /**
  * localeWeekdays.
  * @param {*} m - value
- * @param {*} format - value
+ * @param {*} formatInner - value
  * @returns {*} result
  */
-function localeWeekdays(m, format) {
-    var weekdays = isArray(this[fieldWeekdays])
-        ? this[fieldWeekdays]
-        : this[fieldWeekdays][
-            m && m !== true && this[fieldWeekdays].isFormat.test(format)
+function localeWeekdays(m, formatInner) {
+    var weekdays = (function () {
+        if (isArray(this[fieldWeekdays])) {
+            return (this[fieldWeekdays]);
+        }
+        return (this[fieldWeekdays][
+            m && m !== true && this[fieldWeekdays].isFormat.test(formatInner)
                 ? 'format'
                 : 'standalone'
-        ];
+        ]);
+    }.call(this));
     return (function () {
         if (m === true) {
-            return (shiftWeekdays(weekdays, this[v1n2].dow));
+            return (shiftWeekdays(weekdays, this[fieldWeek].dow));
         }
-        if (m) {
-            return (weekdays[m.day()]);
-        }
-        return (weekdays);
+        return (m
+            ? weekdays[m.day()]
+            : weekdays);
     }.call(this));
 }
+
 /**
  * localeWeekdaysShort.
  * @param {*} m - value
@@ -137,14 +465,14 @@ function localeWeekdays(m, format) {
 function localeWeekdaysShort(m) {
     return (function () {
         if (m === true) {
-            return (shiftWeekdays(this[fieldWeekdaysShort], this[v1n2].dow));
+            return (shiftWeekdays(this[fieldWeekdaysShort], this[fieldWeek].dow));
         }
-        if (m) {
-            return (this[fieldWeekdaysShort][m.day()]);
-        }
-        return (this[fieldWeekdaysShort]);
+        return (m
+            ? this[fieldWeekdaysShort][m.day()]
+            : this[fieldWeekdaysShort]);
     }.call(this));
 }
+
 /**
  * localeWeekdaysMin.
  * @param {*} m - value
@@ -153,22 +481,22 @@ function localeWeekdaysShort(m) {
 function localeWeekdaysMin(m) {
     return (function () {
         if (m === true) {
-            return (shiftWeekdays(this[fieldWeekdaysMin], this[v1n2].dow));
+            return (shiftWeekdays(this[fieldWeekdaysMin], this[fieldWeek].dow));
         }
-        if (m) {
-            return (this[fieldWeekdaysMin][m.day()]);
-        }
-        return (this[fieldWeekdaysMin]);
+        return (m
+            ? this[fieldWeekdaysMin][m.day()]
+            : this[fieldWeekdaysMin]);
     }.call(this));
 }
+
 /**
  * handleStrictParse.
  * @param {*} weekdayName - value
- * @param {*} format - value
+ * @param {*} formatInner - value
  * @param {*} strict - value
  * @returns {*} result
  */
-function handleStrictParse(weekdayName, format, strict) {
+function handleStrictParse(weekdayName, formatInner, strict) {
     var i;
     var ii;
     var mom;
@@ -177,6 +505,7 @@ function handleStrictParse(weekdayName, format, strict) {
         this[fieldWeekdaysParse] = [];
         this[fieldShortWeekdaysParse] = [];
         this[fieldMinWeekdaysParse] = [];
+
         for (i = 0; i < 7; ++i) {
             mom = createUTC([2000, 1]).day(i);
             this[fieldMinWeekdaysParse][i] = this.weekdaysMin(
@@ -190,18 +519,19 @@ function handleStrictParse(weekdayName, format, strict) {
             this[fieldWeekdaysParse][i] = this.weekdays(mom, '').toLocaleLowerCase();
         }
     }
+
     if (strict) {
-        if (format === 'dddd') {
+        if (formatInner === 'dddd') {
             ii = indexOf.call(this[fieldWeekdaysParse], llc);
             return ii !== -1 ? ii : null;
-        } if (format === 'ddd') {
+        } if (formatInner === 'ddd') {
             ii = indexOf.call(this[fieldShortWeekdaysParse], llc);
             return ii !== -1 ? ii : null;
         }
         ii = indexOf.call(this[fieldMinWeekdaysParse], llc);
         return ii !== -1 ? ii : null;
     }
-    if (format === 'dddd') {
+    if (formatInner === 'dddd') {
         ii = indexOf.call(this[fieldWeekdaysParse], llc);
         if (ii !== -1) {
             return ii;
@@ -212,7 +542,7 @@ function handleStrictParse(weekdayName, format, strict) {
         }
         ii = indexOf.call(this[fieldMinWeekdaysParse], llc);
         return ii !== -1 ? ii : null;
-    } if (format === 'ddd') {
+    } if (formatInner === 'ddd') {
         ii = indexOf.call(this[fieldShortWeekdaysParse], llc);
         if (ii !== -1) {
             return ii;
@@ -235,26 +565,32 @@ function handleStrictParse(weekdayName, format, strict) {
     ii = indexOf.call(this[fieldShortWeekdaysParse], llc);
     return ii !== -1 ? ii : null;
 }
+
 /**
  * localeWeekdaysParse.
  * @param {*} weekdayName - value
- * @param {*} format - value
+ * @param {*} formatInner - value
  * @param {*} strict - value
  * @returns {*} result
  */
-function localeWeekdaysParse(weekdayName, format, strict) {
+function localeWeekdaysParse(weekdayName, formatInner, strict) {
     var i; var mom; var
         regex;
+
     if (this[fieldWeekdaysParseExact]) {
-        return handleStrictParse.call(this, weekdayName, format, strict);
+        return handleStrictParse.call(this, weekdayName, formatInner, strict);
     }
+
     if (!this[fieldWeekdaysParse]) {
         this[fieldWeekdaysParse] = [];
         this[fieldMinWeekdaysParse] = [];
         this[fieldShortWeekdaysParse] = [];
         this[fieldFullWeekdaysParse] = [];
     }
+
     for (i = 0; i < 7; i++) {
+        // make the regex if we don't have it already
+
         mom = createUTC([2000, 1]).day(i);
         if (strict && !this[fieldFullWeekdaysParse][i]) {
             this[fieldFullWeekdaysParse][i] = new RegExp(
@@ -279,21 +615,22 @@ function localeWeekdaysParse(weekdayName, format, strict) {
                 + this.weekdaysMin(mom, '');
             this[fieldWeekdaysParse][i] = new RegExp(regex.replace('.', ''), 'i');
         }
+        // test the regex
         if (
             strict
-            && format === 'dddd'
+            && formatInner === 'dddd'
             && this[fieldFullWeekdaysParse][i].test(weekdayName)
         ) {
             return i;
         } if (
             strict
-            && format === 'ddd'
+            && formatInner === 'ddd'
             && this[fieldShortWeekdaysParse][i].test(weekdayName)
         ) {
             return i;
         } if (
             strict
-            && format === 'dd'
+            && formatInner === 'dd'
             && this[fieldMinWeekdaysParse][i].test(weekdayName)
         ) {
             return i;
@@ -301,8 +638,11 @@ function localeWeekdaysParse(weekdayName, format, strict) {
             return i;
         }
     }
-    return undefined;
+    return null;
 }
+
+// MOMENTS
+
 /**
  * getSetDayOfWeek.
  * @param {*} input - value
@@ -313,6 +653,7 @@ function getSetDayOfWeek(input) {
     if (!this.isValid()) {
         return inputLocal != null ? this : NaN;
     }
+
     var day = get(this, 'Day');
     if (inputLocal != null) {
         inputLocal = parseWeekday(inputLocal, this.localeData());
@@ -320,6 +661,7 @@ function getSetDayOfWeek(input) {
     }
     return day;
 }
+
 /**
  * getSetLocaleDayOfWeek.
  * @param {*} input - value
@@ -329,9 +671,10 @@ function getSetLocaleDayOfWeek(input) {
     if (!this.isValid()) {
         return input != null ? this : NaN;
     }
-    var weekday = (this.day() + 7 - this.localeData()[v1n2].dow) % 7;
+    var weekday = (this.day() + 7 - this.localeData()[fieldWeek].dow) % 7;
     return input == null ? weekday : this.add(input - weekday, 'd');
 }
+
 /**
  * getSetISODayOfWeek.
  * @param {*} input - value
@@ -341,66 +684,18 @@ function getSetISODayOfWeek(input) {
     if (!this.isValid()) {
         return input != null ? this : NaN;
     }
+
+    // behaves the same as moment#day except
+    // as a getter, returns 7 instead of 0 (1-7 range instead of 0-6)
+    // as a setter, sunday should belong to the previous week.
+
     if (input != null) {
         var weekday = parseIsoWeekday(input, this.localeData());
         return this.day(this.day() % 7 ? weekday : weekday - 7);
     }
     return this.day() || 7;
 }
-/**
- * computeWeekdaysParse.
- */
-function computeWeekdaysParse() {
-    /**
- * cmpLenRev.
- * @param {*} a - value
- * @param {*} b - value
- * @returns {*} result
- */
-    function cmpLenRev(a, b) {
-        return b.length - a.length;
-    }
-    var minPieces = [];
-    var shortPieces = [];
-    var longPieces = [];
-    var mixedPieces = [];
-    var i;
-    var mom;
-    var minp;
-    var shortp;
-    var longp;
-    for (i = 0; i < 7; i++) {
-        mom = createUTC([2000, 1]).day(i);
-        minp = v1n5(this.weekdaysMin(mom, ''));
-        shortp = v1n5(this.weekdaysShort(mom, ''));
-        longp = v1n5(this.weekdays(mom, ''));
-        minPieces.push(minp);
-        shortPieces.push(shortp);
-        longPieces.push(longp);
-        mixedPieces.push(minp);
-        mixedPieces.push(shortp);
-        mixedPieces.push(longp);
-    }
-    minPieces.sort(cmpLenRev);
-    shortPieces.sort(cmpLenRev);
-    longPieces.sort(cmpLenRev);
-    mixedPieces.sort(cmpLenRev);
-    this[fieldWeekdaysRegex] = new RegExp('^(' + mixedPieces.join('|') + ')', 'i');
-    this[fieldWeekdaysShortRegex] = this[fieldWeekdaysRegex];
-    this[fieldWeekdaysMinRegex] = this[fieldWeekdaysRegex];
-    this[fieldWeekdaysStrictRegex] = new RegExp(
-        '^(' + longPieces.join('|') + ')',
-        'i'
-    );
-    this[fieldWeekdaysShortStrictRegex] = new RegExp(
-        '^(' + shortPieces.join('|') + ')',
-        'i'
-    );
-    this[fieldWeekdaysMinStrictRegex] = new RegExp(
-        '^(' + minPieces.join('|') + ')',
-        'i'
-    );
-}
+
 /**
  * weekdaysRegex.
  * @param {*} isStrict - value
@@ -408,7 +703,7 @@ function computeWeekdaysParse() {
  */
 function weekdaysRegex(isStrict) {
     if (this[fieldWeekdaysParseExact]) {
-        if (!v1n8(this, '_weekdaysRegex')) {
+        if (!hasOwnProp(this, '_weekdaysRegex')) {
             computeWeekdaysParse.call(this);
         }
         if (isStrict) {
@@ -416,13 +711,14 @@ function weekdaysRegex(isStrict) {
         }
         return this[fieldWeekdaysRegex];
     }
-    if (!v1n8(this, '_weekdaysRegex')) {
+    if (!hasOwnProp(this, '_weekdaysRegex')) {
         this[fieldWeekdaysRegex] = defaultWeekdaysRegex;
     }
     return this[fieldWeekdaysStrictRegex] && isStrict
         ? this[fieldWeekdaysStrictRegex]
         : this[fieldWeekdaysRegex];
 }
+
 /**
  * weekdaysShortRegex.
  * @param {*} isStrict - value
@@ -430,7 +726,7 @@ function weekdaysRegex(isStrict) {
  */
 function weekdaysShortRegex(isStrict) {
     if (this[fieldWeekdaysParseExact]) {
-        if (!v1n8(this, '_weekdaysRegex')) {
+        if (!hasOwnProp(this, '_weekdaysRegex')) {
             computeWeekdaysParse.call(this);
         }
         if (isStrict) {
@@ -438,13 +734,14 @@ function weekdaysShortRegex(isStrict) {
         }
         return this[fieldWeekdaysShortRegex];
     }
-    if (!v1n8(this, '_weekdaysShortRegex')) {
+    if (!hasOwnProp(this, '_weekdaysShortRegex')) {
         this[fieldWeekdaysShortRegex] = defaultWeekdaysShortRegex;
     }
     return this[fieldWeekdaysShortStrictRegex] && isStrict
         ? this[fieldWeekdaysShortStrictRegex]
         : this[fieldWeekdaysShortRegex];
 }
+
 /**
  * weekdaysMinRegex.
  * @param {*} isStrict - value
@@ -452,7 +749,7 @@ function weekdaysShortRegex(isStrict) {
  */
 function weekdaysMinRegex(isStrict) {
     if (this[fieldWeekdaysParseExact]) {
-        if (!v1n8(this, '_weekdaysRegex')) {
+        if (!hasOwnProp(this, '_weekdaysRegex')) {
             computeWeekdaysParse.call(this);
         }
         if (isStrict) {
@@ -460,73 +757,45 @@ function weekdaysMinRegex(isStrict) {
         }
         return this[fieldWeekdaysMinRegex];
     }
-    if (!v1n8(this, '_weekdaysMinRegex')) {
+    if (!hasOwnProp(this, '_weekdaysMinRegex')) {
         this[fieldWeekdaysMinRegex] = defaultWeekdaysMinRegex;
     }
     return this[fieldWeekdaysMinStrictRegex] && isStrict
         ? this[fieldWeekdaysMinStrictRegex]
         : this[fieldWeekdaysMinRegex];
 }
-x1.exports.clearWeekdaysParseCache = clearWeekdaysParseCache;
-x1.exports.localeWeekdays = localeWeekdays;
-x1.exports.localeWeekdaysShort = localeWeekdaysShort;
-x1.exports.localeWeekdaysMin = localeWeekdaysMin;
-x1.exports.localeWeekdaysParse = localeWeekdaysParse;
-x1.exports.getSetDayOfWeek = getSetDayOfWeek;
-x1.exports.getSetLocaleDayOfWeek = getSetLocaleDayOfWeek;
-x1.exports.getSetISODayOfWeek = getSetISODayOfWeek;
-x1.exports.weekdaysRegex = weekdaysRegex;
-x1.exports.weekdaysShortRegex = weekdaysShortRegex;
-x1.exports.weekdaysMinRegex = weekdaysMinRegex;
-x1.exports.defaultLocaleWeekdays = defaultLocaleWeekdays;
-x1.exports.defaultLocaleWeekdaysShort = defaultLocaleWeekdaysShort;
-x1.exports.defaultLocaleWeekdaysMin = defaultLocaleWeekdaysMin;
-var fieldEraYearOrdinalRegex = '_eraYearOrdinalRegex';
-var fieldEras = '_eras';
-var fieldErasAbbrRegex = '_erasAbbrRegex';
-var fieldErasNameRegex = '_erasNameRegex';
-var fieldErasNarrowRegex = '_erasNarrowRegex';
-var fieldErasRegex = '_erasRegex';
-var v2n0 = '_locale';
-var v2n1 = '_strict';
-var v2n2 = require('../moment').momentModules['lib/parse/regex.js'].addRegexToken;
-var matchUnsigned = require('../moment').momentModules['lib/parse/regex.js'].matchUnsigned;
-var v2n3 = require('../moment').momentModules['lib/parse/regex.js'].regexEscape;
-var addParseToken = require('../moment').momentModules['lib/parse/token.js'].addParseToken;
-var YEAR = require('../moment').momentModules['lib/units/constants.js'].YEAR;
-var moment = require('../moment').momentModules['lib/utils/hooks.js'].hooks;
-var v2n5 = require('../moment').momentModules['lib/create/parsing-flags.js'];
-var v2n4 = require('../moment').momentModules['lib/utils/has-own-prop.js'];
-var v2n6;
-var getLocale;
+
 /**
  * localeEras.
  * @param {*} m - value
- * @param {*} format - value
+ * @param {*} formatInner - value
  * @returns {*} result
  */
-function localeEras(m, format) {
-    if (m || format) {
-    // No action.
-    }
+function localeEras(m, formatInner) {
     var i;
+    if (m && formatInner) {
+        i = 0;
+    }
     var l;
     var date;
     var eras = this[fieldEras] || getLocale('en')[fieldEras];
     for (i = 0, l = eras.length; i < l; ++i) {
         switch (typeof eras[i].since) {
             case 'string':
+                // truncate time
                 date = moment(eras[i].since).startOf('day');
                 eras[i].since = date.valueOf();
                 break;
             default:
                 break;
         }
+
         switch (typeof eras[i].until) {
             case 'undefined':
                 eras[i].until = +Infinity;
                 break;
             case 'string':
+                // truncate time
                 date = moment(eras[i].until).startOf('day').valueOf();
                 eras[i].until = date.valueOf();
                 break;
@@ -536,14 +805,15 @@ function localeEras(m, format) {
     }
     return eras;
 }
+
 /**
  * localeErasParse.
  * @param {*} eraName - value
- * @param {*} format - value
+ * @param {*} formatInner - value
  * @param {*} strict - value
  * @returns {*} result
  */
-function localeErasParse(eraName, format, strict) {
+function localeErasParse(eraName, formatInner, strict) {
     var eraNameLocal = eraName;
     var i;
     var l;
@@ -552,12 +822,14 @@ function localeErasParse(eraName, format, strict) {
     var abbr;
     var narrow;
     eraNameLocal = eraNameLocal.toUpperCase();
+
     for (i = 0, l = eras.length; i < l; ++i) {
         name = eras[i].name.toUpperCase();
         abbr = eras[i].abbr.toUpperCase();
         narrow = eras[i].narrow.toUpperCase();
+
         if (strict) {
-            switch (format) {
+            switch (formatInner) {
                 case 'N':
                 case 'NN':
                 case 'NNN':
@@ -565,11 +837,13 @@ function localeErasParse(eraName, format, strict) {
                         return eras[i];
                     }
                     break;
+
                 case 'NNNN':
                     if (name === eraNameLocal) {
                         return eras[i];
                     }
                     break;
+
                 case 'NNNNN':
                     if (narrow === eraNameLocal) {
                         return eras[i];
@@ -584,6 +858,7 @@ function localeErasParse(eraName, format, strict) {
     }
     return undefined;
 }
+
 /**
  * localeErasConvertYear.
  * @param {*} era - value
@@ -597,6 +872,7 @@ function localeErasConvertYear(era, year) {
     }
     return moment(era.since).year() + (year - era.offset) * dir;
 }
+
 /**
  * getEraName.
  * @returns {*} result
@@ -607,7 +883,9 @@ function getEraName() {
     var val;
     var eras = this.localeData().eras();
     for (i = 0, l = eras.length; i < l; ++i) {
+        // truncate time
         val = this.clone().startOf('day').valueOf();
+
         if (eras[i].since <= val && val <= eras[i].until) {
             return eras[i].name;
         }
@@ -615,8 +893,10 @@ function getEraName() {
             return eras[i].name;
         }
     }
+
     return '';
 }
+
 /**
  * getEraNarrow.
  * @returns {*} result
@@ -627,7 +907,9 @@ function getEraNarrow() {
     var val;
     var eras = this.localeData().eras();
     for (i = 0, l = eras.length; i < l; ++i) {
+        // truncate time
         val = this.clone().startOf('day').valueOf();
+
         if (eras[i].since <= val && val <= eras[i].until) {
             return eras[i].narrow;
         }
@@ -635,8 +917,10 @@ function getEraNarrow() {
             return eras[i].narrow;
         }
     }
+
     return '';
 }
+
 /**
  * getEraAbbr.
  * @returns {*} result
@@ -647,7 +931,9 @@ function getEraAbbr() {
     var val;
     var eras = this.localeData().eras();
     for (i = 0, l = eras.length; i < l; ++i) {
+        // truncate time
         val = this.clone().startOf('day').valueOf();
+
         if (eras[i].since <= val && val <= eras[i].until) {
             return eras[i].abbr;
         }
@@ -655,8 +941,10 @@ function getEraAbbr() {
             return eras[i].abbr;
         }
     }
+
     return '';
 }
+
 /**
  * getEraYear.
  * @returns {*} result
@@ -669,7 +957,10 @@ function getEraYear() {
     var eras = this.localeData().eras();
     for (i = 0, l = eras.length; i < l; ++i) {
         dir = eras[i].since <= eras[i].until ? +1 : -1;
+
+        // truncate time
         val = this.clone().startOf('day').valueOf();
+
         if (
             (eras[i].since <= val && val <= eras[i].until)
             || (eras[i].until <= val && val <= eras[i].since)
@@ -680,122 +971,49 @@ function getEraYear() {
             );
         }
     }
+
     return this.year();
 }
-/**
- * computeErasParse.
- */
-function computeErasParse() {
-    var abbrPieces = [];
-    var namePieces = [];
-    var narrowPieces = [];
-    var mixedPieces = [];
-    var i;
-    var l;
-    var erasName;
-    var erasAbbr;
-    var erasNarrow;
-    var eras = this.eras();
-    for (i = 0, l = eras.length; i < l; ++i) {
-        erasName = v2n3(eras[i].name);
-        erasAbbr = v2n3(eras[i].abbr);
-        erasNarrow = v2n3(eras[i].narrow);
-        namePieces.push(erasName);
-        abbrPieces.push(erasAbbr);
-        narrowPieces.push(erasNarrow);
-        mixedPieces.push(erasName);
-        mixedPieces.push(erasAbbr);
-        mixedPieces.push(erasNarrow);
-    }
-    this[fieldErasRegex] = new RegExp('^(' + mixedPieces.join('|') + ')', 'i');
-    this[fieldErasNameRegex] = new RegExp('^(' + namePieces.join('|') + ')', 'i');
-    this[fieldErasAbbrRegex] = new RegExp('^(' + abbrPieces.join('|') + ')', 'i');
-    this[fieldErasNarrowRegex] = new RegExp(
-        '^(' + narrowPieces.join('|') + ')',
-        'i'
-    );
-}
+
 /**
  * erasNameRegex.
  * @param {*} isStrict - value
  * @returns {*} result
  */
 function erasNameRegex(isStrict) {
-    if (!v2n4(this, '_erasNameRegex')) {
+    if (!hasOwnProp(this, '_erasNameRegex')) {
         computeErasParse.call(this);
     }
     return isStrict ? this[fieldErasNameRegex] : this[fieldErasRegex];
 }
+
 /**
  * erasAbbrRegex.
  * @param {*} isStrict - value
  * @returns {*} result
  */
 function erasAbbrRegex(isStrict) {
-    if (!v2n4(this, '_erasAbbrRegex')) {
+    if (!hasOwnProp(this, '_erasAbbrRegex')) {
         computeErasParse.call(this);
     }
     return isStrict ? this[fieldErasAbbrRegex] : this[fieldErasRegex];
 }
+
 /**
  * erasNarrowRegex.
  * @param {*} isStrict - value
  * @returns {*} result
  */
 function erasNarrowRegex(isStrict) {
-    if (!v2n4(this, '_erasNarrowRegex')) {
+    if (!hasOwnProp(this, '_erasNarrowRegex')) {
         computeErasParse.call(this);
     }
     return isStrict ? this[fieldErasNarrowRegex] : this[fieldErasRegex];
 }
-/**
- * matchEraAbbr.
- * @param {*} isStrict - value
- * @param {*} locale - value
- * @returns {*} result
- */
-function matchEraAbbr(isStrict, locale) {
-    return locale.erasAbbrRegex(isStrict);
-}
-/**
- * matchEraName.
- * @param {*} isStrict - value
- * @param {*} locale - value
- * @returns {*} result
- */
-function matchEraName(isStrict, locale) {
-    return locale.erasNameRegex(isStrict);
-}
-/**
- * matchEraNarrow.
- * @param {*} isStrict - value
- * @param {*} locale - value
- * @returns {*} result
- */
-function matchEraNarrow(isStrict, locale) {
-    return locale.erasNarrowRegex(isStrict);
-}
-/**
- * matchEraYearOrdinal.
- * @param {*} isStrict - value
- * @param {*} locale - value
- * @returns {*} result
- */
-function matchEraYearOrdinal(isStrict, locale) {
-    return locale[fieldEraYearOrdinalRegex] || matchUnsigned;
-}
-x2.exports.localeEras = localeEras;
-x2.exports.localeErasParse = localeErasParse;
-x2.exports.localeErasConvertYear = localeErasConvertYear;
-x2.exports.getEraName = getEraName;
-x2.exports.getEraNarrow = getEraNarrow;
-x2.exports.getEraAbbr = getEraAbbr;
-x2.exports.getEraYear = getEraYear;
-x2.exports.erasNameRegex = erasNameRegex;
-x2.exports.erasAbbrRegex = erasAbbrRegex;
-x2.exports.erasNarrowRegex = erasNarrowRegex;
-var v3n0 = require('../moment').momentModules['lib/create/date-from-array.js'].createUTCDate;
-var daysInYear;
+
+/* units/week-calendar-utils.js */
+
+// start-of-first-week - start-of-year
 /**
  * firstWeekOffset.
  * @param {*} year - value
@@ -803,14 +1021,18 @@ var daysInYear;
  * @param {*} doy - value
  * @returns {*} result
  */
-function firstWeekOffset(year, dow, doy) {
+firstWeekOffset = function (year, dow, doy) {
     var // first-week day -- which january is always in the first week (4 for iso, 1 for other)
         fwd = 7 + dow - doy;
-    var fwdlw = (7 + v3n0(year, 0, fwd).getUTCDay() - dow) % 7;
+        // first-week day local weekday -- which local weekday is fwd
+    var fwdlw = (7 + createUTCDate(year, 0, fwd).getUTCDay() - dow) % 7;
+
     return -fwdlw + fwd - 1;
-}
+};
+
+// https://en.wikipedia.org/wiki/ISO_week_date#Calculating_a_date_given_the_year.2C_week_number_and_weekday
 /**
- * v3n1.
+ * dayOfYearFromWeeks.
  * @param {*} year - value
  * @param {*} week - value
  * @param {*} weekday - value
@@ -818,12 +1040,13 @@ function firstWeekOffset(year, dow, doy) {
  * @param {*} doy - value
  * @returns {*} result
  */
-function v3n1(year, week, weekday, dow, doy) {
+dayOfYearFromWeeks = function (year, week, weekday, dow, doy) {
     var localWeekday = (7 + weekday - dow) % 7;
     var weekOffset = firstWeekOffset(year, dow, doy);
     var dayOfYear = 1 + 7 * (week - 1) + localWeekday + weekOffset;
     var resYear;
     var resDayOfYear;
+
     if (dayOfYear <= 0) {
         resYear = year - 1;
         resDayOfYear = daysInYear(resYear) + dayOfYear;
@@ -834,23 +1057,13 @@ function v3n1(year, week, weekday, dow, doy) {
         resYear = year;
         resDayOfYear = dayOfYear;
     }
+
     return {
         year: resYear,
         dayOfYear: resDayOfYear
     };
-}
-/**
- * v3n2.
- * @param {*} year - value
- * @param {*} dow - value
- * @param {*} doy - value
- * @returns {*} result
- */
-function v3n2(year, dow, doy) {
-    var weekOffset = firstWeekOffset(year, dow, doy);
-    var weekOffsetNext = firstWeekOffset(year + 1, dow, doy);
-    return (daysInYear(year) - weekOffset + weekOffsetNext) / 7;
-}
+};
+
 /**
  * weekOfYearFromDayOfYear.
  * @param {*} year - value
@@ -864,31 +1077,35 @@ function weekOfYearFromDayOfYear(year, dayOfYear, dow, doy) {
     var week = Math.floor((dayOfYear - weekOffset - 1) / 7) + 1;
     var resWeek;
     var resYear;
+
     if (week < 1) {
         resYear = year - 1;
-        resWeek = week + v3n2(resYear, dow, doy);
-    } else if (week > v3n2(year, dow, doy)) {
-        resWeek = week - v3n2(year, dow, doy);
+        resWeek = week + weeksInYear(resYear, dow, doy);
+    } else if (week > weeksInYear(year, dow, doy)) {
+        resWeek = week - weeksInYear(year, dow, doy);
         resYear = year + 1;
     } else {
         resYear = year;
         resWeek = week;
     }
+
     return {
         week: resWeek,
         year: resYear
     };
 }
+
 /**
- * v3n3.
+ * weekOfYear.
  * @param {*} mom - value
  * @param {*} dow - value
  * @param {*} doy - value
  * @returns {*} result
  */
-function v3n3(mom, dow, doy) {
+weekOfYear = function (mom, dow, doy) {
     return weekOfYearFromDayOfYear(mom.year(), mom.dayOfYear(), dow, doy);
-}
+};
+
 /**
  * weekOfYearFromDate.
  * @param {*} year - value
@@ -900,78 +1117,24 @@ function v3n3(mom, dow, doy) {
  */
 function weekOfYearFromDate(year, month, date, dow, doy) {
     var dayOfYear = Math.round(
-        (v3n0(year, month, date) - v3n0(year, 0, 1))
+        (createUTCDate(year, month, date) - createUTCDate(year, 0, 1))
                 / 864e5
     ) + 1;
+
     return weekOfYearFromDayOfYear(year, dayOfYear, dow, doy);
 }
-x3.exports.dayOfYearFromWeeks = v3n1;
-x3.exports.weekOfYear = v3n3;
-x3.exports.weekOfYearFromDate = weekOfYearFromDate;
-x3.exports.weeksInYear = v3n2;
-var v4n0 = '_week';
-var v4n1 = require('../moment').momentModules['lib/parse/regex.js'].addRegexToken;
-var v4n2 = require('../moment').momentModules['lib/parse/regex.js'].match1to2;
-var match1to4 = require('../moment').momentModules['lib/parse/regex.js'].match1to4;
-var match1to6 = require('../moment').momentModules['lib/parse/regex.js'].match1to6;
-var v4n10 = require('../moment').momentModules['lib/parse/regex.js'].match2;
-var match4 = require('../moment').momentModules['lib/parse/regex.js'].match4;
-var match6 = require('../moment').momentModules['lib/parse/regex.js'].match6;
-var matchSigned = require('../moment').momentModules['lib/parse/regex.js'].matchSigned;
-var v4n3 = require('../moment').momentModules['lib/parse/token.js'].addWeekParseToken;
-var v4n4 = require('../moment').momentModules['lib/utils/to-int.js'];
-var hooks = require('../moment').momentModules['lib/utils/hooks.js'].hooks;
-var v4n6 = require('../moment').momentModules['lib/create/date-from-array.js'].createUTCDate;
-var v4n5;
-var v4n9;
-var v4n8;
-var v4n7;
+
 /**
  * addWeekYearFormatToken.
  * @param {*} token - value
  * @param {*} getter - value
  */
 function addWeekYearFormatToken(token, getter) {
-    v4n5(0, [token, token.length], 0, getter);
+    addFormatToken(0, [token, token.length], 0, getter);
 }
-/**
- * setWeekAll.
- * @param {*} weekYear - value
- * @param {*} week - value
- * @param {*} weekday - value
- * @param {*} dow - value
- * @param {*} doy - value
- * @returns {*} result
- */
-function setWeekAll(weekYear, week, weekday, dow, doy) {
-    var dayOfYearData = v4n7(weekYear, week, weekday, dow, doy);
-    var date = v4n6(dayOfYearData.year, 0, dayOfYearData.dayOfYear);
-    this.year(date.getUTCFullYear());
-    this.month(date.getUTCMonth());
-    this.date(date.getUTCDate());
-    return this;
-}
-/**
- * getSetWeekYearHelper.
- * @param {*} input - value
- * @param {*} week - value
- * @param {*} weekday - value
- * @param {*} dow - value
- * @param {*} doy - value
- * @returns {*} result
- */
-function getSetWeekYearHelper(input, week, weekday, dow, doy) {
-    var weekLocal = week;
-    var weeksTarget;
-    if (input == null) {
-        return v4n9(this, dow, doy).year;
-    }
-    weeksTarget = v4n8(input, dow, doy);
-    if (weekLocal > weeksTarget) {
-        weekLocal = weeksTarget;
-    }
-    return setWeekAll.call(this, input, weekLocal, weekday, dow, doy);
-}
+
+// MOMENTS
+
 /**
  * getSetWeekYear.
  * @param {*} input - value
@@ -982,11 +1145,12 @@ function getSetWeekYear(input) {
         this,
         input,
         this.week(),
-        this.weekday() + this.localeData()[v4n0].dow,
-        this.localeData()[v4n0].dow,
-        this.localeData()[v4n0].doy
+        this.weekday() + this.localeData()[fieldWeek].dow,
+        this.localeData()[fieldWeek].dow,
+        this.localeData()[fieldWeek].doy
     );
 }
+
 /**
  * getSetISOWeekYear.
  * @param {*} input - value
@@ -1002,74 +1166,72 @@ function getSetISOWeekYear(input) {
         4
     );
 }
+
 /**
  * getISOWeeksInYear.
  * @returns {*} result
  */
 function getISOWeeksInYear() {
-    return v4n8(this.year(), 1, 4);
+    return weeksInYear(this.year(), 1, 4);
 }
+
 /**
  * getISOWeeksInISOWeekYear.
  * @returns {*} result
  */
 function getISOWeeksInISOWeekYear() {
-    return v4n8(this.isoWeekYear(), 1, 4);
+    return weeksInYear(this.isoWeekYear(), 1, 4);
 }
+
 /**
  * getWeeksInYear.
  * @returns {*} result
  */
 function getWeeksInYear() {
-    var weekInfo = this.localeData()[v4n0];
-    return v4n8(this.year(), weekInfo.dow, weekInfo.doy);
+    var weekInfo = this.localeData()[fieldWeek];
+    return weeksInYear(this.year(), weekInfo.dow, weekInfo.doy);
 }
+
 /**
  * getWeeksInWeekYear.
  * @returns {*} result
  */
 function getWeeksInWeekYear() {
-    var weekInfo = this.localeData()[v4n0];
-    return v4n8(this.weekYear(), weekInfo.dow, weekInfo.doy);
+    var weekInfo = this.localeData()[fieldWeek];
+    return weeksInYear(this.weekYear(), weekInfo.dow, weekInfo.doy);
 }
-x4.exports.getSetWeekYear = getSetWeekYear;
-x4.exports.getSetISOWeekYear = getSetISOWeekYear;
-x4.exports.getISOWeeksInYear = getISOWeeksInYear;
-x4.exports.getISOWeeksInISOWeekYear = getISOWeeksInISOWeekYear;
-x4.exports.getWeeksInYear = getWeeksInYear;
-x4.exports.getWeeksInWeekYear = getWeeksInWeekYear;
-var v5n0 = '_week';
-var defaultLocaleWeek;
-var v5n1 = require('../moment').momentModules['lib/parse/regex.js'].addRegexToken;
-var v5n2 = require('../moment').momentModules['lib/parse/regex.js'].match1to2;
-var v5n7 = require('../moment').momentModules['lib/parse/regex.js'].match2;
-var match1to2NoLeadingZero = require('../moment').momentModules['lib/parse/regex.js'].match1to2NoLeadingZero;
-var v5n3 = require('../moment').momentModules['lib/parse/token.js'].addWeekParseToken;
-var v5n4 = require('../moment').momentModules['lib/utils/to-int.js'];
-var v5n5;
-var v5n6;
+
+// HELPERS
+
+// LOCALES
+
 /**
  * localeWeek.
  * @param {*} mom - value
  * @returns {*} result
  */
 function localeWeek(mom) {
-    return v5n6(mom, this[v5n0].dow, this[v5n0].doy).week;
+    return weekOfYear(mom, this[fieldWeek].dow, this[fieldWeek].doy).week;
 }
+
 /**
  * localeFirstDayOfWeek.
  * @returns {*} result
  */
 function localeFirstDayOfWeek() {
-    return this[v5n0].dow;
+    return this[fieldWeek].dow;
 }
+
 /**
  * localeFirstDayOfYear.
  * @returns {*} result
  */
 function localeFirstDayOfYear() {
-    return this[v5n0].doy;
+    return this[fieldWeek].doy;
 }
+
+// MOMENTS
+
 /**
  * getSetWeek.
  * @param {*} input - value
@@ -1079,37 +1241,40 @@ function getSetWeek(input) {
     var week = this.localeData().week(this);
     return input == null ? week : this.add((input - week) * 7, 'd');
 }
+
 /**
  * getSetISOWeek.
  * @param {*} input - value
  * @returns {*} result
  */
 function getSetISOWeek(input) {
-    var week = v5n6(this, 1, 4).week;
+    var week = weekOfYear(this, 1, 4).week;
     return input == null ? week : this.add((input - week) * 7, 'd');
 }
-x5.exports.localeWeek = localeWeek;
-x5.exports.localeFirstDayOfWeek = localeFirstDayOfWeek;
-x5.exports.localeFirstDayOfYear = localeFirstDayOfYear;
-x5.exports.getSetWeek = getSetWeek;
-x5.exports.getSetISOWeek = getSetISOWeek;
-x5.exports.defaultLocaleWeek = defaultLocaleWeek;
-get = require('../moment').momentModules['lib/moment/get-set.js'].get;
-v1n10 = require('../moment').momentModules['lib/format/format.js'].addFormatToken;
-createUTC = require('../moment').momentModules['lib/create/utc.js'].createUTC;
-v1n10('d', 0, 'do', 'day');
-v1n10('dd', 0, 0, function (format) {
-    return this.localeData().weekdaysMin(this, format);
+
+/* units/day-of-week.js */
+
+// FORMATTING
+
+addFormatToken('d', 0, 'do', 'day');
+
+addFormatToken('dd', 0, 0, function (formatInner) {
+    return this.localeData().weekdaysMin(this, formatInner);
 });
-v1n10('ddd', 0, 0, function (format) {
-    return this.localeData().weekdaysShort(this, format);
+
+addFormatToken('ddd', 0, 0, function (formatInner) {
+    return this.localeData().weekdaysShort(this, formatInner);
 });
-v1n10('dddd', 0, 0, function (format) {
-    return this.localeData().weekdays(this, format);
+
+addFormatToken('dddd', 0, 0, function (formatInner) {
+    return this.localeData().weekdays(this, formatInner);
 });
-v1n10('e', 0, 0, 'weekday');
-v1n10('E', 0, 0, 'isoWeekday');
-v1n10('eHHmm', 0, 0, function () {
+
+addFormatToken('e', 0, 0, 'weekday');
+
+addFormatToken('E', 0, 0, 'isoWeekday');
+
+addFormatToken('eHHmm', 0, 0, function () {
     return (
         ''
         + this.weekday()
@@ -1117,285 +1282,236 @@ v1n10('eHHmm', 0, 0, function () {
         + zeroFill(this.minutes(), 2)
     );
 });
-v1n3('d', v1n4);
-v1n3('e', v1n4);
-v1n3('E', v1n4);
-v1n3('eHHmm', match5to6);
-v1n3('dd', function (isStrict, locale) {
-    return locale.weekdaysMinRegex(isStrict);
+
+// PARSING
+
+addRegexToken('d', match1to2);
+
+addRegexToken('e', match1to2);
+
+addRegexToken('E', match1to2);
+
+addRegexToken('eHHmm', match5to6);
+
+addRegexToken('dd', function (isStrict, localeInner) {
+    return localeInner.weekdaysMinRegex(isStrict);
 });
-v1n3('ddd', function (isStrict, locale) {
-    return locale.weekdaysShortRegex(isStrict);
+
+addRegexToken('ddd', function (isStrict, localeInner) {
+    return localeInner.weekdaysShortRegex(isStrict);
 });
-v1n3('dddd', function (isStrict, locale) {
-    return locale.weekdaysRegex(isStrict);
+
+addRegexToken('dddd', function (isStrict, localeInner) {
+    return localeInner.weekdaysRegex(isStrict);
 });
-v1n6(['dd', 'ddd', 'dddd'], function (input, week, config, token) {
+
+addWeekParseToken(['dd', 'ddd', 'dddd'], function (input, week, config, token) {
     var weekLocal = week;
-    var weekday = config[v1n0].weekdaysParse(input, token, config[v1n1]);
+    var weekday = config[fieldLocale].weekdaysParse(input, token, config[fieldStrict]);
+    // if we didn't get a weekday name, mark the date as invalid
     if (weekday != null) {
         weekLocal.d = weekday;
     } else {
-        v1n9(config).invalidWeekday = input;
+        getParsingFlags(config).invalidWeekday = input;
     }
 });
-v1n6(['d', 'e', 'E'], function (input, week, config, token) {
+
+addWeekParseToken(['d', 'e', 'E'], function (input, week, config, token) {
     var weekLocal = week;
-    weekLocal[token] = v1n7(input);
+    weekLocal[token] = toInt(input);
 });
-v1n6('eHHmm', function (input, week, config) {
+
+addWeekParseToken('eHHmm', function (input, week, config) {
     var weekLocal = week;
-    var configLocal = config;
     var weekdayEnd = input.length - 4;
-    weekLocal.e = v1n7(input.substr(0, weekdayEnd));
-    configLocal[fieldA][HOUR] = v1n7(input.substr(weekdayEnd, 2));
-    configLocal[fieldA][MINUTE] = v1n7(input.substr(weekdayEnd + 2));
+
+    weekLocal.e = toInt(input.substr(0, weekdayEnd));
+    var configLocal = config;
+    configLocal[fieldA][HOUR] = toInt(input.substr(weekdayEnd, 2));
+    configLocal[fieldA][MINUTE] = toInt(input.substr(weekdayEnd + 2));
 });
-defaultLocaleWeekdays = 'Sunday_Monday_Tuesday_Wednesday_Thursday_Friday_Saturday'.split('_');
-defaultLocaleWeekdaysShort = 'Sun_Mon_Tue_Wed_Thu_Fri_Sat'.split('_');
-defaultLocaleWeekdaysMin = 'Su_Mo_Tu_We_Th_Fr_Sa'.split('_');
-defaultWeekdaysRegex = matchWord;
-defaultWeekdaysShortRegex = matchWord;
-defaultWeekdaysMinRegex = matchWord;
-weekdaysParseProperties = [
-    'weekdaysParse',
-    'fullWeekdaysParse',
-    'shortWeekdaysParse',
-    'minWeekdaysParse',
-    'weekdaysRegex',
-    'weekdaysShortRegex',
-    'weekdaysMinRegex',
-    'weekdaysStrictRegex',
-    'weekdaysShortStrictRegex',
-    'weekdaysMinStrictRegex'
-];
-x1.exports.clearWeekdaysParseCache = clearWeekdaysParseCache;
-x1.exports.localeWeekdays = localeWeekdays;
-x1.exports.localeWeekdaysShort = localeWeekdaysShort;
-x1.exports.localeWeekdaysMin = localeWeekdaysMin;
-x1.exports.localeWeekdaysParse = localeWeekdaysParse;
-x1.exports.getSetDayOfWeek = getSetDayOfWeek;
-x1.exports.getSetLocaleDayOfWeek = getSetLocaleDayOfWeek;
-x1.exports.getSetISODayOfWeek = getSetISODayOfWeek;
-x1.exports.weekdaysRegex = weekdaysRegex;
-x1.exports.weekdaysShortRegex = weekdaysShortRegex;
-x1.exports.weekdaysMinRegex = weekdaysMinRegex;
-x1.exports.defaultLocaleWeekdays = defaultLocaleWeekdays;
-x1.exports.defaultLocaleWeekdaysShort = defaultLocaleWeekdaysShort;
-x1.exports.defaultLocaleWeekdaysMin = defaultLocaleWeekdaysMin;
-v2n6 = require('../moment').momentModules['lib/format/format.js'].addFormatToken;
-getLocale = require('../moment').momentModules['lib/locale/locales.js'].getLocale;
-v2n6('N', 0, 0, 'eraAbbr');
-v2n6('NN', 0, 0, 'eraAbbr');
-v2n6('NNN', 0, 0, 'eraAbbr');
-v2n6('NNNN', 0, 0, 'eraName');
-v2n6('NNNNN', 0, 0, 'eraNarrow');
-v2n6('y', ['y', 1], 'yo', 'eraYear');
-v2n6('y', ['yy', 2], 0, 'eraYear');
-v2n6('y', ['yyy', 3], 0, 'eraYear');
-v2n6('y', ['yyyy', 4], 0, 'eraYear');
-v2n2('N', matchEraAbbr);
-v2n2('NN', matchEraAbbr);
-v2n2('NNN', matchEraAbbr);
-v2n2('NNNN', matchEraName);
-v2n2('NNNNN', matchEraNarrow);
+
+/* units/era.js */
+
+addFormatToken('N', 0, 0, 'eraAbbr');
+
+addFormatToken('NN', 0, 0, 'eraAbbr');
+
+addFormatToken('NNN', 0, 0, 'eraAbbr');
+
+addFormatToken('NNNN', 0, 0, 'eraName');
+
+addFormatToken('NNNNN', 0, 0, 'eraNarrow');
+
+addFormatToken('y', ['y', 1], 'yo', 'eraYear');
+
+addFormatToken('y', ['yy', 2], 0, 'eraYear');
+
+addFormatToken('y', ['yyy', 3], 0, 'eraYear');
+
+addFormatToken('y', ['yyyy', 4], 0, 'eraYear');
+
+addRegexToken('N', matchEraAbbr);
+
+addRegexToken('NN', matchEraAbbr);
+
+addRegexToken('NNN', matchEraAbbr);
+
+addRegexToken('NNNN', matchEraName);
+
+addRegexToken('NNNNN', matchEraNarrow);
+
 addParseToken(
     ['N', 'NN', 'NNN', 'NNNN', 'NNNNN'],
-
     function (input, array, config, token) {
-        var era = config[v2n0].erasParse(input, token, config[v2n1]);
+        var era = config[fieldLocale].erasParse(input, token, config[fieldStrict]);
         if (era) {
-            v2n5(config).era = era;
+            getParsingFlags(config).era = era;
         } else {
-            v2n5(config).invalidEra = input;
+            getParsingFlags(config).invalidEra = input;
         }
     }
 );
-v2n2('y', matchUnsigned);
-v2n2('yy', matchUnsigned);
-v2n2('yyy', matchUnsigned);
-v2n2('yyyy', matchUnsigned);
-v2n2('yo', matchEraYearOrdinal);
+
+addRegexToken('y', matchUnsigned);
+
+addRegexToken('yy', matchUnsigned);
+
+addRegexToken('yyy', matchUnsigned);
+
+addRegexToken('yyyy', matchUnsigned);
+
+addRegexToken('yo', matchEraYearOrdinal);
+
 addParseToken(['y', 'yy', 'yyy', 'yyyy'], YEAR);
-addParseToken(['yo'], function (input, array, config, token) {
-    if (token) {
-    // No action.
-    }
+
+addParseToken(['yo'], function (input, array, config) {
     var arrayLocal = array;
     var match;
-    if (config[v2n0][fieldEraYearOrdinalRegex]) {
-        match = input.match(config[v2n0][fieldEraYearOrdinalRegex]);
+    if (config[fieldLocale][fieldEraYearOrdinalRegex]) {
+        match = input.match(config[fieldLocale][fieldEraYearOrdinalRegex]);
     }
-    if (config[v2n0].eraYearOrdinalParse) {
-        arrayLocal[YEAR] = config[v2n0].eraYearOrdinalParse(input, match);
+
+    if (config[fieldLocale].eraYearOrdinalParse) {
+        arrayLocal[YEAR] = config[fieldLocale].eraYearOrdinalParse(input, match);
     } else {
         arrayLocal[YEAR] = parseInt(input, 10);
     }
 });
-x2.exports.localeEras = localeEras;
-x2.exports.localeErasParse = localeErasParse;
-x2.exports.localeErasConvertYear = localeErasConvertYear;
-x2.exports.getEraName = getEraName;
-x2.exports.getEraNarrow = getEraNarrow;
-x2.exports.getEraAbbr = getEraAbbr;
-x2.exports.getEraYear = getEraYear;
-x2.exports.erasNameRegex = erasNameRegex;
-x2.exports.erasAbbrRegex = erasAbbrRegex;
-x2.exports.erasNarrowRegex = erasNarrowRegex;
-daysInYear = require('../moment').momentModules['lib/units/year.js'].daysInYear;
-x3.exports.dayOfYearFromWeeks = v3n1;
-x3.exports.weekOfYear = v3n3;
-x3.exports.weekOfYearFromDate = weekOfYearFromDate;
-x3.exports.weeksInYear = v3n2;
-v4n5 = require('../moment').momentModules['lib/format/format.js'].addFormatToken;
-v4n9 = x3.exports.weekOfYear;
-v4n8 = x3.exports.weeksInYear;
-v4n7 = x3.exports.dayOfYearFromWeeks;
-v4n5(0, ['gg', 2], 0, function () {
+
+/* units/week-year.js */
+
+// FORMATTING
+
+addFormatToken(0, ['gg', 2], 0, function () {
     return this.weekYear() % 100;
 });
-v4n5(0, ['GG', 2], 0, function () {
+
+addFormatToken(0, ['GG', 2], 0, function () {
     return this.isoWeekYear() % 100;
 });
-addWeekYearFormatToken('gggg', 'weekYear');
-addWeekYearFormatToken('ggggg', 'weekYear');
-addWeekYearFormatToken('GGGG', 'isoWeekYear');
-addWeekYearFormatToken('GGGGG', 'isoWeekYear');
-v4n1('G', matchSigned);
-v4n1('g', matchSigned);
-v4n1('GG', v4n2, v4n10);
-v4n1('gg', v4n2, v4n10);
-v4n1('GGGG', match1to4, match4);
-v4n1('gggg', match1to4, match4);
-v4n1('GGGGG', match1to6, match6);
-v4n1('ggggg', match1to6, match6);
-v4n3(
-    ['gggg', 'ggggg', 'GGGG', 'GGGGG'],
 
+addWeekYearFormatToken('gggg', 'weekYear');
+
+addWeekYearFormatToken('ggggg', 'weekYear');
+
+addWeekYearFormatToken('GGGG', 'isoWeekYear');
+
+addWeekYearFormatToken('GGGGG', 'isoWeekYear');
+
+// ALIASES
+
+// PARSING
+
+addRegexToken('G', matchSigned);
+
+addRegexToken('g', matchSigned);
+
+addRegexToken('GG', match1to2, match2);
+
+addRegexToken('gg', match1to2, match2);
+
+addRegexToken('GGGG', match1to4, match4);
+
+addRegexToken('gggg', match1to4, match4);
+
+addRegexToken('GGGGG', match1to6, match6);
+
+addRegexToken('ggggg', match1to6, match6);
+
+addWeekParseToken(
+    ['gggg', 'ggggg', 'GGGG', 'GGGGG'],
     function (input, week, config, token) {
         var weekLocal = week;
-        weekLocal[token.substr(0, 2)] = v4n4(input);
+        weekLocal[token.substr(0, 2)] = toInt(input);
     }
 );
-v4n3(['gg', 'GG'], function (input, week, config, token) {
+
+addWeekParseToken(['gg', 'GG'], function (input, week, config, token) {
     var weekLocal = week;
     weekLocal[token] = hooks.parseTwoDigitYear(input);
 });
-x4.exports.getSetWeekYear = getSetWeekYear;
-x4.exports.getSetISOWeekYear = getSetISOWeekYear;
-x4.exports.getISOWeeksInYear = getISOWeeksInYear;
-x4.exports.getISOWeeksInISOWeekYear = getISOWeeksInISOWeekYear;
-x4.exports.getWeeksInYear = getWeeksInYear;
-x4.exports.getWeeksInWeekYear = getWeeksInWeekYear;
-v5n5 = require('../moment').momentModules['lib/format/format.js'].addFormatToken;
-v5n6 = x3.exports.weekOfYear;
-v5n5('w', ['ww', 2], 'wo', 'week');
-v5n5('W', ['WW', 2], 'Wo', 'isoWeek');
-v5n1('w', v5n2, match1to2NoLeadingZero);
-v5n1('ww', v5n2, v5n7);
-v5n1('W', v5n2, match1to2NoLeadingZero);
-v5n1('WW', v5n2, v5n7);
-v5n3(
-    ['w', 'ww', 'W', 'WW'],
 
+/* units/week.js */
+
+// FORMATTING
+
+addFormatToken('w', ['ww', 2], 'wo', 'week');
+
+addFormatToken('W', ['WW', 2], 'Wo', 'isoWeek');
+
+// PARSING
+
+addRegexToken('w', match1to2, match1to2NoLeadingZero);
+
+addRegexToken('ww', match1to2, match2);
+
+addRegexToken('W', match1to2, match1to2NoLeadingZero);
+
+addRegexToken('WW', match1to2, match2);
+
+addWeekParseToken(
+    ['w', 'ww', 'W', 'WW'],
     function (input, week, config, token) {
         var weekLocal = week;
-        weekLocal[token.substr(0, 1)] = v5n4(input);
+        weekLocal[token.substr(0, 1)] = toInt(input);
     }
 );
-defaultLocaleWeek = {
-    dow: 0, // Sunday is the first day of the week.
-    doy: 6 // The week that contains Jan 6th is the first week of the year.
+
+module.exports = {
+    weekOfYearFromDate: weekOfYearFromDate,
+    weeksInYear: weeksInYear,
+    dayOfYearFromWeeks: dayOfYearFromWeeks,
+    clearWeekdaysParseCache: clearWeekdaysParseCache,
+    getEraName: getEraName,
+    getEraNarrow: getEraNarrow,
+    getEraAbbr: getEraAbbr,
+    getEraYear: getEraYear,
+    getSetWeekYear: getSetWeekYear,
+    getSetISOWeekYear: getSetISOWeekYear,
+    getSetWeek: getSetWeek,
+    getSetISOWeek: getSetISOWeek,
+    getWeeksInYear: getWeeksInYear,
+    getWeeksInWeekYear: getWeeksInWeekYear,
+    getISOWeeksInYear: getISOWeeksInYear,
+    getISOWeeksInISOWeekYear: getISOWeeksInISOWeekYear,
+    getSetDayOfWeek: getSetDayOfWeek,
+    getSetLocaleDayOfWeek: getSetLocaleDayOfWeek,
+    getSetISODayOfWeek: getSetISODayOfWeek,
+    localeEras: localeEras,
+    localeErasParse: localeErasParse,
+    localeErasConvertYear: localeErasConvertYear,
+    erasAbbrRegex: erasAbbrRegex,
+    erasNameRegex: erasNameRegex,
+    erasNarrowRegex: erasNarrowRegex,
+    localeWeek: localeWeek,
+    localeFirstDayOfYear: localeFirstDayOfYear,
+    localeFirstDayOfWeek: localeFirstDayOfWeek,
+    localeWeekdays: localeWeekdays,
+    localeWeekdaysMin: localeWeekdaysMin,
+    localeWeekdaysShort: localeWeekdaysShort,
+    localeWeekdaysParse: localeWeekdaysParse,
+    weekdaysRegex: weekdaysRegex,
+    weekdaysShortRegex: weekdaysShortRegex,
+    weekdaysMinRegex: weekdaysMinRegex
 };
-x5.exports.localeWeek = localeWeek;
-x5.exports.localeFirstDayOfWeek = localeFirstDayOfWeek;
-x5.exports.localeFirstDayOfYear = localeFirstDayOfYear;
-x5.exports.getSetWeek = getSetWeek;
-x5.exports.getSetISOWeek = getSetISOWeek;
-x5.exports.defaultLocaleWeek = defaultLocaleWeek;
-v1n3 = require('../moment').momentModules['lib/parse/regex.js'].addRegexToken;
-v1n4 = require('../moment').momentModules['lib/parse/regex.js'].match1to2;
-match5to6 = require('../moment').momentModules['lib/parse/regex.js'].match5to6;
-matchWord = require('../moment').momentModules['lib/parse/regex.js'].matchWord;
-v1n5 = require('../moment').momentModules['lib/parse/regex.js'].regexEscape;
-v1n6 = require('../moment').momentModules['lib/parse/token.js'].addWeekParseToken;
-HOUR = require('../moment').momentModules['lib/units/constants.js'].HOUR;
-MINUTE = require('../moment').momentModules['lib/units/constants.js'].MINUTE;
-v1n7 = require('../moment').momentModules['lib/utils/to-int.js'];
-zeroFill = require('../moment').momentModules['lib/utils/zero-fill.js'];
-isArray = require('../moment').momentModules['lib/utils/is-array.js'];
-indexOf = require('../moment').momentModules['lib/utils/index-of.js'];
-v1n8 = require('../moment').momentModules['lib/utils/has-own-prop.js'];
-v1n9 = require('../moment').momentModules['lib/create/parsing-flags.js'];
-get = require('../moment').momentModules['lib/moment/get-set.js'].get;
-v1n10 = require('../moment').momentModules['lib/format/format.js'].addFormatToken;
-createUTC = require('../moment').momentModules['lib/create/utc.js'].createUTC;
-v2n2 = require('../moment').momentModules['lib/parse/regex.js'].addRegexToken;
-matchUnsigned = require('../moment').momentModules['lib/parse/regex.js'].matchUnsigned;
-v2n3 = require('../moment').momentModules['lib/parse/regex.js'].regexEscape;
-addParseToken = require('../moment').momentModules['lib/parse/token.js'].addParseToken;
-YEAR = require('../moment').momentModules['lib/units/constants.js'].YEAR;
-moment = require('../moment').momentModules['lib/utils/hooks.js'].hooks;
-v2n5 = require('../moment').momentModules['lib/create/parsing-flags.js'];
-v2n4 = require('../moment').momentModules['lib/utils/has-own-prop.js'];
-v2n6 = require('../moment').momentModules['lib/format/format.js'].addFormatToken;
-getLocale = require('../moment').momentModules['lib/locale/locales.js'].getLocale;
-v3n0 = require('../moment').momentModules['lib/create/date-from-array.js'].createUTCDate;
-daysInYear = require('../moment').momentModules['lib/units/year.js'].daysInYear;
-v4n1 = require('../moment').momentModules['lib/parse/regex.js'].addRegexToken;
-v4n2 = require('../moment').momentModules['lib/parse/regex.js'].match1to2;
-match1to4 = require('../moment').momentModules['lib/parse/regex.js'].match1to4;
-match1to6 = require('../moment').momentModules['lib/parse/regex.js'].match1to6;
-v4n10 = require('../moment').momentModules['lib/parse/regex.js'].match2;
-match4 = require('../moment').momentModules['lib/parse/regex.js'].match4;
-match6 = require('../moment').momentModules['lib/parse/regex.js'].match6;
-matchSigned = require('../moment').momentModules['lib/parse/regex.js'].matchSigned;
-v4n3 = require('../moment').momentModules['lib/parse/token.js'].addWeekParseToken;
-v4n4 = require('../moment').momentModules['lib/utils/to-int.js'];
-hooks = require('../moment').momentModules['lib/utils/hooks.js'].hooks;
-v4n6 = require('../moment').momentModules['lib/create/date-from-array.js'].createUTCDate;
-v4n5 = require('../moment').momentModules['lib/format/format.js'].addFormatToken;
-v4n9 = x3.exports.weekOfYear;
-v4n8 = x3.exports.weeksInYear;
-v4n7 = x3.exports.dayOfYearFromWeeks;
-v5n1 = require('../moment').momentModules['lib/parse/regex.js'].addRegexToken;
-v5n2 = require('../moment').momentModules['lib/parse/regex.js'].match1to2;
-v5n7 = require('../moment').momentModules['lib/parse/regex.js'].match2;
-match1to2NoLeadingZero = require('../moment').momentModules['lib/parse/regex.js'].match1to2NoLeadingZero;
-v5n3 = require('../moment').momentModules['lib/parse/token.js'].addWeekParseToken;
-v5n4 = require('../moment').momentModules['lib/utils/to-int.js'];
-v5n5 = require('../moment').momentModules['lib/format/format.js'].addFormatToken;
-v5n6 = x3.exports.weekOfYear;
-var merged = {};
-var mergeIndex;
-var mergeKeys;
-var mergeKey;
-mergeKeys = Object.keys(x1.exports);
-for (mergeIndex = 0; mergeIndex < mergeKeys.length; mergeIndex++) {
-    mergeKey = mergeKeys[mergeIndex];
-    merged[mergeKey] = x1.exports[mergeKey];
-}
-mergeKeys = Object.keys(x2.exports);
-for (mergeIndex = 0; mergeIndex < mergeKeys.length; mergeIndex++) {
-    mergeKey = mergeKeys[mergeIndex];
-    merged[mergeKey] = x2.exports[mergeKey];
-}
-mergeKeys = Object.keys(x3.exports);
-for (mergeIndex = 0; mergeIndex < mergeKeys.length; mergeIndex++) {
-    mergeKey = mergeKeys[mergeIndex];
-    merged[mergeKey] = x3.exports[mergeKey];
-}
-mergeKeys = Object.keys(x4.exports);
-for (mergeIndex = 0; mergeIndex < mergeKeys.length; mergeIndex++) {
-    mergeKey = mergeKeys[mergeIndex];
-    merged[mergeKey] = x4.exports[mergeKey];
-}
-mergeKeys = Object.keys(x5.exports);
-for (mergeIndex = 0; mergeIndex < mergeKeys.length; mergeIndex++) {
-    mergeKey = mergeKeys[mergeIndex];
-    merged[mergeKey] = x5.exports[mergeKey];
-}
-module.exports = merged;
-if (!coreMoment) {
-    throw new Error('moment core missing');
-}

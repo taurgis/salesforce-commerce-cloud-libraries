@@ -1,237 +1,83 @@
 'use strict';
 
-var coreMoment = require('../moment');
-var x1 = { exports: {} };
-var x13 = { exports: {} };
-var x6 = { exports: {} };
-var x7 = { exports: {} };
-var x2 = { exports: {} };
-var x4 = { exports: {} };
-var x3 = { exports: {} };
-var x5 = { exports: {} };
-var x9 = { exports: {} };
-var x11 = { exports: {} };
-var x14 = { exports: {} };
-var x10 = { exports: {} };
-var x12 = { exports: {} };
-var x8 = { exports: {} };
-var x15 = { exports: {} };
-var x16 = { exports: {} };
-var v1n0 = '_data';
-var v1n1 = '_days';
-var v1n2 = '_milliseconds';
-var v1n3 = '_months';
-var mathAbs;
-/**
- * v1n4.
- * @returns {*} result
- */
-function v1n4() {
-    var data = this[v1n0];
-    this[v1n2] = mathAbs(this[v1n2]);
-    this[v1n1] = mathAbs(this[v1n1]);
-    this[v1n3] = mathAbs(this[v1n3]);
-    data.milliseconds = mathAbs(data.milliseconds);
-    data.seconds = mathAbs(data.seconds);
-    data.minutes = mathAbs(data.minutes);
-    data.hours = mathAbs(data.hours);
-    data.months = mathAbs(data.months);
-    data.years = mathAbs(data.years);
-    return this;
-}
-mathAbs = Math.abs;
-x1.exports.abs = v1n4;
-var v13n1 = '_isValid';
-var ordering;
-var v13n4 = require('../moment').momentModules['lib/utils/has-own-prop.js'];
-var v13n3 = require('../moment').momentModules['lib/utils/to-int.js'];
-var indexOf = require('../moment').momentModules['lib/utils/index-of.js'];
-var v13n0;
-/**
- * v13n2.
- * @param {*} m - value
- * @returns {*} result
- */
-function v13n2(m) {
-    var mLocal = m;
-    var key;
-    var unitHasDecimal = false;
-    var i;
-    var orderLen = ordering.length;
-    var keys = Object.keys(mLocal);
-    var keyIndex;
-    for (keyIndex = 0; keyIndex < keys.length; keyIndex++) {
-        key = keys[keyIndex];
-        if (
-            v13n4(mLocal, key)
-            && !(
-                indexOf.call(ordering, key) !== -1
-                && (mLocal[key] == null || !isNaN(mLocal[key]))
-            )
-        ) {
-            return false;
-        }
-    }
-    for (i = 0; i < orderLen; ++i) {
-        if (mLocal[ordering[i]]) {
-            if (unitHasDecimal) {
-                return false; // only allow non-integers for smallest unit
-            }
-            if (parseFloat(mLocal[ordering[i]]) !== v13n3(mLocal[ordering[i]])) {
-                unitHasDecimal = true;
-            }
-        }
-    }
-    return true;
-}
-/**
- * v13n5.
- * @returns {*} result
- */
-function v13n5() {
-    return this[v13n1];
-}
-/**
- * createInvalid.
- * @returns {*} result
- */
-function createInvalid() {
-    return v13n0(NaN);
-}
-x13.exports = v13n2;
-x13.exports.isValid = v13n5;
-x13.exports.createInvalid = createInvalid;
-var v6n4 = '_bubble';
-var v6n0 = '_data';
-var v6n1 = '_days';
-var v6n5 = '_isValid';
-var v6n6 = '_locale';
-var v6n2 = '_milliseconds';
-var v6n3 = '_months';
-var normalizeObjectUnits = require('../moment').momentModules['lib/units/aliases.js'].normalizeObjectUnits;
-var getLocale;
-var v6n7;
-/**
- * C6n0.
- * @param {*} duration - value
- */
-function C6n0(duration) {
-    var normalizedInput = normalizeObjectUnits(duration);
-    var years = normalizedInput.year || 0;
-    var quarters = normalizedInput.quarter || 0;
-    var months = normalizedInput.month || 0;
-    var weeks = normalizedInput.week || normalizedInput.isoWeek || 0;
-    var days = normalizedInput.day || 0;
-    var hours = normalizedInput.hour || 0;
-    var minutes = normalizedInput.minute || 0;
-    var seconds = normalizedInput.second || 0;
-    var milliseconds = normalizedInput.millisecond || 0;
-    this[v6n5] = v6n7(normalizedInput);
-    this[v6n2] = +milliseconds
-        + seconds * 1e3 // 1000
-        + minutes * 6e4 // 1000 * 60
-        + hours * 1000 * 60 * 60; // using 1000 * 60 * 60 instead of 36e5 to avoid floating point rounding errors https://github.com/moment/moment/issues/2978
-    this[v6n1] = +days + weeks * 7;
-    this[v6n3] = +months + quarters * 3 + years * 12;
-    this[v6n0] = {};
-    this[v6n6] = getLocale();
-    this[v6n4]();
-}
-/**
- * v6n8.
- * @param {*} obj - value
- * @returns {*} result
- */
-function v6n8(obj) {
-    return obj instanceof C6n0;
-}
-x6.exports.Duration = C6n0;
-x6.exports.isDuration = v6n8;
-var v7n0 = '_days';
-var v7n4 = '_isValid';
-var v7n5 = '_locale';
-var v7n1 = '_milliseconds';
-var v7n2 = '_months';
+var isDuration;
+var fieldMilliseconds;
+var fieldDays;
+var fieldMonths;
+var isNumber;
 var aspNetRegex;
+var toInt;
+var DATE;
+var HOUR;
+var MINUTE;
+var SECOND;
+var absRound;
+var MILLISECOND;
 var isoRegex;
-var isNumber = require('../moment').momentModules['lib/utils/is-number.js'];
-var v7n7 = require('../moment').momentModules['lib/utils/to-int.js'];
-var absRound = require('../moment').momentModules['lib/utils/abs-round.js'];
-var v7n8 = require('../moment').momentModules['lib/utils/has-own-prop.js'];
-var DATE = require('../moment').momentModules['lib/units/constants.js'].DATE;
-var HOUR = require('../moment').momentModules['lib/units/constants.js'].HOUR;
-var MINUTE = require('../moment').momentModules['lib/units/constants.js'].MINUTE;
-var SECOND = require('../moment').momentModules['lib/units/constants.js'].SECOND;
-var MILLISECOND = require('../moment').momentModules['lib/units/constants.js'].MILLISECOND;
-var C7n0;
-var v7n6;
+var createLocal;
+var Duration;
+var hasOwnProp;
+var fieldLocale;
+var fieldIsValid;
 var cloneWithOffset;
-var v7n9;
-var invalid;
+var positiveMomentsDifference;
+var ordering;
+var indexOf;
+
+var monthsToDays;
+
+var daysToMonths;
+
+var createDuration;
+
+var isDurationValid;
+
+var parseIso;
+
+var momentsDifference;
+
+var createInvalid;
+
 /**
- * parseIso.
- * @param {*} inp - value
- * @param {*} signInner - value
+ * daysToMonths.
+ * @param {*} daysInner - value
  * @returns {*} result
  */
-function parseIso(inp, signInner) {
-    var res = inp && parseFloat(inp.replace(',', '.'));
-    return (isNaN(res) ? 0 : res) * signInner;
-}
+daysToMonths = function (daysInner) {
+    // 400 years have 146097 days (taking into account leap year rules)
+    // 400 years have 12 months === 4800
+    return (daysInner * 4800) / 146097;
+};
+
 /**
- * positiveMomentsDifference.
- * @param {*} base - value
- * @param {*} other - value
+ * monthsToDays.
+ * @param {*} monthsInner - value
  * @returns {*} result
  */
-function positiveMomentsDifference(base, other) {
-    var res = {};
-    res.months = other.month() - base.month() + (other.year() - base.year()) * 12;
-    if (base.clone().add(res.months, 'M').isAfter(other)) {
-        --res.months;
-    }
-    res.milliseconds = +other - +base.clone().add(res.months, 'M');
-    return res;
-}
+monthsToDays = function (monthsInner) {
+    // the reverse of daysToMonths
+    return (monthsInner * 146097) / 4800;
+};
+
 /**
- * momentsDifference.
- * @param {*} base - value
- * @param {*} other - value
- * @returns {*} result
- */
-function momentsDifference(base, other) {
-    var otherLocal = other;
-    var res;
-    if (!(base.isValid() && otherLocal.isValid())) {
-        return { milliseconds: 0, months: 0 };
-    }
-    otherLocal = cloneWithOffset(otherLocal, base);
-    if (base.isBefore(otherLocal)) {
-        res = positiveMomentsDifference(base, otherLocal);
-    } else {
-        res = positiveMomentsDifference(otherLocal, base);
-        res.milliseconds = -res.milliseconds;
-        res.months = -res.months;
-    }
-    return res;
-}
-/**
- * v7n3.
+ * createDuration.
  * @param {*} input - value
  * @param {*} key - value
  * @returns {*} result
  */
-function v7n3(input, key) {
+createDuration = function (input, key) {
     var duration = input;
+    // matching against regexp is expensive, do it on demand
     var match = null;
     var signInner;
     var ret;
     var diffRes;
-    if (v7n6(input)) {
+
+    if (isDuration(input)) {
         duration = {
-            ms: input[v7n1],
-            d: input[v7n0],
-            M: input[v7n2]
+            ms: input[fieldMilliseconds],
+            d: input[fieldDays],
+            M: input[fieldMonths]
         };
     } else if (isNumber(input) || !isNaN(+input)) {
         duration = {};
@@ -240,225 +86,481 @@ function v7n3(input, key) {
         } else {
             duration.milliseconds = +input;
         }
-    } else if (aspNetRegex.exec(input)) {
+    } else {
         match = aspNetRegex.exec(input);
-        signInner = match[1] === '-' ? -1 : 1;
-        duration = {
-            y: 0,
-            d: v7n7(match[DATE]) * signInner,
-            h: v7n7(match[HOUR]) * signInner,
-            m: v7n7(match[MINUTE]) * signInner,
-            s: v7n7(match[SECOND]) * signInner,
-            ms: v7n7(absRound(match[MILLISECOND] * 1000)) * signInner // the millisecond decimal point is included in the match
-        };
-    } else if (isoRegex.exec(input)) {
-        match = isoRegex.exec(input);
-        signInner = match[1] === '-' ? -1 : 1;
-        duration = {
-            y: parseIso(match[2], signInner),
-            M: parseIso(match[3], signInner),
-            w: parseIso(match[4], signInner),
-            d: parseIso(match[5], signInner),
-            h: parseIso(match[6], signInner),
-            m: parseIso(match[7], signInner),
-            s: parseIso(match[8], signInner)
-        };
-    } else if (duration == null) {
-        duration = {};
-    } else if (
-        typeof duration === 'object'
-        && ('from' in duration || 'to' in duration)
-    ) {
-        diffRes = momentsDifference(
-            v7n9(duration.from),
-            v7n9(duration.to)
-        );
-        duration = {};
-        duration.ms = diffRes.milliseconds;
-        duration.M = diffRes.months;
+        if (match) {
+            signInner = match[1] === '-' ? -1 : 1;
+            duration = {
+                y: 0,
+                d: toInt(match[DATE]) * signInner,
+                h: toInt(match[HOUR]) * signInner,
+                m: toInt(match[MINUTE]) * signInner,
+                s: toInt(match[SECOND]) * signInner,
+                ms: toInt(absRound(match[MILLISECOND] * 1000)) * signInner // the millisecond decimal point is included in the match
+            };
+        } else {
+            match = isoRegex.exec(input);
+            if (match) {
+                signInner = match[1] === '-' ? -1 : 1;
+                duration = {
+                    y: parseIso(match[2], signInner),
+                    M: parseIso(match[3], signInner),
+                    w: parseIso(match[4], signInner),
+                    d: parseIso(match[5], signInner),
+                    h: parseIso(match[6], signInner),
+                    m: parseIso(match[7], signInner),
+                    s: parseIso(match[8], signInner)
+                };
+            } else if (duration == null) {
+                // checks for null or undefined
+                duration = {};
+            } else if (
+                typeof duration === 'object'
+                && ('from' in duration || 'to' in duration)
+            ) {
+                diffRes = momentsDifference(
+                    createLocal(duration.from),
+                    createLocal(duration.to)
+                );
+
+                duration = {};
+                duration.ms = diffRes.milliseconds;
+                duration.M = diffRes.months;
+            }
+        }
     }
-    ret = new C7n0(duration);
-    if (v7n6(input) && v7n8(input, '_locale')) {
-        ret[v7n5] = input[v7n5];
+
+    ret = new Duration(duration);
+
+    if (isDuration(input) && hasOwnProp(input, '_locale')) {
+        ret[fieldLocale] = input[fieldLocale];
     }
-    if (v7n6(input) && v7n8(input, '_isValid')) {
-        ret[v7n4] = input[v7n4];
+
+    if (isDuration(input) && hasOwnProp(input, '_isValid')) {
+        ret[fieldIsValid] = input[fieldIsValid];
     }
+
     return ret;
-}
-x7.exports.createDuration = v7n3;
-C7n0 = x6.exports.Duration;
-v7n6 = x6.exports.isDuration;
-var v2n3 = '_bubble';
-var v2n0 = '_days';
-var v2n1 = '_milliseconds';
-var v2n2 = '_months';
-var v2n4;
+};
+
 /**
- * addSubtract.
- * @param {*} duration - value
- * @param {*} input - value
- * @param {*} value - value
- * @param {*} direction - value
+ * parseIso.
+ * @param {*} inp - value
+ * @param {*} signInner - value
  * @returns {*} result
  */
-function addSubtract(duration, input, value, direction) {
-    var durationLocal = duration;
-    var other = v2n4(input, value);
-    durationLocal[v2n1] += direction * other[v2n1];
-    durationLocal[v2n0] += direction * other[v2n0];
-    durationLocal[v2n2] += direction * other[v2n2];
-    return durationLocal[v2n3]();
-}
+parseIso = function (inp, signInner) {
+    // We'd normally use ~~inp for this, but unfortunately it also
+    // converts floats to ints.
+    // inp may be undefined, so careful calling replace on it.
+    var res = inp && parseFloat(inp.replace(',', '.'));
+    // apply sign while we're at it
+    return (isNaN(res) ? 0 : res) * signInner;
+};
+
 /**
- * v2n5.
- * @param {*} input - value
- * @param {*} value - value
+ * momentsDifference.
+ * @param {*} base - value
+ * @param {*} other - value
  * @returns {*} result
  */
-function v2n5(input, value) {
-    return addSubtract(this, input, value, 1);
-}
-/**
- * v2n6.
- * @param {*} input - value
- * @param {*} value - value
- * @returns {*} result
- */
-function v2n6(input, value) {
-    return addSubtract(this, input, value, -1);
-}
-x2.exports.add = v2n5;
-x2.exports.subtract = v2n6;
-var v4n0 = '_data';
-var v4n1 = '_days';
-var v4n2 = '_milliseconds';
-var v4n3 = '_months';
-var v4n6 = require('../moment').momentModules['lib/utils/abs-floor.js'];
-var absCeil = require('../moment').momentModules['lib/utils/abs-ceil.js'];
-/**
- * v4n4.
- * @param {*} days - value
- * @returns {*} result
- */
-function v4n4(days) {
-    return (days * 4800) / 146097;
-}
-/**
- * v4n5.
- * @param {*} months - value
- * @returns {*} result
- */
-function v4n5(months) {
-    return (months * 146097) / 4800;
-}
-/**
- * v4n7.
- * @returns {*} result
- */
-function v4n7() {
-    var milliseconds = this[v4n2];
-    var days = this[v4n1];
-    var months = this[v4n3];
-    var data = this[v4n0];
-    var seconds;
-    var minutes;
-    var hours;
-    var years;
-    var monthsFromDays;
-    if (!(
-        (milliseconds >= 0 && days >= 0 && months >= 0)
-        || (milliseconds <= 0 && days <= 0 && months <= 0)
-    )) {
-        milliseconds += absCeil(v4n5(months) + days) * 864e5;
-        days = 0;
-        months = 0;
+momentsDifference = function (base, other) {
+    var otherLocal = other;
+    var res;
+    if (!(base.isValid() && otherLocal.isValid())) {
+        return { milliseconds: 0, months: 0 };
     }
-    data.milliseconds = milliseconds % 1000;
-    seconds = v4n6(milliseconds / 1000);
-    data.seconds = seconds % 60;
-    minutes = v4n6(seconds / 60);
-    data.minutes = minutes % 60;
-    hours = v4n6(minutes / 60);
-    data.hours = hours % 24;
-    days += v4n6(hours / 24);
-    monthsFromDays = v4n6(v4n4(days));
-    months += monthsFromDays;
-    days -= absCeil(v4n5(monthsFromDays));
-    years = v4n6(months / 12);
-    months %= 12;
-    data.days = days;
-    data.months = months;
-    data.years = years;
+
+    otherLocal = cloneWithOffset(otherLocal, base);
+    if (base.isBefore(otherLocal)) {
+        res = positiveMomentsDifference(base, otherLocal);
+    } else {
+        res = positiveMomentsDifference(otherLocal, base);
+        res.milliseconds = -res.milliseconds;
+        res.months = -res.months;
+    }
+
+    return res;
+};
+
+/**
+ * isDurationValid.
+ * @param {*} m - value
+ * @returns {*} result
+ */
+isDurationValid = function (m) {
+    var key;
+    var unitHasDecimal = false;
+    var i;
+    var orderLen = ordering.length;
+    var ownKeys1 = Object.keys(m);
+    var ownIndex1;
+    for (ownIndex1 = 0; ownIndex1 < ownKeys1.length; ownIndex1++) {
+        key = ownKeys1[ownIndex1];
+        if (
+            hasOwnProp(m, key)
+            && !(
+                indexOf.call(ordering, key) !== -1
+                && (m[key] == null || !isNaN(m[key]))
+            )
+        ) {
+            return false;
+        }
+    }
+
+    for (i = 0; i < orderLen; ++i) {
+        if (m[ordering[i]]) {
+            if (unitHasDecimal) {
+                return false; // only allow non-integers for smallest unit
+            }
+            if (parseFloat(m[ordering[i]]) !== toInt(m[ordering[i]])) {
+                unitHasDecimal = true;
+            }
+        }
+    }
+
+    return true;
+};
+
+/**
+ * createInvalid.
+ * @returns {*} result
+ */
+createInvalid = function () {
+    return createDuration(NaN);
+};
+
+var fieldBubble = '_bubble';
+
+var fieldData = '_data';
+
+fieldDays = '_days';
+
+fieldIsValid = '_isValid';
+
+fieldLocale = '_locale';
+
+fieldMilliseconds = '_milliseconds';
+
+fieldMonths = '_months';
+
+var moment = require('../moment');
+
+var I = moment.momentInternals;
+
+DATE = I.DATE;
+
+HOUR = I.HOUR;
+
+MILLISECOND = I.MILLISECOND;
+
+MINUTE = I.MINUTE;
+
+SECOND = I.SECOND;
+
+var absCeil = I.absCeil;
+
+var absFloor = I.absFloor;
+
+absRound = I.absRound;
+
+cloneWithOffset = I.cloneWithOffset;
+
+createLocal = I.createLocal;
+
+var deprecate = I.deprecate;
+
+var extend = I.extend;
+
+var getLocale = I.getLocale;
+
+hasOwnProp = I.hasOwnProp;
+
+indexOf = I.indexOf;
+
+var isMoment = I.isMoment;
+
+isNumber = I.isNumber;
+
+var lang = I.lang;
+
+var locale = I.locale;
+
+var localeData = I.localeData;
+
+var normalizeObjectUnits = I.normalizeObjectUnits;
+
+var normalizeUnits = I.normalizeUnits;
+
+var pastFutureWithoutPostformat = I.pastFutureWithoutPostformat;
+
+var relativeTimeWithoutPostformat = I.relativeTimeWithoutPostformat;
+
+toInt = I.toInt;
+
+/* duration/abs.js */
+var mathAbs = Math.abs;
+
+/**
+ * abs.
+ * @returns {*} result
+ */
+function abs() {
+    var data = this[fieldData];
+
+    this[fieldMilliseconds] = mathAbs(this[fieldMilliseconds]);
+    this[fieldDays] = mathAbs(this[fieldDays]);
+    this[fieldMonths] = mathAbs(this[fieldMonths]);
+
+    data.milliseconds = mathAbs(data.milliseconds);
+    data.seconds = mathAbs(data.seconds);
+    data.minutes = mathAbs(data.minutes);
+    data.hours = mathAbs(data.hours);
+    data.months = mathAbs(data.months);
+    data.years = mathAbs(data.years);
+
     return this;
 }
-x4.exports.bubble = v4n7;
-x4.exports.daysToMonths = v4n4;
-x4.exports.monthsToDays = v4n5;
-var v3n0 = '_days';
-var v3n1 = '_milliseconds';
-var v3n2 = '_months';
-var v3n3;
-var v3n4;
-var v3n5;
-var v3n6;
-var v3n7;
-var v3n8;
-var v3n9;
-var v3n10;
-var v3n11;
-var v3n12;
-var v3n13 = x4.exports.daysToMonths;
-var v3n14 = x4.exports.monthsToDays;
-var v3n15 = require('../moment').momentModules['lib/units/aliases.js'].normalizeUnits;
+
+/* duration/bubble.js */
+
 /**
- * v3n16.
+ * bubble.
+ * @returns {*} result
+ */
+function bubble() {
+    var millisecondsInner = this[fieldMilliseconds];
+    var daysInner = this[fieldDays];
+    var monthsInner = this[fieldMonths];
+    var data = this[fieldData];
+    var secondsInner;
+    var minutesInner;
+    var hoursInner;
+    var yearsInner;
+    var monthsFromDays;
+
+    // if we have a mix of positive and negative values, bubble down first
+    // check: https://github.com/moment/moment/issues/2166
+    if (!(
+        (millisecondsInner >= 0 && daysInner >= 0 && monthsInner >= 0)
+        || (millisecondsInner <= 0 && daysInner <= 0 && monthsInner <= 0)
+    )) {
+        millisecondsInner += absCeil(monthsToDays(monthsInner) + daysInner) * 864e5;
+        daysInner = 0;
+        monthsInner = 0;
+    }
+
+    // The following code bubbles up values, see the tests for
+    // examples of what that means.
+    data.milliseconds = millisecondsInner % 1000;
+
+    secondsInner = absFloor(millisecondsInner / 1000);
+    data.seconds = secondsInner % 60;
+
+    minutesInner = absFloor(secondsInner / 60);
+    data.minutes = minutesInner % 60;
+
+    hoursInner = absFloor(minutesInner / 60);
+    data.hours = hoursInner % 24;
+
+    daysInner += absFloor(hoursInner / 24);
+
+    // convert days to months
+    monthsFromDays = absFloor(daysToMonths(daysInner));
+    monthsInner += monthsFromDays;
+    daysInner -= absCeil(monthsToDays(monthsFromDays));
+
+    // 12 months -> 1 year
+    yearsInner = absFloor(monthsInner / 12);
+    monthsInner %= 12;
+
+    data.days = daysInner;
+    data.months = monthsInner;
+    data.years = yearsInner;
+
+    return this;
+}
+
+/* duration/get.js */
+
+/**
+ * get.
  * @param {*} units - value
  * @returns {*} result
  */
-function v3n16(units) {
+function get(units) {
+    var unitsLocal = units;
+    unitsLocal = normalizeUnits(unitsLocal);
+    return this.isValid() ? this[unitsLocal + 's']() : NaN;
+}
+
+/**
+ * makeGetter.
+ * @param {*} name - value
+ * @returns {*} result
+ */
+function makeGetter(name) {
+    return function () {
+        return this.isValid() ? this[fieldData][name] : NaN;
+    };
+}
+
+var milliseconds = makeGetter('milliseconds');
+
+var seconds = makeGetter('seconds');
+
+var minutes = makeGetter('minutes');
+
+var hours = makeGetter('hours');
+
+var days = makeGetter('days');
+
+var months = makeGetter('months');
+
+var years = makeGetter('years');
+
+/**
+ * weeks.
+ * @returns {*} result
+ */
+function weeks() {
+    return absFloor(this.days() / 7);
+}
+
+/* duration/iso-string.js */
+
+var absValue = Math.abs;
+
+/**
+ * sign.
+ * @param {*} x - value
+ * @returns {*} result
+ */
+function sign(x) {
+    return (x > 0) - (x < 0) || +x;
+}
+
+/**
+ * toISOString.
+ * @returns {*} result
+ */
+function toISOString() {
+    // for ISO strings we do not use the normal bubbling rules:
+    //  * milliseconds bubble up until they become hours
+    //  * days do not bubble at all
+    //  * months bubble up until they become years
+    // This is because there is no context-free conversion between hours and days
+    // (think of clock changes)
+    // and also not between days and months (28-31 days per month)
+    if (!this.isValid()) {
+        return this.localeData().invalidDate();
+    }
+
+    var secondsInner = absValue(this[fieldMilliseconds]) / 1000;
+    var daysInner = absValue(this[fieldDays]);
+    var monthsInner = absValue(this[fieldMonths]);
+    var minutesInner;
+    var hoursInner;
+    var yearsInner;
+    var s;
+    var total = this.asSeconds();
+    var totalSign;
+    var ymSign;
+    var daysSign;
+    var hmsSign;
+
+    if (!total) {
+        // this is the same as C#'s (Noda) and python (isodate)...
+        // but not other JS (goog.date)
+        return 'P0D';
+    }
+
+    // 3600 seconds -> 60 minutes -> 1 hour
+    minutesInner = absFloor(secondsInner / 60);
+    hoursInner = absFloor(minutesInner / 60);
+    secondsInner %= 60;
+    minutesInner %= 60;
+
+    // 12 months -> 1 year
+    yearsInner = absFloor(monthsInner / 12);
+    monthsInner %= 12;
+
+    // inspired by https://github.com/dordille/moment-isoduration/blob/master/moment.isoduration.js
+    s = secondsInner ? secondsInner.toFixed(3).replace(/\.?0+$/, '') : '';
+
+    totalSign = total < 0 ? '-' : '';
+    ymSign = sign(this[fieldMonths]) !== sign(total) ? '-' : '';
+    daysSign = sign(this[fieldDays]) !== sign(total) ? '-' : '';
+    hmsSign = sign(this[fieldMilliseconds]) !== sign(total) ? '-' : '';
+
+    return (
+        totalSign
+        + 'P'
+        + (yearsInner ? ymSign + yearsInner + 'Y' : '')
+        + (monthsInner ? ymSign + monthsInner + 'M' : '')
+        + (daysInner ? daysSign + daysInner + 'D' : '')
+        + (hoursInner || minutesInner || secondsInner ? 'T' : '')
+        + (hoursInner ? hmsSign + hoursInner + 'H' : '')
+        + (minutesInner ? hmsSign + minutesInner + 'M' : '')
+        + (secondsInner ? hmsSign + s + 'S' : '')
+    );
+}
+
+/* duration/as.js */
+
+/**
+ * as.
+ * @param {*} units - value
+ * @returns {*} result
+ */
+function as(units) {
     var unitsLocal = units;
     if (!this.isValid()) {
         return NaN;
     }
-    var days;
-    var months;
-    var milliseconds = this[v3n1];
-    unitsLocal = v3n15(unitsLocal);
+    var daysInner;
+    var monthsInner;
+    var millisecondsInner = this[fieldMilliseconds];
+
+    unitsLocal = normalizeUnits(unitsLocal);
+
     if (unitsLocal === 'month' || unitsLocal === 'quarter' || unitsLocal === 'year') {
-        days = this[v3n0] + milliseconds / 864e5;
-        months = this[v3n2] + v3n13(days);
+        daysInner = this[fieldDays] + millisecondsInner / 864e5;
+        monthsInner = this[fieldMonths] + daysToMonths(daysInner);
         switch (unitsLocal) {
             case 'month':
-                return months;
+                return monthsInner;
             case 'quarter':
-                return months / 3;
+                return monthsInner / 3;
             case 'year':
-                return months / 12;
+                return monthsInner / 12;
             default:
                 break;
         }
     } else {
-        days = this[v3n0] + Math.round(v3n14(this[v3n2]));
+        // handle milliseconds separately because of floating point math errors (issue #1867)
+        daysInner = this[fieldDays] + Math.round(monthsToDays(this[fieldMonths]));
         switch (unitsLocal) {
             case 'week':
-                return days / 7 + milliseconds / 6048e5;
+                return daysInner / 7 + millisecondsInner / 6048e5;
             case 'day':
-                return days + milliseconds / 864e5;
+                return daysInner + millisecondsInner / 864e5;
             case 'hour':
-                return days * 24 + milliseconds / 36e5;
+                return daysInner * 24 + millisecondsInner / 36e5;
             case 'minute':
-                return days * 1440 + milliseconds / 6e4;
+                return daysInner * 1440 + millisecondsInner / 6e4;
             case 'second':
-                return days * 86400 + milliseconds / 1000;
+                return daysInner * 86400 + millisecondsInner / 1000;
+            // Math.floor prevents floating point math errors here
             case 'millisecond':
-                return Math.floor(days * 864e5) + milliseconds;
+                return Math.floor(daysInner * 864e5) + millisecondsInner;
             default:
                 throw new Error('Unknown unit ' + unitsLocal);
         }
     }
     return undefined;
 }
+
 /**
  * makeAs.
  * @param {*} alias - value
@@ -469,241 +571,173 @@ function makeAs(alias) {
         return this.as(alias);
     };
 }
-v3n3 = makeAs('ms');
-v3n4 = makeAs('s');
-v3n5 = makeAs('m');
-v3n6 = makeAs('h');
-v3n7 = makeAs('d');
-v3n8 = makeAs('w');
-v3n9 = makeAs('M');
-v3n10 = makeAs('Q');
-v3n11 = makeAs('y');
-v3n12 = v3n3;
-x3.exports.valueOf = v3n12;
-x3.exports.as = v3n16;
-x3.exports.asMilliseconds = v3n3;
-x3.exports.asSeconds = v3n4;
-x3.exports.asMinutes = v3n5;
-x3.exports.asHours = v3n6;
-x3.exports.asDays = v3n7;
-x3.exports.asWeeks = v3n8;
-x3.exports.asMonths = v3n9;
-x3.exports.asQuarters = v3n10;
-x3.exports.asYears = v3n11;
-var v5n0;
+
+var asMilliseconds = makeAs('ms');
+
+var asSeconds = makeAs('s');
+
+var asMinutes = makeAs('m');
+
+var asHours = makeAs('h');
+
+var asDays = makeAs('d');
+
+var asWeeks = makeAs('w');
+
+var asMonths = makeAs('M');
+
+var asQuarters = makeAs('Q');
+
+var asYears = makeAs('y');
+
+var valueOf = asMilliseconds;
+
+/* duration/add-subtract.js */
+
 /**
- * v5n1.
+ * addSubtract.
+ * @param {*} duration - value
+ * @param {*} input - value
+ * @param {*} value - value
+ * @param {*} direction - value
  * @returns {*} result
  */
-function v5n1() {
-    return v5n0(this);
+function addSubtract(duration, input, value, direction) {
+    var durationLocal = duration;
+    var other = createDuration(input, value);
+
+    durationLocal[fieldMilliseconds] += direction * other[fieldMilliseconds];
+    durationLocal[fieldDays] += direction * other[fieldDays];
+    durationLocal[fieldMonths] += direction * other[fieldMonths];
+
+    return durationLocal[fieldBubble]();
 }
-x5.exports.clone = v5n1;
-var v9n0 = '_data';
-var v9n3;
-var v9n4;
-var v9n5;
-var v9n6;
-var v9n7;
-var v9n8;
-var v9n9;
-var v9n1 = require('../moment').momentModules['lib/units/aliases.js'].normalizeUnits;
-var v9n2 = require('../moment').momentModules['lib/utils/abs-floor.js'];
+
+// supports only 2.0-style add(1, 's') or add(duration)
 /**
- * v9n10.
- * @param {*} units - value
+ * add.
+ * @param {*} input - value
+ * @param {*} value - value
  * @returns {*} result
  */
-function v9n10(units) {
-    var unitsLocal = units;
-    unitsLocal = v9n1(unitsLocal);
-    return this.isValid() ? this[unitsLocal + 's']() : NaN;
+function add(input, value) {
+    return addSubtract(this, input, value, 1);
 }
+
+// supports only 2.0-style subtract(1, 's') or subtract(duration)
 /**
- * makeGetter.
- * @param {*} name - value
+ * subtract.
+ * @param {*} input - value
+ * @param {*} value - value
  * @returns {*} result
  */
-function makeGetter(name) {
-    return function () {
-        return this.isValid() ? this[v9n0][name] : NaN;
-    };
+function subtract(input, value) {
+    return addSubtract(this, input, value, -1);
 }
+
+/* duration/clone.js */
+
 /**
- * v9n11.
+ * clone.
  * @returns {*} result
  */
-function v9n11() {
-    return v9n2(this.days() / 7);
+function clone() {
+    return createDuration(this);
 }
-v9n3 = makeGetter('milliseconds');
-v9n4 = makeGetter('seconds');
-v9n5 = makeGetter('minutes');
-v9n6 = makeGetter('hours');
-v9n7 = makeGetter('days');
-v9n8 = makeGetter('months');
-v9n9 = makeGetter('years');
-x9.exports.get = v9n10;
-x9.exports.weeks = v9n11;
-x9.exports.milliseconds = v9n3;
-x9.exports.seconds = v9n4;
-x9.exports.minutes = v9n5;
-x9.exports.hours = v9n6;
-x9.exports.days = v9n7;
-x9.exports.months = v9n8;
-x9.exports.years = v9n9;
-var v11n0 = '_days';
-var v11n1 = '_milliseconds';
-var v11n2 = '_months';
-var v11n3;
-var v11n4 = require('../moment').momentModules['lib/utils/abs-floor.js'];
+
+/* duration/constructor.js */
+
 /**
- * sign.
- * @param {*} x - value
- * @returns {*} result
+ * Duration.
+ * @param {*} duration - value
  */
-function sign(x) {
-    return (x > 0) - (x < 0) || +x;
-}
-/**
- * v11n5.
- * @returns {*} result
- */
-function v11n5() {
-    if (!this.isValid()) {
-        return this.localeData().invalidDate();
-    }
-    var seconds = v11n3(this[v11n1]) / 1000;
-    var days = v11n3(this[v11n0]);
-    var months = v11n3(this[v11n2]);
-    var minutes;
-    var hours;
-    var years;
-    var s;
-    var total = this.asSeconds();
-    var totalSign;
-    var ymSign;
-    var daysSign;
-    var hmsSign;
-    if (!total) {
-        return 'P0D';
-    }
-    minutes = v11n4(seconds / 60);
-    hours = v11n4(minutes / 60);
-    seconds %= 60;
-    minutes %= 60;
-    years = v11n4(months / 12);
-    months %= 12;
-    s = seconds ? seconds.toFixed(3).replace(/\.?0+$/, '') : '';
-    totalSign = total < 0 ? '-' : '';
-    ymSign = sign(this[v11n2]) !== sign(total) ? '-' : '';
-    daysSign = sign(this[v11n0]) !== sign(total) ? '-' : '';
-    hmsSign = sign(this[v11n1]) !== sign(total) ? '-' : '';
-    return (
-        totalSign
-        + 'P'
-        + (years ? ymSign + years + 'Y' : '')
-        + (months ? ymSign + months + 'M' : '')
-        + (days ? daysSign + days + 'D' : '')
-        + (hours || minutes || seconds ? 'T' : '')
-        + (hours ? hmsSign + hours + 'H' : '')
-        + (minutes ? hmsSign + minutes + 'M' : '')
-        + (seconds ? hmsSign + s + 'S' : '')
-    );
-}
-v11n3 = Math.abs;
-x11.exports.toISOString = v11n5;
-var fieldRelativeTime = '_relativeTime';
-var defaultRelativeTime;
-var isFunction = require('../moment').momentModules['lib/utils/is-function.js'];
-/**
- * v14n0.
- * @param {*} number - value
- * @param {*} withoutSuffix - value
- * @param {*} string - value
- * @param {*} isFuture - value
- * @returns {*} result
- */
-function v14n0(
-    number,
-    withoutSuffix,
-    string,
-    isFuture
-) {
-    var output = this[fieldRelativeTime][string];
-    return isFunction(output)
-        ? output(number, withoutSuffix, string, isFuture)
-        : output.replace(/%d/i, number);
-}
-/**
- * v14n2.
- * @param {*} number - value
- * @param {*} withoutSuffix - value
- * @param {*} string - value
- * @param {*} isFuture - value
- * @returns {*} result
- */
-function v14n2(number, withoutSuffix, string, isFuture) {
-    return this.postformat(
-        v14n0.call(
-            this,
-            number,
-            withoutSuffix,
-            string,
-            isFuture
-        )
-    );
-}
-/**
- * v14n1.
- * @param {*} diff - value
- * @param {*} output - value
- * @returns {*} result
- */
-function v14n1(diff, output) {
-    var format = this[fieldRelativeTime][diff > 0 ? 'future' : 'past'];
-    return isFunction(format) ? format(output) : format.replace(/%s/i, output);
-}
-/**
- * pastFuture.
- * @param {*} diff - value
- * @param {*} output - value
- * @returns {*} result
- */
-function pastFuture(diff, output) {
-    return this.postformat(
-        v14n1.call(this, diff, output)
-    );
-}
-defaultRelativeTime = {
-    future: 'in %s',
-    past: '%s ago',
-    s: 'a few seconds',
-    ss: '%d seconds',
-    m: 'a minute',
-    mm: '%d minutes',
-    h: 'an hour',
-    hh: '%d hours',
-    d: 'a day',
-    dd: '%d days',
-    w: 'a week',
-    ww: '%d weeks',
-    M: 'a month',
-    MM: '%d months',
-    y: 'a year',
-    yy: '%d years'
+Duration = function (duration) {
+    var normalizedInput = normalizeObjectUnits(duration);
+    var yearsInner = normalizedInput.year || 0;
+    var quarters = normalizedInput.quarter || 0;
+    var monthsInner = normalizedInput.month || 0;
+    var weeksInner = normalizedInput.week || normalizedInput.isoWeek || 0;
+    var daysInner = normalizedInput.day || 0;
+    var hoursInner = normalizedInput.hour || 0;
+    var minutesInner = normalizedInput.minute || 0;
+    var secondsInner = normalizedInput.second || 0;
+    var millisecondsInner = normalizedInput.millisecond || 0;
+
+    this[fieldIsValid] = isDurationValid(normalizedInput);
+
+    // representation for dateAddRemove
+    this[fieldMilliseconds] = +millisecondsInner
+        + secondsInner * 1e3 // 1000
+        + minutesInner * 6e4 // 1000 * 60
+        + hoursInner * 1000 * 60 * 60; // using 1000 * 60 * 60 instead of 36e5 to avoid floating point rounding errors https://github.com/moment/moment/issues/2978
+    // Because of dateAddRemove treats 24 hours as different from a
+    // day when working around DST, we need to store them separately
+    this[fieldDays] = +daysInner + weeksInner * 7;
+    // It is impossible to translate months into days without knowing
+    // which months you are are talking about, so we have to store
+    // it separately.
+    this[fieldMonths] = +monthsInner + quarters * 3 + yearsInner * 12;
+
+    this[fieldData] = {};
+
+    this[fieldLocale] = getLocale();
+
+    this[fieldBubble]();
 };
-x14.exports.relativeTimeWithoutPostformat = v14n0;
-x14.exports.relativeTime = v14n2;
-x14.exports.pastFutureWithoutPostformat = v14n1;
-x14.exports.pastFuture = pastFuture;
-x14.exports.defaultRelativeTime = defaultRelativeTime;
-var round;
-var thresholds;
-var extend = require('../moment').momentModules['lib/utils/extend.js'];
-var v10n3 = x14.exports.relativeTimeWithoutPostformat;
-var v10n4 = x14.exports.pastFutureWithoutPostformat;
-var v10n0;
+
+/**
+ * isDuration.
+ * @param {*} obj - value
+ * @returns {*} result
+ */
+isDuration = function (obj) {
+    return obj instanceof Duration;
+};
+
+/* duration/create.js */
+
+// ASP.NET json date format regex
+aspNetRegex = /^(-|\+)?(?:(\d*)[. ])?(\d+):(\d+)(?::(\d+)(\.\d*)?)?$/;
+
+// from http://docs.closure-library.googlecode.com/git/closure_goog_date_date.js.source.html
+// somewhat more in line with 4.4.3.2 2004 spec, but allows decimal anywhere
+// and further modified to allow for strings containing both week and day
+isoRegex = /^(-|\+)?P(?:([-+]?[0-9,.]*)Y)?(?:([-+]?[0-9,.]*)M)?(?:([-+]?[0-9,.]*)W)?(?:([-+]?[0-9,.]*)D)?(?:T(?:([-+]?[0-9,.]*)H)?(?:([-+]?[0-9,.]*)M)?(?:([-+]?[0-9,.]*)S)?)?$/;
+
+/**
+ * positiveMomentsDifference.
+ * @param {*} base - value
+ * @param {*} other - value
+ * @returns {*} result
+ */
+positiveMomentsDifference = function (base, other) {
+    var res = {};
+
+    res.months = other.month() - base.month() + (other.year() - base.year()) * 12;
+    if (base.clone().add(res.months, 'M').isAfter(other)) {
+        --res.months;
+    }
+
+    res.milliseconds = +other - +base.clone().add(res.months, 'M');
+
+    return res;
+};
+
+/* duration/humanize.js */
+
+var round = Math.round;
+
+var thresholds = {
+    ss: 44, // a few seconds to seconds
+    s: 45, // seconds to minute
+    m: 45, // minutes to hour
+    h: 22, // hours to day
+    d: 26, // days to month/week
+    w: null, // weeks to month
+    M: 11 // months to year
+};
+
+// helper function for moment.fn.from, moment.fn.fromNow, and moment.duration.fn.humanize
 /**
  * substituteTimeAgo.
  * @param {*} string - value
@@ -714,7 +748,7 @@ var v10n0;
  * @returns {*} result
  */
 function substituteTimeAgo(string, number, withoutSuffix, isFuture, localeInner) {
-    return v10n3.call(
+    return relativeTimeWithoutPostformat.call(
         localeInner,
         number || 1,
         !!withoutSuffix,
@@ -722,51 +756,56 @@ function substituteTimeAgo(string, number, withoutSuffix, isFuture, localeInner)
         isFuture
     );
 }
+
 /**
- * v10n5.
+ * relativeTime.
  * @param {*} posNegDuration - value
  * @param {*} withoutSuffix - value
- * @param {*} thresholdsLocal - value
+ * @param {*} thresholdsInner - value
  * @param {*} localeInner - value
  * @returns {*} result
  */
-function v10n5(posNegDuration, withoutSuffix, thresholdsLocal, localeInner) {
-    var duration = v10n0(posNegDuration).abs();
-    var seconds = round(duration.as('s'));
-    var minutes = round(duration.as('m'));
-    var hours = round(duration.as('h'));
-    var days = round(duration.as('d'));
-    var months = round(duration.as('M'));
-    var weeks = round(duration.as('w'));
-    var years = round(duration.as('y'));
-    var a = (seconds <= thresholdsLocal.ss && ['s', seconds])
-            || (seconds < thresholdsLocal.s && ['ss', seconds])
-            || (minutes <= 1 && ['m'])
-            || (minutes < thresholdsLocal.m && ['mm', minutes])
-            || (hours <= 1 && ['h'])
-            || (hours < thresholdsLocal.h && ['hh', hours])
-            || (days <= 1 && ['d'])
-            || (days < thresholdsLocal.d && ['dd', days]);
-    if (thresholdsLocal.w != null) {
+function relativeTime(posNegDuration, withoutSuffix, thresholdsInner, localeInner) {
+    var duration = createDuration(posNegDuration).abs();
+    var secondsInner = round(duration.as('s'));
+    var minutesInner = round(duration.as('m'));
+    var hoursInner = round(duration.as('h'));
+    var daysInner = round(duration.as('d'));
+    var monthsInner = round(duration.as('M'));
+    var weeksInner = round(duration.as('w'));
+    var yearsInner = round(duration.as('y'));
+    var a = (secondsInner <= thresholdsInner.ss && ['s', secondsInner])
+            || (secondsInner < thresholdsInner.s && ['ss', secondsInner])
+            || (minutesInner <= 1 && ['m'])
+            || (minutesInner < thresholdsInner.m && ['mm', minutesInner])
+            || (hoursInner <= 1 && ['h'])
+            || (hoursInner < thresholdsInner.h && ['hh', hoursInner])
+            || (daysInner <= 1 && ['d'])
+            || (daysInner < thresholdsInner.d && ['dd', daysInner]);
+
+    if (thresholdsInner.w != null) {
         a = a
-            || (weeks <= 1 && ['w'])
-            || (weeks < thresholdsLocal.w && ['ww', weeks]);
+            || (weeksInner <= 1 && ['w'])
+            || (weeksInner < thresholdsInner.w && ['ww', weeksInner]);
     }
     a = a
-        || (months <= 1 && ['M'])
-        || (months < thresholdsLocal.M && ['MM', months])
-        || (years <= 1 && ['y']) || ['yy', years];
+        || (monthsInner <= 1 && ['M'])
+        || (monthsInner < thresholdsInner.M && ['MM', monthsInner])
+        || (yearsInner <= 1 && ['y']) || ['yy', yearsInner];
+
     a[2] = withoutSuffix;
     a[3] = +posNegDuration > 0;
     a[4] = localeInner;
     return substituteTimeAgo.apply(null, a);
 }
+
+// This function allows you to set the rounding function for relative time strings
 /**
- * v10n1.
+ * getSetRelativeTimeRounding.
  * @param {*} roundingFunction - value
  * @returns {*} result
  */
-function v10n1(roundingFunction) {
+function getSetRelativeTimeRounding(roundingFunction) {
     if (roundingFunction === undefined) {
         return round;
     }
@@ -776,13 +815,15 @@ function v10n1(roundingFunction) {
     }
     return false;
 }
+
+// This function allows you to set a threshold for relative time strings
 /**
- * v10n2.
+ * getSetRelativeTimeThreshold.
  * @param {*} threshold - value
  * @param {*} limit - value
  * @returns {*} result
  */
-function v10n2(threshold, limit) {
+function getSetRelativeTimeThreshold(threshold, limit) {
     if (thresholds[threshold] === undefined) {
         return false;
     }
@@ -795,22 +836,25 @@ function v10n2(threshold, limit) {
     }
     return true;
 }
+
 /**
- * v10n6.
+ * humanize.
  * @param {*} argWithSuffix - value
  * @param {*} argThresholds - value
  * @returns {*} result
  */
-function v10n6(argWithSuffix, argThresholds) {
+function humanize(argWithSuffix, argThresholds) {
     var argWithSuffixLocal = argWithSuffix;
     var argThresholdsLocal = argThresholds;
     if (!this.isValid()) {
         return this.localeData().invalidDate();
     }
+
     var withSuffix = false;
     var th = thresholds;
     var localeInner;
     var output;
+
     if (typeof argWithSuffixLocal === 'object') {
         argThresholdsLocal = argWithSuffixLocal;
         argWithSuffixLocal = false;
@@ -824,101 +868,19 @@ function v10n6(argWithSuffix, argThresholds) {
             th.ss = argThresholdsLocal.s - 1;
         }
     }
+
     localeInner = this.localeData();
-    output = v10n5(this, !withSuffix, th, localeInner);
+    output = relativeTime(this, !withSuffix, th, localeInner);
+
     if (withSuffix) {
-        output = v10n4.call(localeInner, +this, output);
+        output = pastFutureWithoutPostformat.call(localeInner, +this, output);
     }
+
     return localeInner.postformat(output);
 }
-x10.exports.getSetRelativeTimeRounding = v10n1;
-x10.exports.getSetRelativeTimeThreshold = v10n2;
-x10.exports.humanize = v10n6;
-var C12n0;
-var v12n2;
-var v12n3;
-var v12n16;
-var v12n26;
-var lang;
-var locale;
-var localeData;
-var v12n28;
-var v8n0;
-var v8n1;
-var v8n2;
-var v8n3;
-if (!x12.exports) {
-    throw new Error('Moment module failed to load.');
-}
-v8n0 = x7.exports.createDuration;
-v8n1 = x6.exports.isDuration;
-v8n2 = x10.exports.getSetRelativeTimeRounding;
-v8n3 = x10.exports.getSetRelativeTimeThreshold;
-x8.exports.createDuration = v8n0;
-x8.exports.isDuration = v8n1;
-x8.exports.getSetRelativeTimeRounding = v8n2;
-x8.exports.getSetRelativeTimeThreshold = v8n3;
-var v15n0 = x7.exports.createDuration;
-var v15n1 = require('../moment').momentModules['lib/create/local.js'].createLocal;
-var v15n2 = require('../moment').momentModules['lib/moment/constructor.js'].isMoment;
-/**
- * from.
- * @param {*} time - value
- * @param {*} withoutSuffix - value
- * @returns {*} result
- */
-function from(time, withoutSuffix) {
-    if (
-        this.isValid()
-        && ((v15n2(time) && time.isValid()) || v15n1(time).isValid())
-    ) {
-        return v15n0({ to: this, from: time })
-            .locale(this.locale())
-            .humanize(!withoutSuffix);
-    }
-    return this.localeData().invalidDate();
-}
-/**
- * fromNow.
- * @param {*} withoutSuffix - value
- * @returns {*} result
- */
-function fromNow(withoutSuffix) {
-    return this.from(v15n1(), withoutSuffix);
-}
-x15.exports.from = from;
-x15.exports.fromNow = fromNow;
-var v16n0 = x7.exports.createDuration;
-var v16n1 = require('../moment').momentModules['lib/create/local.js'].createLocal;
-var v16n2 = require('../moment').momentModules['lib/moment/constructor.js'].isMoment;
-/**
- * to.
- * @param {*} time - value
- * @param {*} withoutSuffix - value
- * @returns {*} result
- */
-function to(time, withoutSuffix) {
-    if (
-        this.isValid()
-        && ((v16n2(time) && time.isValid()) || v16n1(time).isValid())
-    ) {
-        return v16n0({ from: this, to: time })
-            .locale(this.locale())
-            .humanize(!withoutSuffix);
-    }
-    return this.localeData().invalidDate();
-}
-/**
- * toNow.
- * @param {*} withoutSuffix - value
- * @returns {*} result
- */
-function toNow(withoutSuffix) {
-    return this.to(v16n1(), withoutSuffix);
-}
-x16.exports.to = to;
-x16.exports.toNow = toNow;
-v13n0 = x7.exports.createDuration;
+
+/* duration/valid.js */
+
 ordering = [
     'year',
     'quarter',
@@ -930,279 +892,172 @@ ordering = [
     'second',
     'millisecond'
 ];
-x13.exports = v13n2;
-x13.exports.isValid = v13n5;
-x13.exports.createInvalid = createInvalid;
-getLocale = require('../moment').momentModules['lib/locale/locales.js'].getLocale;
-v6n7 = x13.exports;
-x6.exports.Duration = C6n0;
-x6.exports.isDuration = v6n8;
-cloneWithOffset = require('../moment').momentModules['lib/units/offset.js'].cloneWithOffset;
-v7n9 = require('../moment').momentModules['lib/create/local.js'].createLocal;
-invalid = x13.exports.createInvalid;
-aspNetRegex = /^(-|\+)?(?:(\d*)[. ])?(\d+):(\d+)(?::(\d+)(\.\d*)?)?$/;
-isoRegex = /^(-|\+)?P(?:([-+]?[0-9,.]*)Y)?(?:([-+]?[0-9,.]*)M)?(?:([-+]?[0-9,.]*)W)?(?:([-+]?[0-9,.]*)D)?(?:T(?:([-+]?[0-9,.]*)H)?(?:([-+]?[0-9,.]*)M)?(?:([-+]?[0-9,.]*)S)?)?$/;
-v7n3.fn = C7n0.prototype;
-v7n3.invalid = invalid;
-x7.exports.createDuration = v7n3;
-v2n4 = x7.exports.createDuration;
-x2.exports.add = v2n5;
-x2.exports.subtract = v2n6;
-v5n0 = x7.exports.createDuration;
-x5.exports.clone = v5n1;
-v10n0 = x7.exports.createDuration;
-round = Math.round;
-thresholds = {
-    ss: 44, // a few seconds to seconds
-    s: 45, // seconds to minute
-    m: 45, // minutes to hour
-    h: 22, // hours to day
-    d: 26, // days to month/week
-    w: null, // weeks to month
-    M: 11 // months to year
-};
-x10.exports.getSetRelativeTimeRounding = v10n1;
-x10.exports.getSetRelativeTimeThreshold = v10n2;
-x10.exports.humanize = v10n6;
-v13n4 = require('../moment').momentModules['lib/utils/has-own-prop.js'];
-v13n3 = require('../moment').momentModules['lib/utils/to-int.js'];
-indexOf = require('../moment').momentModules['lib/utils/index-of.js'];
-v13n0 = x7.exports.createDuration;
-normalizeObjectUnits = require('../moment').momentModules['lib/units/aliases.js'].normalizeObjectUnits;
-getLocale = require('../moment').momentModules['lib/locale/locales.js'].getLocale;
-v6n7 = x13.exports;
-isNumber = require('../moment').momentModules['lib/utils/is-number.js'];
-v7n7 = require('../moment').momentModules['lib/utils/to-int.js'];
-absRound = require('../moment').momentModules['lib/utils/abs-round.js'];
-v7n8 = require('../moment').momentModules['lib/utils/has-own-prop.js'];
-DATE = require('../moment').momentModules['lib/units/constants.js'].DATE;
-HOUR = require('../moment').momentModules['lib/units/constants.js'].HOUR;
-MINUTE = require('../moment').momentModules['lib/units/constants.js'].MINUTE;
-SECOND = require('../moment').momentModules['lib/units/constants.js'].SECOND;
-MILLISECOND = require('../moment').momentModules['lib/units/constants.js'].MILLISECOND;
-C7n0 = x6.exports.Duration;
-v7n6 = x6.exports.isDuration;
-cloneWithOffset = require('../moment').momentModules['lib/units/offset.js'].cloneWithOffset;
-v7n9 = require('../moment').momentModules['lib/create/local.js'].createLocal;
-invalid = x13.exports.createInvalid;
-v2n4 = x7.exports.createDuration;
-v4n6 = require('../moment').momentModules['lib/utils/abs-floor.js'];
-absCeil = require('../moment').momentModules['lib/utils/abs-ceil.js'];
-v3n13 = x4.exports.daysToMonths;
-v3n14 = x4.exports.monthsToDays;
-v3n15 = require('../moment').momentModules['lib/units/aliases.js'].normalizeUnits;
-v5n0 = x7.exports.createDuration;
-v9n1 = require('../moment').momentModules['lib/units/aliases.js'].normalizeUnits;
-v9n2 = require('../moment').momentModules['lib/utils/abs-floor.js'];
-v11n4 = require('../moment').momentModules['lib/utils/abs-floor.js'];
-isFunction = require('../moment').momentModules['lib/utils/is-function.js'];
-extend = require('../moment').momentModules['lib/utils/extend.js'];
-v10n3 = x14.exports.relativeTimeWithoutPostformat;
-v10n4 = x14.exports.pastFutureWithoutPostformat;
-v10n0 = x7.exports.createDuration;
-var v12n0 = x1.exports.abs;
-var v12n14 = x3.exports.as;
-var v12n4 = x3.exports.asMilliseconds;
-var v12n5 = x3.exports.asSeconds;
-var v12n6 = x3.exports.asMinutes;
-var v12n7 = x3.exports.asHours;
-var v12n8 = x3.exports.asDays;
-var v12n9 = x3.exports.asWeeks;
-var v12n10 = x3.exports.asMonths;
-var v12n11 = x3.exports.asQuarters;
-var v12n12 = x3.exports.asYears;
-var v12n13 = x3.exports.valueOf;
-var v12n15 = x4.exports.bubble;
-var v12n24 = x9.exports.get;
-var v12n17 = x9.exports.milliseconds;
-var v12n18 = x9.exports.seconds;
-var v12n19 = x9.exports.minutes;
-var v12n20 = x9.exports.hours;
-var v12n21 = x9.exports.days;
-var v12n22 = x9.exports.months;
-var v12n23 = x9.exports.years;
-var v12n25 = x9.exports.weeks;
-var v12n27 = x11.exports.toISOString;
-var deprecate = require('../moment').momentModules['lib/utils/deprecate.js'].deprecate;
-C12n0 = x6.exports.Duration;
-v12n2 = x2.exports.add;
-v12n3 = x2.exports.subtract;
-v12n16 = x5.exports.clone;
-v12n26 = x10.exports.humanize;
-lang = require('../moment').momentModules['lib/moment/locale.js'].lang;
-locale = require('../moment').momentModules['lib/moment/locale.js'].locale;
-localeData = require('../moment').momentModules['lib/moment/locale.js'].localeData;
-v12n28 = x13.exports.isValid;
-if (!x12.exports) {
-    throw new Error('Moment module failed to load.');
+
+/**
+ * isValid.
+ * @returns {*} result
+ */
+function isValid() {
+    return this[fieldIsValid];
 }
-v8n0 = x7.exports.createDuration;
-v8n1 = x6.exports.isDuration;
-v8n2 = x10.exports.getSetRelativeTimeRounding;
-v8n3 = x10.exports.getSetRelativeTimeThreshold;
-v15n0 = x7.exports.createDuration;
-v15n1 = require('../moment').momentModules['lib/create/local.js'].createLocal;
-v15n2 = require('../moment').momentModules['lib/moment/constructor.js'].isMoment;
-v16n0 = x7.exports.createDuration;
-v16n1 = require('../moment').momentModules['lib/create/local.js'].createLocal;
-v16n2 = require('../moment').momentModules['lib/moment/constructor.js'].isMoment;
-var v12n1 = '_bubble';
-v12n0 = x1.exports.abs;
-v12n14 = x3.exports.as;
-v12n4 = x3.exports.asMilliseconds;
-v12n5 = x3.exports.asSeconds;
-v12n6 = x3.exports.asMinutes;
-v12n7 = x3.exports.asHours;
-v12n8 = x3.exports.asDays;
-v12n9 = x3.exports.asWeeks;
-v12n10 = x3.exports.asMonths;
-v12n11 = x3.exports.asQuarters;
-v12n12 = x3.exports.asYears;
-v12n13 = x3.exports.valueOf;
-v12n15 = x4.exports.bubble;
-v12n24 = x9.exports.get;
-v12n17 = x9.exports.milliseconds;
-v12n18 = x9.exports.seconds;
-v12n19 = x9.exports.minutes;
-v12n20 = x9.exports.hours;
-v12n21 = x9.exports.days;
-v12n22 = x9.exports.months;
-v12n23 = x9.exports.years;
-v12n25 = x9.exports.weeks;
-v12n27 = x11.exports.toISOString;
-deprecate = require('../moment').momentModules['lib/utils/deprecate.js'].deprecate;
-C12n0 = x6.exports.Duration;
-v12n2 = x2.exports.add;
-v12n3 = x2.exports.subtract;
-v12n16 = x5.exports.clone;
-v12n26 = x10.exports.humanize;
-lang = require('../moment').momentModules['lib/moment/locale.js'].lang;
-locale = require('../moment').momentModules['lib/moment/locale.js'].locale;
-localeData = require('../moment').momentModules['lib/moment/locale.js'].localeData;
-v12n28 = x13.exports.isValid;
-var proto = C12n0.prototype;
-proto.isValid = v12n28;
-proto.abs = v12n0;
-proto.add = v12n2;
-proto.subtract = v12n3;
-proto.as = v12n14;
-proto.asMilliseconds = v12n4;
-proto.asSeconds = v12n5;
-proto.asMinutes = v12n6;
-proto.asHours = v12n7;
-proto.asDays = v12n8;
-proto.asWeeks = v12n9;
-proto.asMonths = v12n10;
-proto.asQuarters = v12n11;
-proto.asYears = v12n12;
-proto.valueOf = v12n13;
-proto[v12n1] = v12n15;
-proto.clone = v12n16;
-proto.get = v12n24;
-proto.milliseconds = v12n17;
-proto.seconds = v12n18;
-proto.minutes = v12n19;
-proto.hours = v12n20;
-proto.days = v12n21;
-proto.weeks = v12n25;
-proto.months = v12n22;
-proto.years = v12n23;
-proto.humanize = v12n26;
-proto.toISOString = v12n27;
-proto.toString = v12n27;
-proto.toJSON = v12n27;
+
+/* moment/from.js */
+
+/**
+ * from.
+ * @param {*} time - value
+ * @param {*} withoutSuffix - value
+ * @returns {*} result
+ */
+function from(time, withoutSuffix) {
+    if (
+        this.isValid()
+        && ((isMoment(time) && time.isValid()) || createLocal(time).isValid())
+    ) {
+        return createDuration({ to: this, from: time })
+            .locale(this.locale())
+            .humanize(!withoutSuffix);
+    }
+    return this.localeData().invalidDate();
+}
+
+/**
+ * fromNow.
+ * @param {*} withoutSuffix - value
+ * @returns {*} result
+ */
+function fromNow(withoutSuffix) {
+    return this.from(createLocal(), withoutSuffix);
+}
+
+/* moment/to.js */
+
+/**
+ * to.
+ * @param {*} time - value
+ * @param {*} withoutSuffix - value
+ * @returns {*} result
+ */
+function to(time, withoutSuffix) {
+    if (
+        this.isValid()
+        && ((isMoment(time) && time.isValid()) || createLocal(time).isValid())
+    ) {
+        return createDuration({ from: this, to: time })
+            .locale(this.locale())
+            .humanize(!withoutSuffix);
+    }
+    return this.localeData().invalidDate();
+}
+
+/**
+ * toNow.
+ * @param {*} withoutSuffix - value
+ * @returns {*} result
+ */
+function toNow(withoutSuffix) {
+    return this.to(createLocal(), withoutSuffix);
+}
+
+/* duration/duration.js */
+// Side effect imports
+
+/* duration/prototype.js */
+
+var proto = Duration.prototype;
+
+createDuration.fn = Duration.prototype;
+
+createDuration.createInvalid = createInvalid;
+
+proto.isValid = isValid;
+
+proto.abs = abs;
+
+proto.add = add;
+
+proto.subtract = subtract;
+
+proto.as = as;
+
+proto.asMilliseconds = asMilliseconds;
+
+proto.asSeconds = asSeconds;
+
+proto.asMinutes = asMinutes;
+
+proto.asHours = asHours;
+
+proto.asDays = asDays;
+
+proto.asWeeks = asWeeks;
+
+proto.asMonths = asMonths;
+
+proto.asQuarters = asQuarters;
+
+proto.asYears = asYears;
+
+proto.valueOf = valueOf;
+
+proto[fieldBubble] = bubble;
+
+proto.clone = clone;
+
+proto.get = get;
+
+proto.milliseconds = milliseconds;
+
+proto.seconds = seconds;
+
+proto.minutes = minutes;
+
+proto.hours = hours;
+
+proto.days = days;
+
+proto.weeks = weeks;
+
+proto.months = months;
+
+proto.years = years;
+
+proto.humanize = humanize;
+
+proto.toISOString = toISOString;
+
+proto.toString = toISOString;
+
+proto.toJSON = toISOString;
+
 proto.locale = locale;
+
 proto.localeData = localeData;
+
+// Deprecations
+
 proto.toIsoString = deprecate(
     'toIsoString() is deprecated. Please use toISOString() instead (notice the capitals)',
-    v12n27
+    toISOString
 );
+
 proto.lang = lang;
-var merged = {};
-var mergeIndex;
-var mergeKeys;
-var mergeKey;
-mergeKeys = Object.keys(x1.exports);
-for (mergeIndex = 0; mergeIndex < mergeKeys.length; mergeIndex++) {
-    mergeKey = mergeKeys[mergeIndex];
-    merged[mergeKey] = x1.exports[mergeKey];
-}
-mergeKeys = Object.keys(x13.exports);
-for (mergeIndex = 0; mergeIndex < mergeKeys.length; mergeIndex++) {
-    mergeKey = mergeKeys[mergeIndex];
-    merged[mergeKey] = x13.exports[mergeKey];
-}
-mergeKeys = Object.keys(x6.exports);
-for (mergeIndex = 0; mergeIndex < mergeKeys.length; mergeIndex++) {
-    mergeKey = mergeKeys[mergeIndex];
-    merged[mergeKey] = x6.exports[mergeKey];
-}
-mergeKeys = Object.keys(x7.exports);
-for (mergeIndex = 0; mergeIndex < mergeKeys.length; mergeIndex++) {
-    mergeKey = mergeKeys[mergeIndex];
-    merged[mergeKey] = x7.exports[mergeKey];
-}
-mergeKeys = Object.keys(x2.exports);
-for (mergeIndex = 0; mergeIndex < mergeKeys.length; mergeIndex++) {
-    mergeKey = mergeKeys[mergeIndex];
-    merged[mergeKey] = x2.exports[mergeKey];
-}
-mergeKeys = Object.keys(x4.exports);
-for (mergeIndex = 0; mergeIndex < mergeKeys.length; mergeIndex++) {
-    mergeKey = mergeKeys[mergeIndex];
-    merged[mergeKey] = x4.exports[mergeKey];
-}
-mergeKeys = Object.keys(x3.exports);
-for (mergeIndex = 0; mergeIndex < mergeKeys.length; mergeIndex++) {
-    mergeKey = mergeKeys[mergeIndex];
-    merged[mergeKey] = x3.exports[mergeKey];
-}
-mergeKeys = Object.keys(x5.exports);
-for (mergeIndex = 0; mergeIndex < mergeKeys.length; mergeIndex++) {
-    mergeKey = mergeKeys[mergeIndex];
-    merged[mergeKey] = x5.exports[mergeKey];
-}
-mergeKeys = Object.keys(x9.exports);
-for (mergeIndex = 0; mergeIndex < mergeKeys.length; mergeIndex++) {
-    mergeKey = mergeKeys[mergeIndex];
-    merged[mergeKey] = x9.exports[mergeKey];
-}
-mergeKeys = Object.keys(x11.exports);
-for (mergeIndex = 0; mergeIndex < mergeKeys.length; mergeIndex++) {
-    mergeKey = mergeKeys[mergeIndex];
-    merged[mergeKey] = x11.exports[mergeKey];
-}
-mergeKeys = Object.keys(x14.exports);
-for (mergeIndex = 0; mergeIndex < mergeKeys.length; mergeIndex++) {
-    mergeKey = mergeKeys[mergeIndex];
-    merged[mergeKey] = x14.exports[mergeKey];
-}
-mergeKeys = Object.keys(x10.exports);
-for (mergeIndex = 0; mergeIndex < mergeKeys.length; mergeIndex++) {
-    mergeKey = mergeKeys[mergeIndex];
-    merged[mergeKey] = x10.exports[mergeKey];
-}
-mergeKeys = Object.keys(x12.exports);
-for (mergeIndex = 0; mergeIndex < mergeKeys.length; mergeIndex++) {
-    mergeKey = mergeKeys[mergeIndex];
-    merged[mergeKey] = x12.exports[mergeKey];
-}
-mergeKeys = Object.keys(x8.exports);
-for (mergeIndex = 0; mergeIndex < mergeKeys.length; mergeIndex++) {
-    mergeKey = mergeKeys[mergeIndex];
-    merged[mergeKey] = x8.exports[mergeKey];
-}
-mergeKeys = Object.keys(x15.exports);
-for (mergeIndex = 0; mergeIndex < mergeKeys.length; mergeIndex++) {
-    mergeKey = mergeKeys[mergeIndex];
-    merged[mergeKey] = x15.exports[mergeKey];
-}
-mergeKeys = Object.keys(x16.exports);
-for (mergeIndex = 0; mergeIndex < mergeKeys.length; mergeIndex++) {
-    mergeKey = mergeKeys[mergeIndex];
-    merged[mergeKey] = x16.exports[mergeKey];
-}
-module.exports = merged;
-if (!coreMoment) {
-    throw new Error('moment core missing');
-}
+
+createDuration.fn = Duration.prototype;
+
+createDuration.invalid = createInvalid;
+
+moment.duration = createDuration;
+
+moment.isDuration = isDuration;
+
+module.exports = {
+    createDuration: createDuration,
+    isDuration: isDuration,
+    getSetRelativeTimeRounding: getSetRelativeTimeRounding,
+    getSetRelativeTimeThreshold: getSetRelativeTimeThreshold,
+    from: from,
+    fromNow: fromNow,
+    to: to,
+    toNow: toNow
+};
