@@ -388,6 +388,17 @@ var suites = {
             named: attempt('semver/valid', function () { return typeof require('semver/valid'); })
         };
     },
+    bigJs: function () {
+        var Big = require('*/Big');
+        var price = new Big('19.99');
+        return {
+            plus: new Big('0.1').plus('0.2').toString() === '0.3',
+            times: price.times(3).toFixed(2) === '59.97',
+            div: new Big(10).div(3).toFixed(2) === '3.33',
+            round: price.times('0.21').round(2).toString() === '4.2',
+            named: attempt('big.js/Big', function () { return typeof require('big.js/Big'); })
+        };
+    },
     rhinodb: function () {
         var RhinoDB = require('*/db');
         var db = new RhinoDB({
