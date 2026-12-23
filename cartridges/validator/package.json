@@ -1,0 +1,7 @@
+{
+  "name": "validator",
+  "version": "13.15.35",
+  "description": "String validation and sanitization, ported for Salesforce B2C Commerce Rhino",
+  "license": "MIT",
+  "main": "isEmail.js"
+}

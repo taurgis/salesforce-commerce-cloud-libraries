@@ -349,6 +349,28 @@ var suites = {
         });
         return out;
     },
+    validator: function () {
+        var isEmail = require('*/isEmail');
+        var isURL = require('*/isURL');
+        var isIBAN = require('*/isIBAN');
+        var isVAT = require('*/isVAT');
+        var isPostalCode = require('*/isPostalCode');
+        var isCreditCard = require('*/isCreditCard');
+        var isLuhnNumber = require('*/isLuhnNumber');
+        var normalizeEmail = require('*/normalizeEmail');
+        return {
+            email: isEmail('name@example.com') === true,
+            emailBad: isEmail('not-an-email') === false,
+            url: isURL('https://example.com/path') === true,
+            iban: isIBAN('DE89370400440532013000') === true,
+            vat: isVAT('DE123456789', 'DE') === true,
+            postal: isPostalCode('10115', 'DE') === true,
+            card: isCreditCard('4111111111111111') === true,
+            luhn: isLuhnNumber('4111111111111111') === true,
+            normalized: normalizeEmail('Foo.Bar+tag@Gmail.com'),
+            named: attempt('validator/isEmail', function () { return typeof require('validator/isEmail'); })
+        };
+    },
     rhinodb: function () {
         var RhinoDB = require('*/db');
         var db = new RhinoDB({
