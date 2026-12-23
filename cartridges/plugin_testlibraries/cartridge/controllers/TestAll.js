@@ -11,6 +11,7 @@ var libraries = [
     ['fastXml', 'fastXmlCases'],
     ['jsPDF', 'jsPdfCases'],
     ['validator', 'validatorCases'],
+    ['semver', 'semverCases'],
     ['rhinodb', 'rhinoDbCases']
 ];
 

@@ -1,0 +1,7 @@
+{
+  "name": "semver",
+  "version": "7.8.6",
+  "description": "Semantic version parser, ported for Salesforce B2C Commerce Rhino",
+  "license": "ISC",
+  "main": "valid.js"
+}

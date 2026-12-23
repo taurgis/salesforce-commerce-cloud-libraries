@@ -20,6 +20,7 @@ With this project I hope to convert some of these libraries to work with Salesfo
 - ramda
 - jsPDF
 - validator
+- semver
 
 ## Setting up the libraries in your project ##
 
@@ -56,6 +57,7 @@ _____
 | ramda | https://github.com/ramda/ramda | 0.32.0 | A practical functional library for JavaScript programmers. Updated from 0.26.1. This is the latest release.
 | jsPDF | https://github.com/parallax/jsPDF | 1.5.3 | `addImage` data-URL parsing no longer uses the ReDoS regular expressions (CVE-2021-23353, GHSA-w532-jxjh-hjhj). PNG is supported via `libs/png.js` (PNG.js, Devon Govett, MIT, from jsPDF 1.5.3 `src/libs/png.js`) and `libs/zlib.js` (pdf.js inflate, Mozilla, MIT, from jsPDF 1.5.3 `src/libs/zlib.js`). Text leading defaults to 1.15, `maxWidth` keeps existing line breaks, and justified text resets word spacing. `addJS` and link/annotation strings escape parentheses (GHSA-9vjf-qc39-jprp and the 4.2.1 free-text color injection). `jsPDF.version` in the source is still the upstream placeholder `0.0.0`. 4.x uses `class`. The Node file-read issue CVE-2025-68428 does not apply: this port has no filesystem `loadFile`. |
 | validator | https://github.com/validatorjs/validator.js | 13.15.35 | One module per function. Use `require('validator/isEmail')`, `require('validator/isURL')`, and the other validators and sanitizers. Default parameters, `Set`, `Array.from`, and the regex `s` flag on the Italian identity-card check are rewritten for Rhino. The browser bundle and the AMD/window loader tests are not included. |
+| semver | https://github.com/npm/node-semver | 7.8.6 | One module per function. Use `require('semver/valid')`, `require('semver/satisfies')`, and `require('semver/SemVer')`. Classes are constructor functions. Default parameters, spread, `Map`, `Set`, and `Symbol` are rewritten for Rhino. The CLI, `preload.js`, and the barrel `index.js` are not included. |
 
 ## Version notes
 
@@ -134,6 +136,15 @@ var isIBAN = require('validator/isIBAN');
 
 isEmail('name@example.com');
 isIBAN('DE89370400440532013000');
+```
+___
+
+``` javascript
+var valid = require('semver/valid');
+var satisfies = require('semver/satisfies');
+
+valid('1.2.3');
+satisfies('1.2.3', '^1.0.0');
 ```
 ___
 
