@@ -409,6 +409,16 @@ var suites = {
             named: attempt('slugify/slugify', function () { return typeof require('slugify/slugify'); })
         };
     },
+    jsonLogic: function () {
+        var jsonLogic = require('*/logic');
+        return {
+            equal: jsonLogic.apply({ '==': [1, 1] }, {}) === true,
+            variable: jsonLogic.apply({ var: 'total' }, { total: 12 }) === 12,
+            branch: jsonLogic.apply({ if: [true, 'yes', 'no'] }, {}) === 'yes',
+            truthy: jsonLogic.truthy([]) === false,
+            named: attempt('json-logic-js/logic', function () { return typeof require('json-logic-js/logic').apply; })
+        };
+    },
     rhinodb: function () {
         var RhinoDB = require('*/db');
         var db = new RhinoDB({

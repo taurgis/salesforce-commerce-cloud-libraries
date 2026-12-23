@@ -14,6 +14,7 @@ var libraries = [
     ['semver', 'semverCases'],
     ['bigJs', 'bigJsCases'],
     ['slugify', 'slugifyCases'],
+    ['jsonLogic', 'jsonLogicCases'],
     ['rhinodb', 'rhinoDbCases']
 ];
 
