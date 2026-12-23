@@ -1,0 +1,7 @@
+{
+  "name": "big.js",
+  "version": "7.0.1",
+  "description": "Arbitrary-precision decimal arithmetic, ported for Salesforce B2C Commerce Rhino",
+  "license": "MIT",
+  "main": "Big.js"
+}

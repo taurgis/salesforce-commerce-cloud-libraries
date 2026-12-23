@@ -32,6 +32,7 @@ Adaptations to keep:
 - **jsPDF.** The console-to-`dw/system/Logger` shim, the plugin files, and `dw/crypto/Encoding.fromBase64` in `plugins/addImage.js`.
 - **validator.** One module per function at the cartridge root, for example `require('validator/isEmail')`. Internals live in `lib/`.
 - **semver.** One module per function at the cartridge root, for example `require('semver/valid')` and `require('semver/satisfies')`. `SemVer`, `Range`, and `Comparator` are constructor functions. Internals live in `internal/`.
+- **big.js.** `require('big.js/Big')` returns the constructor. Prototype methods are one file each (`plus.js`, `div.js`, `toFixed.js`). Parse, round, and stringify live in `internal/`.
 
 ## Testing on SFCC Kite
 
@@ -46,7 +47,7 @@ pnpm -s kite run \
   --json
 ```
 
-Suites are `lodash`, `moment`, `dateFns`, `fastXml`, `chance`, `ramda`, `jsPDF`, `validator`, `semver`, and `rhinodb`. Lodash's Jest files run through `test/kite/cartridge/scripts/lodashSuite.js`; pass `--param start=` and `--param count=`. Put one library cartridge on the path at a time, because `add.js` exists in both lodash and ramda.
+Suites are `lodash`, `moment`, `dateFns`, `fastXml`, `chance`, `ramda`, `jsPDF`, `validator`, `semver`, `bigJs`, and `rhinodb`. Lodash's Jest files run through `test/kite/cartridge/scripts/lodashSuite.js`; pass `--param start=` and `--param count=`. Put one library cartridge on the path at a time, because `add.js` exists in both lodash and ramda.
 
 ## Rhino limits
 

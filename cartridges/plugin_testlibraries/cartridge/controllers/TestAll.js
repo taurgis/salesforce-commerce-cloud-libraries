@@ -12,6 +12,7 @@ var libraries = [
     ['jsPDF', 'jsPdfCases'],
     ['validator', 'validatorCases'],
     ['semver', 'semverCases'],
+    ['bigJs', 'bigJsCases'],
     ['rhinodb', 'rhinoDbCases']
 ];
 
