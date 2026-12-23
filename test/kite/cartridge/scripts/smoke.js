@@ -429,6 +429,29 @@ var suites = {
             named: attempt('json-logic-js/logic', function () { return typeof require('json-logic-js/logic').apply; })
         };
     },
+    fastJsonPatch: function () {
+        var jsonpatch = require('*/index');
+        var document = { firstName: 'Albert', lastName: 'Einstein' };
+        var patched = jsonpatch.applyPatch(document, [
+            { op: 'replace', path: '/firstName', value: 'Joachim' }
+        ]).newDocument;
+        var observed = { sku: 'SKU-100' };
+        var observer = jsonpatch.observe(observed);
+        observed.sku = 'SKU-200';
+        var generated = jsonpatch.generate(observer);
+        jsonpatch.unobserve(observed, observer);
+        return {
+            patched: patched.firstName === 'Joachim' && patched.lastName === 'Einstein',
+            pointer: jsonpatch.getValueByPointer({ person: { name: 'Marilyn' } }, '/person/name') === 'Marilyn',
+            valid: jsonpatch.validate([{ op: 'replace', path: '/sku', value: 'A' }], { sku: 'B' }) === undefined,
+            compared: jsonpatch.compare({ a: 1 }, { a: 2 })[0].op === 'replace',
+            generated: generated.length === 1 && generated[0].path === '/sku' && generated[0].value === 'SKU-200',
+            protoBlocked: attempt('proto', function () {
+                jsonpatch.applyPatch({}, [{ op: 'add', path: '/__proto__/kitePatchProbe', value: true }]);
+            }).ok === false,
+            named: attempt('fast-json-patch/index', function () { return typeof require('fast-json-patch/index').applyPatch; })
+        };
+    },
     rhinodb: function () {
         var RhinoDB = require('*/db');
         var db = new RhinoDB({
