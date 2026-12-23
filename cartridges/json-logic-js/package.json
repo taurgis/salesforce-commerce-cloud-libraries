@@ -1,0 +1,7 @@
+{
+    "name": "json-logic-js",
+    "version": "2.0.5",
+    "description": "JSON rules engine, ported for Salesforce B2C Commerce Rhino",
+    "license": "MIT",
+    "main": "logic.js"
+}
