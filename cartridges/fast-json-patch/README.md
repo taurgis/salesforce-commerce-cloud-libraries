@@ -16,7 +16,7 @@ jsonpatch.compare({ a: 1 }, { a: 2 });
 
 `observe`, `unobserve`, and `generate` load `duplex.js` on first use.
 
-On SFCC there is no `setTimeout` and no event loop. `observe` stores a snapshot. Call `generate(observer)` to collect patches. When `observe` was given a callback, `generate` calls it before returning. Keyboard, mouse, and timer delivery from the upstream browser build are not used.
+On SFCC there is no `setTimeout`, no event loop, and no DOM events. `observe` stores a snapshot. The observe callback only runs inside `generate()`. Call `generate(observer)` to collect patches. When `observe` was given a callback, `generate` calls it before returning.
 
 The public API matches fast-json-patch 3.2.0. MIT license: see `LICENSE`.
 
