@@ -38,4 +38,24 @@ describe('json-logic-js', function () {
         jsonLogic.rm_operation('twice');
         expect(function () { jsonLogic.apply({ twice: 4 }); }).toThrow('Unrecognized operation twice');
     });
+
+    test('log returns the value and writes to console when Logger is absent', function () {
+        var spy = jest.spyOn(console, 'log').mockImplementation(function () {});
+        expect(jsonLogic.apply({ log: ['promo'] })).toBe('promo');
+        expect(spy).toHaveBeenCalledWith('promo');
+        spy.mockRestore();
+    });
+
+    test('log returns the value when console is missing', function () {
+        var saved = global.console;
+        var result;
+        global.console = undefined;
+        try {
+            result = jsonLogic.apply({ log: [7] });
+        } finally {
+            global.console = saved;
+        }
+        expect(result).toBe(7);
+    });
 });
+
