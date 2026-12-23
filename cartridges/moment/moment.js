@@ -1,5918 +1,6545 @@
-/* eslint-disable */
-
 'use strict';
 
-//! moment.js
-//! version : 2.31.0
+var fieldIsAMomentObject;
+var fieldMilliseconds;
+var fieldDays;
+var fieldMonths;
+var localFormattingTokens;
+var hasOwnProp;
+var normalizeUnits;
+var isObject;
+var isObjectEmpty;
+var isArray;
+var isNumber;
+var isString;
+var fieldI;
+var fieldF;
+var fieldLocale;
+var fieldL;
+var isMoment;
+var Moment;
+var checkOverflow;
+var isDate;
+var fieldD;
+var loadCustom;
+var hooks;
+var isUndefined;
+var fieldA;
+var map;
+var getParsingFlags;
+var some;
+var fieldStrict;
+var fieldIsValid;
+var createUTC;
+var extend;
+var YEAR;
+var MONTH;
+var DATE;
+var currentDateNow;
+var currentDateArray;
+var fieldW;
+var fieldDayOfYear;
+var fieldOverflowDayOfYear;
+var createUTCDate;
+var HOUR;
+var MINUTE;
+var SECOND;
+var MILLISECOND;
+var fieldNextDay;
+var fieldUseUTC;
+var createDate;
+var fieldTzm;
+var defaults;
+var weekOfYearFromDate;
+var fieldWeek;
+var weeksInYear;
+var fieldOverflowWeeks;
+var fieldOverflowWeekday;
+var dayOfYearFromWeeks;
+var extendedIsoRegex;
+var basicIsoRegex;
+var isoDates;
+var isoTimes;
+var tzRegex;
+var rfc2822;
+var preprocessRFC2822;
+var extractFromRFC2822Strings;
+var checkWeekday;
+var calculateOffset;
+var aspNetJsonRegex;
+var locales;
+var normalizeLocale;
+var isLocaleNameSane;
+var globalLocale;
+var fieldAbbr;
+var warnAvailable;
+var warnSink;
+var deprecateSimple;
+var fieldConfig;
+var localeFamilies;
+var Locale;
+var chooseLocale;
+var clearWeekdaysParseCache;
+var isFunction;
+var fieldDayOfMonthOrdinalParseLenient;
+var fieldDayOfMonthOrdinalParse;
+var fieldOrdinalParse;
+var absRound;
+var chunkOffset;
+var toInt;
+var fieldIsUTC;
+var isLeapYear;
+var mod;
+var monthsParseProperties;
+var MONTHS_IN_FORMAT;
+var fieldMonthsShort;
+var fieldMonthsParseExact;
+var handleStrictParse;
+var fieldMonthsParse;
+var fieldLongMonthsParse;
+var fieldShortMonthsParse;
+var fieldMonthsShortStrictRegex;
+var fieldMonthsShortRegex;
+var defaultMonthsShortRegex;
+var fieldMonthsStrictRegex;
+var fieldMonthsRegex;
+var defaultMonthsRegex;
+var loadWeek;
+var matchShortOffset;
+var fieldMeridiem;
 
-(function (global, factory) {
-    module.exports = factory();
-}(this, (function () {
-    'use strict';
+var isDurationLike;
 
+var isDurationString;
 
-    var hookCallback;
+var isFromTo;
 
-    function hooks() {
-        return hookCallback.apply(null, arguments);
+var normalizeObjectUnits;
+
+var bubbleAddParts;
+
+var absCeil;
+
+var absFloor;
+
+var expandFormat;
+
+var unescapeFormat;
+
+var regexEscape;
+
+var isNumberOrStringArray;
+
+var isMomentInputObject;
+
+var daysInMonth;
+
+var prepareConfig;
+
+var getLocale;
+
+var createInvalid;
+
+var configFromISO;
+
+var configFromRFC2822;
+
+var configFromInput;
+
+var isValid;
+
+var configFromString;
+
+var configFromArray;
+
+var configFromObject;
+
+var dayOfYearFromWeekInfo;
+
+var daysInYear;
+
+var applyIsoConfig;
+
+var untruncateYear;
+
+var defaultLocaleMonthsShort;
+
+var getSetGlobalLocale;
+
+var loadLocale;
+
+var defineLocale;
+
+var baseConfig;
+
+var mergeConfigs;
+
+var setLocaleConfig;
+
+var localeMonths;
+
+var localeMonthsShort;
+
+var localeMonthsParse;
+
+var monthsRegex;
+
+var monthsShortRegex;
+
+var localeIsPM;
+
+var localeMeridiem;
+
+var clearMonthsParseCache;
+
+var addSubtract;
+
+var setMonth;
+
+var get;
+
+var set;
+
+var offsetFromString;
+
+var monthDiff;
+
+var computeMonthsParse;
+
+/**
+ * isDurationLike.
+ * @param {*} val - value
+ * @returns {*} result
+ */
+isDurationLike = function (val) {
+    return !!(val && typeof val === 'object' && val[fieldIsAMomentObject] == null && typeof val.asMilliseconds === 'function');
+};
+
+/**
+ * isDurationString.
+ * @param {*} val - value
+ * @returns {*} result
+ */
+isDurationString = function (val) {
+    return typeof val === 'string' && (/^([+-])?P/.test(val) || /^(-|\+)?(?:(\d*)[. ])?(\d+):(\d+)(?::(\d+)(\.\d*)?)?$/.test(val));
+};
+
+/**
+ * isFromTo.
+ * @param {*} val - value
+ * @returns {*} result
+ */
+isFromTo = function (val) {
+    return !!(val && typeof val === 'object' && ('from' in val || 'to' in val));
+};
+
+/**
+ * bubbleAddParts.
+ * @param {*} normalized - value
+ * @returns {*} result
+ */
+bubbleAddParts = function (normalized) {
+    var years = normalized.year || 0;
+    var quarters = normalized.quarter || 0;
+    var months = normalized.month || 0;
+    var weeks = normalized.week || normalized.isoWeek || 0;
+    var days = normalized.day || 0;
+    var hours = normalized.hour || 0;
+    var minutes = normalized.minute || 0;
+    var seconds = normalized.second || 0;
+    var milliseconds = normalized.millisecond || 0;
+    // addSubtract applies these raw parts. Do not roll hours into days or
+    // days into months: a 24-hour add must stay 24 hours across a DST shift,
+    // and adding 100 days must stay 100 days.
+    return {
+        _milliseconds: (+milliseconds) + (seconds * 1e3) + (minutes * 6e4) + (hours * 1000 * 60 * 60),
+        _days: (+days) + (weeks * 7),
+        _months: (+months) + (quarters * 3) + (years * 12)
+    };
+};
+
+/**
+ * absCeil.
+ * @param {*} number - value
+ * @returns {*} result
+ */
+absCeil = function (number) {
+    if (number < 0) {
+        return Math.floor(number);
+    }
+    return Math.ceil(number);
+};
+
+/**
+ * absFloor.
+ * @param {*} number - value
+ * @returns {*} result
+ */
+absFloor = function (number) {
+    if (number < 0) {
+        // -0 -> 0
+        return Math.ceil(number) || 0;
+    }
+    return Math.floor(number);
+};
+
+/**
+ * expandFormat.
+ * @param {*} formatInner - value
+ * @param {*} localeInner - value
+ * @returns {*} result
+ */
+expandFormat = function (formatInner, localeInner) {
+    var formatLocal = formatInner;
+    var i = 5;
+
+    /**
+     * replaceLongDateFormatTokens.
+     * @param {*} input - value
+     * @returns {*} result
+     */
+    function replaceLongDateFormatTokens(input) {
+        return localeInner.longDateFormat(input) || input;
     }
 
-    // This is done to register the method called with moment()
-    // without creating circular dependencies.
-    function setHookCallback(callback) {
-        hookCallback = callback;
-    }
-
-    function isArray(input) {
-        return (
-            input instanceof Array ||
-            Object.prototype.toString.call(input) === '[object Array]'
+    localFormattingTokens.lastIndex = 0;
+    while (i >= 0 && localFormattingTokens.test(formatLocal)) {
+        formatLocal = formatLocal.replace(
+            localFormattingTokens,
+            replaceLongDateFormatTokens
         );
+        localFormattingTokens.lastIndex = 0;
+        i -= 1;
     }
 
-    function isObject(input) {
-        // IE8 will treat undefined and null as object if it wasn't for
-        // input != null
-        return (
-            input != null &&
-            Object.prototype.toString.call(input) === '[object Object]'
-        );
+    return formatLocal;
+};
+
+/**
+ * unescapeFormat.
+ * @param {*} s - value
+ * @returns {*} result
+ */
+unescapeFormat = function (s) {
+    return regexEscape(
+        s
+            .replace('\\', '')
+            .replace(
+                /\\([)|\\(])|\[([^\][]*)]|\\(.)/g,
+                function (matched, p1, p2, p3, p4) {
+                    return p1 || p2 || p3 || p4;
+                }
+            )
+    );
+};
+
+/**
+ * regexEscape.
+ * @param {*} s - value
+ * @returns {*} result
+ */
+regexEscape = function (s) {
+    return s.replace(/[-/\\^$*+?.()|[\]{}]/g, '\\$&');
+};
+
+/**
+ * normalizeObjectUnits.
+ * @param {*} inputObject - value
+ * @returns {*} result
+ */
+normalizeObjectUnits = function (inputObject) {
+    var normalizedInput = {};
+    var normalizedProp;
+    var prop;
+
+    var ownKeys3 = Object.keys(inputObject);
+    var ownIndex3;
+    for (ownIndex3 = 0; ownIndex3 < ownKeys3.length; ownIndex3++) {
+        prop = ownKeys3[ownIndex3];
+        if (hasOwnProp(inputObject, prop)) {
+            normalizedProp = normalizeUnits(prop);
+            if (normalizedProp) {
+                normalizedInput[normalizedProp] = inputObject[prop];
+            }
+        }
     }
 
-    function hasOwnProp(a, b) {
-        return Object.prototype.hasOwnProperty.call(a, b);
+    return normalizedInput;
+};
+
+/**
+ * isMomentInputObject.
+ * @param {*} input - value
+ * @returns {*} result
+ */
+isMomentInputObject = function (input) {
+    var objectTest = isObject(input) && !isObjectEmpty(input);
+    var propertyTest = false;
+    var properties = [
+        'years',
+        'year',
+        'y',
+        'months',
+        'month',
+        'M',
+        'days',
+        'day',
+        'd',
+        'dates',
+        'date',
+        'D',
+        'hours',
+        'hour',
+        'h',
+        'minutes',
+        'minute',
+        'm',
+        'seconds',
+        'second',
+        's',
+        'milliseconds',
+        'millisecond',
+        'ms'
+    ];
+    var i;
+    var property;
+    var propertyLen = properties.length;
+
+    for (i = 0; i < propertyLen; i += 1) {
+        property = properties[i];
+        propertyTest = propertyTest || hasOwnProp(input, property);
     }
 
-    function isObjectEmpty(obj) {
-        if (Object.getOwnPropertyNames) {
-            return Object.getOwnPropertyNames(obj).length === 0;
+    return objectTest && propertyTest;
+};
+
+/**
+ * isNumberOrStringArray.
+ * @param {*} input - value
+ * @returns {*} result
+ */
+isNumberOrStringArray = function (input) {
+    var arrayTest = isArray(input);
+    var dataTypeTest = false;
+    if (arrayTest) {
+        dataTypeTest = input.filter(function (item) {
+            return !isNumber(item) && isString(input);
+        }).length === 0;
+    }
+    return arrayTest && dataTypeTest;
+};
+
+/**
+ * prepareConfig.
+ * @param {*} config - value
+ * @returns {*} result
+ */
+prepareConfig = function (config) {
+    var configLocal = config;
+    var input = configLocal[fieldI];
+    var formatInner = configLocal[fieldF];
+
+    configLocal[fieldLocale] = configLocal[fieldLocale] || getLocale(configLocal[fieldL]);
+
+    if (input === null || (formatInner === undefined && input === '')) {
+        return createInvalid({ nullInput: true });
+    }
+
+    if (typeof input === 'string') {
+        configLocal[fieldI] = input = configLocal[fieldLocale].preparse(input);
+    }
+
+    if (isMoment(input)) {
+        return new Moment(checkOverflow(input));
+    } if (isDate(input)) {
+        configLocal[fieldD] = input;
+    } else if (isArray(formatInner)) {
+        loadCustom().configFromStringAndArray(configLocal);
+    } else if (formatInner === hooks.ISO_8601) {
+        configFromISO(configLocal);
+    } else if (formatInner === hooks.RFC_2822) {
+        configFromRFC2822(configLocal);
+    } else if (formatInner) {
+        loadCustom().configFromStringAndFormat(configLocal);
+    } else {
+        configFromInput(configLocal);
+    }
+
+    if (!isValid(configLocal)) {
+        configLocal[fieldD] = null;
+    }
+
+    return configLocal;
+};
+
+/**
+ * configFromInput.
+ * @param {*} config - value
+ */
+configFromInput = function (config) {
+    var configLocal = config;
+    var input = configLocal[fieldI];
+    if (isUndefined(input)) {
+        configLocal[fieldD] = new Date(hooks.now());
+    } else if (isDate(input)) {
+        configLocal[fieldD] = new Date(input.valueOf());
+    } else if (typeof input === 'string') {
+        configFromString(configLocal);
+    } else if (isArray(input)) {
+        configLocal[fieldA] = map(input.slice(0), function (obj) {
+            return parseInt(obj, 10);
+        });
+        configFromArray(configLocal);
+    } else if (isObject(input)) {
+        configFromObject(configLocal);
+    } else if (isNumber(input)) {
+        // from milliseconds
+        configLocal[fieldD] = new Date(input);
+    } else {
+        hooks.createFromInputFallback(configLocal);
+    }
+};
+
+/**
+ * isValid.
+ * @param {*} m - value
+ * @returns {*} result
+ */
+isValid = function (m) {
+    var mLocal = m;
+    var flags = null;
+    var parsedParts = false;
+    var isNowValid = mLocal[fieldD] && !isNaN(mLocal[fieldD].getTime());
+    if (isNowValid) {
+        flags = getParsingFlags(mLocal);
+        parsedParts = some.call(flags.parsedDateParts, function (i) {
+            return i != null;
+        });
+        isNowValid = flags.overflow < 0
+            && !flags.empty
+            && !flags.invalidEra
+            && !flags.invalidMonth
+            && !flags.invalidOffset
+            && !flags.invalidWeekday
+            && !flags.weekdayMismatch
+            && !flags.nullInput
+            && !flags.invalidFormat
+            && !flags.userInvalidated
+            && (!flags.meridiem || (flags.meridiem && parsedParts));
+        if (mLocal[fieldStrict]) {
+            isNowValid = isNowValid
+                && flags.charsLeftOver === 0
+                && flags.unusedTokens.length === 0
+                && flags.bigHour === undefined;
+        }
+    }
+    if (Object.isFrozen == null || !Object.isFrozen(mLocal)) {
+        mLocal[fieldIsValid] = isNowValid;
+    } else {
+        return isNowValid;
+    }
+    return mLocal[fieldIsValid];
+};
+
+/**
+ * createInvalid.
+ * @param {*} flags - value
+ * @returns {*} result
+ */
+createInvalid = function (flags) {
+    var m = createUTC(NaN);
+    if (flags != null) {
+        extend(getParsingFlags(m), flags);
+    } else {
+        getParsingFlags(m).userInvalidated = true;
+    }
+
+    return m;
+};
+
+/**
+ * configFromArray.
+ * @param {*} config - value
+ */
+configFromArray = function (config) {
+    var configLocal = config;
+    var i;
+    var date;
+    var input = [];
+    var nowInner;
+    var currentDate;
+    var expectedWeekday;
+    var yearToUse;
+    var dateIsDefaulted;
+
+    if (configLocal[fieldD]) {
+        return;
+    }
+
+    if (
+        configLocal[fieldA][YEAR] == null
+        || configLocal[fieldA][MONTH] == null
+        || configLocal[fieldA][DATE] == null
+    ) {
+        nowInner = currentDateNow(configLocal);
+        currentDate = currentDateArray(configLocal, nowInner);
+    }
+
+    // compute day of the year from weeks and weekdays
+    if (configLocal[fieldW] && configLocal[fieldA][DATE] == null && configLocal[fieldA][MONTH] == null) {
+        dayOfYearFromWeekInfo(configLocal, currentDateArray(configLocal, nowInner, true));
+    }
+
+    // if the day of the year is set, figure out what it is
+    if (configLocal[fieldDayOfYear] != null) {
+        yearToUse = configLocal[fieldA][YEAR] != null ? configLocal[fieldA][YEAR] : currentDate[YEAR];
+
+        if (
+            configLocal[fieldDayOfYear] > daysInYear(yearToUse)
+            || configLocal[fieldDayOfYear] === 0
+        ) {
+            getParsingFlags(configLocal)[fieldOverflowDayOfYear] = true;
+        }
+
+        date = createUTCDate(yearToUse, 0, configLocal[fieldDayOfYear]);
+        configLocal[fieldA][MONTH] = date.getUTCMonth();
+        configLocal[fieldA][DATE] = date.getUTCDate();
+    }
+
+    dateIsDefaulted = configLocal[fieldA][YEAR] == null
+        || configLocal[fieldA][MONTH] == null
+        || configLocal[fieldA][DATE] == null;
+
+    // Default to current date.
+    // * if no year, month, day of month are given, default to today
+    // * if day of month is given, default month and year
+    // * if month is given, default only year
+    // * if year is given, don't default anything
+    for (i = 0; i < 3 && configLocal[fieldA][i] == null; ++i) {
+        configLocal[fieldA][i] = input[i] = currentDate[i];
+    }
+
+    // Zero out whatever was not defaulted, including time
+    for (; i < 7; i++) {
+        if (configLocal[fieldA][i] == null) {
+            configLocal[fieldA][i] = input[i] = i === 2 ? 1 : 0;
         } else {
-            var k;
-            for (k in obj) {
-                if (hasOwnProp(obj, k)) {
-                    return false;
+            configLocal[fieldA][i] = input[i] = configLocal[fieldA][i];
+        }
+    }
+
+    // Check for 24:00:00.000
+    if (
+        configLocal[fieldA][HOUR] === 24
+        && configLocal[fieldA][MINUTE] === 0
+        && configLocal[fieldA][SECOND] === 0
+        && configLocal[fieldA][MILLISECOND] === 0
+    ) {
+        configLocal[fieldNextDay] = true;
+        configLocal[fieldA][HOUR] = 0;
+    }
+
+    configLocal[fieldD] = (configLocal[fieldUseUTC] ? createUTCDate : createDate).apply(
+        null,
+        input
+    );
+    expectedWeekday = configLocal[fieldUseUTC]
+        ? configLocal[fieldD].getUTCDay()
+        : configLocal[fieldD].getDay();
+
+    // Apply timezone offset from input. The actual utcOffset can be changed
+    // with parseZone.
+    if (configLocal[fieldTzm] != null) {
+        configLocal[fieldD].setUTCMinutes(configLocal[fieldD].getUTCMinutes() - configLocal[fieldTzm]);
+    }
+
+    if (configLocal[fieldNextDay]) {
+        configLocal[fieldA][HOUR] = 24;
+    }
+
+    // check for mismatching day of week
+    if (
+        configLocal[fieldW]
+        && typeof configLocal[fieldW].d !== 'undefined'
+        && !dateIsDefaulted
+        && configLocal[fieldW].d !== expectedWeekday
+    ) {
+        getParsingFlags(configLocal).weekdayMismatch = true;
+    }
+};
+
+/**
+ * dayOfYearFromWeekInfo.
+ * @param {*} config - value
+ * @param {*} currentDate - value
+ */
+dayOfYearFromWeekInfo = function (config, currentDate) {
+    var configLocal = config;
+    var w; var weekYear; var week; var weekday; var dow; var doy; var temp; var weekdayOverflow; var
+        curWeek;
+
+    w = configLocal[fieldW];
+    if (w.GG != null || w.W != null || w.E != null) {
+        dow = 1;
+        doy = 4;
+
+        // TODO: We need to take the current isoWeekYear, but that depends on
+        // how we interpret now (local, utc, fixed offset). So create
+        // a now version of current config (take local/utc/offset flags, and
+        // create now).
+        weekYear = defaults(
+            w.GG,
+            configLocal[fieldA][YEAR],
+            weekOfYearFromDate(
+                currentDate[YEAR],
+                currentDate[MONTH],
+                currentDate[DATE],
+                1,
+                4
+            ).year
+        );
+        week = defaults(w.W, 1);
+        weekday = defaults(w.E, 1);
+        if (weekday < 1 || weekday > 7) {
+            weekdayOverflow = true;
+        }
+    } else {
+        dow = configLocal[fieldLocale][fieldWeek].dow;
+        doy = configLocal[fieldLocale][fieldWeek].doy;
+
+        curWeek = weekOfYearFromDate(
+            currentDate[YEAR],
+            currentDate[MONTH],
+            currentDate[DATE],
+            dow,
+            doy
+        );
+
+        weekYear = defaults(w.gg, configLocal[fieldA][YEAR], curWeek.year);
+
+        // Default to current week.
+        week = defaults(w.w, curWeek.week);
+
+        if (w.d != null) {
+            // weekday -- low day numbers are considered next week
+            weekday = w.d;
+            if (weekday < 0 || weekday > 6) {
+                weekdayOverflow = true;
+            }
+        } else if (w.e != null) {
+            // local weekday -- counting starts from beginning of week
+            weekday = w.e + dow;
+            if (w.e < 0 || w.e > 6) {
+                weekdayOverflow = true;
+            }
+        } else {
+            // default to beginning of week
+            weekday = dow;
+        }
+    }
+    if (week < 1 || week > weeksInYear(weekYear, dow, doy)) {
+        getParsingFlags(configLocal)[fieldOverflowWeeks] = true;
+    } else if (weekdayOverflow != null) {
+        getParsingFlags(configLocal)[fieldOverflowWeekday] = true;
+    } else {
+        temp = dayOfYearFromWeeks(weekYear, week, weekday, dow, doy);
+        configLocal[fieldA][YEAR] = temp.year;
+        configLocal[fieldDayOfYear] = temp.dayOfYear;
+    }
+};
+
+/**
+ * configFromObject.
+ * @param {*} config - value
+ */
+configFromObject = function (config) {
+    var configLocal = config;
+    if (configLocal[fieldD]) {
+        return;
+    }
+
+    var i = normalizeObjectUnits(configLocal[fieldI]);
+    var dayOrDate = i.day === undefined ? i.date : i.day;
+    configLocal[fieldA] = map(
+        [i.year, i.month, dayOrDate, i.hour, i.minute, i.second, i.millisecond],
+        function (obj) {
+            return obj && parseInt(obj, 10);
+        }
+    );
+
+    configFromArray(configLocal);
+};
+
+/**
+ * configFromISO.
+ * @param {*} config - value
+ */
+configFromISO = function (config) {
+    var configLocal = config;
+    var i;
+    var l;
+    var string = configLocal[fieldI];
+    var match = extendedIsoRegex.exec(string) || basicIsoRegex.exec(string);
+    var allowTime;
+    var dateFormat;
+    var timeFormat;
+    var tzFormat;
+    var isoDatesLen = isoDates.length;
+    var isoTimesLen = isoTimes.length;
+
+    if (match) {
+        getParsingFlags(configLocal).iso = true;
+        for (i = 0, l = isoDatesLen; i < l; i++) {
+            if (isoDates[i][1].exec(match[1])) {
+                dateFormat = isoDates[i][0];
+                allowTime = isoDates[i][2] !== false;
+                break;
+            }
+        }
+        if (dateFormat == null) {
+            configLocal[fieldIsValid] = false;
+            return;
+        }
+        if (match[3]) {
+            for (i = 0, l = isoTimesLen; i < l; i++) {
+                if (isoTimes[i][1].exec(match[3])) {
+                    // match[2] should be 'T' or space
+                    timeFormat = (match[2] || ' ') + isoTimes[i][0];
+                    break;
                 }
             }
-            return true;
-        }
-    }
-
-    function isUndefined(input) {
-        return input === void 0;
-    }
-
-    function isNumber(input) {
-        return (
-            typeof input === 'number' ||
-            Object.prototype.toString.call(input) === '[object Number]'
-        );
-    }
-
-    function isDate(input) {
-        return (
-            input instanceof Date ||
-            Object.prototype.toString.call(input) === '[object Date]'
-        );
-    }
-
-    function map(arr, fn) {
-        var res = [],
-            i,
-            arrLen = arr.length;
-        for (i = 0; i < arrLen; ++i) {
-            res.push(fn(arr[i], i));
-        }
-        return res;
-    }
-
-    function extend(a, b) {
-        for (var i in b) {
-            if (hasOwnProp(b, i)) {
-                a[i] = b[i];
+            if (timeFormat == null) {
+                configLocal[fieldIsValid] = false;
+                return;
             }
         }
+        if (!allowTime && timeFormat != null) {
+            configLocal[fieldIsValid] = false;
+            return;
+        }
+        if (match[4]) {
+            if (tzRegex.exec(match[4])) {
+                tzFormat = 'Z';
+            } else {
+                configLocal[fieldIsValid] = false;
+                return;
+            }
+        }
+        configLocal[fieldF] = dateFormat + (timeFormat || '') + (tzFormat || '');
+        applyIsoConfig(configLocal);
+    } else {
+        configLocal[fieldIsValid] = false;
+    }
+};
 
-        if (hasOwnProp(b, 'toString')) {
-            a.toString = b.toString;
+/**
+ * untruncateYear.
+ * @param {*} yearStr - value
+ * @returns {*} result
+ */
+untruncateYear = function (yearStr) {
+    var year = parseInt(yearStr, 10);
+    if (year <= 49) {
+        return 2000 + year;
+    } if (year <= 999) {
+        return 1900 + year;
+    }
+    return year;
+};
+
+/**
+ * configFromRFC2822.
+ * @param {*} config - value
+ */
+configFromRFC2822 = function (config) {
+    var configLocal = config;
+    var match = rfc2822.exec(preprocessRFC2822(configLocal[fieldI]));
+    var parsedArray;
+    if (match) {
+        parsedArray = extractFromRFC2822Strings(
+            match[4],
+            match[3],
+            match[2],
+            match[5],
+            match[6],
+            match[7]
+        );
+        if (!checkWeekday(match[1], parsedArray, configLocal)) {
+            return;
         }
 
-        if (hasOwnProp(b, 'valueOf')) {
-            a.valueOf = b.valueOf;
+        configLocal[fieldA] = parsedArray;
+        configLocal[fieldTzm] = calculateOffset(match[8], match[9], match[10]);
+
+        configLocal[fieldD] = createUTCDate.apply(null, configLocal[fieldA]);
+        configLocal[fieldD].setUTCMinutes(configLocal[fieldD].getUTCMinutes() - configLocal[fieldTzm]);
+
+        getParsingFlags(configLocal).rfc2822 = true;
+    } else {
+        configLocal[fieldIsValid] = false;
+    }
+};
+
+/**
+ * configFromString.
+ * @param {*} config - value
+ */
+configFromString = function (config) {
+    var configLocal = config;
+    var matched = aspNetJsonRegex.exec(configLocal[fieldI]);
+    if (matched !== null) {
+        configLocal[fieldD] = new Date(+matched[1]);
+        return;
+    }
+
+    configFromISO(configLocal);
+    if (configLocal[fieldIsValid] === false) {
+        delete configLocal[fieldIsValid];
+    } else {
+        return;
+    }
+
+    configFromRFC2822(configLocal);
+    if (configLocal[fieldIsValid] === false) {
+        delete configLocal[fieldIsValid];
+    } else {
+        return;
+    }
+
+    if (configLocal[fieldStrict]) {
+        configLocal[fieldIsValid] = false;
+    } else {
+        // Final attempt, use Input Fallback
+        hooks.createFromInputFallback(configLocal);
+    }
+};
+
+/**
+ * loadLocale.
+ * @param {*} name - value
+ * @returns {*} result
+ */
+loadLocale = function (name) {
+    var oldLocale = null;
+    var aliasedRequire;
+    var normalizedName;
+
+    // Preserve exact custom locale names before trying the canonical built-in name.
+    // Use hasOwnProp rather than a plain lookup so that names like "__proto__",
+    // "constructor", or "prototype" can't resolve to an inherited Object.prototype
+    // property instead of a real (or missing) locale entry.
+    if (hasOwnProp(locales, name)) {
+        return locales[name];
+    }
+
+    normalizedName = normalizeLocale(name);
+    if (hasOwnProp(locales, normalizedName)) {
+        return locales[normalizedName];
+    }
+
+    // TODO: Find a better way to register and load all the locales in Node
+    if (
+        typeof module !== 'undefined'
+        && module
+        && module.exports
+        && isLocaleNameSane(normalizedName)
+    ) {
+        try {
+            oldLocale = globalLocale[fieldAbbr];
+            aliasedRequire = require;
+            aliasedRequire('./locale/' + normalizedName);
+            getSetGlobalLocale(oldLocale);
+        } catch (e) {
+            // mark as not found to avoid repeating expensive file require call causing high CPU
+            // when trying to find en-US, en_US, en-us for every format call
+            locales[normalizedName] = null; // null means not found
+        }
+    }
+    if (hasOwnProp(locales, normalizedName)) {
+        return locales[normalizedName];
+    }
+    return null;
+};
+
+/**
+ * getSetGlobalLocale.
+ * @param {*} key - value
+ * @param {*} values - value
+ * @returns {*} result
+ */
+getSetGlobalLocale = function (key, values) {
+    var data;
+    if (key) {
+        if (isUndefined(values)) {
+            data = getLocale(key);
+        } else {
+            data = defineLocale(key, values);
         }
 
+        if (data) {
+            // moment.duration._locale = moment._locale = data;
+            globalLocale = data;
+        } else if (warnAvailable()) {
+            // warn user if arguments are passed but the locale could not be set
+            warnSink(
+                'Locale ' + key + ' not found. Did you forget to load it?'
+            );
+        }
+    }
+
+    return globalLocale[fieldAbbr];
+};
+
+/**
+ * defineLocale.
+ * @param {*} name - value
+ * @param {*} config - value
+ * @returns {*} result
+ */
+defineLocale = function (name, config) {
+    var configLocal = config;
+    if (configLocal !== null) {
+        var localeInner;
+        var parentConfig = baseConfig;
+        configLocal.abbr = name;
+        if (locales[name] != null) {
+            deprecateSimple(
+                'defineLocaleOverride',
+                'use moment.updateLocale(localeName, config) to change '
+                    + 'an existing locale. moment.defineLocale(localeName, '
+                    + 'config) should only be used for creating a new locale '
+                    + 'See http://momentjs.com/guides/#/warnings/define-locale/ for more info.'
+            );
+            parentConfig = locales[name][fieldConfig];
+        } else if (configLocal.parentLocale != null) {
+            if (locales[configLocal.parentLocale] != null) {
+                parentConfig = locales[configLocal.parentLocale][fieldConfig];
+            } else {
+                localeInner = loadLocale(configLocal.parentLocale);
+                if (localeInner != null) {
+                    parentConfig = localeInner[fieldConfig];
+                } else {
+                    if (!localeFamilies[configLocal.parentLocale]) {
+                        localeFamilies[configLocal.parentLocale] = [];
+                    }
+                    localeFamilies[configLocal.parentLocale].push({
+                        name: name,
+                        config: configLocal
+                    });
+                    return null;
+                }
+            }
+        }
+        locales[name] = new Locale(mergeConfigs(parentConfig, configLocal));
+
+        if (localeFamilies[name]) {
+            localeFamilies[name].forEach(function (x) {
+                defineLocale(x.name, x.config);
+            });
+        }
+
+        // backwards compat for now: also set the locale
+        // make sure we set the locale AFTER all child locales have been
+        // created, so we won't end up with the child locale set.
+        getSetGlobalLocale(name);
+
+        return locales[name];
+    }
+    // useful for testing
+    delete locales[name];
+    return null;
+};
+
+/**
+ * getLocale.
+ * @param {*} key - value
+ * @returns {*} result
+ */
+getLocale = function (key) {
+    var keyLocal = key;
+    var localeInner;
+
+    if (keyLocal && keyLocal[fieldLocale] && keyLocal[fieldLocale][fieldAbbr]) {
+        keyLocal = keyLocal[fieldLocale][fieldAbbr];
+    }
+
+    if (!keyLocal) {
+        return globalLocale;
+    }
+
+    if (!isArray(keyLocal)) {
+        // short-circuit everything else
+        localeInner = loadLocale(keyLocal);
+        if (localeInner) {
+            return localeInner;
+        }
+        keyLocal = [keyLocal];
+    }
+
+    return chooseLocale(keyLocal);
+};
+
+/**
+ * setLocaleConfig.
+ * @param {*} config - value
+ */
+setLocaleConfig = function (config) {
+    var prop; var
+        i;
+    clearMonthsParseCache(this, config);
+    clearWeekdaysParseCache(this, config);
+    var ownKeys7 = Object.keys(config);
+    var ownIndex7;
+    for (ownIndex7 = 0; ownIndex7 < ownKeys7.length; ownIndex7++) {
+        i = ownKeys7[ownIndex7];
+        if (hasOwnProp(config, i)) {
+            prop = config[i];
+            if (isFunction(prop)) {
+                this[i] = prop;
+            } else {
+                this['_' + i] = prop;
+            }
+        }
+    }
+    this[fieldConfig] = config;
+    // Lenient ordinal parsing accepts just a number in addition to
+    // number + (possibly) stuff coming from _dayOfMonthOrdinalParse.
+    // TODO: Remove "ordinalParse" fallback in next major release.
+    this[fieldDayOfMonthOrdinalParseLenient] = new RegExp(
+        (this[fieldDayOfMonthOrdinalParse].source || this[fieldOrdinalParse].source)
+            + '|'
+            + /\d{1,2}/.source
+    );
+};
+
+/**
+ * mergeConfigs.
+ * @param {*} parentConfig - value
+ * @param {*} childConfig - value
+ * @returns {*} result
+ */
+mergeConfigs = function (parentConfig, childConfig) {
+    var res = extend({}, parentConfig);
+    var prop;
+    var ownKeys8 = Object.keys(childConfig);
+    var ownIndex8;
+    for (ownIndex8 = 0; ownIndex8 < ownKeys8.length; ownIndex8++) {
+        prop = ownKeys8[ownIndex8];
+        if (hasOwnProp(childConfig, prop)) {
+            if (isObject(parentConfig[prop]) && isObject(childConfig[prop])) {
+                res[prop] = {};
+                extend(res[prop], parentConfig[prop]);
+                extend(res[prop], childConfig[prop]);
+            } else if (childConfig[prop] != null) {
+                res[prop] = childConfig[prop];
+            } else {
+                delete res[prop];
+            }
+        }
+    }
+    var ownKeys9 = Object.keys(parentConfig);
+    var ownIndex9;
+    for (ownIndex9 = 0; ownIndex9 < ownKeys9.length; ownIndex9++) {
+        prop = ownKeys9[ownIndex9];
+        if (
+            hasOwnProp(parentConfig, prop)
+            && !hasOwnProp(childConfig, prop)
+            && isObject(parentConfig[prop])
+        ) {
+            // make sure changes to properties don't modify parent config
+            res[prop] = extend({}, res[prop]);
+        }
+    }
+    return res;
+};
+
+/**
+ * addSubtract.
+ * @param {*} mom - value
+ * @param {*} durationInner - value
+ * @param {*} isAdding - value
+ * @param {*} updateOffset - value
+ */
+addSubtract = function (mom, durationInner, isAdding, updateOffset) {
+    var updateOffsetLocal = updateOffset;
+    var milliseconds = durationInner[fieldMilliseconds];
+    var days = absRound(durationInner[fieldDays]);
+    var months = absRound(durationInner[fieldMonths]);
+    if (!mom.isValid()) {
+        return;
+    }
+    updateOffsetLocal = updateOffsetLocal == null ? true : updateOffsetLocal;
+    if (months) {
+        setMonth(mom, get(mom, 'Month') + months * isAdding);
+    }
+    if (days) {
+        set(mom, 'Date', get(mom, 'Date') + days * isAdding);
+    }
+    if (milliseconds) {
+        mom[fieldD].setTime(mom[fieldD].valueOf() + milliseconds * isAdding);
+    }
+    if (updateOffsetLocal) {
+        hooks.updateOffset(mom, days || months);
+    }
+};
+
+/**
+ * offsetFromString.
+ * @param {*} matcher - value
+ * @param {*} string - value
+ * @returns {*} result
+ */
+offsetFromString = function (matcher, string) {
+    var matches = (string || '').match(matcher);
+    var chunk;
+    var parts;
+    var minutes;
+
+    if (matches === null) {
+        return null;
+    }
+
+    chunk = matches[matches.length - 1] || [];
+    parts = (chunk + '').match(chunkOffset) || ['-', 0, 0];
+    minutes = +(parts[1] * 60) + toInt(parts[2]);
+
+    if (
+        toInt(parts[2]) > 59
+        || (parts[0] === '+' ? minutes > 14 * 60 : minutes > 12 * 60)
+    ) {
+        return null;
+    }
+
+    return (function () {
+        if (minutes === 0) {
+            return (0);
+        }
+        return (parts[0] === '+' ? minutes : -minutes);
+    }.call(this));
+};
+
+/**
+ * monthDiff.
+ * @param {*} a - value
+ * @param {*} b - value
+ * @returns {*} result
+ */
+monthDiff = function (a, b) {
+    if (a.date() < b.date()) {
+        // end-of-month calculations work correct when the start month has more
+        // days than the end month.
+        return -monthDiff(b, a);
+    }
+    // difference in months
+    var wholeMonthDiff = (b.year() - a.year()) * 12 + (b.month() - a.month());
+    // b is in (anchor - 1 month, anchor + 1 month)
+    var anchor = a.clone().add(wholeMonthDiff, 'months');
+    var anchor2;
+    var adjust;
+
+    if (b - anchor < 0) {
+        anchor2 = a.clone().add(wholeMonthDiff - 1, 'months');
+        // linear across the month
+        adjust = (b - anchor) / (anchor - anchor2);
+    } else {
+        anchor2 = a.clone().add(wholeMonthDiff + 1, 'months');
+        // linear across the month
+        adjust = (b - anchor) / (anchor2 - anchor);
+    }
+
+    // check for negative zero, return zero if negative zero
+    return -(wholeMonthDiff + adjust) || 0;
+};
+
+/**
+ * get.
+ * @param {*} mom - value
+ * @param {*} unit - value
+ * @returns {*} result
+ */
+get = function (mom, unit) {
+    if (!mom.isValid()) {
+        return NaN;
+    }
+
+    var d = mom[fieldD];
+    var isUTC = mom[fieldIsUTC];
+
+    switch (unit) {
+        case 'Milliseconds':
+            return isUTC ? d.getUTCMilliseconds() : d.getMilliseconds();
+        case 'Seconds':
+            return isUTC ? d.getUTCSeconds() : d.getSeconds();
+        case 'Minutes':
+            return isUTC ? d.getUTCMinutes() : d.getMinutes();
+        case 'Hours':
+            return isUTC ? d.getUTCHours() : d.getHours();
+        case 'Date':
+            return isUTC ? d.getUTCDate() : d.getDate();
+        case 'Day':
+            return isUTC ? d.getUTCDay() : d.getDay();
+        case 'Month':
+            return isUTC ? d.getUTCMonth() : d.getMonth();
+        case 'FullYear':
+            return isUTC ? d.getUTCFullYear() : d.getFullYear();
+        default:
+            return NaN; // Just in case
+    }
+};
+
+/**
+ * set.
+ * @param {*} mom - value
+ * @param {*} unit - value
+ * @param {*} value - value
+ */
+set = function (mom, unit, value) {
+    var d; var isUTC; var year; var month; var
+        date;
+
+    if (!mom.isValid() || isNaN(value)) {
+        return;
+    }
+
+    d = mom[fieldD];
+    isUTC = mom[fieldIsUTC];
+
+    switch (unit) {
+        case 'Milliseconds':
+            if (isUTC) {
+                d.setUTCMilliseconds(value);
+            } else {
+                d.setMilliseconds(value);
+            }
+            return;
+        case 'Seconds':
+            if (isUTC) {
+                d.setUTCSeconds(value);
+            } else {
+                d.setSeconds(value);
+            }
+            return;
+        case 'Minutes':
+            if (isUTC) {
+                d.setUTCMinutes(value);
+            } else {
+                d.setMinutes(value);
+            }
+            return;
+        case 'Hours':
+            if (isUTC) {
+                d.setUTCHours(value);
+            } else {
+                d.setHours(value);
+            }
+            return;
+        case 'Date':
+            if (isUTC) {
+                d.setUTCDate(value);
+            } else {
+                d.setDate(value);
+            }
+            return;
+        case 'FullYear':
+            break; // See below ...
+        default:
+            return; // Just in case
+    }
+
+    year = value;
+    month = mom.month();
+    date = mom.date();
+    date = date === 29 && month === 1 && !isLeapYear(year) ? 28 : date;
+    if (isUTC) {
+        d.setUTCFullYear(year, month, date);
+    } else {
+        d.setFullYear(year, month, date);
+    }
+};
+
+/**
+ * localeIsPM.
+ * @param {*} input - value
+ * @returns {*} result
+ */
+localeIsPM = function (input) {
+    // IE8 Quirks Mode & IE7 Standards Mode do not allow accessing strings like arrays
+    // Using charAt should be more compatible.
+    return (input + '').toLowerCase().charAt(0) === 'p';
+};
+
+/**
+ * localeMeridiem.
+ * @param {*} hours - value
+ * @param {*} minutes - value
+ * @param {*} isLower - value
+ * @returns {*} result
+ */
+localeMeridiem = function (hours, minutes, isLower) {
+    if (hours > 11) {
+        return isLower ? 'pm' : 'PM';
+    }
+    return isLower ? 'am' : 'AM';
+};
+
+/**
+ * daysInMonth.
+ * @param {*} year - value
+ * @param {*} month - value
+ * @returns {*} result
+ */
+daysInMonth = function (year, month) {
+    var yearLocal = year;
+    if (isNaN(yearLocal) || isNaN(month)) {
+        return NaN;
+    }
+    var modMonth = mod(month, 12);
+    yearLocal += (month - modMonth) / 12;
+    return (function () {
+        if (modMonth === 1) {
+            return (isLeapYear(yearLocal)
+                ? 29
+                : 28);
+        }
+        return (31 - ((modMonth % 7) % 2));
+    }.call(this));
+};
+
+/**
+ * clearMonthsParseCache.
+ * @param {*} localeInner - value
+ * @param {*} config - value
+ */
+clearMonthsParseCache = function (localeInner, config) {
+    var localeLocal = localeInner;
+    var i; var
+        prop;
+    for (i = 0; i < monthsParseProperties.length; i++) {
+        prop = monthsParseProperties[i];
+        if (!hasOwnProp(config, prop)) {
+            delete localeLocal['_' + prop];
+        }
+    }
+};
+
+/**
+ * localeMonths.
+ * @param {*} m - value
+ * @param {*} formatInner - value
+ * @returns {*} result
+ */
+localeMonths = function (m, formatInner) {
+    if (!m) {
+        return isArray(this[fieldMonths])
+            ? this[fieldMonths]
+            : this[fieldMonths].standalone;
+    }
+    return (function () {
+        if (isArray(this[fieldMonths])) {
+            return (this[fieldMonths][m.month()]);
+        }
+        return (this[fieldMonths][
+            (this[fieldMonths].isFormat || MONTHS_IN_FORMAT).test(formatInner)
+                ? 'format'
+                : 'standalone'
+        ][m.month()]);
+    }.call(this));
+};
+
+/**
+ * localeMonthsShort.
+ * @param {*} m - value
+ * @param {*} formatInner - value
+ * @returns {*} result
+ */
+localeMonthsShort = function (m, formatInner) {
+    if (!m) {
+        return isArray(this[fieldMonthsShort])
+            ? this[fieldMonthsShort]
+            : this[fieldMonthsShort].standalone;
+    }
+    return (function () {
+        if (isArray(this[fieldMonthsShort])) {
+            return (this[fieldMonthsShort][m.month()]);
+        }
+        return (this[fieldMonthsShort][
+            MONTHS_IN_FORMAT.test(formatInner) ? 'format' : 'standalone'
+        ][m.month()]);
+    }.call(this));
+};
+
+/**
+ * localeMonthsParse.
+ * @param {*} monthName - value
+ * @param {*} formatInner - value
+ * @param {*} strict - value
+ * @returns {*} result
+ */
+localeMonthsParse = function (monthName, formatInner, strict) {
+    var i; var mom; var
+        regex;
+
+    if (this[fieldMonthsParseExact]) {
+        return handleStrictParse.call(this, monthName, formatInner, strict);
+    }
+
+    if (!this[fieldMonthsParse]) {
+        this[fieldMonthsParse] = [];
+        this[fieldLongMonthsParse] = [];
+        this[fieldShortMonthsParse] = [];
+    }
+
+    // TODO: add sorting
+    // Sorting makes sure if one month (or abbr) is a prefix of another
+    // see sorting in computeMonthsParse
+    for (i = 0; i < 12; i++) {
+        // make the regex if we don't have it already
+        mom = createUTC([2000, i]);
+        if (strict && !this[fieldLongMonthsParse][i]) {
+            this[fieldLongMonthsParse][i] = new RegExp(
+                '^' + this.months(mom, '').replace('.', '') + '$',
+                'i'
+            );
+            this[fieldShortMonthsParse][i] = new RegExp(
+                '^' + this.monthsShort(mom, '').replace('.', '') + '$',
+                'i'
+            );
+        }
+        if (!strict && !this[fieldMonthsParse][i]) {
+            regex = '^' + this.months(mom, '') + '|^' + this.monthsShort(mom, '');
+            this[fieldMonthsParse][i] = new RegExp(regex.replace('.', ''), 'i');
+        }
+        // test the regex
+        if (
+            strict
+            && formatInner === 'MMMM'
+            && this[fieldLongMonthsParse][i].test(monthName)
+        ) {
+            return i;
+        } if (
+            strict
+            && formatInner === 'MMM'
+            && this[fieldShortMonthsParse][i].test(monthName)
+        ) {
+            return i;
+        } if (!strict && this[fieldMonthsParse][i].test(monthName)) {
+            return i;
+        }
+    }
+    return null;
+};
+
+/**
+ * setMonth.
+ * @param {*} mom - value
+ * @param {*} value - value
+ * @returns {*} result
+ */
+setMonth = function (mom, value) {
+    var valueLocal = value;
+    if (!mom.isValid()) {
+        // No op
+        return mom;
+    }
+
+    if (typeof valueLocal === 'string') {
+        if (/^\d+$/.test(valueLocal)) {
+            valueLocal = toInt(valueLocal);
+        } else {
+            valueLocal = mom.localeData().monthsParse(valueLocal);
+            // TODO: Another silent failure?
+            if (!isNumber(valueLocal)) {
+                return mom;
+            }
+        }
+    }
+
+    var month = valueLocal;
+    var date = mom.date();
+
+    date = date < 29 ? date : Math.min(date, daysInMonth(mom.year(), month));
+    if (mom[fieldIsUTC]) {
+        mom[fieldD].setUTCMonth(month, date);
+    } else {
+        mom[fieldD].setMonth(month, date);
+    }
+    return mom;
+};
+
+/**
+ * monthsShortRegex.
+ * @param {*} isStrict - value
+ * @returns {*} result
+ */
+monthsShortRegex = function (isStrict) {
+    if (this[fieldMonthsParseExact]) {
+        if (!hasOwnProp(this, '_monthsRegex')) {
+            computeMonthsParse.call(this);
+        }
+        if (isStrict) {
+            return this[fieldMonthsShortStrictRegex];
+        }
+        return this[fieldMonthsShortRegex];
+    }
+    if (!hasOwnProp(this, '_monthsShortRegex')) {
+        this[fieldMonthsShortRegex] = defaultMonthsShortRegex;
+    }
+    return this[fieldMonthsShortStrictRegex] && isStrict
+        ? this[fieldMonthsShortStrictRegex]
+        : this[fieldMonthsShortRegex];
+};
+
+/**
+ * monthsRegex.
+ * @param {*} isStrict - value
+ * @returns {*} result
+ */
+monthsRegex = function (isStrict) {
+    if (this[fieldMonthsParseExact]) {
+        if (!hasOwnProp(this, '_monthsRegex')) {
+            computeMonthsParse.call(this);
+        }
+        if (isStrict) {
+            return this[fieldMonthsStrictRegex];
+        }
+        return this[fieldMonthsRegex];
+    }
+    if (!hasOwnProp(this, '_monthsRegex')) {
+        this[fieldMonthsRegex] = defaultMonthsRegex;
+    }
+    return this[fieldMonthsStrictRegex] && isStrict
+        ? this[fieldMonthsStrictRegex]
+        : this[fieldMonthsRegex];
+};
+
+/**
+ * computeMonthsParse.
+ */
+computeMonthsParse = function () {
+    /**
+     * cmpLenRev.
+     * @param {*} a - value
+     * @param {*} b - value
+     * @returns {*} result
+     */
+    function cmpLenRev(a, b) {
+        return b.length - a.length;
+    }
+
+    var shortPieces = [];
+    var longPieces = [];
+    var mixedPieces = [];
+    var i;
+    var mom;
+    var shortP;
+    var longP;
+    for (i = 0; i < 12; i++) {
+        // make the regex if we don't have it already
+        mom = createUTC([2000, i]);
+        shortP = regexEscape(this.monthsShort(mom, ''));
+        longP = regexEscape(this.months(mom, ''));
+        shortPieces.push(shortP);
+        longPieces.push(longP);
+        mixedPieces.push(longP);
+        mixedPieces.push(shortP);
+    }
+    // Sorting makes sure if one month (or abbr) is a prefix of another it
+    // will match the longer piece.
+    shortPieces.sort(cmpLenRev);
+    longPieces.sort(cmpLenRev);
+    mixedPieces.sort(cmpLenRev);
+
+    this[fieldMonthsRegex] = new RegExp('^(' + mixedPieces.join('|') + ')', 'i');
+    this[fieldMonthsShortRegex] = this[fieldMonthsRegex];
+    this[fieldMonthsStrictRegex] = new RegExp(
+        '^(' + longPieces.join('|') + ')',
+        'i'
+    );
+    this[fieldMonthsShortStrictRegex] = new RegExp(
+        '^(' + shortPieces.join('|') + ')',
+        'i'
+    );
+};
+
+/**
+ * daysInYear.
+ * @param {*} year - value
+ * @returns {*} result
+ */
+daysInYear = function (year) {
+    return isLeapYear(year) ? 366 : 365;
+};
+
+/**
+ * applyIsoConfig.
+ * @param {*} config - value
+ */
+applyIsoConfig = function (config) {
+    var configLocal = config;
+    var match = extendedIsoRegex.exec(configLocal[fieldI]) || basicIsoRegex.exec(configLocal[fieldI]);
+    var dateFormat;
+    var allowTime;
+    var i;
+    var date = match[1];
+    var time = match[3];
+    var flags = getParsingFlags(configLocal);
+
+    for (i = 0; i < isoDates.length; i++) {
+        if (isoDates[i][1].exec(date)) {
+            dateFormat = isoDates[i][0];
+            allowTime = isoDates[i][2] !== false;
+            break;
+        }
+    }
+    if (dateFormat && dateFormat.indexOf('W') !== -1) {
+        var timeFormat = null;
+        var tzFormat = null;
+        var isoTimesLen = isoTimes.length;
+        if (time) {
+            for (i = 0; i < isoTimesLen; i++) {
+                if (isoTimes[i][1].exec(time)) {
+                    timeFormat = (match[2] || ' ') + isoTimes[i][0];
+                    break;
+                }
+            }
+            if (timeFormat == null) {
+                configLocal[fieldIsValid] = false;
+                return;
+            }
+        }
+        if (!allowTime && timeFormat != null) {
+            configLocal[fieldIsValid] = false;
+            return;
+        }
+        if (match[4]) {
+            if (tzRegex.exec(match[4])) {
+                tzFormat = 'Z';
+            } else {
+                configLocal[fieldIsValid] = false;
+                return;
+            }
+        }
+        configLocal[fieldF] = dateFormat + (timeFormat || '') + (tzFormat || '');
+        loadWeek();
+        loadCustom().configFromStringAndFormat(configLocal);
+        return;
+    }
+
+    configLocal[fieldA] = [null, null, null, null, null, null, null];
+    if (dateFormat === 'YYYY-MM-DD' || dateFormat === 'YYYYYY-MM-DD') {
+        configLocal[fieldA][0] = toInt(date.slice(0, date.length - 6));
+        configLocal[fieldA][1] = toInt(date.slice(-5, -3)) - 1;
+        configLocal[fieldA][2] = toInt(date.slice(-2));
+    } else if (dateFormat === 'YYYYMMDD' || dateFormat === 'YYYYYYMMDD') {
+        configLocal[fieldA][0] = toInt(date.slice(0, date.length - 4));
+        configLocal[fieldA][1] = toInt(date.slice(-4, -2)) - 1;
+        configLocal[fieldA][2] = toInt(date.slice(-2));
+    } else if (dateFormat === 'YYYY-DDD' || dateFormat === 'YYYYDDD') {
+        configLocal[fieldA][0] = toInt(date.slice(0, 4));
+        configLocal[fieldDayOfYear] = toInt(date.slice(-3));
+    } else if (dateFormat === 'YYYY-MM' || dateFormat === 'YYYYMM') {
+        configLocal[fieldA][0] = toInt(date.slice(0, 4));
+        configLocal[fieldA][1] = toInt(date.slice(-2)) - 1;
+    } else if (dateFormat === 'YYYY') {
+        configLocal[fieldA][0] = toInt(date);
+    }
+
+    if (time) {
+        if (!allowTime) {
+            configLocal[fieldIsValid] = false;
+            return;
+        }
+        if (time.indexOf(':') !== -1) {
+            configLocal[fieldA][3] = toInt(time.slice(0, 2));
+            if (time.length >= 5) {
+                configLocal[fieldA][4] = toInt(time.slice(3, 5));
+            }
+            if (time.length >= 8) {
+                configLocal[fieldA][5] = toInt(time.slice(6, 8));
+            }
+        } else {
+            configLocal[fieldA][3] = toInt(time.slice(0, 2));
+            if (time.length >= 4) {
+                configLocal[fieldA][4] = toInt(time.slice(2, 4));
+            }
+            if (time.length >= 6) {
+                configLocal[fieldA][5] = toInt(time.slice(4, 6));
+            }
+        }
+        if (time.indexOf('.') !== -1 || time.indexOf(',') !== -1) {
+            configLocal[fieldA][6] = toInt(('0.' + time.split(/[.,]/)[1]) * 1000);
+        }
+    }
+
+    if (match[4]) {
+        configLocal[fieldUseUTC] = true;
+        configLocal[fieldTzm] = match[4].replace(/\s/g, '') === 'Z' ? 0 : offsetFromString(matchShortOffset, match[4]);
+        if (configLocal[fieldTzm] === null) {
+            flags.invalidOffset = match[4];
+        }
+    }
+
+    flags.parsedDateParts = configLocal[fieldA].slice(0);
+    flags.meridiem = configLocal[fieldMeridiem];
+    configFromArray(configLocal);
+    checkOverflow(configLocal);
+};
+
+fieldA = '_a';
+
+fieldAbbr = '_abbr';
+
+var fieldCalendar = '_calendar';
+
+var fieldChangeInProgress = '_changeInProgress';
+
+fieldConfig = '_config';
+
+fieldD = '_d';
+
+fieldDayOfMonthOrdinalParse = '_dayOfMonthOrdinalParse';
+
+fieldDayOfMonthOrdinalParseLenient = '_dayOfMonthOrdinalParseLenient';
+
+fieldDayOfYear = '_dayOfYear';
+
+fieldDays = '_days';
+
+var fieldDefaultDatePartsNow = '_defaultDatePartsNow';
+
+fieldF = '_f';
+
+var fieldGetDefaultDateParts = '_getDefaultDateParts';
+
+fieldI = '_i';
+
+var fieldInvalidDate = '_invalidDate';
+
+fieldIsAMomentObject = '_isAMomentObject';
+
+var fieldIsDSTShifted = '_isDSTShifted';
+
+var fieldIsDefaultDatePartsForWeek = '_isDefaultDatePartsForWeek';
+
+var fieldIsPm = '_isPm';
+
+fieldIsUTC = '_isUTC';
+
+fieldIsValid = '_isValid';
+
+fieldL = '_l';
+
+fieldLocale = '_locale';
+
+var fieldLongDateFormat = '_longDateFormat';
+
+var fieldLongDateFormatCache = '_longDateFormatCache';
+
+fieldLongMonthsParse = '_longMonthsParse';
+
+fieldMeridiem = '_meridiem';
+
+var fieldMeridiemParse = '_meridiemParse';
+
+fieldMilliseconds = '_milliseconds';
+
+fieldMonths = '_months';
+
+fieldMonthsParse = '_monthsParse';
+
+fieldMonthsParseExact = '_monthsParseExact';
+
+fieldMonthsRegex = '_monthsRegex';
+
+fieldMonthsShort = '_monthsShort';
+
+fieldMonthsShortRegex = '_monthsShortRegex';
+
+fieldMonthsShortStrictRegex = '_monthsShortStrictRegex';
+
+fieldMonthsStrictRegex = '_monthsStrictRegex';
+
+fieldNextDay = '_nextDay';
+
+var fieldOffset = '_offset';
+
+var fieldOrdinal = '_ordinal';
+
+fieldOrdinalParse = '_ordinalParse';
+
+fieldOverflowDayOfYear = '_overflowDayOfYear';
+
+fieldOverflowWeekday = '_overflowWeekday';
+
+fieldOverflowWeeks = '_overflowWeeks';
+
+var fieldPf = '_pf';
+
+var fieldRelativeTime = '_relativeTime';
+
+fieldShortMonthsParse = '_shortMonthsParse';
+
+fieldStrict = '_strict';
+
+fieldTzm = '_tzm';
+
+fieldUseUTC = '_useUTC';
+
+fieldW = '_w';
+
+fieldWeek = '_week';
+
+var weekModule = null;
+
+var durationModule = null;
+
+var customModule = null;
+
+var calendarModule = null;
+
+var defaultLocaleWeekdays = 'Sunday_Monday_Tuesday_Wednesday_Thursday_Friday_Saturday'.split('_');
+
+var defaultLocaleWeekdaysShort = 'Sun_Mon_Tue_Wed_Thu_Fri_Sat'.split('_');
+
+var defaultLocaleWeekdaysMin = 'Su_Mo_Tu_We_Th_Fr_Sa'.split('_');
+
+var defaultLocaleWeek = { dow: 0, doy: 6 };
+
+var configIsValid = null;
+
+/**
+ * Load the week, era, and weekday bundle once.
+ * @returns {Object} week bundle
+ */
+loadWeek = function () {
+    if (!weekModule) {
+        weekModule = require('./lib/week.js');
+    }
+    return weekModule;
+};
+
+/**
+ * Load the duration bundle once.
+ * @returns {Object} duration bundle
+ */
+function loadDuration() {
+    if (!durationModule) {
+        durationModule = require('./lib/duration.js');
+    }
+    return durationModule;
+}
+
+/**
+ * Load custom-format parsing once.
+ * @returns {Object} custom-format bundle
+ */
+loadCustom = function () {
+    if (!customModule) {
+        customModule = require('./lib/custom-format.js');
+    }
+    return customModule;
+};
+
+/**
+ * Load calendar helpers once.
+ * @returns {Object} calendar bundle
+ */
+function loadCalendar() {
+    if (!calendarModule) {
+        calendarModule = require('./lib/calendar.js');
+    }
+    return calendarModule;
+}
+
+/**
+ * Send a deprecation or locale warning to the platform logger when it exists.
+ * @param {string} message - warning text
+ * @returns {void}
+ */
+warnSink = function (message) {
+    var Logger;
+    try {
+        Logger = require('dw/system/Logger');
+    } catch (err) {
+        Logger = null;
+    }
+    if (Logger && typeof Logger.warn === 'function') {
+        Logger.warn(String(message));
+    }
+};
+
+/**
+ * Whether a warning sink can run.
+ * @returns {boolean} true when a warning can be written
+ */
+warnAvailable = function () {
+    return true;
+};
+
+/**
+ * Drop weekday parse caches after the week bundle has created them.
+ * @param {Object} localeInner - locale
+ * @param {Object} config - locale config
+ */
+clearWeekdaysParseCache = function (localeInner, config) {
+    if (weekModule) {
+        weekModule.clearWeekdaysParseCache(localeInner, config);
+    }
+};
+
+/**
+ * Load week tokens when a format string needs them.
+ * @param {string} formatInner - format string
+ * @returns {void}
+ */
+function ensureFormatUnits(formatInner) {
+    var text = String(formatInner || '');
+    var tokensInner = text.match(/(\[[^\]]*\])|(\\.)|(eHHmm|[Hh]mm(ss)?|Mo|MM?M?M?|Do|DDDo|DD?D?D?|ddd?d?|do?|w[o|w]?|W[o|W]?|Qo?|N{1,5}|YYYYYY|YYYYY|YYYY|YY|yo?|gg(ggg?)?|GG(GGG?)?|e|E|a|A|hh?|HH?|kk?|mm?|ss?|S{1,9}|x|X|zz?|ZZ?|.)/g) || [];
+    var i;
+    var tokenInner;
+    for (i = 0; i < tokensInner.length; i++) {
+        tokenInner = tokensInner[i];
+        if (tokenInner.charAt(0) !== '[' && tokenInner.charAt(0) !== '\\') {
+            if (/^(d|dd|ddd|dddd|do|e|E|w|ww|wo|W|WW|Wo|gg|gggg|ggggg|GG|GGGG|GGGGG|N|NN|NNN|NNNN|NNNNN|y|yy|yyy|yyyy|yo|eHHmm)$/.test(tokenInner)) {
+                loadWeek();
+                return;
+            }
+        }
+    }
+}
+
+/**
+ * Bridge a week-bundle function.
+ * @param {string} name - export name
+ * @returns {Function} wrapper
+ */
+function weekMethod(name) {
+    return function () {
+        return loadWeek()[name].apply(this, arguments);
+    };
+}
+
+weekOfYearFromDate = function () {
+    return loadWeek().weekOfYearFromDate.apply(null, arguments);
+};
+
+weeksInYear = function () {
+    return loadWeek().weeksInYear.apply(null, arguments);
+};
+
+dayOfYearFromWeeks = function () {
+    return loadWeek().dayOfYearFromWeeks.apply(null, arguments);
+};
+
+var lazyCalendar = function () { return loadCalendar().calendar.apply(this, arguments); };
+
+var lazyFrom = function () { return loadDuration().from.apply(this, arguments); };
+
+var lazyFromNow = function () { return loadDuration().fromNow.apply(this, arguments); };
+
+var lazyTo = function () { return loadDuration().to.apply(this, arguments); };
+
+var lazyToNow = function () { return loadDuration().toNow.apply(this, arguments); };
+
+var lazyEraName = weekMethod('getEraName');
+
+var lazyEraNarrow = weekMethod('getEraNarrow');
+
+var lazyEraAbbr = weekMethod('getEraAbbr');
+
+var lazyEraYear = weekMethod('getEraYear');
+
+var lazyWeekYear = weekMethod('getSetWeekYear');
+
+var lazyIsoWeekYear = weekMethod('getSetISOWeekYear');
+
+var lazyWeek = weekMethod('getSetWeek');
+
+var lazyIsoWeek = weekMethod('getSetISOWeek');
+
+var lazyWeeksInYear = weekMethod('getWeeksInYear');
+
+var lazyWeeksInWeekYear = weekMethod('getWeeksInWeekYear');
+
+var lazyIsoWeeksInYear = weekMethod('getISOWeeksInYear');
+
+var lazyIsoWeeksInISOWeekYear = weekMethod('getISOWeeksInISOWeekYear');
+
+var lazyDay = weekMethod('getSetDayOfWeek');
+
+var lazyWeekday = weekMethod('getSetLocaleDayOfWeek');
+
+var lazyIsoWeekday = weekMethod('getSetISODayOfWeek');
+
+var lazyLocaleEras = weekMethod('localeEras');
+
+var lazyLocaleErasParse = weekMethod('localeErasParse');
+
+var lazyLocaleErasConvertYear = weekMethod('localeErasConvertYear');
+
+var lazyErasAbbrRegex = weekMethod('erasAbbrRegex');
+
+var lazyErasNameRegex = weekMethod('erasNameRegex');
+
+var lazyErasNarrowRegex = weekMethod('erasNarrowRegex');
+
+var lazyLocaleWeek = weekMethod('localeWeek');
+
+var lazyFirstDayOfYear = weekMethod('localeFirstDayOfYear');
+
+var lazyFirstDayOfWeek = weekMethod('localeFirstDayOfWeek');
+
+var lazyLocaleWeekdays = weekMethod('localeWeekdays');
+
+var lazyLocaleWeekdaysMin = weekMethod('localeWeekdaysMin');
+
+var lazyLocaleWeekdaysShort = weekMethod('localeWeekdaysShort');
+
+var lazyLocaleWeekdaysParse = weekMethod('localeWeekdaysParse');
+
+var lazyWeekdaysRegex = weekMethod('weekdaysRegex');
+
+var lazyWeekdaysShortRegex = weekMethod('weekdaysShortRegex');
+
+var lazyWeekdaysMinRegex = weekMethod('weekdaysMinRegex');
+
+/**
+ * Shift a moment by a whole number of minutes without building a duration.
+ * @param {Object} mom - moment
+ * @param {number} minutes - minute delta
+ */
+function shiftMinutes(mom, minutes) {
+    mom[fieldD].setTime(mom[fieldD].valueOf() + minutes * 60000);
+}
+
+/**
+ * Build the millisecond, day, and month parts used by add and subtract.
+ * @param {*} val - amount, unit object, duration, or duration string
+ * @param {string} period - unit for a numeric amount
+ * @returns {Object} add parts
+ */
+function durationForAdd(val, period) {
+    var input = val;
+    var normalized;
+    if (isDurationLike(val) || isDurationString(val) || isFromTo(val)) {
+        return loadDuration().createDuration(val, period);
+    }
+    if (typeof val === 'number' || (typeof val === 'string' && val !== '' && !isNaN(+val))) {
+        input = {};
+        if (period) {
+            input[period] = +val;
+        } else {
+            input.milliseconds = +val;
+        }
+    } else if (val == null) {
+        input = {};
+    }
+    normalized = normalizeObjectUnits(input);
+    return bubbleAddParts(normalized);
+}
+
+/**
+ * Whether a value is already a duration.
+ * @param {*} val - candidate
+ * @returns {boolean} true for a duration
+ */
+
+/**
+ * Whether a string is an ISO or clock duration.
+ * @param {*} val - candidate
+ * @returns {boolean} true for a duration string
+ */
+
+/**
+ * Whether an object describes a span between two moments.
+ * @param {*} val - candidate
+ * @returns {boolean} true for a from/to object
+ */
+
+/**
+ * Convert unit fields into the parts addSubtract applies.
+ * @param {Object} normalized - normalized units
+ * @returns {Object} add parts
+ */
+
+/**
+ * Bubble mixed duration parts the same way Moment durations do.
+ * @param {Object} parts - add parts
+ * @returns {Object} parts
+ */
+
+/* create/date-from-array.js */
+/**
+ * createDate.
+ * @param {*} y - value
+ * @param {*} m - value
+ * @param {*} d - value
+ * @param {*} h - value
+ * @param {*} M - value
+ * @param {*} s - value
+ * @param {*} ms - value
+ * @returns {*} result
+ */
+createDate = function (y, m, d, h, M, s, ms) {
+    // can't just apply() to create a date:
+    // https://stackoverflow.com/q/181348
+    var date;
+    // the date constructor remaps years 0-99 to 1900-1999
+    if (y < 100 && y >= 0) {
+        // preserve leap years using a full 400 year cycle, then reset
+        date = new Date(y + 400, m, d, h, M, s, ms);
+        if (isFinite(date.getFullYear())) {
+            date.setFullYear(y);
+        }
+    } else {
+        date = new Date(y, m, d, h, M, s, ms);
+    }
+
+    return date;
+};
+
+/**
+ * createUTCDate.
+ * @param {*} y - value
+ * @returns {*} result
+ */
+createUTCDate = function (y) {
+    var date; var
+        args;
+    // the Date.UTC function remaps years 0-99 to 1900-1999
+    if (y < 100 && y >= 0) {
+        args = Array.prototype.slice.call(arguments);
+        // preserve leap years using a full 400 year cycle, then reset
+        args[0] = y + 400;
+        date = new Date(Date.UTC.apply(null, args));
+        if (isFinite(date.getUTCFullYear())) {
+            date.setUTCFullYear(y);
+        }
+    } else {
+        date = new Date(Date.UTC.apply(null, arguments));
+    }
+
+    return date;
+};
+
+/* create/parsing-flags.js */
+/**
+ * defaultParsingFlags.
+ * @returns {*} result
+ */
+function defaultParsingFlags() {
+    // We need to deep clone this object.
+    return {
+        empty: false,
+        unusedTokens: [],
+        unusedInput: [],
+        overflow: -2,
+        charsLeftOver: 0,
+        nullInput: false,
+        invalidEra: null,
+        invalidMonth: null,
+        invalidOffset: null,
+        invalidFormat: false,
+        userInvalidated: false,
+        iso: false,
+        parsedDateParts: [],
+        era: null,
+        meridiem: null,
+        rfc2822: false,
+        weekdayMismatch: false
+    };
+}
+
+/**
+ * getParsingFlags.
+ * @param {*} m - value
+ * @returns {*} result
+ */
+getParsingFlags = function (m) {
+    var mLocal = m;
+    if (mLocal[fieldPf] == null) {
+        mLocal[fieldPf] = defaultParsingFlags();
+    }
+    return mLocal[fieldPf];
+};
+
+/* locale/constructor.js */
+/**
+ * Locale.
+ * @param {*} config - value
+ */
+Locale = function (config) {
+    if (config != null) {
+        this.set(config);
+    }
+};
+
+/* locale/invalid.js */
+var defaultInvalidDate = 'Invalid date';
+
+/**
+ * invalidDate.
+ * @returns {*} result
+ */
+function invalidDate() {
+    return this[fieldInvalidDate];
+}
+
+/* locale/ordinal.js */
+var defaultOrdinal = '%d';
+
+var defaultDayOfMonthOrdinalParse = /\d{1,2}/;
+
+/**
+ * ordinal.
+ * @param {*} number - value
+ * @returns {*} result
+ */
+function ordinal(number) {
+    return this[fieldOrdinal].replace('%d', number);
+}
+
+/* locale/pre-post-format.js */
+/**
+ * preParsePostFormat.
+ * @param {*} string - value
+ * @returns {*} result
+ */
+function preParsePostFormat(string) {
+    return string;
+}
+
+/* moment/creation-data.js */
+/**
+ * creationData.
+ * @returns {*} result
+ */
+function creationData() {
+    return {
+        input: this[fieldI],
+        format: this[fieldF],
+        locale: this[fieldLocale],
+        isUTC: this[fieldIsUTC],
+        strict: this[fieldStrict]
+    };
+}
+
+/* moment/now.js */
+var now = function () {
+    return Date.now ? Date.now() : +new Date();
+};
+
+/* moment/to-type.js */
+/**
+ * valueOf.
+ * @returns {*} result
+ */
+function valueOf() {
+    return this[fieldD].valueOf() - (this[fieldOffset] || 0) * 60000;
+}
+
+/**
+ * unix.
+ * @returns {*} result
+ */
+function unix() {
+    return Math.floor(this.valueOf() / 1000);
+}
+
+/**
+ * toDate.
+ * @returns {*} result
+ */
+function toDate() {
+    return new Date(this.valueOf());
+}
+
+/**
+ * toArray.
+ * @returns {*} result
+ */
+function toArray() {
+    var m = this;
+    return [
+        m.year(),
+        m.month(),
+        m.date(),
+        m.hour(),
+        m.minute(),
+        m.second(),
+        m.millisecond()
+    ];
+}
+
+/**
+ * toObject.
+ * @returns {*} result
+ */
+function toObject() {
+    var m = this;
+    return {
+        years: m.year(),
+        months: m.month(),
+        date: m.date(),
+        hours: m.hours(),
+        minutes: m.minutes(),
+        seconds: m.seconds(),
+        milliseconds: m.milliseconds()
+    };
+}
+
+/**
+ * toJSON.
+ * @returns {*} result
+ */
+function toJSON() {
+    // new Date(NaN).toJSON() === null
+    return this.isValid() ? this.toISOString() : null;
+}
+
+/* units/constants.js */
+YEAR = 0;
+
+MONTH = 1;
+
+DATE = 2;
+
+HOUR = 3;
+
+MINUTE = 4;
+
+SECOND = 5;
+
+MILLISECOND = 6;
+
+var WEEK = 7;
+
+var WEEKDAY = 8;
+
+/* utils/abs-ceil.js */
+
+/* utils/abs-floor.js */
+
+/* utils/abs-round.js */
+/**
+ * absRound.
+ * @param {*} number - value
+ * @returns {*} result
+ */
+absRound = function (number) {
+    if (number < 0) {
+        return Math.round(-1 * number) * -1;
+    }
+    return Math.round(number);
+};
+
+/* utils/defaults.js */
+// Pick the first defined of two or three arguments.
+/**
+ * defaults.
+ * @param {*} a - value
+ * @param {*} b - value
+ * @param {*} c - value
+ * @returns {*} result
+ */
+defaults = function (a, b, c) {
+    if (a != null) {
         return a;
     }
-
-    function createUTC(input, format, locale, strict) {
-        return createLocalOrUTC(input, format, locale, strict, true).utc();
+    if (b != null) {
+        return b;
     }
+    return c;
+};
 
-    function defaultParsingFlags() {
-        // We need to deep clone this object.
-        return {
-            empty: false,
-            unusedTokens: [],
-            unusedInput: [],
-            overflow: -2,
-            charsLeftOver: 0,
-            nullInput: false,
-            invalidEra: null,
-            invalidMonth: null,
-            invalidOffset: null,
-            invalidFormat: false,
-            userInvalidated: false,
-            iso: false,
-            parsedDateParts: [],
-            era: null,
-            meridiem: null,
-            rfc2822: false,
-            weekdayMismatch: false,
-        };
+/* utils/has-own-prop.js */
+/**
+ * hasOwnProp.
+ * @param {*} a - value
+ * @param {*} b - value
+ * @returns {*} result
+ */
+hasOwnProp = function (a, b) {
+    return Object.prototype.hasOwnProperty.call(a, b);
+};
+
+/* utils/hooks.js */
+
+var hookCallback;
+
+/**
+ * hooks.
+ * @returns {*} result
+ */
+hooks = function () {
+    return hookCallback.apply(null, arguments);
+};
+
+// This is done to register the method called with moment()
+// without creating circular dependencies.
+/**
+ * setHookCallback.
+ * @param {*} callback - value
+ */
+function setHookCallback(callback) {
+    hookCallback = callback;
+}
+
+/* utils/index-of.js */
+var indexOf;
+
+/* utils/is-array.js */
+/**
+ * isArray.
+ * @param {*} input - value
+ * @returns {*} result
+ */
+isArray = function (input) {
+    return (
+        input instanceof Array
+        || Object.prototype.toString.call(input) === '[object Array]'
+    );
+};
+
+/* utils/is-date.js */
+/**
+ * isDate.
+ * @param {*} input - value
+ * @returns {*} result
+ */
+isDate = function (input) {
+    return (
+        input instanceof Date
+        || Object.prototype.toString.call(input) === '[object Date]'
+    );
+};
+
+/* utils/is-function.js */
+/**
+ * isFunction.
+ * @param {*} input - value
+ * @returns {*} result
+ */
+isFunction = function (input) {
+    return (
+        (typeof Function !== 'undefined' && input instanceof Function)
+        || Object.prototype.toString.call(input) === '[object Function]'
+    );
+};
+
+/* utils/is-leap-year.js */
+/**
+ * isLeapYear.
+ * @param {*} year - value
+ * @returns {*} result
+ */
+isLeapYear = function (year) {
+    return (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
+};
+
+/* utils/is-number.js */
+/**
+ * isNumber.
+ * @param {*} input - value
+ * @returns {*} result
+ */
+isNumber = function (input) {
+    return (
+        typeof input === 'number'
+        || Object.prototype.toString.call(input) === '[object Number]'
+    );
+};
+
+/* utils/is-object-empty.js */
+
+/**
+ * isObjectEmpty.
+ * @param {*} obj - value
+ * @returns {*} result
+ */
+isObjectEmpty = function (obj) {
+    if (Object.getOwnPropertyNames) {
+        return Object.getOwnPropertyNames(obj).length === 0;
     }
-
-    function getParsingFlags(m) {
-        if (m._pf == null) {
-            m._pf = defaultParsingFlags();
-        }
-        return m._pf;
-    }
-
-    var some;
-    if (Array.prototype.some) {
-        some = Array.prototype.some;
-    } else {
-        some = function (fun) {
-            var t = Object(this),
-                len = t.length >>> 0,
-                i;
-
-            for (i = 0; i < len; i++) {
-                if (i in t && fun.call(this, t[i], i, t)) {
-                    return true;
-                }
-            }
-
+    var k;
+    var ownKeys1 = Object.keys(obj);
+    var ownIndex1;
+    for (ownIndex1 = 0; ownIndex1 < ownKeys1.length; ownIndex1++) {
+        k = ownKeys1[ownIndex1];
+        if (hasOwnProp(obj, k)) {
             return false;
+        }
+    }
+    return true;
+};
+
+/* utils/is-object.js */
+/**
+ * isObject.
+ * @param {*} input - value
+ * @returns {*} result
+ */
+isObject = function (input) {
+    // IE8 will treat undefined and null as object if it wasn't for
+    // input != null
+    return (
+        input != null
+        && Object.prototype.toString.call(input) === '[object Object]'
+    );
+};
+
+/* utils/is-string.js */
+/**
+ * isString.
+ * @param {*} input - value
+ * @returns {*} result
+ */
+isString = function (input) {
+    return typeof input === 'string' || input instanceof String;
+};
+
+/* utils/is-undefined.js */
+/**
+ * isUndefined.
+ * @param {*} input - value
+ * @returns {*} result
+ */
+isUndefined = function (input) {
+    return input === undefined;
+};
+
+/* utils/keys.js */
+
+var keys;
+
+/* utils/map.js */
+/**
+ * map.
+ * @param {*} arr - value
+ * @param {*} fn - value
+ * @returns {*} result
+ */
+map = function (arr, fn) {
+    var res = [];
+    var i;
+    var arrLen = arr.length;
+    for (i = 0; i < arrLen; ++i) {
+        res.push(fn(arr[i], i));
+    }
+    return res;
+};
+
+/* utils/mod.js */
+/**
+ * mod.
+ * @param {*} n - value
+ * @param {*} x - value
+ * @returns {*} result
+ */
+mod = function (n, x) {
+    return ((n % x) + x) % x;
+};
+
+/* utils/some.js */
+
+/* utils/to-int.js */
+
+/**
+ * toInt.
+ * @param {*} argumentForCoercion - value
+ * @returns {*} result
+ */
+toInt = function (argumentForCoercion) {
+    var coercedNumber = +argumentForCoercion;
+    var value = 0;
+
+    if (coercedNumber !== 0 && isFinite(coercedNumber)) {
+        value = absFloor(coercedNumber);
+    }
+
+    return value;
+};
+
+/* utils/zero-fill.js */
+/**
+ * zeroFill.
+ * @param {*} number - value
+ * @param {*} targetLength - value
+ * @param {*} forceSign - value
+ * @returns {*} result
+ */
+function zeroFill(number, targetLength, forceSign) {
+    var absNumber = '' + Math.abs(number);
+    var zerosToFill = targetLength - absNumber.length;
+    var sign = number >= 0;
+    var zeros = '';
+    var zeroIndex;
+    var fill = Math.max(0, zerosToFill);
+    for (zeroIndex = 0; zeroIndex < fill; zeroIndex++) {
+        zeros += '0';
+    }
+    return ((function () {
+        if (sign) {
+            return (forceSign ? '+' : '');
+        }
+        return ('-');
+    }.call(this))) + zeros + absNumber;
+}
+
+/* format/format.js */
+
+var formattingTokens = /(\[[^[]*\])|(\\e)|(\\)?(eHHmm|[Hh]mm(ss)?|Mo|MM?M?M?|Do|DDDo|DD?D?D?|ddd?d?|do?|w[o|w]?|W[o|W]?|Qo?|N{1,5}|YYYYYY|YYYYY|YYYY|YY|y{2,4}|yo?|gg(ggg?)?|GG(GGG?)?|e|E|a|A|hh?|HH?|kk?|mm?|ss?|S{1,9}|x|X|zz?|ZZ?|.)/g;
+
+localFormattingTokens = /(\[[^[]*\])|(\\)?(LTS|LT|LL?L?L?|l{1,4})/g;
+
+var formatFunctions = {};
+
+var formatTokenFunctions = {};
+
+// token:    'M'
+// padded:   ['MM', 2]
+// ordinal:  'Mo'
+// callback: function () { this.month() + 1 }
+/**
+ * addFormatToken.
+ * @param {*} tokenInner - value
+ * @param {*} padded - value
+ * @param {*} ordinalInner - value
+ * @param {*} callback - value
+ */
+function addFormatToken(tokenInner, padded, ordinalInner, callback) {
+    var func = callback;
+    if (typeof callback === 'string') {
+        func = function () {
+            return this[callback]();
         };
     }
+    if (tokenInner) {
+        formatTokenFunctions[tokenInner] = func;
+    }
+    if (padded) {
+        formatTokenFunctions[padded[0]] = function () {
+            return zeroFill(func.apply(this, arguments), padded[1], padded[2]);
+        };
+    }
+    if (ordinalInner) {
+        formatTokenFunctions[ordinalInner] = function () {
+            return this.localeData().ordinal(
+                func.apply(this, arguments),
+                tokenInner
+            );
+        };
+    }
+}
 
-    function isValid$2(m) {
-        var flags = null,
-            parsedParts = false,
-            isNowValid = m._d && !isNaN(m._d.getTime());
-        if (isNowValid) {
-            flags = getParsingFlags(m);
-            parsedParts = some.call(flags.parsedDateParts, function (i) {
-                return i != null;
-            });
-            isNowValid =
-                flags.overflow < 0 &&
-                !flags.empty &&
-                !flags.invalidEra &&
-                !flags.invalidMonth &&
-                !flags.invalidOffset &&
-                !flags.invalidWeekday &&
-                !flags.weekdayMismatch &&
-                !flags.nullInput &&
-                !flags.invalidFormat &&
-                !flags.userInvalidated &&
-                (!flags.meridiem || (flags.meridiem && parsedParts));
-            if (m._strict) {
-                isNowValid =
-                    isNowValid &&
-                    flags.charsLeftOver === 0 &&
-                    flags.unusedTokens.length === 0 &&
-                    flags.bigHour === undefined;
+/**
+ * removeFormattingTokens.
+ * @param {*} input - value
+ * @returns {*} result
+ */
+function removeFormattingTokens(input) {
+    if (input.match(/\[[\s\S]/)) {
+        return input.replace(/^\[|\]$/g, '');
+    }
+    return input.replace(/\\/g, '');
+}
+
+/**
+ * makeFormatFunction.
+ * @param {*} formatInner - value
+ * @returns {*} result
+ */
+function makeFormatFunction(formatInner) {
+    var array = formatInner.match(formattingTokens);
+    var i;
+    var length;
+
+    for (i = 0, length = array.length; i < length; i++) {
+        if (formatTokenFunctions[array[i]]) {
+            array[i] = formatTokenFunctions[array[i]];
+        } else {
+            array[i] = removeFormattingTokens(array[i]);
+        }
+    }
+
+    return function (mom) {
+        var output = '';
+        var iInner;
+        for (iInner = 0; iInner < length; iInner++) {
+            output += isFunction(array[iInner])
+                ? array[iInner].call(mom, formatInner)
+                : array[iInner];
+        }
+        return output;
+    };
+}
+
+// format date using native date object
+/**
+ * formatMoment.
+ * @param {*} m - value
+ * @param {*} formatInner - value
+ * @returns {*} result
+ */
+var formatMoment = function formatMomentInner(m, formatInner) {
+    var formatLocal = formatInner;
+    if (!m.isValid()) {
+        return m.localeData().invalidDate();
+    }
+
+    formatLocal = expandFormat(formatLocal, m.localeData());
+    var cacheKey = '$' + formatLocal;
+    if (!hasOwnProp(formatFunctions, cacheKey)) {
+        formatFunctions[cacheKey] = makeFormatFunction(formatLocal);
+    }
+
+    return formatFunctions[cacheKey](m);
+};
+
+/* locale/calendar.js */
+var defaultCalendar = {
+    sameDay: '[Today at] LT',
+    nextDay: '[Tomorrow at] LT',
+    nextWeek: 'dddd [at] LT',
+    lastDay: '[Yesterday at] LT',
+    lastWeek: '[Last] dddd [at] LT',
+    sameElse: 'L'
+};
+
+/**
+ * calendar.
+ * @param {*} key - value
+ * @param {*} mom - value
+ * @param {*} nowInner - value
+ * @returns {*} result
+ */
+function calendar(key, mom, nowInner) {
+    var output = this[fieldCalendar][key] || this[fieldCalendar].sameElse;
+    return isFunction(output) ? output.call(mom, nowInner) : output;
+}
+
+/* locale/formats.js */
+
+var defaultLongDateFormat = {
+    LTS: 'h:mm:ss A',
+    LT: 'h:mm A',
+    L: 'MM/DD/YYYY',
+    LL: 'MMMM D, YYYY',
+    LLL: 'MMMM D, YYYY h:mm A',
+    LLLL: 'dddd, MMMM D, YYYY h:mm A'
+};
+
+/**
+ * longDateFormat.
+ * @param {*} key - value
+ * @returns {*} result
+ */
+function longDateFormat(key) {
+    var formatInner = this[fieldLongDateFormat][key];
+    var formatUpper = this[fieldLongDateFormat][key.toUpperCase()];
+    var formatCache = this[fieldLongDateFormatCache];
+
+    if (formatInner || !formatUpper) {
+        return formatInner;
+    }
+
+    if (
+        formatCache
+        && formatCache[key]
+        && formatCache[key].formatUpper === formatUpper
+    ) {
+        return formatCache[key].format;
+    }
+
+    formatInner = formatUpper
+        .match(formattingTokens)
+        .map(function (tok) {
+            if (
+                tok === 'MMMM'
+                || tok === 'MM'
+                || tok === 'DD'
+                || tok === 'dddd'
+            ) {
+                return tok.slice(1);
+            }
+            return tok;
+        })
+        .join('');
+
+    if (!formatCache) {
+        formatCache = this[fieldLongDateFormatCache] = {};
+    }
+    formatCache[key] = {
+        formatUpper: formatUpper,
+        format: formatInner
+    };
+    return formatInner;
+}
+
+/* locale/relative.js */
+var defaultRelativeTime = {
+    future: 'in %s',
+    past: '%s ago',
+    s: 'a few seconds',
+    ss: '%d seconds',
+    m: 'a minute',
+    mm: '%d minutes',
+    h: 'an hour',
+    hh: '%d hours',
+    d: 'a day',
+    dd: '%d days',
+    w: 'a week',
+    ww: '%d weeks',
+    M: 'a month',
+    MM: '%d months',
+    y: 'a year',
+    yy: '%d years'
+};
+
+/**
+ * relativeTimeWithoutPostformat.
+ * @param {*} number - value
+ * @param {*} withoutSuffix - value
+ * @param {*} string - value
+ * @param {*} isFuture - value
+ * @returns {*} result
+ */
+function relativeTimeWithoutPostformat(
+    number,
+    withoutSuffix,
+    string,
+    isFuture
+) {
+    var output = this[fieldRelativeTime][string];
+    return isFunction(output)
+        ? output(number, withoutSuffix, string, isFuture)
+        : output.replace(/%d/i, number);
+}
+
+/**
+ * relativeTime.
+ * @param {*} number - value
+ * @param {*} withoutSuffix - value
+ * @param {*} string - value
+ * @param {*} isFuture - value
+ * @returns {*} result
+ */
+function relativeTime(number, withoutSuffix, string, isFuture) {
+    return this.postformat(
+        relativeTimeWithoutPostformat.call(
+            this,
+            number,
+            withoutSuffix,
+            string,
+            isFuture
+        )
+    );
+}
+
+/**
+ * pastFutureWithoutPostformat.
+ * @param {*} diffInner - value
+ * @param {*} output - value
+ * @returns {*} result
+ */
+function pastFutureWithoutPostformat(diffInner, output) {
+    var formatInner = this[fieldRelativeTime][diffInner > 0 ? 'future' : 'past'];
+    return isFunction(formatInner) ? formatInner(output) : formatInner.replace(/%s/i, output);
+}
+
+/**
+ * pastFuture.
+ * @param {*} diffInner - value
+ * @param {*} output - value
+ * @returns {*} result
+ */
+function pastFuture(diffInner, output) {
+    return this.postformat(
+        pastFutureWithoutPostformat.call(this, diffInner, output)
+    );
+}
+
+/* moment/constructor.js */
+
+// Plugins that add properties should also add the key here (null value),
+// so we can properly clone ourselves.
+var momentProperties = (hooks.momentProperties = []);
+
+var updateInProgress = false;
+
+/**
+ * copyConfig.
+ * @param {*} to - value
+ * @param {*} from - value
+ * @returns {*} result
+ */
+function copyConfig(to, from) {
+    var toLocal = to;
+    var i;
+    var prop;
+    var val;
+    var momentPropertiesLen = momentProperties.length;
+
+    if (!isUndefined(from[fieldIsAMomentObject])) {
+        toLocal[fieldIsAMomentObject] = from[fieldIsAMomentObject];
+    }
+    if (!isUndefined(from[fieldI])) {
+        toLocal[fieldI] = from[fieldI];
+    }
+    if (!isUndefined(from[fieldF])) {
+        toLocal[fieldF] = from[fieldF];
+    }
+    if (!isUndefined(from[fieldL])) {
+        toLocal[fieldL] = from[fieldL];
+    }
+    if (!isUndefined(from[fieldStrict])) {
+        toLocal[fieldStrict] = from[fieldStrict];
+    }
+    if (!isUndefined(from[fieldTzm])) {
+        toLocal[fieldTzm] = from[fieldTzm];
+    }
+    if (!isUndefined(from[fieldIsUTC])) {
+        toLocal[fieldIsUTC] = from[fieldIsUTC];
+    }
+    if (!isUndefined(from[fieldOffset])) {
+        toLocal[fieldOffset] = from[fieldOffset];
+    }
+    if (!isUndefined(from[fieldPf])) {
+        toLocal[fieldPf] = getParsingFlags(from);
+    }
+    if (!isUndefined(from[fieldLocale])) {
+        toLocal[fieldLocale] = from[fieldLocale];
+    }
+
+    if (momentPropertiesLen > 0) {
+        for (i = 0; i < momentPropertiesLen; i++) {
+            prop = momentProperties[i];
+            val = from[prop];
+            if (!isUndefined(val)) {
+                toLocal[prop] = val;
             }
         }
-        if (Object.isFrozen == null || !Object.isFrozen(m)) {
-            m._isValid = isNowValid;
-        } else {
-            return isNowValid;
-        }
-        return m._isValid;
     }
 
-    function createInvalid$1(flags) {
-        var m = createUTC(NaN);
-        if (flags != null) {
-            extend(getParsingFlags(m), flags);
-        } else {
-            getParsingFlags(m).userInvalidated = true;
-        }
+    return toLocal;
+}
 
-        return m;
+// Moment prototype object
+/**
+ * Moment.
+ * @param {*} config - value
+ */
+Moment = function (config) {
+    copyConfig(this, config);
+    this[fieldD] = new Date(config[fieldD] != null ? config[fieldD].getTime() : NaN);
+    if (!this.isValid()) {
+        this[fieldD] = new Date(NaN);
     }
-
-    // Plugins that add properties should also add the key here (null value),
-    // so we can properly clone ourselves.
-    var momentProperties = (hooks.momentProperties = []),
+    // Prevent infinite loop in case updateOffset creates new moment
+    // objects.
+    if (updateInProgress === false) {
+        updateInProgress = true;
+        hooks.updateOffset(this);
         updateInProgress = false;
-
-    function copyConfig(to, from) {
-        var i,
-            prop,
-            val,
-            momentPropertiesLen = momentProperties.length;
-
-        if (!isUndefined(from._isAMomentObject)) {
-            to._isAMomentObject = from._isAMomentObject;
-        }
-        if (!isUndefined(from._i)) {
-            to._i = from._i;
-        }
-        if (!isUndefined(from._f)) {
-            to._f = from._f;
-        }
-        if (!isUndefined(from._l)) {
-            to._l = from._l;
-        }
-        if (!isUndefined(from._strict)) {
-            to._strict = from._strict;
-        }
-        if (!isUndefined(from._tzm)) {
-            to._tzm = from._tzm;
-        }
-        if (!isUndefined(from._isUTC)) {
-            to._isUTC = from._isUTC;
-        }
-        if (!isUndefined(from._offset)) {
-            to._offset = from._offset;
-        }
-        if (!isUndefined(from._pf)) {
-            to._pf = getParsingFlags(from);
-        }
-        if (!isUndefined(from._locale)) {
-            to._locale = from._locale;
-        }
-
-        if (momentPropertiesLen > 0) {
-            for (i = 0; i < momentPropertiesLen; i++) {
-                prop = momentProperties[i];
-                val = from[prop];
-                if (!isUndefined(val)) {
-                    to[prop] = val;
-                }
-            }
-        }
-
-        return to;
     }
+};
 
-    // Moment prototype object
-    function Moment(config) {
-        copyConfig(this, config);
-        this._d = new Date(config._d != null ? config._d.getTime() : NaN);
-        if (!this.isValid()) {
-            this._d = new Date(NaN);
-        }
-        // Prevent infinite loop in case updateOffset creates new moment
-        // objects.
-        if (updateInProgress === false) {
-            updateInProgress = true;
-            hooks.updateOffset(this);
-            updateInProgress = false;
-        }
+/**
+ * isMoment.
+ * @param {*} obj - value
+ * @returns {*} result
+ */
+isMoment = function (obj) {
+    return (
+        obj instanceof Moment || (obj != null && obj[fieldIsAMomentObject] != null)
+    );
+};
+
+/**
+ * toString.
+ * @returns {*} result
+ */
+function toString() {
+    return this.clone().locale('en').format('ddd MMM DD YYYY HH:mm:ss [GMT]ZZ');
+}
+
+/**
+ * toISOString.
+ * @param {*} keepOffset - value
+ * @returns {*} result
+ */
+function toISOString(keepOffset) {
+    if (!this.isValid()) {
+        return null;
     }
-
-    function isMoment(obj) {
-        return (
-            obj instanceof Moment || (obj != null && obj._isAMomentObject != null)
+    var utc = keepOffset !== true;
+    var m = utc ? this.clone().utc() : this;
+    if (m.year() < 0 || m.year() > 9999) {
+        return formatMoment(
+            m,
+            utc
+                ? 'YYYYYY-MM-DD[T]HH:mm:ss.SSS[Z]'
+                : 'YYYYYY-MM-DD[T]HH:mm:ss.SSSZ'
         );
     }
+    if (isFunction(Date.prototype.toISOString)) {
+        // native implementation is ~50x faster, use it when we can
+        if (utc) {
+            return this.toDate().toISOString();
+        }
+        return new Date(this.valueOf() + this.utcOffset() * 60 * 1000)
+            .toISOString()
+            .replace('Z', formatMoment(m, 'Z'));
+    }
+    return formatMoment(
+        m,
+        utc ? 'YYYY-MM-DD[T]HH:mm:ss.SSS[Z]' : 'YYYY-MM-DD[T]HH:mm:ss.SSSZ'
+    );
+}
 
-    function warn(msg) {
+/**
+ * Return a human readable representation of a moment that can
+ * also be evaluated to get a new moment which is the same
+ *
+ * @link https://nodejs.org/dist/latest/docs/api/util.html#util_custom_inspect_function_on_objects
+ * @returns {string} inspect string
+ */
+function inspect() {
+    if (!this.isValid()) {
+        return 'moment.invalid(/* ' + this[fieldI] + ' */)';
+    }
+    var func = 'moment';
+    var zone = '';
+    var prefix;
+    var year;
+    var datetime;
+    var suffix;
+    if (!this.isLocal()) {
+        func = this.utcOffset() === 0 ? 'moment.utc' : 'moment.parseZone';
+        zone = 'Z';
+    }
+    prefix = '[' + func + '("]';
+    year = this.year() >= 0 && this.year() <= 9999 ? 'YYYY' : 'YYYYYY';
+    datetime = '-MM-DD[T]HH:mm:ss.SSS';
+    suffix = zone + '[")]';
+
+    return this.format(prefix + year + datetime + suffix);
+}
+
+/**
+ * format.
+ * @param {*} inputString - value
+ * @returns {*} result
+ */
+function format(inputString) {
+    var inputStringLocal = inputString;
+    if (!inputStringLocal) {
+        inputStringLocal = this.isUtc()
+            ? hooks.defaultFormatUtc
+            : hooks.defaultFormat;
+    }
+    var output = formatMoment(this, inputStringLocal);
+    return this.localeData().postformat(output);
+}
+
+/* parse/regex.js */
+var match1 = /\d/;
+
+//       0 - 9
+var match2 = /\d\d/;
+
+//      00 - 99
+var match3 = /\d{3}/;
+
+//     000 - 999
+var match4 = /\d{4}/;
+
+//    0000 - 9999
+var match6 = /[+-]?\d{6}/;
+
+// -999999 - 999999
+var match1to2 = /\d\d?/;
+
+//       0 - 99
+var match3to4 = /\d\d\d\d?/;
+
+//     999 - 9999
+var match5to6 = /\d\d\d\d\d\d?/;
+
+//   99999 - 999999
+var match1to3 = /\d{1,3}/;
+
+//       0 - 999
+var match1to4 = /\d{1,4}/;
+
+//       0 - 9999
+var match1to6 = /[+-]?\d{1,6}/;
+
+// -999999 - 999999
+var matchUnsigned = /\d+/;
+
+//       0 - inf
+var matchSigned = /[+-]?\d+/;
+
+//    -inf - inf
+var matchOffset = /Z|[+-]\d\d:?\d\d/gi;
+
+// +00:00 -00:00 +0000 -0000 or Z
+matchShortOffset = /Z|[+-]\d\d(?::?\d\d)?/gi;
+
+// +00 -00 +00:00 -00:00 +0000 -0000 or Z
+var matchTimestamp = /[+-]?\d+(\.\d{1,3})?/;
+
+// 123456789 123456789.123
+// any word (or two) characters or numbers including two/three word month in arabic.
+// includes scottish gaelic two word and hyphenated months
+var matchWord = /[0-9]{0,256}['a-z\u00A0-\u05FF\u0700-\uD7FF\uF900-\uFDCF\uFDF0-\uFF07\uFF10-\uFFEF]{1,256}|[\u0600-\u06FF/]{1,256}(\s*?[\u0600-\u06FF]{1,256}){1,2}/i;
+
+var match1to2NoLeadingZero = /^[1-9]\d?/;
+
+//         1-99
+var match1to2HasZero = /^([1-9]\d|\d)/;
+
+//           0-99
+var regexes;
+
+/**
+ * addRegexToken.
+ * @param {*} tokenInner - value
+ * @param {*} regex - value
+ * @param {*} strictRegex - value
+ */
+function addRegexToken(tokenInner, regex, strictRegex) {
+    regexes[tokenInner] = (function () {
+        if (isFunction(regex)) {
+            return (regex);
+        }
+        return (function (isStrict) {
+            return isStrict && strictRegex ? strictRegex : regex;
+        });
+    }.call(this));
+}
+
+/**
+ * getParseRegexForToken.
+ * @param {*} tokenInner - value
+ * @param {*} config - value
+ * @returns {*} result
+ */
+function getParseRegexForToken(tokenInner, config) {
+    if (!hasOwnProp(regexes, tokenInner)) {
+        return new RegExp(unescapeFormat(tokenInner));
+    }
+
+    return regexes[tokenInner](config[fieldStrict], config[fieldLocale]);
+}
+
+// Code from http://stackoverflow.com/questions/3561493/is-there-a-regexp-escape-function-in-javascript
+
+/* parse/token.js */
+
+var tokens = {};
+
+/**
+ * addParseToken.
+ * @param {*} tokenInner - value
+ * @param {*} callback - value
+ */
+function addParseToken(tokenInner, callback) {
+    var tokenLocal = tokenInner;
+    var i;
+    var func = callback;
+    var tokenLen;
+    if (typeof tokenLocal === 'string') {
+        tokenLocal = [tokenLocal];
+    }
+    if (isNumber(callback)) {
+        func = function (input, array) {
+            var arrayLocal = array;
+            arrayLocal[callback] = toInt(input);
+        };
+    }
+    tokenLen = tokenLocal.length;
+    for (i = 0; i < tokenLen; i++) {
+        tokens[tokenLocal[i]] = func;
+    }
+}
+
+/**
+ * addWeekParseToken.
+ * @param {*} tokenInner - value
+ * @param {*} callback - value
+ */
+function addWeekParseToken(tokenInner, callback) {
+    addParseToken(tokenInner, function (input, array, config, tokenName) {
+        var configLocal = config;
+        configLocal[fieldW] = configLocal[fieldW] || {};
+        callback(input, configLocal[fieldW], configLocal, tokenName);
+    });
+}
+
+/**
+ * addTimeToArrayFromToken.
+ * @param {*} tokenInner - value
+ * @param {*} input - value
+ * @param {*} config - value
+ */
+function addTimeToArrayFromToken(tokenInner, input, config) {
+    if (input != null && hasOwnProp(tokens, tokenInner)) {
+        tokens[tokenInner](input, config[fieldA], config, tokenInner);
+    }
+}
+
+/* units/aliases.js */
+
+var aliases = {
+    D: 'date',
+    dates: 'date',
+    date: 'date',
+    d: 'day',
+    days: 'day',
+    day: 'day',
+    e: 'weekday',
+    weekdays: 'weekday',
+    weekday: 'weekday',
+    E: 'isoWeekday',
+    isoweekdays: 'isoWeekday',
+    isoweekday: 'isoWeekday',
+    DDD: 'dayOfYear',
+    dayofyears: 'dayOfYear',
+    dayofyear: 'dayOfYear',
+    h: 'hour',
+    hours: 'hour',
+    hour: 'hour',
+    ms: 'millisecond',
+    milliseconds: 'millisecond',
+    millisecond: 'millisecond',
+    m: 'minute',
+    minutes: 'minute',
+    minute: 'minute',
+    M: 'month',
+    months: 'month',
+    month: 'month',
+    Q: 'quarter',
+    quarters: 'quarter',
+    quarter: 'quarter',
+    s: 'second',
+    seconds: 'second',
+    second: 'second',
+    gg: 'weekYear',
+    weekyears: 'weekYear',
+    weekyear: 'weekYear',
+    GG: 'isoWeekYear',
+    isoweekyears: 'isoWeekYear',
+    isoweekyear: 'isoWeekYear',
+    w: 'week',
+    weeks: 'week',
+    week: 'week',
+    W: 'isoWeek',
+    isoweeks: 'isoWeek',
+    isoweek: 'isoWeek',
+    y: 'year',
+    years: 'year',
+    year: 'year'
+};
+
+/**
+ * normalizeUnits.
+ * @param {*} units - value
+ * @returns {*} result
+ */
+normalizeUnits = function (units) {
+    return typeof units === 'string'
+        ? aliases[units] || aliases[units.toLowerCase()]
+        : undefined;
+};
+
+// HELPERS
+
+// MOMENTS
+
+/**
+ * getSetDayOfYear.
+ * @param {*} input - value
+ * @returns {*} result
+ */
+function getSetDayOfYear(input) {
+    var dayOfYear = Math.round(
+        (this.clone().startOf('day') - this.clone().startOf('year')) / 864e5
+    ) + 1;
+    return input == null ? dayOfYear : this.add(input - dayOfYear, 'd');
+}
+
+/* units/priorities.js */
+
+var priorities = {
+    date: 9,
+    day: 11,
+    weekday: 11,
+    isoWeekday: 11,
+    dayOfYear: 4,
+    hour: 13,
+    millisecond: 16,
+    minute: 14,
+    month: 8,
+    quarter: 7,
+    second: 15,
+    weekYear: 1,
+    isoWeekYear: 1,
+    week: 5,
+    isoWeek: 5,
+    year: 1
+};
+
+/**
+ * getPrioritizedUnits.
+ * @param {*} unitsObj - value
+ * @returns {*} result
+ */
+function getPrioritizedUnits(unitsObj) {
+    var units = [];
+    var u;
+    var ownKeys4 = Object.keys(unitsObj);
+    var ownIndex4;
+    for (ownIndex4 = 0; ownIndex4 < ownKeys4.length; ownIndex4++) {
+        u = ownKeys4[ownIndex4];
+        if (hasOwnProp(unitsObj, u)) {
+            units.push({ unit: u, priority: priorities[u] });
+        }
+    }
+    units.sort(function (a, b) {
+        return a.priority - b.priority;
+    });
+    return units;
+}
+
+// MOMENTS
+
+/**
+ * getSetQuarter.
+ * @param {*} input - value
+ * @returns {*} result
+ */
+function getSetQuarter(input) {
+    return input == null
+        ? Math.ceil((this.month() + 1) / 3)
+        : this.month((input - 1) * 3 + (this.month() % 3));
+}
+
+// MOMENTS
+
+/**
+ * getZoneAbbr.
+ * @returns {*} result
+ */
+function getZoneAbbr() {
+    return this[fieldIsUTC] ? 'UTC' : '';
+}
+
+/**
+ * getZoneName.
+ * @returns {*} result
+ */
+function getZoneName() {
+    return this[fieldIsUTC] ? 'Coordinated Universal Time' : '';
+}
+
+/* units/units.js */
+// Side effect imports
+
+/* utils/compare-arrays.js */
+
+// compare two arrays, return the number of differences
+/**
+ * compareArrays.
+ * @param {*} array1 - value
+ * @param {*} array2 - value
+ * @param {*} dontConvert - value
+ * @returns {*} result
+ */
+function compareArrays(array1, array2, dontConvert) {
+    var len = Math.min(array1.length, array2.length);
+    var lengthDiff = Math.abs(array1.length - array2.length);
+    var diffs = 0;
+    var i;
+    for (i = 0; i < len; i++) {
         if (
-            hooks.suppressDeprecationWarnings === false &&
-            typeof console !== 'undefined' &&
-            console.warn
+            (dontConvert && array1[i] !== array2[i])
+            || (!dontConvert && toInt(array1[i]) !== toInt(array2[i]))
         ) {
-            console.warn('Deprecation warning: ' + msg);
+            diffs++;
+        }
+    }
+    return diffs + lengthDiff;
+}
+
+/* utils/extend.js */
+
+/**
+ * extend.
+ * @param {*} a - value
+ * @param {*} b - value
+ * @returns {*} result
+ */
+extend = function (a, b) {
+    var aLocal = a;
+    var i;
+    var ownKeys5 = Object.keys(b);
+    var ownIndex5;
+    for (ownIndex5 = 0; ownIndex5 < ownKeys5.length; ownIndex5++) {
+        i = ownKeys5[ownIndex5];
+        if (hasOwnProp(b, i)) {
+            aLocal[i] = b[i];
         }
     }
 
-    function deprecate(msg, fn) {
-        var firstTime = true;
+    if (hasOwnProp(b, 'toString')) {
+        aLocal.toString = b.toString;
+    }
 
-        return extend(function () {
-            if (hooks.deprecationHandler != null) {
-                hooks.deprecationHandler(null, msg);
-            }
-            if (firstTime) {
-                var args = [],
-                    arg,
-                    i,
-                    key,
-                    argLen = arguments.length;
-                for (i = 0; i < argLen; i++) {
-                    arg = '';
-                    if (typeof arguments[i] === 'object') {
-                        arg += '\n[' + i + '] ';
-                        for (key in arguments[0]) {
+    if (hasOwnProp(b, 'valueOf')) {
+        aLocal.valueOf = b.valueOf;
+    }
+
+    return aLocal;
+};
+
+/* utils/is-calendar-spec.js */
+
+/**
+ * isCalendarSpec.
+ * @param {*} input - value
+ * @returns {*} result
+ */
+function isCalendarSpec(input) {
+    var objectTest = isObject(input) && !isObjectEmpty(input);
+    var propertyTest = false;
+    var properties = [
+        'sameDay',
+        'nextDay',
+        'lastDay',
+        'nextWeek',
+        'lastWeek',
+        'sameElse'
+    ];
+    var i;
+    var property;
+
+    for (i = 0; i < properties.length; i += 1) {
+        property = properties[i];
+        propertyTest = propertyTest || hasOwnProp(input, property);
+    }
+
+    return objectTest && propertyTest;
+}
+
+/* utils/is-moment-input.js */
+
+// type MomentInput = Moment | Date | string | number | (number | string)[] | MomentInputObject | void; // null | undefined
+/**
+ * isMomentInput.
+ * @param {*} input - value
+ * @returns {*} result
+ */
+function isMomentInput(input) {
+    return (
+        isMoment(input)
+        || isDate(input)
+        || isString(input)
+        || isNumber(input)
+        || isNumberOrStringArray(input)
+        || isMomentInputObject(input)
+        || input === null
+        || input === undefined
+    );
+}
+
+/* moment/clone.js */
+
+/**
+ * clone.
+ * @returns {*} result
+ */
+function clone() {
+    return new Moment(this);
+}
+
+/* moment/start-end-of.js */
+
+var MS_PER_SECOND = 1000;
+
+var MS_PER_MINUTE = 60 * MS_PER_SECOND;
+
+var MS_PER_HOUR = 60 * MS_PER_MINUTE;
+
+var MS_PER_400_YEARS = (365 * 400 + 97) * 24 * MS_PER_HOUR;
+
+// actual modulo - handles negative numbers (for dates before 1970):
+/**
+ * startOfMod.
+ * @param {*} dividend - value
+ * @param {*} divisor - value
+ * @returns {*} result
+ */
+function startOfMod(dividend, divisor) {
+    return ((dividend % divisor) + divisor) % divisor;
+}
+
+/**
+ * localStartOfDate.
+ * @param {*} y - value
+ * @param {*} m - value
+ * @param {*} d - value
+ * @returns {*} result
+ */
+function localStartOfDate(y, m, d) {
+    // the date constructor remaps years 0-99 to 1900-1999
+    if (y < 100 && y >= 0) {
+        // preserve leap years using a full 400 year cycle, then reset
+        return new Date(y + 400, m, d) - MS_PER_400_YEARS;
+    }
+    return new Date(y, m, d).valueOf();
+}
+
+/**
+ * utcStartOfDate.
+ * @param {*} y - value
+ * @param {*} m - value
+ * @param {*} d - value
+ * @returns {*} result
+ */
+function utcStartOfDate(y, m, d) {
+    // Date.UTC remaps years 0-99 to 1900-1999
+    if (y < 100 && y >= 0) {
+        // preserve leap years using a full 400 year cycle, then reset
+        return Date.UTC(y + 400, m, d) - MS_PER_400_YEARS;
+    }
+    return Date.UTC(y, m, d);
+}
+
+/**
+ * startOf.
+ * @param {*} units - value
+ * @returns {*} result
+ */
+function startOf(units) {
+    var unitsLocal = units;
+    var time; var
+        startOfDate;
+    unitsLocal = normalizeUnits(unitsLocal);
+    if (unitsLocal === undefined || unitsLocal === 'millisecond' || !this.isValid()) {
+        return this;
+    }
+
+    startOfDate = this[fieldIsUTC] ? utcStartOfDate : localStartOfDate;
+
+    switch (unitsLocal) {
+        case 'year':
+            time = startOfDate(this.year(), 0, 1);
+            break;
+        case 'quarter':
+            time = startOfDate(
+                this.year(),
+                this.month() - (this.month() % 3),
+                1
+            );
+            break;
+        case 'month':
+            time = startOfDate(this.year(), this.month(), 1);
+            break;
+        case 'week':
+            time = startOfDate(
+                this.year(),
+                this.month(),
+                this.date() - this.weekday()
+            );
+            break;
+        case 'isoWeek':
+            time = startOfDate(
+                this.year(),
+                this.month(),
+                this.date() - (this.isoWeekday() - 1)
+            );
+            break;
+        case 'day':
+        case 'date':
+            time = startOfDate(this.year(), this.month(), this.date());
+            break;
+        case 'hour':
+            time = this[fieldD].valueOf();
+            time -= startOfMod(
+                time + (this[fieldIsUTC] ? 0 : this.utcOffset() * MS_PER_MINUTE),
+                MS_PER_HOUR
+            );
+            break;
+        case 'minute':
+            time = this[fieldD].valueOf();
+            time -= startOfMod(time, MS_PER_MINUTE);
+            break;
+        case 'second':
+            time = this[fieldD].valueOf();
+            time -= startOfMod(time, MS_PER_SECOND);
+            break;
+        default:
+            break;
+    }
+
+    this[fieldD].setTime(time);
+    hooks.updateOffset(this, true);
+    return this;
+}
+
+/**
+ * endOf.
+ * @param {*} units - value
+ * @returns {*} result
+ */
+function endOf(units) {
+    var unitsLocal = units;
+    var time; var
+        startOfDate;
+    unitsLocal = normalizeUnits(unitsLocal);
+    if (unitsLocal === undefined || unitsLocal === 'millisecond' || !this.isValid()) {
+        return this;
+    }
+
+    startOfDate = this[fieldIsUTC] ? utcStartOfDate : localStartOfDate;
+
+    switch (unitsLocal) {
+        case 'year':
+            time = startOfDate(this.year() + 1, 0, 1) - 1;
+            break;
+        case 'quarter':
+            time = startOfDate(
+                this.year(),
+                this.month() - (this.month() % 3) + 3,
+                1
+            ) - 1;
+            break;
+        case 'month':
+            time = startOfDate(this.year(), this.month() + 1, 1) - 1;
+            break;
+        case 'week':
+            time = startOfDate(
+                this.year(),
+                this.month(),
+                this.date() - this.weekday() + 7
+            ) - 1;
+            break;
+        case 'isoWeek':
+            time = startOfDate(
+                this.year(),
+                this.month(),
+                this.date() - (this.isoWeekday() - 1) + 7
+            ) - 1;
+            break;
+        case 'day':
+        case 'date':
+            time = startOfDate(this.year(), this.month(), this.date() + 1) - 1;
+            break;
+        case 'hour':
+            time = this[fieldD].valueOf();
+            time
+                += MS_PER_HOUR
+                - startOfMod(
+                    time + (this[fieldIsUTC] ? 0 : this.utcOffset() * MS_PER_MINUTE),
+                    MS_PER_HOUR
+                )
+                - 1;
+            break;
+        case 'minute':
+            time = this[fieldD].valueOf();
+            time += MS_PER_MINUTE - startOfMod(time, MS_PER_MINUTE) - 1;
+            break;
+        case 'second':
+            time = this[fieldD].valueOf();
+            time += MS_PER_SECOND - startOfMod(time, MS_PER_SECOND) - 1;
+            break;
+        default:
+            break;
+    }
+
+    this[fieldD].setTime(time);
+    hooks.updateOffset(this, true);
+    return this;
+}
+
+/* utils/deprecate.js */
+
+/**
+ * warn.
+ * @param {*} msg - value
+ */
+function warn(msg) {
+    if (
+        hooks.suppressDeprecationWarnings === false
+        && warnAvailable()
+    ) {
+        warnSink('Deprecation warning: ' + msg);
+    }
+}
+
+/**
+ * deprecate.
+ * @param {*} msg - value
+ * @param {*} fn - value
+ * @returns {*} result
+ */
+function deprecate(msg, fn) {
+    var firstTime = true;
+
+    return extend(function () {
+        if (hooks.deprecationHandler != null) {
+            hooks.deprecationHandler(null, msg);
+        }
+        if (firstTime) {
+            var args = [];
+            var arg;
+            var i;
+            var key;
+            var argLen = arguments.length;
+            for (i = 0; i < argLen; i++) {
+                arg = '';
+                if (typeof arguments[i] === 'object') {
+                    arg += '\n[' + i + '] ';
+                    // for-in on null or undefined enumerates nothing. Object.keys throws.
+                    if (arguments[0] != null) {
+                        var ownKeys6 = Object.keys(arguments[0]);
+                        var ownIndex6;
+                        for (ownIndex6 = 0; ownIndex6 < ownKeys6.length; ownIndex6++) {
+                            key = ownKeys6[ownIndex6];
                             if (hasOwnProp(arguments[0], key)) {
                                 arg += key + ': ' + arguments[0][key] + ', ';
                             }
                         }
-                        arg = arg.slice(0, -2); // Remove trailing comma and space
-                    } else {
-                        arg = arguments[i];
                     }
-                    args.push(arg);
+                    arg = arg.slice(0, -2); // Remove trailing comma and space
+                } else {
+                    arg = arguments[i];
                 }
-                warn(
-                    msg +
-                        '\nArguments: ' +
-                        Array.prototype.slice.call(args).join('') +
-                        '\n' +
-                        new Error().stack
-                );
-                firstTime = false;
+                args.push(arg);
             }
-            return fn.apply(this, arguments);
-        }, fn);
-    }
-
-    var deprecations = {};
-
-    function deprecateSimple(name, msg) {
-        if (hooks.deprecationHandler != null) {
-            hooks.deprecationHandler(name, msg);
-        }
-        if (!deprecations[name]) {
-            warn(msg + '\n' + new Error().stack);
-            deprecations[name] = true;
-        }
-    }
-
-    hooks.suppressDeprecationWarnings = false;
-    hooks.deprecationHandler = null;
-
-    function isFunction(input) {
-        return (
-            (typeof Function !== 'undefined' && input instanceof Function) ||
-            Object.prototype.toString.call(input) === '[object Function]'
-        );
-    }
-
-    var aliases = {
-        D: 'date',
-        dates: 'date',
-        date: 'date',
-        d: 'day',
-        days: 'day',
-        day: 'day',
-        e: 'weekday',
-        weekdays: 'weekday',
-        weekday: 'weekday',
-        E: 'isoWeekday',
-        isoweekdays: 'isoWeekday',
-        isoweekday: 'isoWeekday',
-        DDD: 'dayOfYear',
-        dayofyears: 'dayOfYear',
-        dayofyear: 'dayOfYear',
-        h: 'hour',
-        hours: 'hour',
-        hour: 'hour',
-        ms: 'millisecond',
-        milliseconds: 'millisecond',
-        millisecond: 'millisecond',
-        m: 'minute',
-        minutes: 'minute',
-        minute: 'minute',
-        M: 'month',
-        months: 'month',
-        month: 'month',
-        Q: 'quarter',
-        quarters: 'quarter',
-        quarter: 'quarter',
-        s: 'second',
-        seconds: 'second',
-        second: 'second',
-        gg: 'weekYear',
-        weekyears: 'weekYear',
-        weekyear: 'weekYear',
-        GG: 'isoWeekYear',
-        isoweekyears: 'isoWeekYear',
-        isoweekyear: 'isoWeekYear',
-        w: 'week',
-        weeks: 'week',
-        week: 'week',
-        W: 'isoWeek',
-        isoweeks: 'isoWeek',
-        isoweek: 'isoWeek',
-        y: 'year',
-        years: 'year',
-        year: 'year',
-    };
-
-    function normalizeUnits(units) {
-        return typeof units === 'string'
-            ? aliases[units] || aliases[units.toLowerCase()]
-            : undefined;
-    }
-
-    function normalizeObjectUnits(inputObject) {
-        var normalizedInput = {},
-            normalizedProp,
-            prop;
-
-        for (prop in inputObject) {
-            if (hasOwnProp(inputObject, prop)) {
-                normalizedProp = normalizeUnits(prop);
-                if (normalizedProp) {
-                    normalizedInput[normalizedProp] = inputObject[prop];
-                }
-            }
-        }
-
-        return normalizedInput;
-    }
-
-    var priorities = {
-        date: 9,
-        day: 11,
-        weekday: 11,
-        isoWeekday: 11,
-        dayOfYear: 4,
-        hour: 13,
-        millisecond: 16,
-        minute: 14,
-        month: 8,
-        quarter: 7,
-        second: 15,
-        weekYear: 1,
-        isoWeekYear: 1,
-        week: 5,
-        isoWeek: 5,
-        year: 1,
-    };
-
-    function getPrioritizedUnits(unitsObj) {
-        var units = [],
-            u;
-        for (u in unitsObj) {
-            if (hasOwnProp(unitsObj, u)) {
-                units.push({ unit: u, priority: priorities[u] });
-            }
-        }
-        units.sort(function (a, b) {
-            return a.priority - b.priority;
-        });
-        return units;
-    }
-
-    function zeroFill(number, targetLength, forceSign) {
-        var absNumber = '' + Math.abs(number),
-            zerosToFill = targetLength - absNumber.length,
-            sign = number >= 0;
-        return (
-            (sign ? (forceSign ? '+' : '') : '-') +
-            Math.pow(10, Math.max(0, zerosToFill)).toString().substr(1) +
-            absNumber
-        );
-    }
-
-    var formattingTokens =
-            /(\[[^\[]*\])|(\\e)|(\\)?(eHHmm|[Hh]mm(ss)?|Mo|MM?M?M?|Do|DDDo|DD?D?D?|ddd?d?|do?|w[o|w]?|W[o|W]?|Qo?|N{1,5}|YYYYYY|YYYYY|YYYY|YY|y{2,4}|yo?|gg(ggg?)?|GG(GGG?)?|e|E|a|A|hh?|HH?|kk?|mm?|ss?|S{1,9}|x|X|zz?|ZZ?|.)/g,
-        localFormattingTokens = /(\[[^\[]*\])|(\\)?(LTS|LT|LL?L?L?|l{1,4})/g,
-        formatFunctions = {},
-        formatTokenFunctions = {};
-
-    // token:    'M'
-    // padded:   ['MM', 2]
-    // ordinal:  'Mo'
-    // callback: function () { this.month() + 1 }
-    function addFormatToken(token, padded, ordinal, callback) {
-        var func = callback;
-        if (typeof callback === 'string') {
-            func = function () {
-                return this[callback]();
-            };
-        }
-        if (token) {
-            formatTokenFunctions[token] = func;
-        }
-        if (padded) {
-            formatTokenFunctions[padded[0]] = function () {
-                return zeroFill(func.apply(this, arguments), padded[1], padded[2]);
-            };
-        }
-        if (ordinal) {
-            formatTokenFunctions[ordinal] = function () {
-                return this.localeData().ordinal(
-                    func.apply(this, arguments),
-                    token
-                );
-            };
-        }
-    }
-
-    function removeFormattingTokens(input) {
-        if (input.match(/\[[\s\S]/)) {
-            return input.replace(/^\[|\]$/g, '');
-        }
-        return input.replace(/\\/g, '');
-    }
-
-    function makeFormatFunction(format) {
-        var array = format.match(formattingTokens),
-            i,
-            length;
-
-        for (i = 0, length = array.length; i < length; i++) {
-            if (formatTokenFunctions[array[i]]) {
-                array[i] = formatTokenFunctions[array[i]];
-            } else {
-                array[i] = removeFormattingTokens(array[i]);
-            }
-        }
-
-        return function (mom) {
-            var output = '',
-                i;
-            for (i = 0; i < length; i++) {
-                output += isFunction(array[i])
-                    ? array[i].call(mom, format)
-                    : array[i];
-            }
-            return output;
-        };
-    }
-
-    // format date using native date object
-    function formatMoment(m, format) {
-        if (!m.isValid()) {
-            return m.localeData().invalidDate();
-        }
-
-        format = expandFormat(format, m.localeData());
-        var cacheKey = '$' + format;
-        if (!hasOwnProp(formatFunctions, cacheKey)) {
-            formatFunctions[cacheKey] = makeFormatFunction(format);
-        }
-
-        return formatFunctions[cacheKey](m);
-    }
-
-    function expandFormat(format, locale) {
-        var i = 5;
-
-        function replaceLongDateFormatTokens(input) {
-            return locale.longDateFormat(input) || input;
-        }
-
-        localFormattingTokens.lastIndex = 0;
-        while (i >= 0 && localFormattingTokens.test(format)) {
-            format = format.replace(
-                localFormattingTokens,
-                replaceLongDateFormatTokens
+            warn(
+                msg
+                    + '\nArguments: '
+                    + Array.prototype.slice.call(args).join('')
+                    + '\n'
+                    + new Error().stack
             );
-            localFormattingTokens.lastIndex = 0;
-            i -= 1;
+            firstTime = false;
         }
+        return fn.apply(this, arguments);
+    }, fn);
+}
 
-        return format;
+var deprecations = {};
+
+/**
+ * deprecateSimple.
+ * @param {*} name - value
+ * @param {*} msg - value
+ */
+deprecateSimple = function (name, msg) {
+    if (hooks.deprecationHandler != null) {
+        hooks.deprecationHandler(name, msg);
     }
-
-    var match1 = /\d/, //       0 - 9
-        match2 = /\d\d/, //      00 - 99
-        match3 = /\d{3}/, //     000 - 999
-        match4 = /\d{4}/, //    0000 - 9999
-        match6 = /[+-]?\d{6}/, // -999999 - 999999
-        match1to2 = /\d\d?/, //       0 - 99
-        match3to4 = /\d\d\d\d?/, //     999 - 9999
-        match5to6 = /\d\d\d\d\d\d?/, //   99999 - 999999
-        match1to3 = /\d{1,3}/, //       0 - 999
-        match1to4 = /\d{1,4}/, //       0 - 9999
-        match1to6 = /[+-]?\d{1,6}/, // -999999 - 999999
-        matchUnsigned = /\d+/, //       0 - inf
-        matchSigned = /[+-]?\d+/, //    -inf - inf
-        matchOffset = /Z|[+-]\d\d:?\d\d/gi, // +00:00 -00:00 +0000 -0000 or Z
-        matchShortOffset = /Z|[+-]\d\d(?::?\d\d)?/gi, // +00 -00 +00:00 -00:00 +0000 -0000 or Z
-        matchTimestamp = /[+-]?\d+(\.\d{1,3})?/, // 123456789 123456789.123
-        // any word (or two) characters or numbers including two/three word month in arabic.
-        // includes scottish gaelic two word and hyphenated months
-        matchWord =
-            /[0-9]{0,256}['a-z\u00A0-\u05FF\u0700-\uD7FF\uF900-\uFDCF\uFDF0-\uFF07\uFF10-\uFFEF]{1,256}|[\u0600-\u06FF\/]{1,256}(\s*?[\u0600-\u06FF]{1,256}){1,2}/i,
-        match1to2NoLeadingZero = /^[1-9]\d?/, //         1-99
-        match1to2HasZero = /^([1-9]\d|\d)/, //           0-99
-        regexes;
-
-    regexes = {};
-
-    function addRegexToken(token, regex, strictRegex) {
-        regexes[token] = isFunction(regex)
-            ? regex
-            : function (isStrict, localeData) {
-                  return isStrict && strictRegex ? strictRegex : regex;
-              };
+    if (!deprecations[name]) {
+        warn(msg + '\n' + new Error().stack);
+        deprecations[name] = true;
     }
+};
 
-    function getParseRegexForToken(token, config) {
-        if (!hasOwnProp(regexes, token)) {
-            return new RegExp(unescapeFormat(token));
-        }
+/* create/check-overflow.js */
 
-        return regexes[token](config._strict, config._locale);
-    }
+/**
+ * checkOverflow.
+ * @param {*} m - value
+ * @returns {*} result
+ */
+checkOverflow = function (m) {
+    var overflow;
+    var a = m[fieldA];
 
-    // Code from http://stackoverflow.com/questions/3561493/is-there-a-regexp-escape-function-in-javascript
-    function unescapeFormat(s) {
-        return regexEscape(
-            s
-                .replace('\\', '')
-                .replace(
-                    /\\(\[)|\\(\])|\[([^\]\[]*)\]|\\(.)/g,
-                    function (matched, p1, p2, p3, p4) {
-                        return p1 || p2 || p3 || p4;
+    if (a && getParsingFlags(m).overflow === -2) {
+        overflow = (function () {
+            if (a[MONTH] < 0 || a[MONTH] > 11) {
+                return (MONTH);
+            }
+            return ((function () {
+                if (a[DATE] < 1 || a[DATE] > daysInMonth(a[YEAR], a[MONTH])) {
+                    return (DATE);
+                }
+                return ((function () {
+                    if (a[HOUR] < 0
+                      || a[HOUR] > 24
+                      || (a[HOUR] === 24
+                          && (a[MINUTE] !== 0
+                              || a[SECOND] !== 0
+                              || a[MILLISECOND] !== 0))) {
+                        return (HOUR);
                     }
-                )
-        );
-    }
-
-    function regexEscape(s) {
-        return s.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&');
-    }
-
-    function absFloor(number) {
-        if (number < 0) {
-            // -0 -> 0
-            return Math.ceil(number) || 0;
-        } else {
-            return Math.floor(number);
-        }
-    }
-
-    function toInt(argumentForCoercion) {
-        var coercedNumber = +argumentForCoercion,
-            value = 0;
-
-        if (coercedNumber !== 0 && isFinite(coercedNumber)) {
-            value = absFloor(coercedNumber);
-        }
-
-        return value;
-    }
-
-    var tokens = {};
-
-    function addParseToken(token, callback) {
-        var i,
-            func = callback,
-            tokenLen;
-        if (typeof token === 'string') {
-            token = [token];
-        }
-        if (isNumber(callback)) {
-            func = function (input, array) {
-                array[callback] = toInt(input);
-            };
-        }
-        tokenLen = token.length;
-        for (i = 0; i < tokenLen; i++) {
-            tokens[token[i]] = func;
-        }
-    }
-
-    function addWeekParseToken(token, callback) {
-        addParseToken(token, function (input, array, config, token) {
-            config._w = config._w || {};
-            callback(input, config._w, config, token);
-        });
-    }
-
-    function addTimeToArrayFromToken(token, input, config) {
-        if (input != null && hasOwnProp(tokens, token)) {
-            tokens[token](input, config._a, config, token);
-        }
-    }
-
-    function isLeapYear(year) {
-        return (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
-    }
-
-    var YEAR = 0,
-        MONTH = 1,
-        DATE = 2,
-        HOUR = 3,
-        MINUTE = 4,
-        SECOND = 5,
-        MILLISECOND = 6,
-        WEEK = 7,
-        WEEKDAY = 8;
-
-    // FORMATTING
-
-    addFormatToken('Y', 0, 0, function () {
-        var y = this.year();
-        return y <= 9999 ? zeroFill(y, 4) : '+' + y;
-    });
-
-    addFormatToken(0, ['YY', 2], 0, function () {
-        return this.year() % 100;
-    });
-
-    addFormatToken(0, ['YYYY', 4], 0, 'year');
-    addFormatToken(0, ['YYYYY', 5], 0, 'year');
-    addFormatToken(0, ['YYYYYY', 6, true], 0, 'year');
-
-    // PARSING
-
-    addRegexToken('Y', matchSigned);
-    addRegexToken('YY', match1to2, match2);
-    addRegexToken('YYYY', match1to4, match4);
-    addRegexToken('YYYYY', match1to6, match6);
-    addRegexToken('YYYYYY', match1to6, match6);
-
-    addParseToken(['YYYYY', 'YYYYYY'], YEAR);
-    addParseToken('YYYY', function (input, array) {
-        array[YEAR] =
-            input.length === 2 ? hooks.parseTwoDigitYear(input) : toInt(input);
-    });
-    addParseToken('YY', function (input, array) {
-        array[YEAR] = hooks.parseTwoDigitYear(input);
-    });
-    addParseToken('Y', function (input, array) {
-        array[YEAR] = parseInt(input, 10);
-    });
-
-    // HELPERS
-
-    function daysInYear(year) {
-        return isLeapYear(year) ? 366 : 365;
-    }
-
-    // HOOKS
-
-    hooks.parseTwoDigitYear = function (input) {
-        return toInt(input) + (toInt(input) > 68 ? 1900 : 2000);
-    };
-
-    // MOMENTS
-
-    var getSetYear = makeGetSet('FullYear', true);
-
-    function getIsLeapYear() {
-        return isLeapYear(this.year());
-    }
-
-    function makeGetSet(unit, keepTime) {
-        return function (value) {
-            if (value != null) {
-                set$1(this, unit, value);
-                hooks.updateOffset(this, keepTime);
-                return this;
-            } else {
-                return get$2(this, unit);
-            }
-        };
-    }
-
-    function get$2(mom, unit) {
-        if (!mom.isValid()) {
-            return NaN;
-        }
-
-        var d = mom._d,
-            isUTC = mom._isUTC;
-
-        switch (unit) {
-            case 'Milliseconds':
-                return isUTC ? d.getUTCMilliseconds() : d.getMilliseconds();
-            case 'Seconds':
-                return isUTC ? d.getUTCSeconds() : d.getSeconds();
-            case 'Minutes':
-                return isUTC ? d.getUTCMinutes() : d.getMinutes();
-            case 'Hours':
-                return isUTC ? d.getUTCHours() : d.getHours();
-            case 'Date':
-                return isUTC ? d.getUTCDate() : d.getDate();
-            case 'Day':
-                return isUTC ? d.getUTCDay() : d.getDay();
-            case 'Month':
-                return isUTC ? d.getUTCMonth() : d.getMonth();
-            case 'FullYear':
-                return isUTC ? d.getUTCFullYear() : d.getFullYear();
-            default:
-                return NaN; // Just in case
-        }
-    }
-
-    function set$1(mom, unit, value) {
-        var d, isUTC, year, month, date;
-
-        if (!mom.isValid() || isNaN(value)) {
-            return;
-        }
-
-        d = mom._d;
-        isUTC = mom._isUTC;
-
-        switch (unit) {
-            case 'Milliseconds':
-                return void (isUTC
-                    ? d.setUTCMilliseconds(value)
-                    : d.setMilliseconds(value));
-            case 'Seconds':
-                return void (isUTC ? d.setUTCSeconds(value) : d.setSeconds(value));
-            case 'Minutes':
-                return void (isUTC ? d.setUTCMinutes(value) : d.setMinutes(value));
-            case 'Hours':
-                return void (isUTC ? d.setUTCHours(value) : d.setHours(value));
-            case 'Date':
-                return void (isUTC ? d.setUTCDate(value) : d.setDate(value));
-            // case 'Day': // Not real
-            //    return void (isUTC ? d.setUTCDay(value) : d.setDay(value));
-            // case 'Month': // Not used because we need to pass two variables
-            //     return void (isUTC ? d.setUTCMonth(value) : d.setMonth(value));
-            case 'FullYear':
-                break; // See below ...
-            default:
-                return; // Just in case
-        }
-
-        year = value;
-        month = mom.month();
-        date = mom.date();
-        date = date === 29 && month === 1 && !isLeapYear(year) ? 28 : date;
-        void (isUTC
-            ? d.setUTCFullYear(year, month, date)
-            : d.setFullYear(year, month, date));
-    }
-
-    // MOMENTS
-
-    function stringGet(units) {
-        units = normalizeUnits(units);
-        if (isFunction(this[units])) {
-            return this[units]();
-        }
-        return this;
-    }
-
-    function stringSet(units, value) {
-        if (typeof units === 'object') {
-            units = normalizeObjectUnits(units);
-            var prioritized = getPrioritizedUnits(units),
-                i,
-                prioritizedLen = prioritized.length;
-            for (i = 0; i < prioritizedLen; i++) {
-                this[prioritized[i].unit](units[prioritized[i].unit]);
-            }
-        } else {
-            units = normalizeUnits(units);
-            if (isFunction(this[units])) {
-                return this[units](value);
-            }
-        }
-        return this;
-    }
-
-    function mod$1(n, x) {
-        return ((n % x) + x) % x;
-    }
-
-    var indexOf;
-
-    if (Array.prototype.indexOf) {
-        indexOf = Array.prototype.indexOf;
-    } else {
-        indexOf = function (o) {
-            // I know
-            var i;
-            for (i = 0; i < this.length; ++i) {
-                if (this[i] === o) {
-                    return i;
-                }
-            }
-            return -1;
-        };
-    }
-
-    function daysInMonth(year, month) {
-        if (isNaN(year) || isNaN(month)) {
-            return NaN;
-        }
-        var modMonth = mod$1(month, 12);
-        year += (month - modMonth) / 12;
-        return modMonth === 1
-            ? isLeapYear(year)
-                ? 29
-                : 28
-            : 31 - ((modMonth % 7) % 2);
-    }
-
-    // FORMATTING
-
-    addFormatToken('M', ['MM', 2], 'Mo', function () {
-        return this.month() + 1;
-    });
-
-    addFormatToken('MMM', 0, 0, function (format) {
-        return this.localeData().monthsShort(this, format);
-    });
-
-    addFormatToken('MMMM', 0, 0, function (format) {
-        return this.localeData().months(this, format);
-    });
-
-    // PARSING
-
-    addRegexToken('M', match1to2, match1to2NoLeadingZero);
-    addRegexToken('MM', match1to2, match2);
-    addRegexToken('MMM', function (isStrict, locale) {
-        return locale.monthsShortRegex(isStrict);
-    });
-    addRegexToken('MMMM', function (isStrict, locale) {
-        return locale.monthsRegex(isStrict);
-    });
-
-    addParseToken(['M', 'MM'], function (input, array) {
-        array[MONTH] = toInt(input) - 1;
-    });
-
-    addParseToken(['MMM', 'MMMM'], function (input, array, config, token) {
-        var month = config._locale.monthsParse(input, token, config._strict);
-        // if we didn't find a month name, mark the date as invalid.
-        if (month != null) {
-            array[MONTH] = month;
-        } else {
-            getParsingFlags(config).invalidMonth = input;
-        }
-    });
-
-    // LOCALES
-
-    var defaultLocaleMonths =
-            'January_February_March_April_May_June_July_August_September_October_November_December'.split(
-                '_'
-            ),
-        defaultLocaleMonthsShort =
-            'Jan_Feb_Mar_Apr_May_Jun_Jul_Aug_Sep_Oct_Nov_Dec'.split('_'),
-        MONTHS_IN_FORMAT = /D[oD]?(\[[^\[\]]*\]|\s)+MMMM?/,
-        defaultMonthsShortRegex = matchWord,
-        defaultMonthsRegex = matchWord,
-        monthsParseProperties = [
-            'monthsParse',
-            'longMonthsParse',
-            'shortMonthsParse',
-            'monthsRegex',
-            'monthsShortRegex',
-            'monthsStrictRegex',
-            'monthsShortStrictRegex',
-        ];
-
-    function clearMonthsParseCache(locale, config) {
-        var i, prop;
-        for (i = 0; i < monthsParseProperties.length; i++) {
-            prop = monthsParseProperties[i];
-            if (!hasOwnProp(config, prop)) {
-                delete locale['_' + prop];
-            }
-        }
-    }
-
-    function localeMonths(m, format) {
-        if (!m) {
-            return isArray(this._months)
-                ? this._months
-                : this._months['standalone'];
-        }
-        return isArray(this._months)
-            ? this._months[m.month()]
-            : this._months[
-                  (this._months.isFormat || MONTHS_IN_FORMAT).test(format)
-                      ? 'format'
-                      : 'standalone'
-              ][m.month()];
-    }
-
-    function localeMonthsShort(m, format) {
-        if (!m) {
-            return isArray(this._monthsShort)
-                ? this._monthsShort
-                : this._monthsShort['standalone'];
-        }
-        return isArray(this._monthsShort)
-            ? this._monthsShort[m.month()]
-            : this._monthsShort[
-                  MONTHS_IN_FORMAT.test(format) ? 'format' : 'standalone'
-              ][m.month()];
-    }
-
-    function handleStrictParse$1(monthName, format, strict) {
-        var i,
-            ii,
-            mom,
-            llc = monthName.toLocaleLowerCase();
-        if (!this._monthsParse) {
-            // this is not used
-            this._monthsParse = [];
-            this._longMonthsParse = [];
-            this._shortMonthsParse = [];
-            for (i = 0; i < 12; ++i) {
-                mom = createUTC([2000, i]);
-                this._shortMonthsParse[i] = this.monthsShort(
-                    mom,
-                    ''
-                ).toLocaleLowerCase();
-                this._longMonthsParse[i] = this.months(mom, '').toLocaleLowerCase();
-            }
-        }
-
-        if (strict) {
-            if (format === 'MMM') {
-                ii = indexOf.call(this._shortMonthsParse, llc);
-                return ii !== -1 ? ii : null;
-            } else {
-                ii = indexOf.call(this._longMonthsParse, llc);
-                return ii !== -1 ? ii : null;
-            }
-        } else {
-            if (format === 'MMM') {
-                ii = indexOf.call(this._shortMonthsParse, llc);
-                if (ii !== -1) {
-                    return ii;
-                }
-                ii = indexOf.call(this._longMonthsParse, llc);
-                return ii !== -1 ? ii : null;
-            } else {
-                ii = indexOf.call(this._longMonthsParse, llc);
-                if (ii !== -1) {
-                    return ii;
-                }
-                ii = indexOf.call(this._shortMonthsParse, llc);
-                return ii !== -1 ? ii : null;
-            }
-        }
-    }
-
-    function localeMonthsParse(monthName, format, strict) {
-        var i, mom, regex;
-
-        if (this._monthsParseExact) {
-            return handleStrictParse$1.call(this, monthName, format, strict);
-        }
-
-        if (!this._monthsParse) {
-            this._monthsParse = [];
-            this._longMonthsParse = [];
-            this._shortMonthsParse = [];
-        }
-
-        // TODO: add sorting
-        // Sorting makes sure if one month (or abbr) is a prefix of another
-        // see sorting in computeMonthsParse
-        for (i = 0; i < 12; i++) {
-            // make the regex if we don't have it already
-            mom = createUTC([2000, i]);
-            if (strict && !this._longMonthsParse[i]) {
-                this._longMonthsParse[i] = new RegExp(
-                    '^' + this.months(mom, '').replace('.', '') + '$',
-                    'i'
-                );
-                this._shortMonthsParse[i] = new RegExp(
-                    '^' + this.monthsShort(mom, '').replace('.', '') + '$',
-                    'i'
-                );
-            }
-            if (!strict && !this._monthsParse[i]) {
-                regex =
-                    '^' + this.months(mom, '') + '|^' + this.monthsShort(mom, '');
-                this._monthsParse[i] = new RegExp(regex.replace('.', ''), 'i');
-            }
-            // test the regex
-            if (
-                strict &&
-                format === 'MMMM' &&
-                this._longMonthsParse[i].test(monthName)
-            ) {
-                return i;
-            } else if (
-                strict &&
-                format === 'MMM' &&
-                this._shortMonthsParse[i].test(monthName)
-            ) {
-                return i;
-            } else if (!strict && this._monthsParse[i].test(monthName)) {
-                return i;
-            }
-        }
-    }
-
-    // MOMENTS
-
-    function setMonth(mom, value) {
-        if (!mom.isValid()) {
-            // No op
-            return mom;
-        }
-
-        if (typeof value === 'string') {
-            if (/^\d+$/.test(value)) {
-                value = toInt(value);
-            } else {
-                value = mom.localeData().monthsParse(value);
-                // TODO: Another silent failure?
-                if (!isNumber(value)) {
-                    return mom;
-                }
-            }
-        }
-
-        var month = value,
-            date = mom.date();
-
-        date = date < 29 ? date : Math.min(date, daysInMonth(mom.year(), month));
-        void (mom._isUTC
-            ? mom._d.setUTCMonth(month, date)
-            : mom._d.setMonth(month, date));
-        return mom;
-    }
-
-    function getSetMonth(value) {
-        if (value != null) {
-            setMonth(this, value);
-            hooks.updateOffset(this, true);
-            return this;
-        } else {
-            return get$2(this, 'Month');
-        }
-    }
-
-    function getDaysInMonth() {
-        return daysInMonth(this.year(), this.month());
-    }
-
-    function monthsShortRegex(isStrict) {
-        if (this._monthsParseExact) {
-            if (!hasOwnProp(this, '_monthsRegex')) {
-                computeMonthsParse.call(this);
-            }
-            if (isStrict) {
-                return this._monthsShortStrictRegex;
-            } else {
-                return this._monthsShortRegex;
-            }
-        } else {
-            if (!hasOwnProp(this, '_monthsShortRegex')) {
-                this._monthsShortRegex = defaultMonthsShortRegex;
-            }
-            return this._monthsShortStrictRegex && isStrict
-                ? this._monthsShortStrictRegex
-                : this._monthsShortRegex;
-        }
-    }
-
-    function monthsRegex(isStrict) {
-        if (this._monthsParseExact) {
-            if (!hasOwnProp(this, '_monthsRegex')) {
-                computeMonthsParse.call(this);
-            }
-            if (isStrict) {
-                return this._monthsStrictRegex;
-            } else {
-                return this._monthsRegex;
-            }
-        } else {
-            if (!hasOwnProp(this, '_monthsRegex')) {
-                this._monthsRegex = defaultMonthsRegex;
-            }
-            return this._monthsStrictRegex && isStrict
-                ? this._monthsStrictRegex
-                : this._monthsRegex;
-        }
-    }
-
-    function computeMonthsParse() {
-        function cmpLenRev(a, b) {
-            return b.length - a.length;
-        }
-
-        var shortPieces = [],
-            longPieces = [],
-            mixedPieces = [],
-            i,
-            mom,
-            shortP,
-            longP;
-        for (i = 0; i < 12; i++) {
-            // make the regex if we don't have it already
-            mom = createUTC([2000, i]);
-            shortP = regexEscape(this.monthsShort(mom, ''));
-            longP = regexEscape(this.months(mom, ''));
-            shortPieces.push(shortP);
-            longPieces.push(longP);
-            mixedPieces.push(longP);
-            mixedPieces.push(shortP);
-        }
-        // Sorting makes sure if one month (or abbr) is a prefix of another it
-        // will match the longer piece.
-        shortPieces.sort(cmpLenRev);
-        longPieces.sort(cmpLenRev);
-        mixedPieces.sort(cmpLenRev);
-
-        this._monthsRegex = new RegExp('^(' + mixedPieces.join('|') + ')', 'i');
-        this._monthsShortRegex = this._monthsRegex;
-        this._monthsStrictRegex = new RegExp(
-            '^(' + longPieces.join('|') + ')',
-            'i'
-        );
-        this._monthsShortStrictRegex = new RegExp(
-            '^(' + shortPieces.join('|') + ')',
-            'i'
-        );
-    }
-
-    // FORMATTING
-
-    addFormatToken('d', 0, 'do', 'day');
-
-    addFormatToken('dd', 0, 0, function (format) {
-        return this.localeData().weekdaysMin(this, format);
-    });
-
-    addFormatToken('ddd', 0, 0, function (format) {
-        return this.localeData().weekdaysShort(this, format);
-    });
-
-    addFormatToken('dddd', 0, 0, function (format) {
-        return this.localeData().weekdays(this, format);
-    });
-
-    addFormatToken('e', 0, 0, 'weekday');
-    addFormatToken('E', 0, 0, 'isoWeekday');
-    addFormatToken('eHHmm', 0, 0, function () {
-        return (
-            '' +
-            this.weekday() +
-            zeroFill(this.hours(), 2) +
-            zeroFill(this.minutes(), 2)
-        );
-    });
-
-    // PARSING
-
-    addRegexToken('d', match1to2);
-    addRegexToken('e', match1to2);
-    addRegexToken('E', match1to2);
-    addRegexToken('eHHmm', match5to6);
-    addRegexToken('dd', function (isStrict, locale) {
-        return locale.weekdaysMinRegex(isStrict);
-    });
-    addRegexToken('ddd', function (isStrict, locale) {
-        return locale.weekdaysShortRegex(isStrict);
-    });
-    addRegexToken('dddd', function (isStrict, locale) {
-        return locale.weekdaysRegex(isStrict);
-    });
-
-    addWeekParseToken(['dd', 'ddd', 'dddd'], function (input, week, config, token) {
-        var weekday = config._locale.weekdaysParse(input, token, config._strict);
-        // if we didn't get a weekday name, mark the date as invalid
-        if (weekday != null) {
-            week.d = weekday;
-        } else {
-            getParsingFlags(config).invalidWeekday = input;
-        }
-    });
-
-    addWeekParseToken(['d', 'e', 'E'], function (input, week, config, token) {
-        week[token] = toInt(input);
-    });
-
-    addWeekParseToken('eHHmm', function (input, week, config) {
-        var weekdayEnd = input.length - 4;
-
-        week.e = toInt(input.substr(0, weekdayEnd));
-        config._a[HOUR] = toInt(input.substr(weekdayEnd, 2));
-        config._a[MINUTE] = toInt(input.substr(weekdayEnd + 2));
-    });
-
-    // HELPERS
-
-    function parseWeekday(input, locale) {
-        if (typeof input !== 'string') {
-            return input;
-        }
-
-        if (!isNaN(input)) {
-            return parseInt(input, 10);
-        }
-
-        input = locale.weekdaysParse(input);
-        if (typeof input === 'number') {
-            return input;
-        }
-
-        return null;
-    }
-
-    function parseIsoWeekday(input, locale) {
-        if (typeof input === 'string') {
-            return locale.weekdaysParse(input) % 7 || 7;
-        }
-        return isNaN(input) ? null : input;
-    }
-
-    // LOCALES
-    function shiftWeekdays(ws, n) {
-        return ws.slice(n, 7).concat(ws.slice(0, n));
-    }
-
-    var defaultLocaleWeekdays =
-            'Sunday_Monday_Tuesday_Wednesday_Thursday_Friday_Saturday'.split('_'),
-        defaultLocaleWeekdaysShort = 'Sun_Mon_Tue_Wed_Thu_Fri_Sat'.split('_'),
-        defaultLocaleWeekdaysMin = 'Su_Mo_Tu_We_Th_Fr_Sa'.split('_'),
-        defaultWeekdaysRegex = matchWord,
-        defaultWeekdaysShortRegex = matchWord,
-        defaultWeekdaysMinRegex = matchWord,
-        weekdaysParseProperties = [
-            'weekdaysParse',
-            'fullWeekdaysParse',
-            'shortWeekdaysParse',
-            'minWeekdaysParse',
-            'weekdaysRegex',
-            'weekdaysShortRegex',
-            'weekdaysMinRegex',
-            'weekdaysStrictRegex',
-            'weekdaysShortStrictRegex',
-            'weekdaysMinStrictRegex',
-        ];
-
-    function clearWeekdaysParseCache(locale, config) {
-        var i, prop;
-        for (i = 0; i < weekdaysParseProperties.length; i++) {
-            prop = weekdaysParseProperties[i];
-            if (!hasOwnProp(config, prop)) {
-                delete locale['_' + prop];
-            }
-        }
-    }
-
-    function localeWeekdays(m, format) {
-        var weekdays = isArray(this._weekdays)
-            ? this._weekdays
-            : this._weekdays[
-                  m && m !== true && this._weekdays.isFormat.test(format)
-                      ? 'format'
-                      : 'standalone'
-              ];
-        return m === true
-            ? shiftWeekdays(weekdays, this._week.dow)
-            : m
-              ? weekdays[m.day()]
-              : weekdays;
-    }
-
-    function localeWeekdaysShort(m) {
-        return m === true
-            ? shiftWeekdays(this._weekdaysShort, this._week.dow)
-            : m
-              ? this._weekdaysShort[m.day()]
-              : this._weekdaysShort;
-    }
-
-    function localeWeekdaysMin(m) {
-        return m === true
-            ? shiftWeekdays(this._weekdaysMin, this._week.dow)
-            : m
-              ? this._weekdaysMin[m.day()]
-              : this._weekdaysMin;
-    }
-
-    function handleStrictParse(weekdayName, format, strict) {
-        var i,
-            ii,
-            mom,
-            llc = weekdayName.toLocaleLowerCase();
-        if (!this._weekdaysParse) {
-            this._weekdaysParse = [];
-            this._shortWeekdaysParse = [];
-            this._minWeekdaysParse = [];
-
-            for (i = 0; i < 7; ++i) {
-                mom = createUTC([2000, 1]).day(i);
-                this._minWeekdaysParse[i] = this.weekdaysMin(
-                    mom,
-                    ''
-                ).toLocaleLowerCase();
-                this._shortWeekdaysParse[i] = this.weekdaysShort(
-                    mom,
-                    ''
-                ).toLocaleLowerCase();
-                this._weekdaysParse[i] = this.weekdays(mom, '').toLocaleLowerCase();
-            }
-        }
-
-        if (strict) {
-            if (format === 'dddd') {
-                ii = indexOf.call(this._weekdaysParse, llc);
-                return ii !== -1 ? ii : null;
-            } else if (format === 'ddd') {
-                ii = indexOf.call(this._shortWeekdaysParse, llc);
-                return ii !== -1 ? ii : null;
-            } else {
-                ii = indexOf.call(this._minWeekdaysParse, llc);
-                return ii !== -1 ? ii : null;
-            }
-        } else {
-            if (format === 'dddd') {
-                ii = indexOf.call(this._weekdaysParse, llc);
-                if (ii !== -1) {
-                    return ii;
-                }
-                ii = indexOf.call(this._shortWeekdaysParse, llc);
-                if (ii !== -1) {
-                    return ii;
-                }
-                ii = indexOf.call(this._minWeekdaysParse, llc);
-                return ii !== -1 ? ii : null;
-            } else if (format === 'ddd') {
-                ii = indexOf.call(this._shortWeekdaysParse, llc);
-                if (ii !== -1) {
-                    return ii;
-                }
-                ii = indexOf.call(this._weekdaysParse, llc);
-                if (ii !== -1) {
-                    return ii;
-                }
-                ii = indexOf.call(this._minWeekdaysParse, llc);
-                return ii !== -1 ? ii : null;
-            } else {
-                ii = indexOf.call(this._minWeekdaysParse, llc);
-                if (ii !== -1) {
-                    return ii;
-                }
-                ii = indexOf.call(this._weekdaysParse, llc);
-                if (ii !== -1) {
-                    return ii;
-                }
-                ii = indexOf.call(this._shortWeekdaysParse, llc);
-                return ii !== -1 ? ii : null;
-            }
-        }
-    }
-
-    function localeWeekdaysParse(weekdayName, format, strict) {
-        var i, mom, regex;
-
-        if (this._weekdaysParseExact) {
-            return handleStrictParse.call(this, weekdayName, format, strict);
-        }
-
-        if (!this._weekdaysParse) {
-            this._weekdaysParse = [];
-            this._minWeekdaysParse = [];
-            this._shortWeekdaysParse = [];
-            this._fullWeekdaysParse = [];
-        }
-
-        for (i = 0; i < 7; i++) {
-            // make the regex if we don't have it already
-
-            mom = createUTC([2000, 1]).day(i);
-            if (strict && !this._fullWeekdaysParse[i]) {
-                this._fullWeekdaysParse[i] = new RegExp(
-                    '^' + this.weekdays(mom, '').replace('.', '\\.?') + '$',
-                    'i'
-                );
-                this._shortWeekdaysParse[i] = new RegExp(
-                    '^' + this.weekdaysShort(mom, '').replace('.', '\\.?') + '$',
-                    'i'
-                );
-                this._minWeekdaysParse[i] = new RegExp(
-                    '^' + this.weekdaysMin(mom, '').replace('.', '\\.?') + '$',
-                    'i'
-                );
-            }
-            if (!this._weekdaysParse[i]) {
-                regex =
-                    '^' +
-                    this.weekdays(mom, '') +
-                    '|^' +
-                    this.weekdaysShort(mom, '') +
-                    '|^' +
-                    this.weekdaysMin(mom, '');
-                this._weekdaysParse[i] = new RegExp(regex.replace('.', ''), 'i');
-            }
-            // test the regex
-            if (
-                strict &&
-                format === 'dddd' &&
-                this._fullWeekdaysParse[i].test(weekdayName)
-            ) {
-                return i;
-            } else if (
-                strict &&
-                format === 'ddd' &&
-                this._shortWeekdaysParse[i].test(weekdayName)
-            ) {
-                return i;
-            } else if (
-                strict &&
-                format === 'dd' &&
-                this._minWeekdaysParse[i].test(weekdayName)
-            ) {
-                return i;
-            } else if (!strict && this._weekdaysParse[i].test(weekdayName)) {
-                return i;
-            }
-        }
-    }
-
-    // MOMENTS
-
-    function getSetDayOfWeek(input) {
-        if (!this.isValid()) {
-            return input != null ? this : NaN;
-        }
-
-        var day = get$2(this, 'Day');
-        if (input != null) {
-            input = parseWeekday(input, this.localeData());
-            return this.add(input - day, 'd');
-        } else {
-            return day;
-        }
-    }
-
-    function getSetLocaleDayOfWeek(input) {
-        if (!this.isValid()) {
-            return input != null ? this : NaN;
-        }
-        var weekday = (this.day() + 7 - this.localeData()._week.dow) % 7;
-        return input == null ? weekday : this.add(input - weekday, 'd');
-    }
-
-    function getSetISODayOfWeek(input) {
-        if (!this.isValid()) {
-            return input != null ? this : NaN;
-        }
-
-        // behaves the same as moment#day except
-        // as a getter, returns 7 instead of 0 (1-7 range instead of 0-6)
-        // as a setter, sunday should belong to the previous week.
-
-        if (input != null) {
-            var weekday = parseIsoWeekday(input, this.localeData());
-            return this.day(this.day() % 7 ? weekday : weekday - 7);
-        } else {
-            return this.day() || 7;
-        }
-    }
-
-    function weekdaysRegex(isStrict) {
-        if (this._weekdaysParseExact) {
-            if (!hasOwnProp(this, '_weekdaysRegex')) {
-                computeWeekdaysParse.call(this);
-            }
-            if (isStrict) {
-                return this._weekdaysStrictRegex;
-            } else {
-                return this._weekdaysRegex;
-            }
-        } else {
-            if (!hasOwnProp(this, '_weekdaysRegex')) {
-                this._weekdaysRegex = defaultWeekdaysRegex;
-            }
-            return this._weekdaysStrictRegex && isStrict
-                ? this._weekdaysStrictRegex
-                : this._weekdaysRegex;
-        }
-    }
-
-    function weekdaysShortRegex(isStrict) {
-        if (this._weekdaysParseExact) {
-            if (!hasOwnProp(this, '_weekdaysRegex')) {
-                computeWeekdaysParse.call(this);
-            }
-            if (isStrict) {
-                return this._weekdaysShortStrictRegex;
-            } else {
-                return this._weekdaysShortRegex;
-            }
-        } else {
-            if (!hasOwnProp(this, '_weekdaysShortRegex')) {
-                this._weekdaysShortRegex = defaultWeekdaysShortRegex;
-            }
-            return this._weekdaysShortStrictRegex && isStrict
-                ? this._weekdaysShortStrictRegex
-                : this._weekdaysShortRegex;
-        }
-    }
-
-    function weekdaysMinRegex(isStrict) {
-        if (this._weekdaysParseExact) {
-            if (!hasOwnProp(this, '_weekdaysRegex')) {
-                computeWeekdaysParse.call(this);
-            }
-            if (isStrict) {
-                return this._weekdaysMinStrictRegex;
-            } else {
-                return this._weekdaysMinRegex;
-            }
-        } else {
-            if (!hasOwnProp(this, '_weekdaysMinRegex')) {
-                this._weekdaysMinRegex = defaultWeekdaysMinRegex;
-            }
-            return this._weekdaysMinStrictRegex && isStrict
-                ? this._weekdaysMinStrictRegex
-                : this._weekdaysMinRegex;
-        }
-    }
-
-    function computeWeekdaysParse() {
-        function cmpLenRev(a, b) {
-            return b.length - a.length;
-        }
-
-        var minPieces = [],
-            shortPieces = [],
-            longPieces = [],
-            mixedPieces = [],
-            i,
-            mom,
-            minp,
-            shortp,
-            longp;
-        for (i = 0; i < 7; i++) {
-            // make the regex if we don't have it already
-            mom = createUTC([2000, 1]).day(i);
-            minp = regexEscape(this.weekdaysMin(mom, ''));
-            shortp = regexEscape(this.weekdaysShort(mom, ''));
-            longp = regexEscape(this.weekdays(mom, ''));
-            minPieces.push(minp);
-            shortPieces.push(shortp);
-            longPieces.push(longp);
-            mixedPieces.push(minp);
-            mixedPieces.push(shortp);
-            mixedPieces.push(longp);
-        }
-        // Sorting makes sure if one weekday (or abbr) is a prefix of another it
-        // will match the longer piece.
-        minPieces.sort(cmpLenRev);
-        shortPieces.sort(cmpLenRev);
-        longPieces.sort(cmpLenRev);
-        mixedPieces.sort(cmpLenRev);
-
-        this._weekdaysRegex = new RegExp('^(' + mixedPieces.join('|') + ')', 'i');
-        this._weekdaysShortRegex = this._weekdaysRegex;
-        this._weekdaysMinRegex = this._weekdaysRegex;
-
-        this._weekdaysStrictRegex = new RegExp(
-            '^(' + longPieces.join('|') + ')',
-            'i'
-        );
-        this._weekdaysShortStrictRegex = new RegExp(
-            '^(' + shortPieces.join('|') + ')',
-            'i'
-        );
-        this._weekdaysMinStrictRegex = new RegExp(
-            '^(' + minPieces.join('|') + ')',
-            'i'
-        );
-    }
-
-    function set(config) {
-        var prop, i;
-        clearMonthsParseCache(this, config);
-        clearWeekdaysParseCache(this, config);
-        for (i in config) {
-            if (hasOwnProp(config, i)) {
-                prop = config[i];
-                if (isFunction(prop)) {
-                    this[i] = prop;
-                } else {
-                    this['_' + i] = prop;
-                }
-            }
-        }
-        this._config = config;
-        // Lenient ordinal parsing accepts just a number in addition to
-        // number + (possibly) stuff coming from _dayOfMonthOrdinalParse.
-        // TODO: Remove "ordinalParse" fallback in next major release.
-        this._dayOfMonthOrdinalParseLenient = new RegExp(
-            (this._dayOfMonthOrdinalParse.source || this._ordinalParse.source) +
-                '|' +
-                /\d{1,2}/.source
-        );
-    }
-
-    function mergeConfigs(parentConfig, childConfig) {
-        var res = extend({}, parentConfig),
-            prop;
-        for (prop in childConfig) {
-            if (hasOwnProp(childConfig, prop)) {
-                if (isObject(parentConfig[prop]) && isObject(childConfig[prop])) {
-                    res[prop] = {};
-                    extend(res[prop], parentConfig[prop]);
-                    extend(res[prop], childConfig[prop]);
-                } else if (childConfig[prop] != null) {
-                    res[prop] = childConfig[prop];
-                } else {
-                    delete res[prop];
-                }
-            }
-        }
-        for (prop in parentConfig) {
-            if (
-                hasOwnProp(parentConfig, prop) &&
-                !hasOwnProp(childConfig, prop) &&
-                isObject(parentConfig[prop])
-            ) {
-                // make sure changes to properties don't modify parent config
-                res[prop] = extend({}, res[prop]);
-            }
-        }
-        return res;
-    }
-
-    function Locale(config) {
-        if (config != null) {
-            this.set(config);
-        }
-    }
-
-    var keys;
-
-    if (Object.keys) {
-        keys = Object.keys;
-    } else {
-        keys = function (obj) {
-            var i,
-                res = [];
-            for (i in obj) {
-                if (hasOwnProp(obj, i)) {
-                    res.push(i);
-                }
-            }
-            return res;
-        };
-    }
-
-    var defaultCalendar = {
-        sameDay: '[Today at] LT',
-        nextDay: '[Tomorrow at] LT',
-        nextWeek: 'dddd [at] LT',
-        lastDay: '[Yesterday at] LT',
-        lastWeek: '[Last] dddd [at] LT',
-        sameElse: 'L',
-    };
-
-    function calendar$1(key, mom, now) {
-        var output = this._calendar[key] || this._calendar['sameElse'];
-        return isFunction(output) ? output.call(mom, now) : output;
-    }
-
-    var defaultLongDateFormat = {
-        LTS: 'h:mm:ss A',
-        LT: 'h:mm A',
-        L: 'MM/DD/YYYY',
-        LL: 'MMMM D, YYYY',
-        LLL: 'MMMM D, YYYY h:mm A',
-        LLLL: 'dddd, MMMM D, YYYY h:mm A',
-    };
-
-    function longDateFormat(key) {
-        var format = this._longDateFormat[key],
-            formatUpper = this._longDateFormat[key.toUpperCase()],
-            formatCache = this._longDateFormatCache;
-
-        if (format || !formatUpper) {
-            return format;
-        }
+                    return ((function () {
+                        if (a[MINUTE] < 0 || a[MINUTE] > 59) {
+                            return (MINUTE);
+                        }
+                        return ((function () {
+                            if (a[SECOND] < 0 || a[SECOND] > 59) {
+                                return (SECOND);
+                            }
+                            return (a[MILLISECOND] < 0 || a[MILLISECOND] > 999
+                                ? MILLISECOND
+                                : -1);
+                        }.call(this)));
+                    }.call(this)));
+                }.call(this)));
+            }.call(this)));
+        }.call(this));
 
         if (
-            formatCache &&
-            formatCache[key] &&
-            formatCache[key].formatUpper === formatUpper
+            getParsingFlags(m)[fieldOverflowDayOfYear]
+            && (overflow < YEAR || overflow > DATE)
         ) {
-            return formatCache[key].format;
+            overflow = DATE;
+        }
+        if (getParsingFlags(m)[fieldOverflowWeeks] && overflow === -1) {
+            overflow = WEEK;
+        }
+        if (getParsingFlags(m)[fieldOverflowWeekday] && overflow === -1) {
+            overflow = WEEKDAY;
         }
 
-        format = formatUpper
-            .match(formattingTokens)
-            .map(function (tok) {
-                if (
-                    tok === 'MMMM' ||
-                    tok === 'MM' ||
-                    tok === 'DD' ||
-                    tok === 'dddd'
-                ) {
-                    return tok.slice(1);
-                }
-                return tok;
-            })
-            .join('');
-
-        if (!formatCache) {
-            formatCache = this._longDateFormatCache = {};
-        }
-        formatCache[key] = {
-            formatUpper: formatUpper,
-            format: format,
-        };
-        return format;
+        getParsingFlags(m).overflow = overflow;
     }
 
-    var defaultInvalidDate = 'Invalid date';
+    return m;
+};
 
-    function invalidDate() {
-        return this._invalidDate;
+/* create/from-anything.js */
+
+/**
+ * createFromConfig.
+ * @param {*} config - value
+ * @returns {*} result
+ */
+function createFromConfig(config) {
+    var res = new Moment(checkOverflow(prepareConfig(config)));
+    if (res[fieldNextDay]) {
+        // Adding is smart enough around DST
+        res.add(1, 'd');
+        res[fieldNextDay] = undefined;
     }
 
-    var defaultOrdinal = '%d',
-        defaultDayOfMonthOrdinalParse = /\d{1,2}/;
+    return res;
+}
 
-    function ordinal(number) {
-        return this._ordinal.replace('%d', number);
+/**
+ * createLocalOrUTC.
+ * @param {*} input - value
+ * @param {*} formatInner - value
+ * @param {*} localeInner - value
+ * @param {*} strict - value
+ * @param {*} isUTC - value
+ * @returns {*} result
+ */
+function createLocalOrUTC(input, formatInner, localeInner, strict, isUTC) {
+    var inputLocal = input;
+    var formatLocal = formatInner;
+    var localeLocal = localeInner;
+    var strictLocal = strict;
+    var c = {};
+
+    if (formatLocal === true || formatLocal === false) {
+        strictLocal = formatLocal;
+        formatLocal = undefined;
     }
 
-    var defaultRelativeTime = {
-        future: 'in %s',
-        past: '%s ago',
-        s: 'a few seconds',
-        ss: '%d seconds',
-        m: 'a minute',
-        mm: '%d minutes',
-        h: 'an hour',
-        hh: '%d hours',
-        d: 'a day',
-        dd: '%d days',
-        w: 'a week',
-        ww: '%d weeks',
-        M: 'a month',
-        MM: '%d months',
-        y: 'a year',
-        yy: '%d years',
-    };
+    if (localeLocal === true || localeLocal === false) {
+        strictLocal = localeLocal;
+        localeLocal = undefined;
+    }
 
-    function relativeTimeWithoutPostformat(
-        number,
-        withoutSuffix,
-        string,
-        isFuture
+    if (
+        (isObject(inputLocal) && isObjectEmpty(inputLocal))
+        || (isArray(inputLocal) && inputLocal.length === 0)
     ) {
-        var output = this._relativeTime[string];
-        return isFunction(output)
-            ? output(number, withoutSuffix, string, isFuture)
-            : output.replace(/%d/i, number);
-    }
-
-    function relativeTime$1(number, withoutSuffix, string, isFuture) {
-        return this.postformat(
-            relativeTimeWithoutPostformat.call(
-                this,
-                number,
-                withoutSuffix,
-                string,
-                isFuture
-            )
-        );
-    }
-
-    function pastFutureWithoutPostformat(diff, output) {
-        var format = this._relativeTime[diff > 0 ? 'future' : 'past'];
-        return isFunction(format) ? format(output) : format.replace(/%s/i, output);
-    }
-
-    function pastFuture(diff, output) {
-        return this.postformat(
-            pastFutureWithoutPostformat.call(this, diff, output)
-        );
-    }
-
-    function createDate(y, m, d, h, M, s, ms) {
-        // can't just apply() to create a date:
-        // https://stackoverflow.com/q/181348
-        var date;
-        // the date constructor remaps years 0-99 to 1900-1999
-        if (y < 100 && y >= 0) {
-            // preserve leap years using a full 400 year cycle, then reset
-            date = new Date(y + 400, m, d, h, M, s, ms);
-            if (isFinite(date.getFullYear())) {
-                date.setFullYear(y);
-            }
-        } else {
-            date = new Date(y, m, d, h, M, s, ms);
-        }
-
-        return date;
-    }
-
-    function createUTCDate(y) {
-        var date, args;
-        // the Date.UTC function remaps years 0-99 to 1900-1999
-        if (y < 100 && y >= 0) {
-            args = Array.prototype.slice.call(arguments);
-            // preserve leap years using a full 400 year cycle, then reset
-            args[0] = y + 400;
-            date = new Date(Date.UTC.apply(null, args));
-            if (isFinite(date.getUTCFullYear())) {
-                date.setUTCFullYear(y);
-            }
-        } else {
-            date = new Date(Date.UTC.apply(null, arguments));
-        }
-
-        return date;
-    }
-
-    // start-of-first-week - start-of-year
-    function firstWeekOffset(year, dow, doy) {
-        var // first-week day -- which january is always in the first week (4 for iso, 1 for other)
-            fwd = 7 + dow - doy,
-            // first-week day local weekday -- which local weekday is fwd
-            fwdlw = (7 + createUTCDate(year, 0, fwd).getUTCDay() - dow) % 7;
-
-        return -fwdlw + fwd - 1;
-    }
-
-    // https://en.wikipedia.org/wiki/ISO_week_date#Calculating_a_date_given_the_year.2C_week_number_and_weekday
-    function dayOfYearFromWeeks(year, week, weekday, dow, doy) {
-        var localWeekday = (7 + weekday - dow) % 7,
-            weekOffset = firstWeekOffset(year, dow, doy),
-            dayOfYear = 1 + 7 * (week - 1) + localWeekday + weekOffset,
-            resYear,
-            resDayOfYear;
-
-        if (dayOfYear <= 0) {
-            resYear = year - 1;
-            resDayOfYear = daysInYear(resYear) + dayOfYear;
-        } else if (dayOfYear > daysInYear(year)) {
-            resYear = year + 1;
-            resDayOfYear = dayOfYear - daysInYear(year);
-        } else {
-            resYear = year;
-            resDayOfYear = dayOfYear;
-        }
-
-        return {
-            year: resYear,
-            dayOfYear: resDayOfYear,
-        };
-    }
-
-    function weekOfYearFromDayOfYear(year, dayOfYear, dow, doy) {
-        var weekOffset = firstWeekOffset(year, dow, doy),
-            week = Math.floor((dayOfYear - weekOffset - 1) / 7) + 1,
-            resWeek,
-            resYear;
-
-        if (week < 1) {
-            resYear = year - 1;
-            resWeek = week + weeksInYear(resYear, dow, doy);
-        } else if (week > weeksInYear(year, dow, doy)) {
-            resWeek = week - weeksInYear(year, dow, doy);
-            resYear = year + 1;
-        } else {
-            resYear = year;
-            resWeek = week;
-        }
-
-        return {
-            week: resWeek,
-            year: resYear,
-        };
-    }
-
-    function weekOfYear(mom, dow, doy) {
-        return weekOfYearFromDayOfYear(mom.year(), mom.dayOfYear(), dow, doy);
-    }
-
-    function weekOfYearFromDate(year, month, date, dow, doy) {
-        var dayOfYear =
-            Math.round(
-                (createUTCDate(year, month, date) - createUTCDate(year, 0, 1)) /
-                    864e5
-            ) + 1;
-
-        return weekOfYearFromDayOfYear(year, dayOfYear, dow, doy);
-    }
-
-    function weeksInYear(year, dow, doy) {
-        var weekOffset = firstWeekOffset(year, dow, doy),
-            weekOffsetNext = firstWeekOffset(year + 1, dow, doy);
-        return (daysInYear(year) - weekOffset + weekOffsetNext) / 7;
-    }
-
-    // FORMATTING
-
-    addFormatToken('w', ['ww', 2], 'wo', 'week');
-    addFormatToken('W', ['WW', 2], 'Wo', 'isoWeek');
-
-    // PARSING
-
-    addRegexToken('w', match1to2, match1to2NoLeadingZero);
-    addRegexToken('ww', match1to2, match2);
-    addRegexToken('W', match1to2, match1to2NoLeadingZero);
-    addRegexToken('WW', match1to2, match2);
-
-    addWeekParseToken(
-        ['w', 'ww', 'W', 'WW'],
-        function (input, week, config, token) {
-            week[token.substr(0, 1)] = toInt(input);
-        }
-    );
-
-    // HELPERS
-
-    // LOCALES
-
-    function localeWeek(mom) {
-        return weekOfYear(mom, this._week.dow, this._week.doy).week;
-    }
-
-    var defaultLocaleWeek = {
-        dow: 0, // Sunday is the first day of the week.
-        doy: 6, // The week that contains Jan 6th is the first week of the year.
-    };
-
-    function localeFirstDayOfWeek() {
-        return this._week.dow;
-    }
-
-    function localeFirstDayOfYear() {
-        return this._week.doy;
-    }
-
-    // MOMENTS
-
-    function getSetWeek(input) {
-        var week = this.localeData().week(this);
-        return input == null ? week : this.add((input - week) * 7, 'd');
-    }
-
-    function getSetISOWeek(input) {
-        var week = weekOfYear(this, 1, 4).week;
-        return input == null ? week : this.add((input - week) * 7, 'd');
-    }
-
-    // FORMATTING
-
-    function hFormat() {
-        return this.hours() % 12 || 12;
-    }
-
-    function kFormat() {
-        return this.hours() || 24;
-    }
-
-    addFormatToken('H', ['HH', 2], 0, 'hour');
-    addFormatToken('h', ['hh', 2], 0, hFormat);
-    addFormatToken('k', ['kk', 2], 0, kFormat);
-
-    addFormatToken('hmm', 0, 0, function () {
-        return '' + hFormat.apply(this) + zeroFill(this.minutes(), 2);
-    });
-
-    addFormatToken('hmmss', 0, 0, function () {
-        return (
-            '' +
-            hFormat.apply(this) +
-            zeroFill(this.minutes(), 2) +
-            zeroFill(this.seconds(), 2)
-        );
-    });
-
-    addFormatToken('Hmm', 0, 0, function () {
-        return '' + this.hours() + zeroFill(this.minutes(), 2);
-    });
-
-    addFormatToken('Hmmss', 0, 0, function () {
-        return (
-            '' +
-            this.hours() +
-            zeroFill(this.minutes(), 2) +
-            zeroFill(this.seconds(), 2)
-        );
-    });
-
-    function meridiem(token, lowercase) {
-        addFormatToken(token, 0, 0, function () {
-            return this.localeData().meridiem(
-                this.hours(),
-                this.minutes(),
-                lowercase
-            );
-        });
-    }
-
-    meridiem('a', true);
-    meridiem('A', false);
-
-    // PARSING
-
-    function matchMeridiem(isStrict, locale) {
-        return locale._meridiemParse;
-    }
-
-    addRegexToken('a', matchMeridiem);
-    addRegexToken('A', matchMeridiem);
-    addRegexToken('H', match1to2, match1to2HasZero);
-    addRegexToken('h', match1to2, match1to2NoLeadingZero);
-    addRegexToken('k', match1to2, match1to2NoLeadingZero);
-    addRegexToken('HH', match1to2, match2);
-    addRegexToken('hh', match1to2, match2);
-    addRegexToken('kk', match1to2, match2);
-
-    addRegexToken('hmm', match3to4);
-    addRegexToken('hmmss', match5to6);
-    addRegexToken('Hmm', match3to4);
-    addRegexToken('Hmmss', match5to6);
-
-    addParseToken(['H', 'HH'], HOUR);
-    addParseToken(['k', 'kk'], function (input, array, config) {
-        var kInput = toInt(input);
-        array[HOUR] = kInput === 24 ? 0 : kInput;
-    });
-    addParseToken(['a', 'A'], function (input, array, config) {
-        config._isPm = config._locale.isPM(input);
-        config._meridiem = input;
-    });
-    addParseToken(['h', 'hh'], function (input, array, config) {
-        array[HOUR] = toInt(input);
-        getParsingFlags(config).bigHour = true;
-    });
-    addParseToken('hmm', function (input, array, config) {
-        var pos = input.length - 2;
-        array[HOUR] = toInt(input.substr(0, pos));
-        array[MINUTE] = toInt(input.substr(pos));
-        getParsingFlags(config).bigHour = true;
-    });
-    addParseToken('hmmss', function (input, array, config) {
-        var pos1 = input.length - 4,
-            pos2 = input.length - 2;
-        array[HOUR] = toInt(input.substr(0, pos1));
-        array[MINUTE] = toInt(input.substr(pos1, 2));
-        array[SECOND] = toInt(input.substr(pos2));
-        getParsingFlags(config).bigHour = true;
-    });
-    addParseToken('Hmm', function (input, array, config) {
-        var pos = input.length - 2;
-        array[HOUR] = toInt(input.substr(0, pos));
-        array[MINUTE] = toInt(input.substr(pos));
-    });
-    addParseToken('Hmmss', function (input, array, config) {
-        var pos1 = input.length - 4,
-            pos2 = input.length - 2;
-        array[HOUR] = toInt(input.substr(0, pos1));
-        array[MINUTE] = toInt(input.substr(pos1, 2));
-        array[SECOND] = toInt(input.substr(pos2));
-    });
-
-    // LOCALES
-
-    function localeIsPM(input) {
-        // IE8 Quirks Mode & IE7 Standards Mode do not allow accessing strings like arrays
-        // Using charAt should be more compatible.
-        return (input + '').toLowerCase().charAt(0) === 'p';
-    }
-
-    var defaultLocaleMeridiemParse = /[ap]\.?m?\.?/i,
-        // Setting the hour should keep the time, because the user explicitly
-        // specified which hour they want. So trying to maintain the same hour (in
-        // a new timezone) makes sense. Adding/subtracting hours does not follow
-        // this rule.
-        getSetHour = makeGetSet('Hours', true);
-
-    function localeMeridiem(hours, minutes, isLower) {
-        if (hours > 11) {
-            return isLower ? 'pm' : 'PM';
-        } else {
-            return isLower ? 'am' : 'AM';
-        }
-    }
-
-    var baseConfig = {
-        calendar: defaultCalendar,
-        longDateFormat: defaultLongDateFormat,
-        invalidDate: defaultInvalidDate,
-        ordinal: defaultOrdinal,
-        dayOfMonthOrdinalParse: defaultDayOfMonthOrdinalParse,
-        relativeTime: defaultRelativeTime,
-
-        months: defaultLocaleMonths,
-        monthsShort: defaultLocaleMonthsShort,
-
-        week: defaultLocaleWeek,
-
-        weekdays: defaultLocaleWeekdays,
-        weekdaysMin: defaultLocaleWeekdaysMin,
-        weekdaysShort: defaultLocaleWeekdaysShort,
-
-        meridiemParse: defaultLocaleMeridiemParse,
-    };
-
-    // internal storage for locale config files
-    var locales = {},
-        localeFamilies = {},
-        globalLocale;
-
-    function commonPrefix(arr1, arr2) {
-        var i,
-            minl = Math.min(arr1.length, arr2.length);
-        for (i = 0; i < minl; i += 1) {
-            if (arr1[i] !== arr2[i]) {
-                return i;
-            }
-        }
-        return minl;
-    }
-
-    function normalizeLocale(key) {
-        return key ? key.toLowerCase().replace('_', '-') : key;
-    }
-
-    // pick the locale from the array
-    // try ['en-au', 'en-gb'] as 'en-au', 'en-gb', 'en', as in move through the list trying each
-    // substring from most specific to least, but move to the next array item if it's a more specific variant than the current root
-    function chooseLocale(names) {
-        var i = 0,
-            j,
-            next,
-            locale,
-            split;
-
-        while (i < names.length) {
-            split = normalizeLocale(names[i]).split('-');
-            j = split.length;
-            next = normalizeLocale(names[i + 1]);
-            next = next ? next.split('-') : null;
-            while (j > 0) {
-                locale = loadLocale(split.slice(0, j).join('-'));
-                if (locale) {
-                    return locale;
-                }
-                if (
-                    next &&
-                    next.length >= j &&
-                    commonPrefix(split, next) >= j - 1
-                ) {
-                    //the next array item is better than a shallower substring of this one
-                    break;
-                }
-                j--;
-            }
-            i++;
-        }
-        return globalLocale;
-    }
-
-    function isLocaleNameSane(name) {
-        // Only canonical locale module names are safe to append to the require path.
-        return typeof name === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(name);
-    }
-
-    function loadLocale(name) {
-        var oldLocale = null,
-            aliasedRequire,
-            normalizedName;
-
-        // Preserve exact custom locale names before trying the canonical built-in name.
-        // Use hasOwnProp rather than a plain lookup so that names like "__proto__",
-        // "constructor", or "prototype" can't resolve to an inherited Object.prototype
-        // property instead of a real (or missing) locale entry.
-        if (hasOwnProp(locales, name)) {
-            return locales[name];
-        }
-
-        normalizedName = normalizeLocale(name);
-        if (hasOwnProp(locales, normalizedName)) {
-            return locales[normalizedName];
-        }
-
-        // TODO: Find a better way to register and load all the locales in Node
-        if (
-            typeof module !== 'undefined' &&
-            module &&
-            module.exports &&
-            isLocaleNameSane(normalizedName)
-        ) {
-            try {
-                oldLocale = globalLocale._abbr;
-                aliasedRequire = require;
-                aliasedRequire('./locale/' + normalizedName);
-                getSetGlobalLocale(oldLocale);
-            } catch (e) {
-                // mark as not found to avoid repeating expensive file require call causing high CPU
-                // when trying to find en-US, en_US, en-us for every format call
-                locales[normalizedName] = null; // null means not found
-            }
-        }
-        if (hasOwnProp(locales, normalizedName)) {
-            return locales[normalizedName];
-        }
-    }
-
-    // This function will load locale and then set the global locale.  If
-    // no arguments are passed in, it will simply return the current global
-    // locale key.
-    function getSetGlobalLocale(key, values) {
-        var data;
-        if (key) {
-            if (isUndefined(values)) {
-                data = getLocale(key);
-            } else {
-                data = defineLocale(key, values);
-            }
-
-            if (data) {
-                // moment.duration._locale = moment._locale = data;
-                globalLocale = data;
-            } else {
-                if (typeof console !== 'undefined' && console.warn) {
-                    //warn user if arguments are passed but the locale could not be set
-                    console.warn(
-                        'Locale ' + key + ' not found. Did you forget to load it?'
-                    );
-                }
-            }
-        }
-
-        return globalLocale._abbr;
-    }
-
-    function defineLocale(name, config) {
-        if (config !== null) {
-            var locale,
-                parentConfig = baseConfig;
-            config.abbr = name;
-            if (locales[name] != null) {
-                deprecateSimple(
-                    'defineLocaleOverride',
-                    'use moment.updateLocale(localeName, config) to change ' +
-                        'an existing locale. moment.defineLocale(localeName, ' +
-                        'config) should only be used for creating a new locale ' +
-                        'See http://momentjs.com/guides/#/warnings/define-locale/ for more info.'
-                );
-                parentConfig = locales[name]._config;
-            } else if (config.parentLocale != null) {
-                if (locales[config.parentLocale] != null) {
-                    parentConfig = locales[config.parentLocale]._config;
-                } else {
-                    locale = loadLocale(config.parentLocale);
-                    if (locale != null) {
-                        parentConfig = locale._config;
-                    } else {
-                        if (!localeFamilies[config.parentLocale]) {
-                            localeFamilies[config.parentLocale] = [];
-                        }
-                        localeFamilies[config.parentLocale].push({
-                            name: name,
-                            config: config,
-                        });
-                        return null;
-                    }
-                }
-            }
-            locales[name] = new Locale(mergeConfigs(parentConfig, config));
-
-            if (localeFamilies[name]) {
-                localeFamilies[name].forEach(function (x) {
-                    defineLocale(x.name, x.config);
-                });
-            }
-
-            // backwards compat for now: also set the locale
-            // make sure we set the locale AFTER all child locales have been
-            // created, so we won't end up with the child locale set.
-            getSetGlobalLocale(name);
-
-            return locales[name];
-        } else {
-            // useful for testing
-            delete locales[name];
-            return null;
-        }
-    }
-
-    function updateLocale(name, config) {
-        var locale,
-            tmpLocale = loadLocale(name),
-            parentConfig = baseConfig;
-
-        if (tmpLocale != null) {
-            name = tmpLocale._abbr;
-        }
-
-        if (config != null) {
-            if (locales[name] != null && locales[name].parentLocale != null) {
-                // Update existing child locale in-place to avoid memory-leaks
-                locales[name].set(mergeConfigs(locales[name]._config, config));
-            } else {
-                // MERGE
-                if (tmpLocale != null) {
-                    parentConfig = tmpLocale._config;
-                }
-                config = mergeConfigs(parentConfig, config);
-                if (tmpLocale == null) {
-                    // updateLocale is called for creating a new locale
-                    // Set abbr so it will have a name (getters return
-                    // undefined otherwise).
-                    config.abbr = name;
-                }
-                locale = new Locale(config);
-                locale.parentLocale = locales[name];
-                locales[name] = locale;
-            }
-
-            // backwards compat for now: also set the locale
-            getSetGlobalLocale(name);
-        } else {
-            // pass null for config to unupdate, useful for tests
-            if (locales[name] != null) {
-                if (locales[name].parentLocale != null) {
-                    locales[name] = locales[name].parentLocale;
-                    if (name === getSetGlobalLocale()) {
-                        getSetGlobalLocale(name);
-                    }
-                } else if (locales[name] != null) {
-                    delete locales[name];
-                }
-            }
-        }
-        return locales[name];
-    }
-
-    // returns locale data
-    function getLocale(key) {
-        var locale;
-
-        if (key && key._locale && key._locale._abbr) {
-            key = key._locale._abbr;
-        }
-
-        if (!key) {
-            return globalLocale;
-        }
-
-        if (!isArray(key)) {
-            //short-circuit everything else
-            locale = loadLocale(key);
-            if (locale) {
-                return locale;
-            }
-            key = [key];
-        }
-
-        return chooseLocale(key);
-    }
-
-    function listLocales() {
-        return keys(locales);
-    }
-
-    function checkOverflow(m) {
-        var overflow,
-            a = m._a;
-
-        if (a && getParsingFlags(m).overflow === -2) {
-            overflow =
-                a[MONTH] < 0 || a[MONTH] > 11
-                    ? MONTH
-                    : a[DATE] < 1 || a[DATE] > daysInMonth(a[YEAR], a[MONTH])
-                      ? DATE
-                      : a[HOUR] < 0 ||
-                          a[HOUR] > 24 ||
-                          (a[HOUR] === 24 &&
-                              (a[MINUTE] !== 0 ||
-                                  a[SECOND] !== 0 ||
-                                  a[MILLISECOND] !== 0))
-                        ? HOUR
-                        : a[MINUTE] < 0 || a[MINUTE] > 59
-                          ? MINUTE
-                          : a[SECOND] < 0 || a[SECOND] > 59
-                            ? SECOND
-                            : a[MILLISECOND] < 0 || a[MILLISECOND] > 999
-                              ? MILLISECOND
-                              : -1;
-
-            if (
-                getParsingFlags(m)._overflowDayOfYear &&
-                (overflow < YEAR || overflow > DATE)
-            ) {
-                overflow = DATE;
-            }
-            if (getParsingFlags(m)._overflowWeeks && overflow === -1) {
-                overflow = WEEK;
-            }
-            if (getParsingFlags(m)._overflowWeekday && overflow === -1) {
-                overflow = WEEKDAY;
-            }
-
-            getParsingFlags(m).overflow = overflow;
-        }
-
-        return m;
-    }
-
-    // iso 8601 regex
-    // 0000-00-00 0000-W00 or 0000-W00-0 + T + 00 or 00:00 or 00:00:00 or 00:00:00.000 + +00:00 or +0000 or +00)
-    var extendedIsoRegex =
-            /^\s*((?:[+-]\d{6}|\d{4})-(?:\d\d-\d\d|W\d\d-\d|W\d\d|\d\d\d|\d\d))(?:(T| )(\d\d(?::\d\d(?::\d\d(?:[.,]\d+)?)?)?)([+-]\d\d(?::?\d\d)?|\s*Z)?)?$/,
-        basicIsoRegex =
-            /^\s*((?:[+-]\d{6}|\d{4})(?:\d\d\d\d|W\d\d\d|W\d\d|\d\d\d|\d\d|))(?:(T| )(\d\d(?:\d\d(?:\d\d(?:[.,]\d+)?)?)?)([+-]\d\d(?::?\d\d)?|\s*Z)?)?$/,
-        tzRegex = /Z|[+-]\d\d(?::?\d\d)?/,
-        isoDates = [
-            ['YYYYYY-MM-DD', /[+-]\d{6}-\d\d-\d\d/],
-            ['YYYY-MM-DD', /\d{4}-\d\d-\d\d/],
-            ['GGGG-[W]WW-E', /\d{4}-W\d\d-\d/],
-            ['GGGG-[W]WW', /\d{4}-W\d\d/, false],
-            ['YYYY-DDD', /\d{4}-\d{3}/],
-            ['YYYY-MM', /\d{4}-\d\d/, false],
-            ['YYYYYYMMDD', /[+-]\d{10}/],
-            ['YYYYMMDD', /\d{8}/],
-            ['GGGG[W]WWE', /\d{4}W\d{3}/],
-            ['GGGG[W]WW', /\d{4}W\d{2}/, false],
-            ['YYYYDDD', /\d{7}/],
-            ['YYYYMM', /\d{6}/, false],
-            ['YYYY', /\d{4}/, false],
-        ],
-        // iso time formats and regexes
-        isoTimes = [
-            ['HH:mm:ss.SSSS', /\d\d:\d\d:\d\d\.\d+/],
-            ['HH:mm:ss,SSSS', /\d\d:\d\d:\d\d,\d+/],
-            ['HH:mm:ss', /\d\d:\d\d:\d\d/],
-            ['HH:mm', /\d\d:\d\d/],
-            ['HHmmss.SSSS', /\d\d\d\d\d\d\.\d+/],
-            ['HHmmss,SSSS', /\d\d\d\d\d\d,\d+/],
-            ['HHmmss', /\d\d\d\d\d\d/],
-            ['HHmm', /\d\d\d\d/],
-            ['HH', /\d\d/],
-        ],
-        aspNetJsonRegex = /^\/?Date\((-?\d+)/i,
-        // RFC 2822 regex: For details see https://tools.ietf.org/html/rfc2822#section-3.3
-        rfc2822 =
-            /^(?:(Mon|Tue|Wed|Thu|Fri|Sat|Sun),?\s)?(\d{1,2})\s(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s(\d{2,4})\s(\d\d):(\d\d)(?::(\d\d))?\s(?:(UT|GMT|[ECMP][SD]T)|([Zz])|([+-]\d{4}))$/,
-        obsOffsets = {
-            UT: 0,
-            GMT: 0,
-            EDT: -4 * 60,
-            EST: -5 * 60,
-            CDT: -5 * 60,
-            CST: -6 * 60,
-            MDT: -6 * 60,
-            MST: -7 * 60,
-            PDT: -7 * 60,
-            PST: -8 * 60,
-        };
-
-    // date from iso format
-    function configFromISO(config) {
-        var i,
-            l,
-            string = config._i,
-            match = extendedIsoRegex.exec(string) || basicIsoRegex.exec(string),
-            allowTime,
-            dateFormat,
-            timeFormat,
-            tzFormat,
-            isoDatesLen = isoDates.length,
-            isoTimesLen = isoTimes.length;
-
-        if (match) {
-            getParsingFlags(config).iso = true;
-            for (i = 0, l = isoDatesLen; i < l; i++) {
-                if (isoDates[i][1].exec(match[1])) {
-                    dateFormat = isoDates[i][0];
-                    allowTime = isoDates[i][2] !== false;
-                    break;
-                }
-            }
-            if (dateFormat == null) {
-                config._isValid = false;
-                return;
-            }
-            if (match[3]) {
-                for (i = 0, l = isoTimesLen; i < l; i++) {
-                    if (isoTimes[i][1].exec(match[3])) {
-                        // match[2] should be 'T' or space
-                        timeFormat = (match[2] || ' ') + isoTimes[i][0];
-                        break;
-                    }
-                }
-                if (timeFormat == null) {
-                    config._isValid = false;
-                    return;
-                }
-            }
-            if (!allowTime && timeFormat != null) {
-                config._isValid = false;
-                return;
-            }
-            if (match[4]) {
-                if (tzRegex.exec(match[4])) {
-                    tzFormat = 'Z';
-                } else {
-                    config._isValid = false;
-                    return;
-                }
-            }
-            config._f = dateFormat + (timeFormat || '') + (tzFormat || '');
-            configFromStringAndFormat(config);
-        } else {
-            config._isValid = false;
-        }
-    }
-
-    function extractFromRFC2822Strings(
-        yearStr,
-        monthStr,
-        dayStr,
-        hourStr,
-        minuteStr,
-        secondStr
-    ) {
-        var result = [
-            untruncateYear(yearStr),
-            defaultLocaleMonthsShort.indexOf(monthStr),
-            parseInt(dayStr, 10),
-            parseInt(hourStr, 10),
-            parseInt(minuteStr, 10),
-        ];
-
-        if (secondStr) {
-            result.push(parseInt(secondStr, 10));
-        }
-
-        return result;
-    }
-
-    function untruncateYear(yearStr) {
-        var year = parseInt(yearStr, 10);
-        if (year <= 49) {
-            return 2000 + year;
-        } else if (year <= 999) {
-            return 1900 + year;
-        }
-        return year;
-    }
-
-    function preprocessRFC2822(s) {
-        // Remove comments and folding whitespace and replace multiple-spaces with a single space
-        return s
-            .replace(/\([^()]*\)|[\n\t]/g, ' ')
-            .replace(/(\s\s+)/g, ' ')
-            .replace(/^\s\s*/, '')
-            .replace(/\s\s*$/, '');
-    }
-
-    function checkWeekday(weekdayStr, parsedInput, config) {
-        if (weekdayStr) {
-            // TODO: Replace the vanilla JS Date object with an independent day-of-week check.
-            var weekdayProvided = defaultLocaleWeekdaysShort.indexOf(weekdayStr),
-                weekdayActual = new Date(
-                    parsedInput[0],
-                    parsedInput[1],
-                    parsedInput[2]
-                ).getDay();
-            if (weekdayProvided !== weekdayActual) {
-                getParsingFlags(config).weekdayMismatch = true;
-                config._isValid = false;
-                return false;
-            }
-        }
-        return true;
-    }
-
-    function calculateOffset(obsOffset, militaryOffset, numOffset) {
-        if (obsOffset) {
-            return obsOffsets[obsOffset];
-        } else if (militaryOffset) {
-            // the only allowed military tz is Z
-            return 0;
-        } else {
-            var hm = parseInt(numOffset, 10),
-                m = hm % 100,
-                h = (hm - m) / 100;
-            return h * 60 + m;
-        }
-    }
-
-    // date and time from ref 2822 format
-    function configFromRFC2822(config) {
-        var match = rfc2822.exec(preprocessRFC2822(config._i)),
-            parsedArray;
-        if (match) {
-            parsedArray = extractFromRFC2822Strings(
-                match[4],
-                match[3],
-                match[2],
-                match[5],
-                match[6],
-                match[7]
-            );
-            if (!checkWeekday(match[1], parsedArray, config)) {
-                return;
-            }
-
-            config._a = parsedArray;
-            config._tzm = calculateOffset(match[8], match[9], match[10]);
-
-            config._d = createUTCDate.apply(null, config._a);
-            config._d.setUTCMinutes(config._d.getUTCMinutes() - config._tzm);
-
-            getParsingFlags(config).rfc2822 = true;
-        } else {
-            config._isValid = false;
-        }
-    }
-
-    // date from 1) ASP.NET, 2) ISO, 3) RFC 2822 formats, or 4) optional fallback if parsing isn't strict
-    function configFromString(config) {
-        var matched = aspNetJsonRegex.exec(config._i);
-        if (matched !== null) {
-            config._d = new Date(+matched[1]);
-            return;
-        }
-
-        configFromISO(config);
-        if (config._isValid === false) {
-            delete config._isValid;
-        } else {
-            return;
-        }
-
-        configFromRFC2822(config);
-        if (config._isValid === false) {
-            delete config._isValid;
-        } else {
-            return;
-        }
-
-        if (config._strict) {
-            config._isValid = false;
-        } else {
-            // Final attempt, use Input Fallback
-            hooks.createFromInputFallback(config);
-        }
-    }
-
-    hooks.createFromInputFallback = deprecate(
-        'value provided is not in a recognized RFC2822 or ISO format. moment construction falls back to js Date(), ' +
-            'which is not reliable across all browsers and versions. Non RFC2822/ISO date formats are ' +
-            'discouraged. Please refer to http://momentjs.com/guides/#/warnings/js-date/ for more info.',
-        function (config) {
-            config._d = new Date(config._i + (config._useUTC ? ' UTC' : ''));
-        }
-    );
-
-    // Pick the first defined of two or three arguments.
-    function defaults(a, b, c) {
-        if (a != null) {
-            return a;
-        }
-        if (b != null) {
-            return b;
-        }
-        return c;
-    }
-
-    function currentDateArray(config, now, forWeek) {
-        var hadWeekContext = Object.prototype.hasOwnProperty.call(
-                config,
-                '_isDefaultDatePartsForWeek'
-            ),
-            weekContext = config._isDefaultDatePartsForWeek;
-
-        // hooks is actually the exported moment object
-        config._isDefaultDatePartsForWeek = !!forWeek;
-        try {
-            return hooks._getDefaultDateParts(config, now, forWeek);
-        } finally {
-            if (hadWeekContext) {
-                config._isDefaultDatePartsForWeek = weekContext;
-            } else {
-                delete config._isDefaultDatePartsForWeek;
-            }
-        }
-    }
-
-    function currentDateNow(config) {
-        var now = config._defaultDatePartsNow;
-
-        if (!now) {
-            return hooks.now();
-        }
-        if (!now.hasValue) {
-            now.value = hooks.now();
-            now.hasValue = true;
-        }
-        return now.value;
-    }
-
-    // Internal hook for extensions that supply omitted calendar fields.
-    function getDefaultDateParts(config, now, forWeek) {
-        var useWeekDefaults = forWeek || config._isDefaultDatePartsForWeek,
-            nowValue = useWeekDefaults ? createLocal(now) : new Date(now);
-        if (useWeekDefaults) {
-            return [nowValue.year(), nowValue.month(), nowValue.date()];
-        }
-        if (config._useUTC) {
-            return [
-                nowValue.getUTCFullYear(),
-                nowValue.getUTCMonth(),
-                nowValue.getUTCDate(),
-            ];
-        }
-        return [nowValue.getFullYear(), nowValue.getMonth(), nowValue.getDate()];
-    }
-
-    hooks._getDefaultDateParts = getDefaultDateParts;
-
-    // convert an array to a date.
-    // the array should mirror the parameters below
-    // note: all values past the year are optional and will default to the lowest possible value.
-    // [year, month, day , hour, minute, second, millisecond]
-    function configFromArray(config) {
-        var i,
-            date,
-            input = [],
-            now,
-            currentDate,
-            expectedWeekday,
-            yearToUse,
-            dateIsDefaulted;
-
-        if (config._d) {
-            return;
-        }
-
-        if (
-            config._a[YEAR] == null ||
-            config._a[MONTH] == null ||
-            config._a[DATE] == null
-        ) {
-            now = currentDateNow(config);
-            currentDate = currentDateArray(config, now);
-        }
-
-        //compute day of the year from weeks and weekdays
-        if (config._w && config._a[DATE] == null && config._a[MONTH] == null) {
-            dayOfYearFromWeekInfo(config, currentDateArray(config, now, true));
-        }
-
-        //if the day of the year is set, figure out what it is
-        if (config._dayOfYear != null) {
-            yearToUse =
-                config._a[YEAR] != null ? config._a[YEAR] : currentDate[YEAR];
-
-            if (
-                config._dayOfYear > daysInYear(yearToUse) ||
-                config._dayOfYear === 0
-            ) {
-                getParsingFlags(config)._overflowDayOfYear = true;
-            }
-
-            date = createUTCDate(yearToUse, 0, config._dayOfYear);
-            config._a[MONTH] = date.getUTCMonth();
-            config._a[DATE] = date.getUTCDate();
-        }
-
-        dateIsDefaulted =
-            config._a[YEAR] == null ||
-            config._a[MONTH] == null ||
-            config._a[DATE] == null;
-
-        // Default to current date.
-        // * if no year, month, day of month are given, default to today
-        // * if day of month is given, default month and year
-        // * if month is given, default only year
-        // * if year is given, don't default anything
-        for (i = 0; i < 3 && config._a[i] == null; ++i) {
-            config._a[i] = input[i] = currentDate[i];
-        }
-
-        // Zero out whatever was not defaulted, including time
-        for (; i < 7; i++) {
-            config._a[i] = input[i] =
-                config._a[i] == null ? (i === 2 ? 1 : 0) : config._a[i];
-        }
-
-        // Check for 24:00:00.000
-        if (
-            config._a[HOUR] === 24 &&
-            config._a[MINUTE] === 0 &&
-            config._a[SECOND] === 0 &&
-            config._a[MILLISECOND] === 0
-        ) {
-            config._nextDay = true;
-            config._a[HOUR] = 0;
-        }
-
-        config._d = (config._useUTC ? createUTCDate : createDate).apply(
-            null,
-            input
-        );
-        expectedWeekday = config._useUTC
-            ? config._d.getUTCDay()
-            : config._d.getDay();
-
-        // Apply timezone offset from input. The actual utcOffset can be changed
-        // with parseZone.
-        if (config._tzm != null) {
-            config._d.setUTCMinutes(config._d.getUTCMinutes() - config._tzm);
-        }
-
-        if (config._nextDay) {
-            config._a[HOUR] = 24;
-        }
-
-        // check for mismatching day of week
-        if (
-            config._w &&
-            typeof config._w.d !== 'undefined' &&
-            !dateIsDefaulted &&
-            config._w.d !== expectedWeekday
-        ) {
-            getParsingFlags(config).weekdayMismatch = true;
-        }
-    }
-
-    function dayOfYearFromWeekInfo(config, currentDate) {
-        var w, weekYear, week, weekday, dow, doy, temp, weekdayOverflow, curWeek;
-
-        w = config._w;
-        if (w.GG != null || w.W != null || w.E != null) {
-            dow = 1;
-            doy = 4;
-
-            // TODO: We need to take the current isoWeekYear, but that depends on
-            // how we interpret now (local, utc, fixed offset). So create
-            // a now version of current config (take local/utc/offset flags, and
-            // create now).
-            weekYear = defaults(
-                w.GG,
-                config._a[YEAR],
-                weekOfYearFromDate(
-                    currentDate[YEAR],
-                    currentDate[MONTH],
-                    currentDate[DATE],
-                    1,
-                    4
-                ).year
-            );
-            week = defaults(w.W, 1);
-            weekday = defaults(w.E, 1);
-            if (weekday < 1 || weekday > 7) {
-                weekdayOverflow = true;
-            }
-        } else {
-            dow = config._locale._week.dow;
-            doy = config._locale._week.doy;
-
-            curWeek = weekOfYearFromDate(
-                currentDate[YEAR],
-                currentDate[MONTH],
-                currentDate[DATE],
-                dow,
-                doy
-            );
-
-            weekYear = defaults(w.gg, config._a[YEAR], curWeek.year);
-
-            // Default to current week.
-            week = defaults(w.w, curWeek.week);
-
-            if (w.d != null) {
-                // weekday -- low day numbers are considered next week
-                weekday = w.d;
-                if (weekday < 0 || weekday > 6) {
-                    weekdayOverflow = true;
-                }
-            } else if (w.e != null) {
-                // local weekday -- counting starts from beginning of week
-                weekday = w.e + dow;
-                if (w.e < 0 || w.e > 6) {
-                    weekdayOverflow = true;
-                }
-            } else {
-                // default to beginning of week
-                weekday = dow;
-            }
-        }
-        if (week < 1 || week > weeksInYear(weekYear, dow, doy)) {
-            getParsingFlags(config)._overflowWeeks = true;
-        } else if (weekdayOverflow != null) {
-            getParsingFlags(config)._overflowWeekday = true;
-        } else {
-            temp = dayOfYearFromWeeks(weekYear, week, weekday, dow, doy);
-            config._a[YEAR] = temp.year;
-            config._dayOfYear = temp.dayOfYear;
-        }
-    }
-
-    // constant that refers to the ISO standard
-    hooks.ISO_8601 = function () {};
-
-    // constant that refers to the RFC 2822 form
-    hooks.RFC_2822 = function () {};
-
-    // date from string and format string
-    function configFromStringAndFormat(config) {
-        // TODO: Move this to another part of the creation flow to prevent circular deps
-        if (config._f === hooks.ISO_8601) {
-            configFromISO(config);
-            return;
-        }
-        if (config._f === hooks.RFC_2822) {
-            configFromRFC2822(config);
-            return;
-        }
-        config._a = [];
-        getParsingFlags(config).empty = true;
-
-        // This array is used to make a Date, either with `new Date` or `Date.UTC`
-        var string = '' + config._i,
-            i,
-            parsedInput,
-            tokens,
-            token,
-            skipped,
-            stringLength = string.length,
-            totalParsedInputLength = 0,
-            era,
-            tokenLen;
-
-        tokens =
-            expandFormat(config._f, config._locale).match(formattingTokens) || [];
-        tokenLen = tokens.length;
-        for (i = 0; i < tokenLen; i++) {
-            token = tokens[i];
-            parsedInput = (string.match(getParseRegexForToken(token, config)) ||
-                [])[0];
-            if (parsedInput) {
-                skipped = string.substr(0, string.indexOf(parsedInput));
-                if (skipped.length > 0) {
-                    getParsingFlags(config).unusedInput.push(skipped);
-                }
-                string = string.slice(
-                    string.indexOf(parsedInput) + parsedInput.length
-                );
-                totalParsedInputLength += parsedInput.length;
-            }
-            // don't parse if it's not a known token
-            if (formatTokenFunctions[token]) {
-                if (parsedInput) {
-                    getParsingFlags(config).empty = false;
-                } else {
-                    getParsingFlags(config).unusedTokens.push(token);
-                }
-                addTimeToArrayFromToken(token, parsedInput, config);
-            } else if (config._strict && !parsedInput) {
-                getParsingFlags(config).unusedTokens.push(token);
-            }
-        }
-
-        // add remaining unparsed input length to the string
-        getParsingFlags(config).charsLeftOver =
-            stringLength - totalParsedInputLength;
-        if (string.length > 0) {
-            getParsingFlags(config).unusedInput.push(string);
-        }
-
-        // clear _12h flag if hour is <= 12
-        if (
-            config._a[HOUR] <= 12 &&
-            getParsingFlags(config).bigHour === true &&
-            config._a[HOUR] > 0
-        ) {
-            getParsingFlags(config).bigHour = undefined;
-        }
-
-        getParsingFlags(config).parsedDateParts = config._a.slice(0);
-        getParsingFlags(config).meridiem = config._meridiem;
-        // handle meridiem
-        config._a[HOUR] = meridiemFixWrap(
-            config._locale,
-            config._a[HOUR],
-            config._meridiem
-        );
-
-        // handle era
-        era = getParsingFlags(config).era;
-        if (era !== null) {
-            config._a[YEAR] = config._locale.erasConvertYear(era, config._a[YEAR]);
-        }
-
-        configFromArray(config);
-        checkOverflow(config);
-    }
-
-    function meridiemFixWrap(locale, hour, meridiem) {
-        var isPm;
-
-        if (meridiem == null) {
-            // nothing to do
-            return hour;
-        }
-        if (locale.meridiemHour != null) {
-            return locale.meridiemHour(hour, meridiem);
-        } else if (locale.isPM != null) {
-            // Fallback
-            isPm = locale.isPM(meridiem);
-            if (isPm && hour < 12) {
-                hour += 12;
-            }
-            if (!isPm && hour === 12) {
-                hour = 0;
-            }
-            return hour;
-        } else {
-            // this is not supposed to happen
-            return hour;
-        }
-    }
-
-    // date from string and array of format strings
-    function configFromStringAndArray(config) {
-        var tempConfig,
-            bestMoment,
-            scoreToBeat,
-            i,
-            currentScore,
-            validFormatFound,
-            bestFormatIsValid = false,
-            defaultDatePartsNow = {},
-            configfLen = config._f.length;
-
-        if (configfLen === 0) {
-            getParsingFlags(config).invalidFormat = true;
-            config._d = new Date(NaN);
-            return;
-        }
-
-        for (i = 0; i < configfLen; i++) {
-            currentScore = 0;
-            validFormatFound = false;
-            tempConfig = copyConfig({}, config);
-            if (config._useUTC != null) {
-                tempConfig._useUTC = config._useUTC;
-            }
-            tempConfig._defaultDatePartsNow = defaultDatePartsNow;
-            tempConfig._f = config._f[i];
-            configFromStringAndFormat(tempConfig);
-
-            if (isValid$2(tempConfig)) {
-                validFormatFound = true;
-            }
-
-            // if there is any input that was not parsed add a penalty for that format
-            currentScore += getParsingFlags(tempConfig).charsLeftOver;
-
-            //or tokens
-            currentScore += getParsingFlags(tempConfig).unusedTokens.length * 10;
-
-            getParsingFlags(tempConfig).score = currentScore;
-
-            if (!bestFormatIsValid) {
-                if (
-                    scoreToBeat == null ||
-                    currentScore < scoreToBeat ||
-                    validFormatFound
-                ) {
-                    scoreToBeat = currentScore;
-                    bestMoment = tempConfig;
-                    if (validFormatFound) {
-                        bestFormatIsValid = true;
-                    }
-                }
-            } else {
-                if (currentScore < scoreToBeat) {
-                    scoreToBeat = currentScore;
-                    bestMoment = tempConfig;
-                }
-            }
-        }
-
-        extend(config, bestMoment || tempConfig);
-    }
-
-    function configFromObject(config) {
-        if (config._d) {
-            return;
-        }
-
-        var i = normalizeObjectUnits(config._i),
-            dayOrDate = i.day === undefined ? i.date : i.day;
-        config._a = map(
-            [i.year, i.month, dayOrDate, i.hour, i.minute, i.second, i.millisecond],
-            function (obj) {
-                return obj && parseInt(obj, 10);
-            }
-        );
-
-        configFromArray(config);
-    }
-
-    function createFromConfig(config) {
-        var res = new Moment(checkOverflow(prepareConfig(config)));
-        if (res._nextDay) {
-            // Adding is smart enough around DST
-            res.add(1, 'd');
-            res._nextDay = undefined;
-        }
-
-        return res;
-    }
-
-    function prepareConfig(config) {
-        var input = config._i,
-            format = config._f;
-
-        config._locale = config._locale || getLocale(config._l);
-
-        if (input === null || (format === undefined && input === '')) {
-            return createInvalid$1({ nullInput: true });
-        }
-
-        if (typeof input === 'string') {
-            config._i = input = config._locale.preparse(input);
-        }
-
-        if (isMoment(input)) {
-            return new Moment(checkOverflow(input));
-        } else if (isDate(input)) {
-            config._d = input;
-        } else if (isArray(format)) {
-            configFromStringAndArray(config);
-        } else if (format) {
-            configFromStringAndFormat(config);
-        } else {
-            configFromInput(config);
-        }
-
-        if (!isValid$2(config)) {
-            config._d = null;
-        }
-
-        return config;
-    }
-
-    function configFromInput(config) {
-        var input = config._i;
-        if (isUndefined(input)) {
-            config._d = new Date(hooks.now());
-        } else if (isDate(input)) {
-            config._d = new Date(input.valueOf());
-        } else if (typeof input === 'string') {
-            configFromString(config);
-        } else if (isArray(input)) {
-            config._a = map(input.slice(0), function (obj) {
-                return parseInt(obj, 10);
-            });
-            configFromArray(config);
-        } else if (isObject(input)) {
-            configFromObject(config);
-        } else if (isNumber(input)) {
-            // from milliseconds
-            config._d = new Date(input);
-        } else {
-            hooks.createFromInputFallback(config);
-        }
-    }
-
-    function createLocalOrUTC(input, format, locale, strict, isUTC) {
-        var c = {};
-
-        if (format === true || format === false) {
-            strict = format;
-            format = undefined;
-        }
-
-        if (locale === true || locale === false) {
-            strict = locale;
-            locale = undefined;
-        }
-
-        if (
-            (isObject(input) && isObjectEmpty(input)) ||
-            (isArray(input) && input.length === 0)
-        ) {
-            input = undefined;
-        }
-        // object construction must be done this way.
-        // https://github.com/moment/moment/issues/1423
-        c._isAMomentObject = true;
-        c._useUTC = c._isUTC = isUTC;
-        c._l = locale;
-        c._i = input;
-        c._f = format;
-        c._strict = strict;
-
-        return createFromConfig(c);
-    }
-
-    function createLocal(input, format, locale, strict) {
-        return createLocalOrUTC(input, format, locale, strict, false);
-    }
-
-    var prototypeMin = deprecate(
-            'moment().min is deprecated, use moment.max instead. http://momentjs.com/guides/#/warnings/min-max/',
-            function () {
-                var other = createLocal.apply(null, arguments);
-                if (this.isValid() && other.isValid()) {
-                    return other < this ? this : other;
-                } else {
-                    return createInvalid$1();
-                }
-            }
-        ),
-        prototypeMax = deprecate(
-            'moment().max is deprecated, use moment.min instead. http://momentjs.com/guides/#/warnings/min-max/',
-            function () {
-                var other = createLocal.apply(null, arguments);
-                if (this.isValid() && other.isValid()) {
-                    return other > this ? this : other;
-                } else {
-                    return createInvalid$1();
-                }
-            }
-        );
-
-    // Pick a moment m from moments so that m[fn](other) is true for all
-    // other. This relies on the function fn to be transitive.
-    //
-    // moments should either be an array of moment objects or an array, whose
-    // first element is an array of moment objects.
-    function pickBy(fn, moments) {
-        var res, i;
-        if (moments.length === 1 && isArray(moments[0])) {
-            moments = moments[0];
-        }
-        if (!moments.length) {
-            return createLocal();
-        }
-        for (i = 0; i < moments.length; ++i) {
-            if (isMoment(moments[i])) {
-                res = moments[i];
-                break;
-            }
-        }
-        if (!res) {
-            return createInvalid$1();
-        }
-        for (++i; i < moments.length; ++i) {
-            if (
-                isMoment(moments[i]) &&
-                (!moments[i].isValid() || moments[i][fn](res))
-            ) {
-                res = moments[i];
-            }
-        }
-        return res;
-    }
-
-    // TODO: Use [].sort instead?
-    function min() {
-        var args = [].slice.call(arguments, 0);
-
-        return pickBy('isBefore', args);
-    }
-
-    function max() {
-        var args = [].slice.call(arguments, 0);
-
-        return pickBy('isAfter', args);
-    }
-
-    var now = function () {
-        return Date.now ? Date.now() : +new Date();
-    };
-
-    var ordering = [
-        'year',
-        'quarter',
-        'month',
-        'week',
-        'day',
-        'hour',
-        'minute',
-        'second',
-        'millisecond',
-    ];
-
-    function isDurationValid(m) {
-        var key,
-            unitHasDecimal = false,
-            i,
-            orderLen = ordering.length;
-        for (key in m) {
-            if (
-                hasOwnProp(m, key) &&
-                !(
-                    indexOf.call(ordering, key) !== -1 &&
-                    (m[key] == null || !isNaN(m[key]))
-                )
-            ) {
-                return false;
-            }
-        }
-
-        for (i = 0; i < orderLen; ++i) {
-            if (m[ordering[i]]) {
-                if (unitHasDecimal) {
-                    return false; // only allow non-integers for smallest unit
-                }
-                if (parseFloat(m[ordering[i]]) !== toInt(m[ordering[i]])) {
-                    unitHasDecimal = true;
-                }
-            }
-        }
-
-        return true;
-    }
-
-    function isValid$1() {
-        return this._isValid;
-    }
-
-    function createInvalid() {
-        return createDuration(NaN);
-    }
-
-    function Duration(duration) {
-        var normalizedInput = normalizeObjectUnits(duration),
-            years = normalizedInput.year || 0,
-            quarters = normalizedInput.quarter || 0,
-            months = normalizedInput.month || 0,
-            weeks = normalizedInput.week || normalizedInput.isoWeek || 0,
-            days = normalizedInput.day || 0,
-            hours = normalizedInput.hour || 0,
-            minutes = normalizedInput.minute || 0,
-            seconds = normalizedInput.second || 0,
-            milliseconds = normalizedInput.millisecond || 0;
-
-        this._isValid = isDurationValid(normalizedInput);
-
-        // representation for dateAddRemove
-        this._milliseconds =
-            +milliseconds +
-            seconds * 1e3 + // 1000
-            minutes * 6e4 + // 1000 * 60
-            hours * 1000 * 60 * 60; //using 1000 * 60 * 60 instead of 36e5 to avoid floating point rounding errors https://github.com/moment/moment/issues/2978
-        // Because of dateAddRemove treats 24 hours as different from a
-        // day when working around DST, we need to store them separately
-        this._days = +days + weeks * 7;
-        // It is impossible to translate months into days without knowing
-        // which months you are are talking about, so we have to store
-        // it separately.
-        this._months = +months + quarters * 3 + years * 12;
-
-        this._data = {};
-
-        this._locale = getLocale();
-
-        this._bubble();
-    }
-
-    function isDuration(obj) {
-        return obj instanceof Duration;
-    }
-
-    function absRound(number) {
-        if (number < 0) {
-            return Math.round(-1 * number) * -1;
-        } else {
-            return Math.round(number);
-        }
-    }
-
-    // compare two arrays, return the number of differences
-    function compareArrays(array1, array2, dontConvert) {
-        var len = Math.min(array1.length, array2.length),
-            lengthDiff = Math.abs(array1.length - array2.length),
-            diffs = 0,
-            i;
-        for (i = 0; i < len; i++) {
-            if (
-                (toInt(array1[i]) !== toInt(array2[i]))
-            ) {
-                diffs++;
-            }
-        }
-        return diffs + lengthDiff;
-    }
-
-    // FORMATTING
-
-    function offset(token, separator) {
-        addFormatToken(token, 0, 0, function () {
-            var offset = this.utcOffset(),
-                sign = '+';
-            if (offset < 0) {
-                offset = -offset;
-                sign = '-';
-            }
-            return (
-                sign +
-                zeroFill(~~(offset / 60), 2) +
-                separator +
-                zeroFill(~~offset % 60, 2)
-            );
-        });
-    }
-
-    offset('Z', ':');
-    offset('ZZ', '');
-
-    // PARSING
-
-    addRegexToken('Z', matchShortOffset);
-    addRegexToken('ZZ', matchShortOffset);
-    addParseToken(['Z', 'ZZ'], function (input, array, config) {
-        var offset = offsetFromString(matchShortOffset, input);
-        config._useUTC = true;
-        config._tzm = offset;
-        if (offset === null) {
-            getParsingFlags(config).invalidOffset = input;
-        }
-    });
-
-    // HELPERS
-
-    // timezone chunker
-    // '+10:00' > ['10',  '00']
-    // '-1530'  > ['-15', '30']
-    var chunkOffset = /([\+\-]|\d\d)/gi;
-
-    function offsetFromString(matcher, string) {
-        var matches = (string || '').match(matcher),
-            chunk,
-            parts,
-            minutes;
-
-        if (matches === null) {
-            return null;
-        }
-
-        chunk = matches[matches.length - 1] || [];
-        parts = (chunk + '').match(chunkOffset) || ['-', 0, 0];
-        minutes = +(parts[1] * 60) + toInt(parts[2]);
-
-        if (
-            toInt(parts[2]) > 59 ||
-            (parts[0] === '+' ? minutes > 14 * 60 : minutes > 12 * 60)
-        ) {
-            return null;
-        }
-
-        return minutes === 0 ? 0 : parts[0] === '+' ? minutes : -minutes;
-    }
-
-    // Return a moment from input, that is local/utc/zone equivalent to model.
-    function cloneWithOffset(input, model) {
-        var res, diff;
-        if (model._isUTC) {
-            res = model.clone();
-            diff =
-                (isMoment(input) || isDate(input)
-                    ? input.valueOf()
-                    : createLocal(input).valueOf()) - res.valueOf();
-            // Use low-level api, because this fn is low-level api.
-            res._d.setTime(res._d.valueOf() + diff);
-            hooks.updateOffset(res, false);
-            return res;
-        } else {
-            return createLocal(input).local();
-        }
-    }
-
-    function getDateOffset(m) {
-        // On Firefox.24 Date#getTimezoneOffset returns a floating point.
-        // https://github.com/moment/moment/pull/1871
-        return -Math.round(m._d.getTimezoneOffset());
-    }
-
-    // HOOKS
-
-    // This function will be called whenever a moment is mutated.
-    // It is intended to keep the offset in sync with the timezone.
-    hooks.updateOffset = function () {};
-
-    // MOMENTS
-
-    // keepLocalTime = true means only change the timezone, without
-    // affecting the local hour. So 5:31:26 +0300 --[utcOffset(2, true)]-->
-    // 5:31:26 +0200 It is possible that 5:31:26 doesn't exist with offset
-    // +0200, so we adjust the time as needed, to be valid.
-    //
-    // Keeping the time actually adds/subtracts (one hour)
-    // from the actual represented time. That is why we call updateOffset
-    // a second time. In case it wants us to change the offset again
-    // _changeInProgress == true case, then we have to adjust, because
-    // there is no such time in the given timezone.
-    function getSetOffset(input, keepLocalTime, keepMinutes) {
-        var offset = this._offset || 0,
-            localAdjust;
-        if (!this.isValid()) {
-            return input != null ? this : NaN;
-        }
-        if (input != null) {
-            if (typeof input === 'string') {
-                input = offsetFromString(matchShortOffset, input);
-                if (input === null) {
-                    return this;
-                }
-            } else if (Math.abs(input) < 16 && !keepMinutes) {
-                input = input * 60;
-            }
-            if (!this._isUTC && keepLocalTime) {
-                localAdjust = getDateOffset(this);
-            }
-            this._offset = input;
-            this._isUTC = true;
-            if (localAdjust != null) {
-                this.add(localAdjust, 'm');
-            }
-            if (offset !== input) {
-                if (!keepLocalTime || this._changeInProgress) {
-                    addSubtract$1(
-                        this,
-                        createDuration(input - offset, 'm'),
-                        1,
-                        false
-                    );
-                } else if (!this._changeInProgress) {
-                    this._changeInProgress = true;
-                    hooks.updateOffset(this, true);
-                    this._changeInProgress = null;
-                }
-            }
-            return this;
-        } else {
-            return this._isUTC ? offset : getDateOffset(this);
-        }
-    }
-
-    function getSetZone(input, keepLocalTime) {
-        if (input != null) {
-            if (typeof input !== 'string') {
-                input = -input;
-            }
-
-            this.utcOffset(input, keepLocalTime);
-
-            return this;
-        } else {
-            return -this.utcOffset();
-        }
-    }
-
-    function setOffsetToUTC(keepLocalTime) {
-        return this.utcOffset(0, keepLocalTime);
-    }
-
-    function setOffsetToLocal(keepLocalTime) {
-        if (this._isUTC) {
-            this.utcOffset(0, keepLocalTime);
-            this._isUTC = false;
-
-            if (keepLocalTime) {
-                this.subtract(getDateOffset(this), 'm');
-            }
-        }
-        return this;
-    }
-
-    function setOffsetToParsedOffset() {
-        if (this._tzm != null) {
-            this.utcOffset(this._tzm, false, true);
-        } else if (typeof this._i === 'string') {
-            var tZone = offsetFromString(matchOffset, this._i);
-            if (tZone != null) {
-                this.utcOffset(tZone);
-            } else {
-                this.utcOffset(0, true);
-            }
-        }
-        return this;
-    }
-
-    function hasAlignedHourOffset(input) {
-        if (!this.isValid()) {
-            return false;
-        }
-        input = input ? createLocal(input).utcOffset() : 0;
-
-        return (this.utcOffset() - input) % 60 === 0;
-    }
-
-    function isDaylightSavingTime() {
-        return (
-            this.utcOffset() > this.clone().month(0).utcOffset() ||
-            this.utcOffset() > this.clone().month(5).utcOffset()
-        );
-    }
-
-    function isDaylightSavingTimeShifted() {
-        if (!isUndefined(this._isDSTShifted)) {
-            return this._isDSTShifted;
-        }
-
-        var c = {},
-            other;
-
-        copyConfig(c, this);
-        c = prepareConfig(c);
-
-        if (c._a) {
-            other = c._isUTC ? createUTC(c._a) : createLocal(c._a);
-            this._isDSTShifted =
-                this.isValid() && compareArrays(c._a, other.toArray()) > 0;
-        } else {
-            this._isDSTShifted = false;
-        }
-
-        return this._isDSTShifted;
-    }
-
-    function isLocal() {
-        return this.isValid() ? !this._isUTC : false;
-    }
-
-    function isUtcOffset() {
-        return this.isValid() ? this._isUTC : false;
-    }
-
-    function isUtc() {
-        return this.isValid() ? this._isUTC && this._offset === 0 : false;
-    }
-
-    // ASP.NET json date format regex
-    var aspNetRegex = /^(-|\+)?(?:(\d*)[. ])?(\d+):(\d+)(?::(\d+)(\.\d*)?)?$/,
-        // from http://docs.closure-library.googlecode.com/git/closure_goog_date_date.js.source.html
-        // somewhat more in line with 4.4.3.2 2004 spec, but allows decimal anywhere
-        // and further modified to allow for strings containing both week and day
-        isoRegex =
-            /^(-|\+)?P(?:([-+]?[0-9,.]*)Y)?(?:([-+]?[0-9,.]*)M)?(?:([-+]?[0-9,.]*)W)?(?:([-+]?[0-9,.]*)D)?(?:T(?:([-+]?[0-9,.]*)H)?(?:([-+]?[0-9,.]*)M)?(?:([-+]?[0-9,.]*)S)?)?$/;
-
-    function createDuration(input, key) {
-        var duration = input,
-            // matching against regexp is expensive, do it on demand
-            match = null,
-            sign,
-            ret,
-            diffRes;
-
-        if (isDuration(input)) {
-            duration = {
-                ms: input._milliseconds,
-                d: input._days,
-                M: input._months,
-            };
-        } else if (isNumber(input) || !isNaN(+input)) {
-            duration = {};
-            if (key) {
-                duration[key] = +input;
-            } else {
-                duration.milliseconds = +input;
-            }
-        } else if ((match = aspNetRegex.exec(input))) {
-            sign = match[1] === '-' ? -1 : 1;
-            duration = {
-                y: 0,
-                d: toInt(match[DATE]) * sign,
-                h: toInt(match[HOUR]) * sign,
-                m: toInt(match[MINUTE]) * sign,
-                s: toInt(match[SECOND]) * sign,
-                ms: toInt(absRound(match[MILLISECOND] * 1000)) * sign, // the millisecond decimal point is included in the match
-            };
-        } else if ((match = isoRegex.exec(input))) {
-            sign = match[1] === '-' ? -1 : 1;
-            duration = {
-                y: parseIso(match[2], sign),
-                M: parseIso(match[3], sign),
-                w: parseIso(match[4], sign),
-                d: parseIso(match[5], sign),
-                h: parseIso(match[6], sign),
-                m: parseIso(match[7], sign),
-                s: parseIso(match[8], sign),
-            };
-        } else if (duration == null) {
-            // checks for null or undefined
-            duration = {};
-        } else if (
-            typeof duration === 'object' &&
-            ('from' in duration || 'to' in duration)
-        ) {
-            diffRes = momentsDifference(
-                createLocal(duration.from),
-                createLocal(duration.to)
-            );
-
-            duration = {};
-            duration.ms = diffRes.milliseconds;
-            duration.M = diffRes.months;
-        }
-
-        ret = new Duration(duration);
-
-        if (isDuration(input) && hasOwnProp(input, '_locale')) {
-            ret._locale = input._locale;
-        }
-
-        if (isDuration(input) && hasOwnProp(input, '_isValid')) {
-            ret._isValid = input._isValid;
-        }
-
-        return ret;
-    }
-
-    createDuration.fn = Duration.prototype;
-    createDuration.invalid = createInvalid;
-
-    function parseIso(inp, sign) {
-        // We'd normally use ~~inp for this, but unfortunately it also
-        // converts floats to ints.
-        // inp may be undefined, so careful calling replace on it.
-        var res = inp && parseFloat(inp.replace(',', '.'));
-        // apply sign while we're at it
-        return (isNaN(res) ? 0 : res) * sign;
-    }
-
-    function positiveMomentsDifference(base, other) {
-        var res = {};
-
-        res.months =
-            other.month() - base.month() + (other.year() - base.year()) * 12;
-        if (base.clone().add(res.months, 'M').isAfter(other)) {
-            --res.months;
-        }
-
-        res.milliseconds = +other - +base.clone().add(res.months, 'M');
-
-        return res;
-    }
-
-    function momentsDifference(base, other) {
-        var res;
-        if (!(base.isValid() && other.isValid())) {
-            return { milliseconds: 0, months: 0 };
-        }
-
-        other = cloneWithOffset(other, base);
-        if (base.isBefore(other)) {
-            res = positiveMomentsDifference(base, other);
-        } else {
-            res = positiveMomentsDifference(other, base);
-            res.milliseconds = -res.milliseconds;
-            res.months = -res.months;
-        }
-
-        return res;
-    }
-
-    // TODO: remove 'name' arg after deprecation is removed
-    function createAdder(direction, name) {
-        return function (val, period) {
-            var dur, tmp;
-            //invert the arguments, but complain about it
-            if (period !== null && !isNaN(+period)) {
-                deprecateSimple(
-                    name,
-                    'moment().' +
-                        name +
-                        '(period, number) is deprecated. Please use moment().' +
-                        name +
-                        '(number, period). ' +
-                        'See http://momentjs.com/guides/#/warnings/add-inverted-param/ for more info.'
-                );
-                tmp = val;
-                val = period;
-                period = tmp;
-            }
-
-            dur = createDuration(val, period);
-            addSubtract$1(this, dur, direction);
-            return this;
-        };
-    }
-
-    function addSubtract$1(mom, duration, isAdding, updateOffset) {
-        var milliseconds = duration._milliseconds,
-            days = absRound(duration._days),
-            months = absRound(duration._months);
-
-        if (!mom.isValid()) {
-            // No op
-            return;
-        }
-
-        updateOffset = updateOffset == null ? true : updateOffset;
-
-        if (months) {
-            setMonth(mom, get$2(mom, 'Month') + months * isAdding);
-        }
-        if (days) {
-            set$1(mom, 'Date', get$2(mom, 'Date') + days * isAdding);
-        }
-        if (milliseconds) {
-            mom._d.setTime(mom._d.valueOf() + milliseconds * isAdding);
-        }
-        if (updateOffset) {
-            hooks.updateOffset(mom, days || months);
-        }
-    }
-
-    var add$1 = createAdder(1, 'add'),
-        subtract$1 = createAdder(-1, 'subtract');
-
-    function isString(input) {
-        return typeof input === 'string' || input instanceof String;
-    }
-
-    // type MomentInput = Moment | Date | string | number | (number | string)[] | MomentInputObject | void; // null | undefined
-    function isMomentInput(input) {
-        return (
-            isMoment(input) ||
-            isDate(input) ||
-            isString(input) ||
-            isNumber(input) ||
-            isNumberOrStringArray(input) ||
-            isMomentInputObject(input) ||
-            input === null ||
-            input === undefined
-        );
-    }
-
-    function isMomentInputObject(input) {
-        var objectTest = isObject(input) && !isObjectEmpty(input),
-            propertyTest = false,
-            properties = [
-                'years',
-                'year',
-                'y',
-                'months',
-                'month',
-                'M',
-                'days',
-                'day',
-                'd',
-                'dates',
-                'date',
-                'D',
-                'hours',
-                'hour',
-                'h',
-                'minutes',
-                'minute',
-                'm',
-                'seconds',
-                'second',
-                's',
-                'milliseconds',
-                'millisecond',
-                'ms',
-            ],
-            i,
-            property,
-            propertyLen = properties.length;
-
-        for (i = 0; i < propertyLen; i += 1) {
-            property = properties[i];
-            propertyTest = propertyTest || hasOwnProp(input, property);
-        }
-
-        return objectTest && propertyTest;
-    }
-
-    function isNumberOrStringArray(input) {
-        var arrayTest = isArray(input),
-            dataTypeTest = false;
-        if (arrayTest) {
-            dataTypeTest =
-                input.filter(function (item) {
-                    return !isNumber(item) && isString(input);
-                }).length === 0;
-        }
-        return arrayTest && dataTypeTest;
-    }
-
-    function isCalendarSpec(input) {
-        var objectTest = isObject(input) && !isObjectEmpty(input),
-            propertyTest = false,
-            properties = [
-                'sameDay',
-                'nextDay',
-                'lastDay',
-                'nextWeek',
-                'lastWeek',
-                'sameElse',
-            ],
-            i,
-            property;
-
-        for (i = 0; i < properties.length; i += 1) {
-            property = properties[i];
-            propertyTest = propertyTest || hasOwnProp(input, property);
-        }
-
-        return objectTest && propertyTest;
-    }
-
-    function getCalendarFormat(myMoment, now) {
-        var diff = myMoment.diff(now, 'days', true);
-        return diff < -6
-            ? 'sameElse'
-            : diff < -1
-              ? 'lastWeek'
-              : diff < 0
-                ? 'lastDay'
-                : diff < 1
-                  ? 'sameDay'
-                  : diff < 2
-                    ? 'nextDay'
-                    : diff < 7
-                      ? 'nextWeek'
-                      : 'sameElse';
-    }
-
-    function calendar(time, formats) {
-        // Support for single parameter, formats only overload to the calendar function
-        if (arguments.length === 1) {
-            if (!arguments[0]) {
-                time = undefined;
-                formats = undefined;
-            } else if (isMomentInput(arguments[0])) {
-                time = arguments[0];
-                formats = undefined;
-            } else if (isCalendarSpec(arguments[0])) {
-                formats = arguments[0];
-                time = undefined;
-            }
-        }
-        // We want to compare the start of today, vs this.
-        // Getting start-of-today depends on whether we're local/utc/offset or not.
-        var now = time || createLocal(),
-            sod = cloneWithOffset(now, this).startOf('day'),
-            format = hooks.calendarFormat(this, sod) || 'sameElse',
-            output =
-                formats &&
-                (isFunction(formats[format])
-                    ? formats[format].call(this, now)
-                    : formats[format]);
-
-        return this.format(
-            output || this.localeData().calendar(format, this, createLocal(now))
-        );
-    }
-
-    function clone$1() {
-        return new Moment(this);
-    }
-
-    function isAfter(input, units) {
-        var localInput = isMoment(input) ? input : createLocal(input);
-        if (!(this.isValid() && localInput.isValid())) {
-            return false;
-        }
-        units = normalizeUnits(units) || 'millisecond';
-        if (units === 'millisecond') {
-            return this.valueOf() > localInput.valueOf();
-        } else {
-            return localInput.valueOf() < this.clone().startOf(units).valueOf();
-        }
-    }
-
-    function isBefore(input, units) {
-        var localInput = isMoment(input) ? input : createLocal(input);
-        if (!(this.isValid() && localInput.isValid())) {
-            return false;
-        }
-        units = normalizeUnits(units) || 'millisecond';
-        if (units === 'millisecond') {
-            return this.valueOf() < localInput.valueOf();
-        } else {
-            return this.clone().endOf(units).valueOf() < localInput.valueOf();
-        }
-    }
-
-    function isBetween(from, to, units, inclusivity) {
-        var localFrom = isMoment(from) ? from : createLocal(from),
-            localTo = isMoment(to) ? to : createLocal(to);
-        if (!(this.isValid() && localFrom.isValid() && localTo.isValid())) {
-            return false;
-        }
-        inclusivity = inclusivity || '()';
-        return (
-            (inclusivity[0] === '('
-                ? this.isAfter(localFrom, units)
-                : !this.isBefore(localFrom, units)) &&
-            (inclusivity[1] === ')'
-                ? this.isBefore(localTo, units)
-                : !this.isAfter(localTo, units))
-        );
-    }
-
-    function isSame(input, units) {
-        var localInput = isMoment(input) ? input : createLocal(input),
-            inputMs;
-        if (!(this.isValid() && localInput.isValid())) {
-            return false;
-        }
-        units = normalizeUnits(units) || 'millisecond';
-        if (units === 'millisecond') {
-            return this.valueOf() === localInput.valueOf();
-        } else {
-            inputMs = localInput.valueOf();
-            return (
-                this.clone().startOf(units).valueOf() <= inputMs &&
-                inputMs <= this.clone().endOf(units).valueOf()
-            );
-        }
-    }
-
-    function isSameOrAfter(input, units) {
-        return this.isSame(input, units) || this.isAfter(input, units);
-    }
-
-    function isSameOrBefore(input, units) {
-        return this.isSame(input, units) || this.isBefore(input, units);
-    }
-
-    function diff(input, units, asFloat) {
-        var that, zoneDelta, output;
-
-        if (!this.isValid()) {
-            return NaN;
-        }
-
-        that = cloneWithOffset(input, this);
-
-        if (!that.isValid()) {
-            return NaN;
-        }
-
-        zoneDelta = (that.utcOffset() - this.utcOffset()) * 6e4;
-
-        units = normalizeUnits(units);
-
-        switch (units) {
-            case 'year':
-                output = monthDiff(this, that) / 12;
-                break;
-            case 'month':
-                output = monthDiff(this, that);
-                break;
-            case 'quarter':
-                output = monthDiff(this, that) / 3;
-                break;
-            case 'second':
-                output = (this - that) / 1e3;
-                break; // 1000
-            case 'minute':
-                output = (this - that) / 6e4;
-                break; // 1000 * 60
-            case 'hour':
-                output = (this - that) / 36e5;
-                break; // 1000 * 60 * 60
-            case 'day':
-                output = (this - that - zoneDelta) / 864e5;
-                break; // 1000 * 60 * 60 * 24, negate dst
-            case 'week':
-                output = (this - that - zoneDelta) / 6048e5;
-                break; // 1000 * 60 * 60 * 24 * 7, negate dst
-            default:
-                output = this - that;
-        }
-
-        return asFloat ? output : absFloor(output);
-    }
-
-    function monthDiff(a, b) {
-        if (a.date() < b.date()) {
-            // end-of-month calculations work correct when the start month has more
-            // days than the end month.
-            return -monthDiff(b, a);
-        }
-        // difference in months
-        var wholeMonthDiff = (b.year() - a.year()) * 12 + (b.month() - a.month()),
-            // b is in (anchor - 1 month, anchor + 1 month)
-            anchor = a.clone().add(wholeMonthDiff, 'months'),
-            anchor2,
-            adjust;
-
-        if (b - anchor < 0) {
-            anchor2 = a.clone().add(wholeMonthDiff - 1, 'months');
-            // linear across the month
-            adjust = (b - anchor) / (anchor - anchor2);
-        } else {
-            anchor2 = a.clone().add(wholeMonthDiff + 1, 'months');
-            // linear across the month
-            adjust = (b - anchor) / (anchor2 - anchor);
-        }
-
-        //check for negative zero, return zero if negative zero
-        return -(wholeMonthDiff + adjust) || 0;
-    }
-
-    hooks.defaultFormat = 'YYYY-MM-DDTHH:mm:ssZ';
-    hooks.defaultFormatUtc = 'YYYY-MM-DDTHH:mm:ss[Z]';
-
-    function toString() {
-        return this.clone().locale('en').format('ddd MMM DD YYYY HH:mm:ss [GMT]ZZ');
-    }
-
-    function toISOString$1(keepOffset) {
-        if (!this.isValid()) {
-            return null;
-        }
-        var utc = keepOffset !== true,
-            m = utc ? this.clone().utc() : this;
-        if (m.year() < 0 || m.year() > 9999) {
-            return formatMoment(
-                m,
-                utc
-                    ? 'YYYYYY-MM-DD[T]HH:mm:ss.SSS[Z]'
-                    : 'YYYYYY-MM-DD[T]HH:mm:ss.SSSZ'
-            );
-        }
-        if (isFunction(Date.prototype.toISOString)) {
-            // native implementation is ~50x faster, use it when we can
-            if (utc) {
-                return this.toDate().toISOString();
-            } else {
-                return new Date(this.valueOf() + this.utcOffset() * 60 * 1000)
-                    .toISOString()
-                    .replace('Z', formatMoment(m, 'Z'));
-            }
-        }
-        return formatMoment(
-            m,
-            utc ? 'YYYY-MM-DD[T]HH:mm:ss.SSS[Z]' : 'YYYY-MM-DD[T]HH:mm:ss.SSSZ'
-        );
-    }
-
-    /**
-     * Return a human readable representation of a moment that can
-     * also be evaluated to get a new moment which is the same
-     *
-     * @link https://nodejs.org/dist/latest/docs/api/util.html#util_custom_inspect_function_on_objects
-     */
-    function inspect() {
-        if (!this.isValid()) {
-            return 'moment.invalid(/* ' + this._i + ' */)';
-        }
-        var func = 'moment',
-            zone = '',
-            prefix,
-            year,
-            datetime,
-            suffix;
-        if (!this.isLocal()) {
-            func = this.utcOffset() === 0 ? 'moment.utc' : 'moment.parseZone';
-            zone = 'Z';
-        }
-        prefix = '[' + func + '("]';
-        year = 0 <= this.year() && this.year() <= 9999 ? 'YYYY' : 'YYYYYY';
-        datetime = '-MM-DD[T]HH:mm:ss.SSS';
-        suffix = zone + '[")]';
-
-        return this.format(prefix + year + datetime + suffix);
-    }
-
-    function format(inputString) {
-        if (!inputString) {
-            inputString = this.isUtc()
-                ? hooks.defaultFormatUtc
-                : hooks.defaultFormat;
-        }
-        var output = formatMoment(this, inputString);
-        return this.localeData().postformat(output);
-    }
-
-    function from(time, withoutSuffix) {
-        if (
-            this.isValid() &&
-            ((isMoment(time) && time.isValid()) || createLocal(time).isValid())
-        ) {
-            return createDuration({ to: this, from: time })
-                .locale(this.locale())
-                .humanize(!withoutSuffix);
-        } else {
-            return this.localeData().invalidDate();
-        }
-    }
-
-    function fromNow(withoutSuffix) {
-        return this.from(createLocal(), withoutSuffix);
-    }
-
-    function to(time, withoutSuffix) {
-        if (
-            this.isValid() &&
-            ((isMoment(time) && time.isValid()) || createLocal(time).isValid())
-        ) {
-            return createDuration({ from: this, to: time })
-                .locale(this.locale())
-                .humanize(!withoutSuffix);
-        } else {
-            return this.localeData().invalidDate();
-        }
-    }
-
-    function toNow(withoutSuffix) {
-        return this.to(createLocal(), withoutSuffix);
-    }
-
-    // If passed a locale key, it will set the locale for this
-    // instance.  Otherwise, it will return the locale configuration
-    // variables for this instance.
-    function locale(key) {
-        var newLocaleData;
-
-        if (key === undefined) {
-            return this._locale._abbr;
-        } else {
-            newLocaleData = getLocale(key);
-            if (newLocaleData != null) {
-                this._locale = newLocaleData;
-            }
-            return this;
-        }
-    }
-
-    var lang = deprecate(
-        'moment().lang() is deprecated. Instead, use moment().localeData() to get the language configuration. Use moment().locale() to change languages.',
-        function (key) {
-            if (key === undefined) {
-                return this.localeData();
-            } else {
-                return this.locale(key);
-            }
-        }
-    );
-
-    function localeData() {
-        return this._locale;
-    }
-
-    var MS_PER_SECOND = 1000,
-        MS_PER_MINUTE = 60 * MS_PER_SECOND,
-        MS_PER_HOUR = 60 * MS_PER_MINUTE,
-        MS_PER_400_YEARS = (365 * 400 + 97) * 24 * MS_PER_HOUR;
-
-    // actual modulo - handles negative numbers (for dates before 1970):
-    function mod(dividend, divisor) {
-        return ((dividend % divisor) + divisor) % divisor;
-    }
-
-    function localStartOfDate(y, m, d) {
-        // the date constructor remaps years 0-99 to 1900-1999
-        if (y < 100 && y >= 0) {
-            // preserve leap years using a full 400 year cycle, then reset
-            return new Date(y + 400, m, d) - MS_PER_400_YEARS;
-        } else {
-            return new Date(y, m, d).valueOf();
-        }
-    }
-
-    function utcStartOfDate(y, m, d) {
-        // Date.UTC remaps years 0-99 to 1900-1999
-        if (y < 100 && y >= 0) {
-            // preserve leap years using a full 400 year cycle, then reset
-            return Date.UTC(y + 400, m, d) - MS_PER_400_YEARS;
-        } else {
-            return Date.UTC(y, m, d);
-        }
-    }
-
-    function startOf(units) {
-        var time, startOfDate;
-        units = normalizeUnits(units);
-        if (units === undefined || units === 'millisecond' || !this.isValid()) {
-            return this;
-        }
-
-        startOfDate = this._isUTC ? utcStartOfDate : localStartOfDate;
-
-        switch (units) {
-            case 'year':
-                time = startOfDate(this.year(), 0, 1);
-                break;
-            case 'quarter':
-                time = startOfDate(
-                    this.year(),
-                    this.month() - (this.month() % 3),
-                    1
-                );
-                break;
-            case 'month':
-                time = startOfDate(this.year(), this.month(), 1);
-                break;
-            case 'week':
-                time = startOfDate(
-                    this.year(),
-                    this.month(),
-                    this.date() - this.weekday()
-                );
-                break;
-            case 'isoWeek':
-                time = startOfDate(
-                    this.year(),
-                    this.month(),
-                    this.date() - (this.isoWeekday() - 1)
-                );
-                break;
-            case 'day':
-            case 'date':
-                time = startOfDate(this.year(), this.month(), this.date());
-                break;
-            case 'hour':
-                time = this._d.valueOf();
-                time -= mod(
-                    time + (this._isUTC ? 0 : this.utcOffset() * MS_PER_MINUTE),
-                    MS_PER_HOUR
-                );
-                break;
-            case 'minute':
-                time = this._d.valueOf();
-                time -= mod(time, MS_PER_MINUTE);
-                break;
-            case 'second':
-                time = this._d.valueOf();
-                time -= mod(time, MS_PER_SECOND);
-                break;
-        }
-
-        this._d.setTime(time);
-        hooks.updateOffset(this, true);
-        return this;
-    }
-
-    function endOf(units) {
-        var time, startOfDate;
-        units = normalizeUnits(units);
-        if (units === undefined || units === 'millisecond' || !this.isValid()) {
-            return this;
-        }
-
-        startOfDate = this._isUTC ? utcStartOfDate : localStartOfDate;
-
-        switch (units) {
-            case 'year':
-                time = startOfDate(this.year() + 1, 0, 1) - 1;
-                break;
-            case 'quarter':
-                time =
-                    startOfDate(
-                        this.year(),
-                        this.month() - (this.month() % 3) + 3,
-                        1
-                    ) - 1;
-                break;
-            case 'month':
-                time = startOfDate(this.year(), this.month() + 1, 1) - 1;
-                break;
-            case 'week':
-                time =
-                    startOfDate(
-                        this.year(),
-                        this.month(),
-                        this.date() - this.weekday() + 7
-                    ) - 1;
-                break;
-            case 'isoWeek':
-                time =
-                    startOfDate(
-                        this.year(),
-                        this.month(),
-                        this.date() - (this.isoWeekday() - 1) + 7
-                    ) - 1;
-                break;
-            case 'day':
-            case 'date':
-                time = startOfDate(this.year(), this.month(), this.date() + 1) - 1;
-                break;
-            case 'hour':
-                time = this._d.valueOf();
-                time +=
-                    MS_PER_HOUR -
-                    mod(
-                        time + (this._isUTC ? 0 : this.utcOffset() * MS_PER_MINUTE),
-                        MS_PER_HOUR
-                    ) -
-                    1;
-                break;
-            case 'minute':
-                time = this._d.valueOf();
-                time += MS_PER_MINUTE - mod(time, MS_PER_MINUTE) - 1;
-                break;
-            case 'second':
-                time = this._d.valueOf();
-                time += MS_PER_SECOND - mod(time, MS_PER_SECOND) - 1;
-                break;
-        }
-
-        this._d.setTime(time);
-        hooks.updateOffset(this, true);
-        return this;
-    }
-
-    function valueOf$1() {
-        return this._d.valueOf() - (this._offset || 0) * 60000;
-    }
-
-    function unix() {
-        return Math.floor(this.valueOf() / 1000);
-    }
-
-    function toDate() {
-        return new Date(this.valueOf());
-    }
-
-    function toArray() {
-        var m = this;
-        return [
-            m.year(),
-            m.month(),
-            m.date(),
-            m.hour(),
-            m.minute(),
-            m.second(),
-            m.millisecond(),
-        ];
-    }
-
-    function toObject() {
-        var m = this;
-        return {
-            years: m.year(),
-            months: m.month(),
-            date: m.date(),
-            hours: m.hours(),
-            minutes: m.minutes(),
-            seconds: m.seconds(),
-            milliseconds: m.milliseconds(),
-        };
-    }
-
-    function toJSON() {
-        // new Date(NaN).toJSON() === null
-        return this.isValid() ? this.toISOString() : null;
-    }
-
-    function isValid() {
-        return isValid$2(this);
-    }
-
-    function parsingFlags() {
-        return extend({}, getParsingFlags(this));
-    }
-
-    function invalidAt() {
-        return getParsingFlags(this).overflow;
-    }
-
-    function creationData() {
-        return {
-            input: this._i,
-            format: this._f,
-            locale: this._locale,
-            isUTC: this._isUTC,
-            strict: this._strict,
-        };
-    }
-
-    addFormatToken('N', 0, 0, 'eraAbbr');
-    addFormatToken('NN', 0, 0, 'eraAbbr');
-    addFormatToken('NNN', 0, 0, 'eraAbbr');
-    addFormatToken('NNNN', 0, 0, 'eraName');
-    addFormatToken('NNNNN', 0, 0, 'eraNarrow');
-
-    addFormatToken('y', ['y', 1], 'yo', 'eraYear');
-    addFormatToken('y', ['yy', 2], 0, 'eraYear');
-    addFormatToken('y', ['yyy', 3], 0, 'eraYear');
-    addFormatToken('y', ['yyyy', 4], 0, 'eraYear');
-
-    addRegexToken('N', matchEraAbbr);
-    addRegexToken('NN', matchEraAbbr);
-    addRegexToken('NNN', matchEraAbbr);
-    addRegexToken('NNNN', matchEraName);
-    addRegexToken('NNNNN', matchEraNarrow);
-
-    addParseToken(
-        ['N', 'NN', 'NNN', 'NNNN', 'NNNNN'],
-        function (input, array, config, token) {
-            var era = config._locale.erasParse(input, token, config._strict);
-            if (era) {
-                getParsingFlags(config).era = era;
-            } else {
-                getParsingFlags(config).invalidEra = input;
-            }
-        }
-    );
-
-    addRegexToken('y', matchUnsigned);
-    addRegexToken('yy', matchUnsigned);
-    addRegexToken('yyy', matchUnsigned);
-    addRegexToken('yyyy', matchUnsigned);
-    addRegexToken('yo', matchEraYearOrdinal);
-
-    addParseToken(['y', 'yy', 'yyy', 'yyyy'], YEAR);
-    addParseToken(['yo'], function (input, array, config, token) {
-        var match;
-        if (config._locale._eraYearOrdinalRegex) {
-            match = input.match(config._locale._eraYearOrdinalRegex);
-        }
-
-        if (config._locale.eraYearOrdinalParse) {
-            array[YEAR] = config._locale.eraYearOrdinalParse(input, match);
-        } else {
-            array[YEAR] = parseInt(input, 10);
-        }
-    });
-
-    function localeEras(m, format) {
-        var i,
-            l,
-            date,
-            eras = this._eras || getLocale('en')._eras;
-        for (i = 0, l = eras.length; i < l; ++i) {
-            switch (typeof eras[i].since) {
-                case 'string':
-                    // truncate time
-                    date = hooks(eras[i].since).startOf('day');
-                    eras[i].since = date.valueOf();
-                    break;
-            }
-
-            switch (typeof eras[i].until) {
-                case 'undefined':
-                    eras[i].until = +Infinity;
-                    break;
-                case 'string':
-                    // truncate time
-                    date = hooks(eras[i].until).startOf('day').valueOf();
-                    eras[i].until = date.valueOf();
-                    break;
-            }
-        }
-        return eras;
-    }
-
-    function localeErasParse(eraName, format, strict) {
-        var i,
-            l,
-            eras = this.eras(),
-            name,
-            abbr,
-            narrow;
-        eraName = eraName.toUpperCase();
-
-        for (i = 0, l = eras.length; i < l; ++i) {
-            name = eras[i].name.toUpperCase();
-            abbr = eras[i].abbr.toUpperCase();
-            narrow = eras[i].narrow.toUpperCase();
-
-            if (strict) {
-                switch (format) {
-                    case 'N':
-                    case 'NN':
-                    case 'NNN':
-                        if (abbr === eraName) {
-                            return eras[i];
-                        }
-                        break;
-
-                    case 'NNNN':
-                        if (name === eraName) {
-                            return eras[i];
-                        }
-                        break;
-
-                    case 'NNNNN':
-                        if (narrow === eraName) {
-                            return eras[i];
-                        }
-                        break;
-                }
-            } else if ([name, abbr, narrow].indexOf(eraName) >= 0) {
-                return eras[i];
-            }
-        }
-    }
-
-    function localeErasConvertYear(era, year) {
-        var dir = era.since <= era.until ? 1 : -1;
-        if (year === undefined) {
-            return hooks(era.since).year();
-        } else {
-            return hooks(era.since).year() + (year - era.offset) * dir;
-        }
-    }
-
-    function getEraName() {
-        var i,
-            l,
-            val,
-            eras = this.localeData().eras();
-        for (i = 0, l = eras.length; i < l; ++i) {
-            // truncate time
-            val = this.clone().startOf('day').valueOf();
-
-            if (eras[i].since <= val && val <= eras[i].until) {
-                return eras[i].name;
-            }
-            if (eras[i].until <= val && val <= eras[i].since) {
-                return eras[i].name;
-            }
-        }
-
-        return '';
-    }
-
-    function getEraNarrow() {
-        var i,
-            l,
-            val,
-            eras = this.localeData().eras();
-        for (i = 0, l = eras.length; i < l; ++i) {
-            // truncate time
-            val = this.clone().startOf('day').valueOf();
-
-            if (eras[i].since <= val && val <= eras[i].until) {
-                return eras[i].narrow;
-            }
-            if (eras[i].until <= val && val <= eras[i].since) {
-                return eras[i].narrow;
-            }
-        }
-
-        return '';
-    }
-
-    function getEraAbbr() {
-        var i,
-            l,
-            val,
-            eras = this.localeData().eras();
-        for (i = 0, l = eras.length; i < l; ++i) {
-            // truncate time
-            val = this.clone().startOf('day').valueOf();
-
-            if (eras[i].since <= val && val <= eras[i].until) {
-                return eras[i].abbr;
-            }
-            if (eras[i].until <= val && val <= eras[i].since) {
-                return eras[i].abbr;
-            }
-        }
-
-        return '';
-    }
-
-    function getEraYear() {
-        var i,
-            l,
-            dir,
-            val,
-            eras = this.localeData().eras();
-        for (i = 0, l = eras.length; i < l; ++i) {
-            dir = eras[i].since <= eras[i].until ? 1 : -1;
-
-            // truncate time
-            val = this.clone().startOf('day').valueOf();
-
-            if (
-                (eras[i].since <= val && val <= eras[i].until) ||
-                (eras[i].until <= val && val <= eras[i].since)
-            ) {
-                return (
-                    (this.year() - hooks(eras[i].since).year()) * dir +
-                    eras[i].offset
-                );
-            }
-        }
-
-        return this.year();
-    }
-
-    function erasNameRegex(isStrict) {
-        if (!hasOwnProp(this, '_erasNameRegex')) {
-            computeErasParse.call(this);
-        }
-        return isStrict ? this._erasNameRegex : this._erasRegex;
-    }
-
-    function erasAbbrRegex(isStrict) {
-        if (!hasOwnProp(this, '_erasAbbrRegex')) {
-            computeErasParse.call(this);
-        }
-        return isStrict ? this._erasAbbrRegex : this._erasRegex;
-    }
-
-    function erasNarrowRegex(isStrict) {
-        if (!hasOwnProp(this, '_erasNarrowRegex')) {
-            computeErasParse.call(this);
-        }
-        return isStrict ? this._erasNarrowRegex : this._erasRegex;
-    }
-
-    function matchEraAbbr(isStrict, locale) {
-        return locale.erasAbbrRegex(isStrict);
-    }
-
-    function matchEraName(isStrict, locale) {
-        return locale.erasNameRegex(isStrict);
-    }
-
-    function matchEraNarrow(isStrict, locale) {
-        return locale.erasNarrowRegex(isStrict);
-    }
-
-    function matchEraYearOrdinal(isStrict, locale) {
-        return locale._eraYearOrdinalRegex || matchUnsigned;
-    }
-
-    function computeErasParse() {
-        var abbrPieces = [],
-            namePieces = [],
-            narrowPieces = [],
-            mixedPieces = [],
-            i,
-            l,
-            erasName,
-            erasAbbr,
-            erasNarrow,
-            eras = this.eras();
-
-        for (i = 0, l = eras.length; i < l; ++i) {
-            erasName = regexEscape(eras[i].name);
-            erasAbbr = regexEscape(eras[i].abbr);
-            erasNarrow = regexEscape(eras[i].narrow);
-
-            namePieces.push(erasName);
-            abbrPieces.push(erasAbbr);
-            narrowPieces.push(erasNarrow);
-            mixedPieces.push(erasName);
-            mixedPieces.push(erasAbbr);
-            mixedPieces.push(erasNarrow);
-        }
-
-        this._erasRegex = new RegExp('^(' + mixedPieces.join('|') + ')', 'i');
-        this._erasNameRegex = new RegExp('^(' + namePieces.join('|') + ')', 'i');
-        this._erasAbbrRegex = new RegExp('^(' + abbrPieces.join('|') + ')', 'i');
-        this._erasNarrowRegex = new RegExp(
-            '^(' + narrowPieces.join('|') + ')',
-            'i'
-        );
-    }
-
-    // FORMATTING
-
-    addFormatToken(0, ['gg', 2], 0, function () {
-        return this.weekYear() % 100;
-    });
-
-    addFormatToken(0, ['GG', 2], 0, function () {
-        return this.isoWeekYear() % 100;
-    });
-
-    function addWeekYearFormatToken(token, getter) {
-        addFormatToken(0, [token, token.length], 0, getter);
-    }
-
-    addWeekYearFormatToken('gggg', 'weekYear');
-    addWeekYearFormatToken('ggggg', 'weekYear');
-    addWeekYearFormatToken('GGGG', 'isoWeekYear');
-    addWeekYearFormatToken('GGGGG', 'isoWeekYear');
-
-    // ALIASES
-
-    // PARSING
-
-    addRegexToken('G', matchSigned);
-    addRegexToken('g', matchSigned);
-    addRegexToken('GG', match1to2, match2);
-    addRegexToken('gg', match1to2, match2);
-    addRegexToken('GGGG', match1to4, match4);
-    addRegexToken('gggg', match1to4, match4);
-    addRegexToken('GGGGG', match1to6, match6);
-    addRegexToken('ggggg', match1to6, match6);
-
-    addWeekParseToken(
-        ['gggg', 'ggggg', 'GGGG', 'GGGGG'],
-        function (input, week, config, token) {
-            week[token.substr(0, 2)] = toInt(input);
-        }
-    );
-
-    addWeekParseToken(['gg', 'GG'], function (input, week, config, token) {
-        week[token] = hooks.parseTwoDigitYear(input);
-    });
-
-    // MOMENTS
-
-    function getSetWeekYear(input) {
-        return getSetWeekYearHelper.call(
-            this,
-            input,
-            this.week(),
-            this.weekday() + this.localeData()._week.dow,
-            this.localeData()._week.dow,
-            this.localeData()._week.doy
-        );
-    }
-
-    function getSetISOWeekYear(input) {
-        return getSetWeekYearHelper.call(
-            this,
-            input,
-            this.isoWeek(),
-            this.isoWeekday(),
-            1,
-            4
-        );
-    }
-
-    function getISOWeeksInYear() {
-        return weeksInYear(this.year(), 1, 4);
-    }
-
-    function getISOWeeksInISOWeekYear() {
-        return weeksInYear(this.isoWeekYear(), 1, 4);
-    }
-
-    function getWeeksInYear() {
-        var weekInfo = this.localeData()._week;
-        return weeksInYear(this.year(), weekInfo.dow, weekInfo.doy);
-    }
-
-    function getWeeksInWeekYear() {
-        var weekInfo = this.localeData()._week;
-        return weeksInYear(this.weekYear(), weekInfo.dow, weekInfo.doy);
-    }
-
-    function getSetWeekYearHelper(input, week, weekday, dow, doy) {
-        var weeksTarget;
-        if (input == null) {
-            return weekOfYear(this, dow, doy).year;
-        } else {
-            weeksTarget = weeksInYear(input, dow, doy);
-            if (week > weeksTarget) {
-                week = weeksTarget;
-            }
-            return setWeekAll.call(this, input, week, weekday, dow, doy);
-        }
-    }
-
-    function setWeekAll(weekYear, week, weekday, dow, doy) {
-        var dayOfYearData = dayOfYearFromWeeks(weekYear, week, weekday, dow, doy),
-            date = createUTCDate(dayOfYearData.year, 0, dayOfYearData.dayOfYear);
-
-        this.year(date.getUTCFullYear());
-        this.month(date.getUTCMonth());
-        this.date(date.getUTCDate());
-        return this;
-    }
-
-    // FORMATTING
-
-    addFormatToken('Q', 0, 'Qo', 'quarter');
-
-    // PARSING
-
-    addRegexToken('Q', match1);
-    addParseToken('Q', function (input, array) {
-        array[MONTH] = (toInt(input) - 1) * 3;
-    });
-
-    // MOMENTS
-
-    function getSetQuarter(input) {
-        return input == null
-            ? Math.ceil((this.month() + 1) / 3)
-            : this.month((input - 1) * 3 + (this.month() % 3));
-    }
-
-    // FORMATTING
-
-    addFormatToken('D', ['DD', 2], 'Do', 'date');
-
-    // PARSING
-
-    addRegexToken('D', match1to2, match1to2NoLeadingZero);
-    addRegexToken('DD', match1to2, match2);
-    addRegexToken('Do', function (isStrict, locale) {
-        // TODO: Remove "ordinalParse" fallback in next major release.
-        return isStrict
-            ? locale._dayOfMonthOrdinalParse || locale._ordinalParse
-            : locale._dayOfMonthOrdinalParseLenient;
-    });
-
-    addParseToken(['D', 'DD'], DATE);
-    addParseToken('Do', function (input, array) {
-        array[DATE] = toInt(input.match(match1to2)[0]);
-    });
-
-    // MOMENTS
-
-    var getSetDayOfMonth = makeGetSet('Date', true);
-
-    // FORMATTING
-
-    addFormatToken('DDD', ['DDDD', 3], 'DDDo', 'dayOfYear');
-
-    // PARSING
-
-    addRegexToken('DDD', match1to3);
-    addRegexToken('DDDD', match3);
-    addParseToken(['DDD', 'DDDD'], function (input, array, config) {
-        config._dayOfYear = toInt(input);
-    });
-
-    // HELPERS
-
-    // MOMENTS
-
-    function getSetDayOfYear(input) {
-        var dayOfYear =
-            Math.round(
-                (this.clone().startOf('day') - this.clone().startOf('year')) / 864e5
-            ) + 1;
-        return input == null ? dayOfYear : this.add(input - dayOfYear, 'd');
-    }
-
-    // FORMATTING
-
-    addFormatToken('m', ['mm', 2], 0, 'minute');
-
-    // PARSING
-
-    addRegexToken('m', match1to2, match1to2HasZero);
-    addRegexToken('mm', match1to2, match2);
-    addParseToken(['m', 'mm'], MINUTE);
-
-    // MOMENTS
-
-    var getSetMinute = makeGetSet('Minutes', false);
-
-    // FORMATTING
-
-    addFormatToken('s', ['ss', 2], 0, 'second');
-
-    // PARSING
-
-    addRegexToken('s', match1to2, match1to2HasZero);
-    addRegexToken('ss', match1to2, match2);
-    addParseToken(['s', 'ss'], SECOND);
-
-    // MOMENTS
-
-    var getSetSecond = makeGetSet('Seconds', false);
-
-    // FORMATTING
-
-    addFormatToken('S', 0, 0, function () {
-        return ~~(this.millisecond() / 100);
-    });
-
-    addFormatToken(0, ['SS', 2], 0, function () {
-        return ~~(this.millisecond() / 10);
-    });
-
-    addFormatToken(0, ['SSS', 3], 0, 'millisecond');
-    addFormatToken(0, ['SSSS', 4], 0, function () {
-        return this.millisecond() * 10;
-    });
-    addFormatToken(0, ['SSSSS', 5], 0, function () {
-        return this.millisecond() * 100;
-    });
-    addFormatToken(0, ['SSSSSS', 6], 0, function () {
-        return this.millisecond() * 1000;
-    });
-    addFormatToken(0, ['SSSSSSS', 7], 0, function () {
-        return this.millisecond() * 10000;
-    });
-    addFormatToken(0, ['SSSSSSSS', 8], 0, function () {
-        return this.millisecond() * 100000;
-    });
-    addFormatToken(0, ['SSSSSSSSS', 9], 0, function () {
-        return this.millisecond() * 1000000;
-    });
-
-    // PARSING
-
-    addRegexToken('S', match1to3, match1);
-    addRegexToken('SS', match1to3, match2);
-    addRegexToken('SSS', match1to3, match3);
-
-    var token, getSetMillisecond;
-    for (token = 'SSSS'; token.length <= 9; token += 'S') {
-        addRegexToken(token, matchUnsigned);
-    }
-
-    function parseMs(input, array) {
-        array[MILLISECOND] = toInt(('0.' + input) * 1000);
-    }
-
-    for (token = 'S'; token.length <= 9; token += 'S') {
-        addParseToken(token, parseMs);
-    }
-
-    getSetMillisecond = makeGetSet('Milliseconds', false);
-
-    // FORMATTING
-
-    addFormatToken('z', 0, 0, 'zoneAbbr');
-    addFormatToken('zz', 0, 0, 'zoneName');
-
-    // MOMENTS
-
-    function getZoneAbbr() {
-        return this._isUTC ? 'UTC' : '';
-    }
-
-    function getZoneName() {
-        return this._isUTC ? 'Coordinated Universal Time' : '';
-    }
-
-    var proto$2 = Moment.prototype;
-
-    proto$2.add = add$1;
-    proto$2.calendar = calendar;
-    proto$2.clone = clone$1;
-    proto$2.diff = diff;
-    proto$2.endOf = endOf;
-    proto$2.format = format;
-    proto$2.from = from;
-    proto$2.fromNow = fromNow;
-    proto$2.to = to;
-    proto$2.toNow = toNow;
-    proto$2.get = stringGet;
-    proto$2.invalidAt = invalidAt;
-    proto$2.isAfter = isAfter;
-    proto$2.isBefore = isBefore;
-    proto$2.isBetween = isBetween;
-    proto$2.isSame = isSame;
-    proto$2.isSameOrAfter = isSameOrAfter;
-    proto$2.isSameOrBefore = isSameOrBefore;
-    proto$2.isValid = isValid;
-    proto$2.lang = lang;
-    proto$2.locale = locale;
-    proto$2.localeData = localeData;
-    proto$2.max = prototypeMax;
-    proto$2.min = prototypeMin;
-    proto$2.parsingFlags = parsingFlags;
-    proto$2.set = stringSet;
-    proto$2.startOf = startOf;
-    proto$2.subtract = subtract$1;
-    proto$2.toArray = toArray;
-    proto$2.toObject = toObject;
-    proto$2.toDate = toDate;
-    proto$2.toISOString = toISOString$1;
-    proto$2.inspect = inspect;
-    if (typeof Symbol !== 'undefined' && Symbol.for != null) {
-        proto$2[Symbol.for('nodejs.util.inspect.custom')] = function () {
-            return 'Moment<' + this.format() + '>';
-        };
-    }
-    proto$2.toJSON = toJSON;
-    proto$2.toString = toString;
-    proto$2.unix = unix;
-    proto$2.valueOf = valueOf$1;
-    proto$2.creationData = creationData;
-    proto$2.eraName = getEraName;
-    proto$2.eraNarrow = getEraNarrow;
-    proto$2.eraAbbr = getEraAbbr;
-    proto$2.eraYear = getEraYear;
-    proto$2.year = getSetYear;
-    proto$2.isLeapYear = getIsLeapYear;
-    proto$2.weekYear = getSetWeekYear;
-    proto$2.isoWeekYear = getSetISOWeekYear;
-    proto$2.quarter = proto$2.quarters = getSetQuarter;
-    proto$2.month = getSetMonth;
-    proto$2.daysInMonth = getDaysInMonth;
-    proto$2.week = proto$2.weeks = getSetWeek;
-    proto$2.isoWeek = proto$2.isoWeeks = getSetISOWeek;
-    proto$2.weeksInYear = getWeeksInYear;
-    proto$2.weeksInWeekYear = getWeeksInWeekYear;
-    proto$2.isoWeeksInYear = getISOWeeksInYear;
-    proto$2.isoWeeksInISOWeekYear = getISOWeeksInISOWeekYear;
-    proto$2.date = getSetDayOfMonth;
-    proto$2.day = proto$2.days = getSetDayOfWeek;
-    proto$2.weekday = getSetLocaleDayOfWeek;
-    proto$2.isoWeekday = getSetISODayOfWeek;
-    proto$2.dayOfYear = getSetDayOfYear;
-    proto$2.hour = proto$2.hours = getSetHour;
-    proto$2.minute = proto$2.minutes = getSetMinute;
-    proto$2.second = proto$2.seconds = getSetSecond;
-    proto$2.millisecond = proto$2.milliseconds = getSetMillisecond;
-    proto$2.utcOffset = getSetOffset;
-    proto$2.utc = setOffsetToUTC;
-    proto$2.local = setOffsetToLocal;
-    proto$2.parseZone = setOffsetToParsedOffset;
-    proto$2.hasAlignedHourOffset = hasAlignedHourOffset;
-    proto$2.isDST = isDaylightSavingTime;
-    proto$2.isLocal = isLocal;
-    proto$2.isUtcOffset = isUtcOffset;
-    proto$2.isUtc = isUtc;
-    proto$2.isUTC = isUtc;
-    proto$2.zoneAbbr = getZoneAbbr;
-    proto$2.zoneName = getZoneName;
-    proto$2.dates = deprecate(
-        'dates accessor is deprecated. Use date instead.',
-        getSetDayOfMonth
-    );
-    proto$2.months = deprecate(
-        'months accessor is deprecated. Use month instead',
-        getSetMonth
-    );
-    proto$2.years = deprecate(
-        'years accessor is deprecated. Use year instead',
-        getSetYear
-    );
-    proto$2.zone = deprecate(
-        'moment().zone is deprecated, use moment().utcOffset instead. http://momentjs.com/guides/#/warnings/zone/',
-        getSetZone
-    );
-    proto$2.isDSTShifted = deprecate(
-        'isDSTShifted is deprecated. See http://momentjs.com/guides/#/warnings/dst-shifted/ for more information',
-        isDaylightSavingTimeShifted
-    );
-
-    function createUnix(input) {
-        return createLocal(input * 1000);
-    }
-
-    function createInZone() {
-        return createLocal.apply(null, arguments).parseZone();
-    }
-
-    function preParsePostFormat(string) {
-        return string;
-    }
-
-    var proto$1 = Locale.prototype;
-
-    proto$1.calendar = calendar$1;
-    proto$1.longDateFormat = longDateFormat;
-    proto$1.invalidDate = invalidDate;
-    proto$1.ordinal = ordinal;
-    proto$1.preparse = preParsePostFormat;
-    proto$1.postformat = preParsePostFormat;
-    proto$1.relativeTime = relativeTime$1;
-    proto$1.pastFuture = pastFuture;
-    proto$1.set = set;
-    proto$1.eras = localeEras;
-    proto$1.erasParse = localeErasParse;
-    proto$1.erasConvertYear = localeErasConvertYear;
-    proto$1.erasAbbrRegex = erasAbbrRegex;
-    proto$1.erasNameRegex = erasNameRegex;
-    proto$1.erasNarrowRegex = erasNarrowRegex;
-
-    proto$1.months = localeMonths;
-    proto$1.monthsShort = localeMonthsShort;
-    proto$1.monthsParse = localeMonthsParse;
-    proto$1.monthsRegex = monthsRegex;
-    proto$1.monthsShortRegex = monthsShortRegex;
-    proto$1.week = localeWeek;
-    proto$1.firstDayOfYear = localeFirstDayOfYear;
-    proto$1.firstDayOfWeek = localeFirstDayOfWeek;
-
-    proto$1.weekdays = localeWeekdays;
-    proto$1.weekdaysMin = localeWeekdaysMin;
-    proto$1.weekdaysShort = localeWeekdaysShort;
-    proto$1.weekdaysParse = localeWeekdaysParse;
-
-    proto$1.weekdaysRegex = weekdaysRegex;
-    proto$1.weekdaysShortRegex = weekdaysShortRegex;
-    proto$1.weekdaysMinRegex = weekdaysMinRegex;
-
-    proto$1.isPM = localeIsPM;
-    proto$1.meridiem = localeMeridiem;
-
-    function get$1(format, index, field, setter) {
-        var locale = getLocale(),
-            utc = createUTC().set(setter, index);
-        return locale[field](utc, format);
-    }
-
-    function listMonthsImpl(format, index, field) {
-        if (isNumber(format)) {
-            index = format;
-            format = undefined;
-        }
-
-        format = format || '';
-
-        if (index != null) {
-            return get$1(format, index, field, 'month');
-        }
-
-        var i,
-            out = [];
-        for (i = 0; i < 12; i++) {
-            out[i] = get$1(format, i, field, 'month');
-        }
-        return out;
-    }
-
-    // ()
-    // (5)
-    // (fmt, 5)
-    // (fmt)
-    // (true)
-    // (true, 5)
-    // (true, fmt, 5)
-    // (true, fmt)
-    function listWeekdaysImpl(localeSorted, format, index, field) {
-        if (typeof localeSorted === 'boolean') {
-            if (isNumber(format)) {
-                index = format;
-                format = undefined;
-            }
-
-            format = format || '';
-        } else {
-            format = localeSorted;
-            index = format;
-            localeSorted = false;
-
-            if (isNumber(format)) {
-                index = format;
-                format = undefined;
-            }
-
-            format = format || '';
-        }
-
-        var locale = getLocale(),
-            shift = localeSorted ? locale._week.dow : 0,
-            i,
-            out = [];
-
-        if (index != null) {
-            return get$1(format, (index + shift) % 7, field, 'day');
-        }
-
-        for (i = 0; i < 7; i++) {
-            out[i] = get$1(format, (i + shift) % 7, field, 'day');
-        }
-        return out;
-    }
-
-    function listMonths(format, index) {
-        return listMonthsImpl(format, index, 'months');
-    }
-
-    function listMonthsShort(format, index) {
-        return listMonthsImpl(format, index, 'monthsShort');
-    }
-
-    function listWeekdays(localeSorted, format, index) {
-        return listWeekdaysImpl(localeSorted, format, index, 'weekdays');
-    }
-
-    function listWeekdaysShort(localeSorted, format, index) {
-        return listWeekdaysImpl(localeSorted, format, index, 'weekdaysShort');
-    }
-
-    function listWeekdaysMin(localeSorted, format, index) {
-        return listWeekdaysImpl(localeSorted, format, index, 'weekdaysMin');
-    }
-
-    getSetGlobalLocale('en', {
-        eras: [
-            {
-                since: '0001-01-01',
-                until: +Infinity,
-                offset: 1,
-                name: 'Anno Domini',
-                narrow: 'AD',
-                abbr: 'AD',
-            },
-            {
-                since: '0000-12-31',
-                until: -Infinity,
-                offset: 1,
-                name: 'Before Christ',
-                narrow: 'BC',
-                abbr: 'BC',
-            },
-        ],
-        dayOfMonthOrdinalParse: /\d{1,2}(th|st|nd|rd)/,
-        ordinal: function (number) {
-            var b = number % 10,
-                output =
-                    toInt((number % 100) / 10) === 1
-                        ? 'th'
-                        : b === 1
-                          ? 'st'
-                          : b === 2
-                            ? 'nd'
-                            : b === 3
-                              ? 'rd'
-                              : 'th';
-            return number + output;
-        },
-    });
-
-    // Side effect imports
-
-    hooks.lang = deprecate(
-        'moment.lang is deprecated. Use moment.locale instead.',
-        getSetGlobalLocale
-    );
-    hooks.langData = deprecate(
-        'moment.langData is deprecated. Use moment.localeData instead.',
-        getLocale
-    );
-
-    var mathAbs = Math.abs;
-
-    function abs$1() {
-        var data = this._data;
-
-        this._milliseconds = mathAbs(this._milliseconds);
-        this._days = mathAbs(this._days);
-        this._months = mathAbs(this._months);
-
-        data.milliseconds = mathAbs(data.milliseconds);
-        data.seconds = mathAbs(data.seconds);
-        data.minutes = mathAbs(data.minutes);
-        data.hours = mathAbs(data.hours);
-        data.months = mathAbs(data.months);
-        data.years = mathAbs(data.years);
-
-        return this;
-    }
-
-    function addSubtract(duration, input, value, direction) {
-        var other = createDuration(input, value);
-
-        duration._milliseconds += direction * other._milliseconds;
-        duration._days += direction * other._days;
-        duration._months += direction * other._months;
-
-        return duration._bubble();
-    }
-
-    // supports only 2.0-style add(1, 's') or add(duration)
-    function add(input, value) {
-        return addSubtract(this, input, value, 1);
-    }
-
-    // supports only 2.0-style subtract(1, 's') or subtract(duration)
-    function subtract(input, value) {
-        return addSubtract(this, input, value, -1);
-    }
-
-    function absCeil(number) {
-        if (number < 0) {
-            return Math.floor(number);
-        } else {
-            return Math.ceil(number);
-        }
-    }
-
-    function bubble() {
-        var milliseconds = this._milliseconds,
-            days = this._days,
-            months = this._months,
-            data = this._data,
-            seconds,
-            minutes,
-            hours,
-            years,
-            monthsFromDays;
-
-        // if we have a mix of positive and negative values, bubble down first
-        // check: https://github.com/moment/moment/issues/2166
-        if (!(
-            (milliseconds >= 0 && days >= 0 && months >= 0) ||
-            (milliseconds <= 0 && days <= 0 && months <= 0)
-        )) {
-            milliseconds += absCeil(monthsToDays(months) + days) * 864e5;
-            days = 0;
-            months = 0;
-        }
-
-        // The following code bubbles up values, see the tests for
-        // examples of what that means.
-        data.milliseconds = milliseconds % 1000;
-
-        seconds = absFloor(milliseconds / 1000);
-        data.seconds = seconds % 60;
-
-        minutes = absFloor(seconds / 60);
-        data.minutes = minutes % 60;
-
-        hours = absFloor(minutes / 60);
-        data.hours = hours % 24;
-
-        days += absFloor(hours / 24);
-
-        // convert days to months
-        monthsFromDays = absFloor(daysToMonths(days));
-        months += monthsFromDays;
-        days -= absCeil(monthsToDays(monthsFromDays));
-
-        // 12 months -> 1 year
-        years = absFloor(months / 12);
-        months %= 12;
-
-        data.days = days;
-        data.months = months;
-        data.years = years;
-
-        return this;
-    }
-
-    function daysToMonths(days) {
-        // 400 years have 146097 days (taking into account leap year rules)
-        // 400 years have 12 months === 4800
-        return (days * 4800) / 146097;
-    }
-
-    function monthsToDays(months) {
-        // the reverse of daysToMonths
-        return (months * 146097) / 4800;
-    }
-
-    function as(units) {
-        if (!this.isValid()) {
-            return NaN;
-        }
-        var days,
-            months,
-            milliseconds = this._milliseconds;
-
-        units = normalizeUnits(units);
-
-        if (units === 'month' || units === 'quarter' || units === 'year') {
-            days = this._days + milliseconds / 864e5;
-            months = this._months + daysToMonths(days);
-            switch (units) {
-                case 'month':
-                    return months;
-                case 'quarter':
-                    return months / 3;
-                case 'year':
-                    return months / 12;
-            }
-        } else {
-            // handle milliseconds separately because of floating point math errors (issue #1867)
-            days = this._days + Math.round(monthsToDays(this._months));
-            switch (units) {
-                case 'week':
-                    return days / 7 + milliseconds / 6048e5;
-                case 'day':
-                    return days + milliseconds / 864e5;
-                case 'hour':
-                    return days * 24 + milliseconds / 36e5;
-                case 'minute':
-                    return days * 1440 + milliseconds / 6e4;
-                case 'second':
-                    return days * 86400 + milliseconds / 1000;
-                // Math.floor prevents floating point math errors here
-                case 'millisecond':
-                    return Math.floor(days * 864e5) + milliseconds;
-                default:
-                    throw new Error('Unknown unit ' + units);
-            }
-        }
-    }
-
-    function makeAs(alias) {
-        return function () {
-            return this.as(alias);
-        };
-    }
-
-    var asMilliseconds = makeAs('ms'),
-        asSeconds = makeAs('s'),
-        asMinutes = makeAs('m'),
-        asHours = makeAs('h'),
-        asDays = makeAs('d'),
-        asWeeks = makeAs('w'),
-        asMonths = makeAs('M'),
-        asQuarters = makeAs('Q'),
-        asYears = makeAs('y'),
-        valueOf = asMilliseconds;
-
-    function clone() {
-        return createDuration(this);
-    }
-
-    function get(units) {
-        units = normalizeUnits(units);
-        return this.isValid() ? this[units + 's']() : NaN;
-    }
-
-    function makeGetter(name) {
-        return function () {
-            return this.isValid() ? this._data[name] : NaN;
-        };
-    }
-
-    var milliseconds = makeGetter('milliseconds'),
-        seconds = makeGetter('seconds'),
-        minutes = makeGetter('minutes'),
-        hours = makeGetter('hours'),
-        days = makeGetter('days'),
-        months = makeGetter('months'),
-        years = makeGetter('years');
-
-    function weeks() {
-        return absFloor(this.days() / 7);
-    }
-
-    var round = Math.round,
-        thresholds = {
-            ss: 44, // a few seconds to seconds
-            s: 45, // seconds to minute
-            m: 45, // minutes to hour
-            h: 22, // hours to day
-            d: 26, // days to month/week
-            w: null, // weeks to month
-            M: 11, // months to year
-        };
-
-    // helper function for moment.fn.from, moment.fn.fromNow, and moment.duration.fn.humanize
-    function substituteTimeAgo(string, number, withoutSuffix, isFuture, locale) {
-        return relativeTimeWithoutPostformat.call(
-            locale,
-            number || 1,
-            !!withoutSuffix,
-            string,
-            isFuture
-        );
-    }
-
-    function relativeTime(posNegDuration, withoutSuffix, thresholds, locale) {
-        var duration = createDuration(posNegDuration).abs(),
-            seconds = round(duration.as('s')),
-            minutes = round(duration.as('m')),
-            hours = round(duration.as('h')),
-            days = round(duration.as('d')),
-            months = round(duration.as('M')),
-            weeks = round(duration.as('w')),
-            years = round(duration.as('y')),
-            a =
-                (seconds <= thresholds.ss && ['s', seconds]) ||
-                (seconds < thresholds.s && ['ss', seconds]) ||
-                (minutes <= 1 && ['m']) ||
-                (minutes < thresholds.m && ['mm', minutes]) ||
-                (hours <= 1 && ['h']) ||
-                (hours < thresholds.h && ['hh', hours]) ||
-                (days <= 1 && ['d']) ||
-                (days < thresholds.d && ['dd', days]);
-
-        if (thresholds.w != null) {
-            a =
-                a ||
-                (weeks <= 1 && ['w']) ||
-                (weeks < thresholds.w && ['ww', weeks]);
-        }
-        a = a ||
-            (months <= 1 && ['M']) ||
-            (months < thresholds.M && ['MM', months]) ||
-            (years <= 1 && ['y']) || ['yy', years];
-
-        a[2] = withoutSuffix;
-        a[3] = +posNegDuration > 0;
-        a[4] = locale;
-        return substituteTimeAgo.apply(null, a);
-    }
-
-    // This function allows you to set the rounding function for relative time strings
-    function getSetRelativeTimeRounding(roundingFunction) {
-        if (roundingFunction === undefined) {
-            return round;
-        }
-        if (typeof roundingFunction === 'function') {
-            round = roundingFunction;
-            return true;
-        }
+        inputLocal = undefined;
+    }
+    // object construction must be done this way.
+    // https://github.com/moment/moment/issues/1423
+    c[fieldIsAMomentObject] = true;
+    c[fieldUseUTC] = c[fieldIsUTC] = isUTC;
+    c[fieldL] = localeLocal;
+    c[fieldI] = inputLocal;
+    c[fieldF] = formatLocal;
+    c[fieldStrict] = strictLocal;
+
+    return createFromConfig(c);
+}
+
+/* create/local.js */
+
+/**
+ * createLocal.
+ * @param {*} input - value
+ * @param {*} formatInner - value
+ * @param {*} localeInner - value
+ * @param {*} strict - value
+ * @returns {*} result
+ */
+function createLocal(input, formatInner, localeInner, strict) {
+    return createLocalOrUTC(input, formatInner, localeInner, strict, false);
+}
+
+/* create/utc.js */
+
+/**
+ * createUTC.
+ * @param {*} input - value
+ * @param {*} formatInner - value
+ * @param {*} localeInner - value
+ * @param {*} strict - value
+ * @returns {*} result
+ */
+createUTC = function (input, formatInner, localeInner, strict) {
+    return createLocalOrUTC(input, formatInner, localeInner, strict, true).utc();
+};
+
+/* create/valid.js */
+
+/* moment/compare.js */
+
+/**
+ * isAfter.
+ * @param {*} input - value
+ * @param {*} units - value
+ * @returns {*} result
+ */
+function isAfter(input, units) {
+    var unitsLocal = units;
+    var localInput = isMoment(input) ? input : createLocal(input);
+    if (!(this.isValid() && localInput.isValid())) {
         return false;
     }
+    unitsLocal = normalizeUnits(unitsLocal) || 'millisecond';
+    if (unitsLocal === 'millisecond') {
+        return this.valueOf() > localInput.valueOf();
+    }
+    return localInput.valueOf() < this.clone().startOf(unitsLocal).valueOf();
+}
 
-    // This function allows you to set a threshold for relative time strings
-    function getSetRelativeTimeThreshold(threshold, limit) {
-        if (thresholds[threshold] === undefined) {
-            return false;
+/**
+ * isBefore.
+ * @param {*} input - value
+ * @param {*} units - value
+ * @returns {*} result
+ */
+function isBefore(input, units) {
+    var unitsLocal = units;
+    var localInput = isMoment(input) ? input : createLocal(input);
+    if (!(this.isValid() && localInput.isValid())) {
+        return false;
+    }
+    unitsLocal = normalizeUnits(unitsLocal) || 'millisecond';
+    if (unitsLocal === 'millisecond') {
+        return this.valueOf() < localInput.valueOf();
+    }
+    return this.clone().endOf(unitsLocal).valueOf() < localInput.valueOf();
+}
+
+/**
+ * isBetween.
+ * @param {*} from - value
+ * @param {*} to - value
+ * @param {*} units - value
+ * @param {*} inclusivity - value
+ * @returns {*} result
+ */
+function isBetween(from, to, units, inclusivity) {
+    var inclusivityLocal = inclusivity;
+    var localFrom = isMoment(from) ? from : createLocal(from);
+    var localTo = isMoment(to) ? to : createLocal(to);
+    if (!(this.isValid() && localFrom.isValid() && localTo.isValid())) {
+        return false;
+    }
+    inclusivityLocal = inclusivityLocal || '()';
+    return (
+        (inclusivityLocal[0] === '('
+            ? this.isAfter(localFrom, units)
+            : !this.isBefore(localFrom, units))
+        && (inclusivityLocal[1] === ')'
+            ? this.isBefore(localTo, units)
+            : !this.isAfter(localTo, units))
+    );
+}
+
+/**
+ * isSame.
+ * @param {*} input - value
+ * @param {*} units - value
+ * @returns {*} result
+ */
+function isSame(input, units) {
+    var unitsLocal = units;
+    var localInput = isMoment(input) ? input : createLocal(input);
+    var inputMs;
+    if (!(this.isValid() && localInput.isValid())) {
+        return false;
+    }
+    unitsLocal = normalizeUnits(unitsLocal) || 'millisecond';
+    if (unitsLocal === 'millisecond') {
+        return this.valueOf() === localInput.valueOf();
+    }
+    inputMs = localInput.valueOf();
+    return (
+        this.clone().startOf(unitsLocal).valueOf() <= inputMs
+            && inputMs <= this.clone().endOf(unitsLocal).valueOf()
+    );
+}
+
+/**
+ * isSameOrAfter.
+ * @param {*} input - value
+ * @param {*} units - value
+ * @returns {*} result
+ */
+function isSameOrAfter(input, units) {
+    return this.isSame(input, units) || this.isAfter(input, units);
+}
+
+/**
+ * isSameOrBefore.
+ * @param {*} input - value
+ * @param {*} units - value
+ * @returns {*} result
+ */
+function isSameOrBefore(input, units) {
+    return this.isSame(input, units) || this.isBefore(input, units);
+}
+
+/* moment/min-max.js */
+
+var prototypeMin = deprecate(
+    'moment().min is deprecated, use moment.max instead. http://momentjs.com/guides/#/warnings/min-max/',
+    function () {
+        var other = createLocal.apply(null, arguments);
+        if (this.isValid() && other.isValid()) {
+            return other < this ? this : other;
         }
-        if (limit === undefined) {
-            return thresholds[threshold];
+        return createInvalid();
+    }
+);
+
+var prototypeMax = deprecate(
+    'moment().max is deprecated, use moment.min instead. http://momentjs.com/guides/#/warnings/min-max/',
+    function () {
+        var other = createLocal.apply(null, arguments);
+        if (this.isValid() && other.isValid()) {
+            return other > this ? this : other;
         }
-        thresholds[threshold] = limit;
-        if (threshold === 's') {
-            thresholds.ss = limit - 1;
+        return createInvalid();
+    }
+);
+
+// Pick a moment m from moments so that m[fn](other) is true for all
+// other. This relies on the function fn to be transitive.
+//
+// moments should either be an array of moment objects or an array, whose
+// first element is an array of moment objects.
+/**
+ * pickBy.
+ * @param {*} fn - value
+ * @param {*} moments - value
+ * @returns {*} result
+ */
+function pickBy(fn, moments) {
+    var momentsLocal = moments;
+    var res; var
+        i;
+    if (momentsLocal.length === 1 && isArray(momentsLocal[0])) {
+        momentsLocal = momentsLocal[0];
+    }
+    if (!momentsLocal.length) {
+        return createLocal();
+    }
+    for (i = 0; i < momentsLocal.length; ++i) {
+        if (isMoment(momentsLocal[i])) {
+            res = momentsLocal[i];
+            break;
         }
-        return true;
+    }
+    if (!res) {
+        return createInvalid();
+    }
+    for (++i; i < momentsLocal.length; ++i) {
+        if (
+            isMoment(momentsLocal[i])
+            && (!momentsLocal[i].isValid() || momentsLocal[i][fn](res))
+        ) {
+            res = momentsLocal[i];
+        }
+    }
+    return res;
+}
+
+// TODO: Use [].sort instead?
+/**
+ * min.
+ * @returns {*} result
+ */
+function min() {
+    var args = [].slice.call(arguments, 0);
+
+    return pickBy('isBefore', args);
+}
+
+/**
+ * max.
+ * @returns {*} result
+ */
+function max() {
+    var args = [].slice.call(arguments, 0);
+
+    return pickBy('isAfter', args);
+}
+
+/* moment/valid.js */
+
+/**
+ * momentIsValid.
+ * @returns {*} result
+ */
+function momentIsValid() {
+    return configIsValid(this);
+}
+
+/**
+ * parsingFlags.
+ * @returns {*} result
+ */
+function parsingFlags() {
+    return extend({}, getParsingFlags(this));
+}
+
+/**
+ * invalidAt.
+ * @returns {*} result
+ */
+function invalidAt() {
+    return getParsingFlags(this).overflow;
+}
+
+/* create/from-array.js */
+
+/**
+ * currentDateArray.
+ * @param {*} config - value
+ * @param {*} nowInner - value
+ * @param {*} forWeek - value
+ * @returns {*} result
+ */
+currentDateArray = function (config, nowInner, forWeek) {
+    var configLocal = config;
+    var hadWeekContext = Object.prototype.hasOwnProperty.call(
+        configLocal,
+        '_isDefaultDatePartsForWeek'
+    );
+    var weekContext = configLocal[fieldIsDefaultDatePartsForWeek];
+
+    // hooks is actually the exported moment object
+    configLocal[fieldIsDefaultDatePartsForWeek] = !!forWeek;
+    try {
+        return hooks[fieldGetDefaultDateParts](configLocal, nowInner, forWeek);
+    } finally {
+        if (hadWeekContext) {
+            configLocal[fieldIsDefaultDatePartsForWeek] = weekContext;
+        } else {
+            delete configLocal[fieldIsDefaultDatePartsForWeek];
+        }
+    }
+};
+
+/**
+ * currentDateNow.
+ * @param {*} config - value
+ * @returns {*} result
+ */
+currentDateNow = function (config) {
+    var nowInner = config[fieldDefaultDatePartsNow];
+
+    if (!nowInner) {
+        return hooks.now();
+    }
+    if (!nowInner.hasValue) {
+        nowInner.value = hooks.now();
+        nowInner.hasValue = true;
+    }
+    return nowInner.value;
+};
+
+// Internal hook for extensions that supply omitted calendar fields.
+/**
+ * getDefaultDateParts.
+ * @param {*} config - value
+ * @param {*} nowInner - value
+ * @param {*} forWeek - value
+ * @returns {*} result
+ */
+function getDefaultDateParts(config, nowInner, forWeek) {
+    var useWeekDefaults = forWeek || config[fieldIsDefaultDatePartsForWeek];
+    var nowValue = useWeekDefaults ? createLocal(nowInner) : new Date(nowInner);
+    if (useWeekDefaults) {
+        return [nowValue.year(), nowValue.month(), nowValue.date()];
+    }
+    if (config[fieldUseUTC]) {
+        return [
+            nowValue.getUTCFullYear(),
+            nowValue.getUTCMonth(),
+            nowValue.getUTCDate()
+        ];
+    }
+    return [nowValue.getFullYear(), nowValue.getMonth(), nowValue.getDate()];
+}
+
+// convert an array to a date.
+// the array should mirror the parameters below
+// note: all values past the year are optional and will default to the lowest possible value.
+// [year, month, day , hour, minute, second, millisecond]
+
+/* create/from-object.js */
+
+/* create/from-string.js */
+
+// iso 8601 regex
+// 0000-00-00 0000-W00 or 0000-W00-0 + T + 00 or 00:00 or 00:00:00 or 00:00:00.000 + +00:00 or +0000 or +00)
+extendedIsoRegex = /^\s*((?:[+-]\d{6}|\d{4})-(?:\d\d-\d\d|W\d\d-\d|W\d\d|\d\d\d|\d\d))(?:(T| )(\d\d(?::\d\d(?::\d\d(?:[.,]\d+)?)?)?)([+-]\d\d(?::?\d\d)?|\s*Z)?)?$/;
+
+basicIsoRegex = /^\s*((?:[+-]\d{6}|\d{4})(?:\d\d\d\d|W\d\d\d|W\d\d|\d\d\d|\d\d|))(?:(T| )(\d\d(?:\d\d(?:\d\d(?:[.,]\d+)?)?)?)([+-]\d\d(?::?\d\d)?|\s*Z)?)?$/;
+
+tzRegex = /Z|[+-]\d\d(?::?\d\d)?/;
+
+isoDates = [
+    ['YYYYYY-MM-DD', /[+-]\d{6}-\d\d-\d\d/],
+    ['YYYY-MM-DD', /\d{4}-\d\d-\d\d/],
+    ['GGGG-[W]WW-E', /\d{4}-W\d\d-\d/],
+    ['GGGG-[W]WW', /\d{4}-W\d\d/, false],
+    ['YYYY-DDD', /\d{4}-\d{3}/],
+    ['YYYY-MM', /\d{4}-\d\d/, false],
+    ['YYYYYYMMDD', /[+-]\d{10}/],
+    ['YYYYMMDD', /\d{8}/],
+    ['GGGG[W]WWE', /\d{4}W\d{3}/],
+    ['GGGG[W]WW', /\d{4}W\d{2}/, false],
+    ['YYYYDDD', /\d{7}/],
+    ['YYYYMM', /\d{6}/, false],
+    ['YYYY', /\d{4}/, false]
+];
+
+// iso time formats and regexes
+isoTimes = [
+    ['HH:mm:ss.SSSS', /\d\d:\d\d:\d\d\.\d+/],
+    ['HH:mm:ss,SSSS', /\d\d:\d\d:\d\d,\d+/],
+    ['HH:mm:ss', /\d\d:\d\d:\d\d/],
+    ['HH:mm', /\d\d:\d\d/],
+    ['HHmmss.SSSS', /\d\d\d\d\d\d\.\d+/],
+    ['HHmmss,SSSS', /\d\d\d\d\d\d,\d+/],
+    ['HHmmss', /\d\d\d\d\d\d/],
+    ['HHmm', /\d\d\d\d/],
+    ['HH', /\d\d/]
+];
+
+aspNetJsonRegex = /^\/?Date\((-?\d+)/i;
+
+// RFC 2822 regex: For details see https://tools.ietf.org/html/rfc2822#section-3.3
+rfc2822 = /^(?:(Mon|Tue|Wed|Thu|Fri|Sat|Sun),?\s)?(\d{1,2})\s(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s(\d{2,4})\s(\d\d):(\d\d)(?::(\d\d))?\s(?:(UT|GMT|[ECMP][SD]T)|([Zz])|([+-]\d{4}))$/;
+
+var obsOffsets = {
+    UT: 0,
+    GMT: 0,
+    EDT: -4 * 60,
+    EST: -5 * 60,
+    CDT: -5 * 60,
+    CST: -6 * 60,
+    MDT: -6 * 60,
+    MST: -7 * 60,
+    PDT: -7 * 60,
+    PST: -8 * 60
+};
+
+// date from iso format
+
+/**
+ * extractFromRFC2822Strings.
+ * @param {*} yearStr - value
+ * @param {*} monthStr - value
+ * @param {*} dayStr - value
+ * @param {*} hourStr - value
+ * @param {*} minuteStr - value
+ * @param {*} secondStr - value
+ * @returns {*} result
+ */
+extractFromRFC2822Strings = function (
+    yearStr,
+    monthStr,
+    dayStr,
+    hourStr,
+    minuteStr,
+    secondStr
+) {
+    var result = [
+        untruncateYear(yearStr),
+        defaultLocaleMonthsShort.indexOf(monthStr),
+        parseInt(dayStr, 10),
+        parseInt(hourStr, 10),
+        parseInt(minuteStr, 10)
+    ];
+
+    if (secondStr) {
+        result.push(parseInt(secondStr, 10));
     }
 
-    function humanize(argWithSuffix, argThresholds) {
-        if (!this.isValid()) {
-            return this.localeData().invalidDate();
+    return result;
+};
+
+/**
+ * preprocessRFC2822.
+ * @param {*} s - value
+ * @returns {*} result
+ */
+preprocessRFC2822 = function (s) {
+    // Remove comments and folding whitespace and replace multiple-spaces with a single space
+    return s
+        .replace(/\([^()]*\)|[\n\t]/g, ' ')
+        .replace(/(\s\s+)/g, ' ')
+        .replace(/^\s\s*/, '')
+        .replace(/\s\s*$/, '');
+};
+
+/**
+ * checkWeekday.
+ * @param {*} weekdayStr - value
+ * @param {*} parsedInput - value
+ * @param {*} config - value
+ * @returns {*} result
+ */
+checkWeekday = function (weekdayStr, parsedInput, config) {
+    var configLocal = config;
+    if (weekdayStr) {
+        // TODO: Replace the vanilla JS Date object with an independent day-of-week check.
+        var weekdayProvided = defaultLocaleWeekdaysShort.indexOf(weekdayStr);
+        var weekdayActual = new Date(
+            parsedInput[0],
+            parsedInput[1],
+            parsedInput[2]
+        ).getDay();
+        if (weekdayProvided !== weekdayActual) {
+            getParsingFlags(configLocal).weekdayMismatch = true;
+            configLocal[fieldIsValid] = false;
+            return false;
+        }
+    }
+    return true;
+};
+
+/**
+ * calculateOffset.
+ * @param {*} obsOffset - value
+ * @param {*} militaryOffset - value
+ * @param {*} numOffset - value
+ * @returns {*} result
+ */
+calculateOffset = function (obsOffset, militaryOffset, numOffset) {
+    if (obsOffset) {
+        return obsOffsets[obsOffset];
+    } if (militaryOffset) {
+        // the only allowed military tz is Z
+        return 0;
+    }
+    var hm = parseInt(numOffset, 10);
+    var m = hm % 100;
+    var h = (hm - m) / 100;
+    return h * 60 + m;
+};
+
+/* locale/lists.js */
+
+/**
+ * listGet.
+ * @param {*} formatInner - value
+ * @param {*} index - value
+ * @param {*} field - value
+ * @param {*} setter - value
+ * @returns {*} result
+ */
+function listGet(formatInner, index, field, setter) {
+    var localeInner = getLocale();
+    var utc = createUTC().set(setter, index);
+    return localeInner[field](utc, formatInner);
+}
+
+/**
+ * listMonthsImpl.
+ * @param {*} formatInner - value
+ * @param {*} index - value
+ * @param {*} field - value
+ * @returns {*} result
+ */
+function listMonthsImpl(formatInner, index, field) {
+    var formatLocal = formatInner;
+    var indexLocal = index;
+    if (isNumber(formatLocal)) {
+        indexLocal = formatLocal;
+        formatLocal = undefined;
+    }
+
+    formatLocal = formatLocal || '';
+
+    if (indexLocal != null) {
+        return listGet(formatLocal, indexLocal, field, 'month');
+    }
+
+    var i;
+    var out = [];
+    for (i = 0; i < 12; i++) {
+        out[i] = listGet(formatLocal, i, field, 'month');
+    }
+    return out;
+}
+
+// ()
+// (5)
+// (fmt, 5)
+// (fmt)
+// (true)
+// (true, 5)
+// (true, fmt, 5)
+// (true, fmt)
+/**
+ * listWeekdaysImpl.
+ * @param {*} localeSorted - value
+ * @param {*} formatInner - value
+ * @param {*} index - value
+ * @param {*} field - value
+ * @returns {*} result
+ */
+function listWeekdaysImpl(localeSorted, formatInner, index, field) {
+    var localeSortedLocal = localeSorted;
+    var formatLocal = formatInner;
+    var indexLocal = index;
+    if (typeof localeSortedLocal === 'boolean') {
+        if (isNumber(formatLocal)) {
+            indexLocal = formatLocal;
+            formatLocal = undefined;
         }
 
-        var withSuffix = false,
-            th = thresholds,
-            locale,
-            output;
+        formatLocal = formatLocal || '';
+    } else {
+        formatLocal = localeSortedLocal;
+        indexLocal = formatLocal;
+        localeSortedLocal = false;
 
-        if (typeof argWithSuffix === 'object') {
-            argThresholds = argWithSuffix;
-            argWithSuffix = false;
+        if (isNumber(formatLocal)) {
+            indexLocal = formatLocal;
+            formatLocal = undefined;
         }
-        if (typeof argWithSuffix === 'boolean') {
-            withSuffix = argWithSuffix;
+
+        formatLocal = formatLocal || '';
+    }
+
+    var localeInner = getLocale();
+    var shift = localeSortedLocal ? localeInner[fieldWeek].dow : 0;
+    var i;
+    var out = [];
+
+    if (indexLocal != null) {
+        return listGet(formatLocal, (indexLocal + shift) % 7, field, 'day');
+    }
+
+    for (i = 0; i < 7; i++) {
+        out[i] = listGet(formatLocal, (i + shift) % 7, field, 'day');
+    }
+    return out;
+}
+
+/**
+ * listMonths.
+ * @param {*} formatInner - value
+ * @param {*} index - value
+ * @returns {*} result
+ */
+function listMonths(formatInner, index) {
+    return listMonthsImpl(formatInner, index, 'months');
+}
+
+/**
+ * listMonthsShort.
+ * @param {*} formatInner - value
+ * @param {*} index - value
+ * @returns {*} result
+ */
+function listMonthsShort(formatInner, index) {
+    return listMonthsImpl(formatInner, index, 'monthsShort');
+}
+
+/**
+ * listWeekdays.
+ * @param {*} localeSorted - value
+ * @param {*} formatInner - value
+ * @param {*} index - value
+ * @returns {*} result
+ */
+function listWeekdays(localeSorted, formatInner, index) {
+    return listWeekdaysImpl(localeSorted, formatInner, index, 'weekdays');
+}
+
+/**
+ * listWeekdaysShort.
+ * @param {*} localeSorted - value
+ * @param {*} formatInner - value
+ * @param {*} index - value
+ * @returns {*} result
+ */
+function listWeekdaysShort(localeSorted, formatInner, index) {
+    return listWeekdaysImpl(localeSorted, formatInner, index, 'weekdaysShort');
+}
+
+/**
+ * listWeekdaysMin.
+ * @param {*} localeSorted - value
+ * @param {*} formatInner - value
+ * @param {*} index - value
+ * @returns {*} result
+ */
+function listWeekdaysMin(localeSorted, formatInner, index) {
+    return listWeekdaysImpl(localeSorted, formatInner, index, 'weekdaysMin');
+}
+
+/* locale/locales.js */
+
+// internal storage for locale config files
+locales = {};
+
+localeFamilies = {};
+
+/**
+ * commonPrefix.
+ * @param {*} arr1 - value
+ * @param {*} arr2 - value
+ * @returns {*} result
+ */
+function commonPrefix(arr1, arr2) {
+    var i;
+    var minl = Math.min(arr1.length, arr2.length);
+    for (i = 0; i < minl; i += 1) {
+        if (arr1[i] !== arr2[i]) {
+            return i;
         }
-        if (typeof argThresholds === 'object') {
-            th = extend(extend({}, thresholds), argThresholds || {});
-            if (argThresholds.s != null && argThresholds.ss == null) {
-                th.ss = argThresholds.s - 1;
+    }
+    return minl;
+}
+
+/**
+ * normalizeLocale.
+ * @param {*} key - value
+ * @returns {*} result
+ */
+normalizeLocale = function (key) {
+    return key ? key.toLowerCase().replace('_', '-') : key;
+};
+
+// pick the locale from the array
+// try ['en-au', 'en-gb'] as 'en-au', 'en-gb', 'en', as in move through the list trying each
+// substring from most specific to least, but move to the next array item if it's a more specific variant than the current root
+/**
+ * chooseLocale.
+ * @param {*} names - value
+ * @returns {*} result
+ */
+chooseLocale = function (names) {
+    var i = 0;
+    var j;
+    var next;
+    var localeInner;
+    var split;
+
+    while (i < names.length) {
+        split = normalizeLocale(names[i]).split('-');
+        j = split.length;
+        next = normalizeLocale(names[i + 1]);
+        next = next ? next.split('-') : null;
+        while (j > 0) {
+            localeInner = loadLocale(split.slice(0, j).join('-'));
+            if (localeInner) {
+                return localeInner;
+            }
+            if (
+                next
+                && next.length >= j
+                && commonPrefix(split, next) >= j - 1
+            ) {
+                // the next array item is better than a shallower substring of this one
+                break;
+            }
+            j--;
+        }
+        i++;
+    }
+    return globalLocale;
+};
+
+/**
+ * isLocaleNameSane.
+ * @param {*} name - value
+ * @returns {*} result
+ */
+isLocaleNameSane = function (name) {
+    // Only canonical locale module names are safe to append to the require path.
+    return typeof name === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(name);
+};
+
+// This function will load locale and then set the global locale.  If
+// no arguments are passed in, it will simply return the current global
+// locale key.
+
+/**
+ * updateLocale.
+ * @param {*} name - value
+ * @param {*} config - value
+ * @returns {*} result
+ */
+function updateLocale(name, config) {
+    var nameLocal = name;
+    var configLocal = config;
+    var localeInner;
+    var tmpLocale = loadLocale(nameLocal);
+    var parentConfig = baseConfig;
+
+    if (tmpLocale != null) {
+        nameLocal = tmpLocale[fieldAbbr];
+    }
+
+    if (configLocal != null) {
+        if (locales[nameLocal] != null && locales[nameLocal].parentLocale != null) {
+            // Update existing child locale in-place to avoid memory-leaks
+            locales[nameLocal].set(mergeConfigs(locales[nameLocal][fieldConfig], configLocal));
+        } else {
+            // MERGE
+            if (tmpLocale != null) {
+                parentConfig = tmpLocale[fieldConfig];
+            }
+            configLocal = mergeConfigs(parentConfig, configLocal);
+            if (tmpLocale == null) {
+                // updateLocale is called for creating a new locale
+                // Set abbr so it will have a name (getters return
+                // undefined otherwise).
+                configLocal.abbr = nameLocal;
+            }
+            localeInner = new Locale(configLocal);
+            localeInner.parentLocale = locales[nameLocal];
+            locales[nameLocal] = localeInner;
+        }
+
+        // backwards compat for now: also set the locale
+        getSetGlobalLocale(nameLocal);
+    } else if (locales[nameLocal] != null && locales[nameLocal].parentLocale != null) {
+        // pass null for config to unupdate, useful for tests
+        locales[nameLocal] = locales[nameLocal].parentLocale;
+        if (nameLocal === getSetGlobalLocale()) {
+            getSetGlobalLocale(nameLocal);
+        }
+    } else if (locales[nameLocal] != null) {
+        delete locales[nameLocal];
+    }
+    return locales[nameLocal];
+}
+
+// returns locale data
+
+/**
+ * listLocales.
+ * @returns {*} result
+ */
+function listLocales() {
+    return keys(locales);
+}
+
+/* moment/locale.js */
+
+// If passed a locale key, it will set the locale for this
+// instance.  Otherwise, it will return the locale configuration
+// variables for this instance.
+/**
+ * locale.
+ * @param {*} key - value
+ * @returns {*} result
+ */
+function locale(key) {
+    var newLocaleData;
+
+    if (key === undefined) {
+        return this[fieldLocale][fieldAbbr];
+    }
+    newLocaleData = getLocale(key);
+    if (newLocaleData != null) {
+        this[fieldLocale] = newLocaleData;
+    }
+    return this;
+}
+
+var lang = deprecate(
+    'moment().lang() is deprecated. Instead, use moment().localeData() to get the language configuration. Use moment().locale() to change languages.',
+    function (key) {
+        if (key === undefined) {
+            return this.localeData();
+        }
+        return this.locale(key);
+    }
+);
+
+/**
+ * localeData.
+ * @returns {*} result
+ */
+function localeData() {
+    return this[fieldLocale];
+}
+
+/* locale/prototype.js */
+
+var localeProto = Locale.prototype;
+
+/* locale/set.js */
+
+/* moment/add-subtract.js */
+/**
+ * createAdder.
+ * @param {*} direction - value
+ * @param {*} name - value
+ * @returns {*} result
+ */
+function createAdder(direction, name) {
+    return function (val, period) {
+        var valLocal = val;
+        var periodLocal = period;
+        var tmp;
+        if (periodLocal !== null && !isNaN(+periodLocal)) {
+            deprecateSimple(
+                name,
+                'moment().' + name + '(period, number) is deprecated. Please use moment().' + name + '(number, period). See http://momentjs.com/guides/#/warnings/add-inverted-param/ for more info.'
+            );
+            tmp = valLocal;
+            valLocal = periodLocal;
+            periodLocal = tmp;
+        }
+        addSubtract(this, durationForAdd(valLocal, periodLocal), direction);
+        return this;
+    };
+}
+
+var add = createAdder(1, 'add');
+
+var subtract = createAdder(-1, 'subtract');
+
+/* units/offset.js */
+
+// FORMATTING
+
+/**
+ * offset.
+ * @param {*} tokenInner - value
+ * @param {*} separator - value
+ */
+function offset(tokenInner, separator) {
+    addFormatToken(tokenInner, 0, 0, function () {
+        var offsetInner = this.utcOffset();
+        var sign = '+';
+        if (offsetInner < 0) {
+            offsetInner = -offsetInner;
+            sign = '-';
+        }
+        return (
+            sign
+            + zeroFill(~~(offsetInner / 60), 2)
+            + separator
+            + zeroFill(~~offsetInner % 60, 2)
+        );
+    });
+}
+
+// HELPERS
+
+// timezone chunker
+// '+10:00' > ['10',  '00']
+// '-1530'  > ['-15', '30']
+chunkOffset = /([+-]|\d\d)/gi;
+
+// Return a moment from input, that is local/utc/zone equivalent to model.
+/**
+ * cloneWithOffset.
+ * @param {*} input - value
+ * @param {*} model - value
+ * @returns {*} result
+ */
+function cloneWithOffset(input, model) {
+    var res; var
+        diffInner;
+    if (model[fieldIsUTC]) {
+        res = model.clone();
+        diffInner = (isMoment(input) || isDate(input)
+            ? input.valueOf()
+            : createLocal(input).valueOf()) - res.valueOf();
+        // Use low-level api, because this fn is low-level api.
+        res[fieldD].setTime(res[fieldD].valueOf() + diffInner);
+        hooks.updateOffset(res, false);
+        return res;
+    }
+    return createLocal(input).local();
+}
+
+/**
+ * getDateOffset.
+ * @param {*} m - value
+ * @returns {*} result
+ */
+function getDateOffset(m) {
+    // On Firefox.24 Date#getTimezoneOffset returns a floating point.
+    // https://github.com/moment/moment/pull/1871
+    return -Math.round(m[fieldD].getTimezoneOffset());
+}
+
+// MOMENTS
+
+// keepLocalTime = true means only change the timezone, without
+// affecting the local hour. So 5:31:26 +0300 --[utcOffset(2, true)]-->
+// 5:31:26 +0200 It is possible that 5:31:26 doesn't exist with offset
+// +0200, so we adjust the time as needed, to be valid.
+//
+// Keeping the time actually adds/subtracts (one hour)
+// from the actual represented time. That is why we call updateOffset
+// a second time. In case it wants us to change the offset again
+// _changeInProgress == true case, then we have to adjust, because
+// there is no such time in the given timezone.
+/**
+ * getSetOffset.
+ * @param {*} input - value
+ * @param {*} keepLocalTime - value
+ * @param {*} keepMinutes - value
+ * @returns {*} result
+ */
+function getSetOffset(input, keepLocalTime, keepMinutes) {
+    var inputLocal = input;
+    var offsetInner = this[fieldOffset] || 0;
+    var localAdjust;
+    if (!this.isValid()) {
+        return inputLocal != null ? this : NaN;
+    }
+    if (inputLocal != null) {
+        if (typeof inputLocal === 'string') {
+            inputLocal = offsetFromString(matchShortOffset, inputLocal);
+            if (inputLocal === null) {
+                return this;
+            }
+        } else if (Math.abs(inputLocal) < 16 && !keepMinutes) {
+            inputLocal *= 60;
+        }
+        if (!this[fieldIsUTC] && keepLocalTime) {
+            localAdjust = getDateOffset(this);
+        }
+        this[fieldOffset] = inputLocal;
+        this[fieldIsUTC] = true;
+        if (localAdjust != null) {
+            this.add(localAdjust, 'm');
+        }
+        if (offsetInner !== inputLocal) {
+            if (!keepLocalTime || this[fieldChangeInProgress]) {
+                shiftMinutes(this, inputLocal - offsetInner);
+            } else if (!this[fieldChangeInProgress]) {
+                this[fieldChangeInProgress] = true;
+                hooks.updateOffset(this, true);
+                this[fieldChangeInProgress] = null;
+            }
+        }
+        return this;
+    }
+    return this[fieldIsUTC] ? offsetInner : getDateOffset(this);
+}
+
+/**
+ * getSetZone.
+ * @param {*} input - value
+ * @param {*} keepLocalTime - value
+ * @returns {*} result
+ */
+function getSetZone(input, keepLocalTime) {
+    var inputLocal = input;
+    if (inputLocal != null) {
+        if (typeof inputLocal !== 'string') {
+            inputLocal = -inputLocal;
+        }
+
+        this.utcOffset(inputLocal, keepLocalTime);
+
+        return this;
+    }
+    return -this.utcOffset();
+}
+
+/**
+ * setOffsetToUTC.
+ * @param {*} keepLocalTime - value
+ * @returns {*} result
+ */
+function setOffsetToUTC(keepLocalTime) {
+    return this.utcOffset(0, keepLocalTime);
+}
+
+/**
+ * setOffsetToLocal.
+ * @param {*} keepLocalTime - value
+ * @returns {*} result
+ */
+function setOffsetToLocal(keepLocalTime) {
+    if (this[fieldIsUTC]) {
+        this.utcOffset(0, keepLocalTime);
+        this[fieldIsUTC] = false;
+
+        if (keepLocalTime) {
+            this.subtract(getDateOffset(this), 'm');
+        }
+    }
+    return this;
+}
+
+/**
+ * setOffsetToParsedOffset.
+ * @returns {*} result
+ */
+function setOffsetToParsedOffset() {
+    if (this[fieldTzm] != null) {
+        this.utcOffset(this[fieldTzm], false, true);
+    } else if (typeof this[fieldI] === 'string') {
+        var tZone = offsetFromString(matchOffset, this[fieldI]);
+        if (tZone != null) {
+            this.utcOffset(tZone);
+        } else {
+            this.utcOffset(0, true);
+        }
+    }
+    return this;
+}
+
+/**
+ * hasAlignedHourOffset.
+ * @param {*} input - value
+ * @returns {*} result
+ */
+function hasAlignedHourOffset(input) {
+    var inputLocal = input;
+    if (!this.isValid()) {
+        return false;
+    }
+    inputLocal = inputLocal ? createLocal(inputLocal).utcOffset() : 0;
+
+    return (this.utcOffset() - inputLocal) % 60 === 0;
+}
+
+/**
+ * isDaylightSavingTime.
+ * @returns {*} result
+ */
+function isDaylightSavingTime() {
+    return (
+        this.utcOffset() > this.clone().month(0).utcOffset()
+        || this.utcOffset() > this.clone().month(5).utcOffset()
+    );
+}
+
+/**
+ * isDaylightSavingTimeShifted.
+ * @returns {*} result
+ */
+function isDaylightSavingTimeShifted() {
+    if (!isUndefined(this[fieldIsDSTShifted])) {
+        return this[fieldIsDSTShifted];
+    }
+
+    var c = {};
+    var other;
+
+    copyConfig(c, this);
+    c = prepareConfig(c);
+
+    if (c[fieldA]) {
+        other = c[fieldIsUTC] ? createUTC(c[fieldA]) : createLocal(c[fieldA]);
+        this[fieldIsDSTShifted] = this.isValid() && compareArrays(c[fieldA], other.toArray()) > 0;
+    } else {
+        this[fieldIsDSTShifted] = false;
+    }
+
+    return this[fieldIsDSTShifted];
+}
+
+/**
+ * isLocal.
+ * @returns {*} result
+ */
+function isLocal() {
+    return this.isValid() ? !this[fieldIsUTC] : false;
+}
+
+/**
+ * isUtcOffset.
+ * @returns {*} result
+ */
+function isUtcOffset() {
+    return this.isValid() ? this[fieldIsUTC] : false;
+}
+
+/**
+ * isUtc.
+ * @returns {*} result
+ */
+function isUtc() {
+    return this.isValid() ? this[fieldIsUTC] && this[fieldOffset] === 0 : false;
+}
+
+/* moment/diff.js */
+
+/**
+ * diff.
+ * @param {*} input - value
+ * @param {*} units - value
+ * @param {*} asFloat - value
+ * @returns {*} result
+ */
+function diff(input, units, asFloat) {
+    var unitsLocal = units;
+    var that; var zoneDelta; var
+        output;
+
+    if (!this.isValid()) {
+        return NaN;
+    }
+
+    that = cloneWithOffset(input, this);
+
+    if (!that.isValid()) {
+        return NaN;
+    }
+
+    zoneDelta = (that.utcOffset() - this.utcOffset()) * 6e4;
+
+    unitsLocal = normalizeUnits(unitsLocal);
+
+    switch (unitsLocal) {
+        case 'year':
+            output = monthDiff(this, that) / 12;
+            break;
+        case 'month':
+            output = monthDiff(this, that);
+            break;
+        case 'quarter':
+            output = monthDiff(this, that) / 3;
+            break;
+        case 'second':
+            output = (this - that) / 1e3;
+            break; // 1000
+        case 'minute':
+            output = (this - that) / 6e4;
+            break; // 1000 * 60
+        case 'hour':
+            output = (this - that) / 36e5;
+            break; // 1000 * 60 * 60
+        case 'day':
+            output = (this - that - zoneDelta) / 864e5;
+            break; // 1000 * 60 * 60 * 24, negate dst
+        case 'week':
+            output = (this - that - zoneDelta) / 6048e5;
+            break; // 1000 * 60 * 60 * 24 * 7, negate dst
+        default:
+            output = this - that;
+    }
+
+    return asFloat ? output : absFloor(output);
+}
+
+/* moment/get-set.js */
+
+/**
+ * makeGetSet.
+ * @param {*} unit - value
+ * @param {*} keepTime - value
+ * @returns {*} result
+ */
+function makeGetSet(unit, keepTime) {
+    return function (value) {
+        if (value != null) {
+            set(this, unit, value);
+            hooks.updateOffset(this, keepTime);
+            return this;
+        }
+        return get(this, unit);
+    };
+}
+
+// MOMENTS
+
+/**
+ * stringGet.
+ * @param {*} units - value
+ * @returns {*} result
+ */
+function stringGet(units) {
+    var unitsLocal = units;
+    unitsLocal = normalizeUnits(unitsLocal);
+    if (isFunction(this[unitsLocal])) {
+        return this[unitsLocal]();
+    }
+    return this;
+}
+
+/**
+ * stringSet.
+ * @param {*} units - value
+ * @param {*} value - value
+ * @returns {*} result
+ */
+function stringSet(units, value) {
+    var unitsLocal = units;
+    if (typeof unitsLocal === 'object') {
+        unitsLocal = normalizeObjectUnits(unitsLocal);
+        var prioritized = getPrioritizedUnits(unitsLocal);
+        var i;
+        var prioritizedLen = prioritized.length;
+        for (i = 0; i < prioritizedLen; i++) {
+            this[prioritized[i].unit](unitsLocal[prioritized[i].unit]);
+        }
+    } else {
+        unitsLocal = normalizeUnits(unitsLocal);
+        if (isFunction(this[unitsLocal])) {
+            return this[unitsLocal](value);
+        }
+    }
+    return this;
+}
+
+// MOMENTS
+
+var getSetDayOfMonth = makeGetSet('Date', true);
+
+/* units/hour.js */
+
+// FORMATTING
+
+/**
+ * hFormat.
+ * @returns {*} result
+ */
+function hFormat() {
+    return this.hours() % 12 || 12;
+}
+
+/**
+ * kFormat.
+ * @returns {*} result
+ */
+function kFormat() {
+    return this.hours() || 24;
+}
+
+/**
+ * meridiem.
+ * @param {*} tokenInner - value
+ * @param {*} lowercase - value
+ */
+function meridiem(tokenInner, lowercase) {
+    addFormatToken(tokenInner, 0, 0, function () {
+        return this.localeData().meridiem(
+            this.hours(),
+            this.minutes(),
+            lowercase
+        );
+    });
+}
+
+// PARSING
+
+/**
+ * matchMeridiem.
+ * @param {*} isStrict - value
+ * @param {*} localeInner - value
+ * @returns {*} result
+ */
+function matchMeridiem(isStrict, localeInner) {
+    return localeInner[fieldMeridiemParse];
+}
+
+// LOCALES
+
+var defaultLocaleMeridiemParse = /[ap]\.?m?\.?/i;
+
+// Setting the hour should keep the time, because the user explicitly
+// specified which hour they want. So trying to maintain the same hour (in
+// a new timezone) makes sense. Adding/subtracting hours does not follow
+// this rule.
+var getSetHour = makeGetSet('Hours', true);
+
+var token;
+
+var
+    getSetMillisecond;
+
+/**
+ * parseMs.
+ * @param {*} input - value
+ * @param {*} array - value
+ */
+function parseMs(input, array) {
+    var arrayLocal = array;
+    arrayLocal[MILLISECOND] = toInt(('0.' + input) * 1000);
+}
+
+// MOMENTS
+
+var getSetMinute = makeGetSet('Minutes', false);
+
+// LOCALES
+
+var defaultLocaleMonths = 'January_February_March_April_May_June_July_August_September_October_November_December'.split(
+    '_'
+);
+
+MONTHS_IN_FORMAT = /D[oD]?(\[[^[]*]|\s)+MMMM?/;
+
+defaultMonthsShortRegex = matchWord;
+
+defaultMonthsRegex = matchWord;
+
+monthsParseProperties = [
+    'monthsParse',
+    'longMonthsParse',
+    'shortMonthsParse',
+    'monthsRegex',
+    'monthsShortRegex',
+    'monthsStrictRegex',
+    'monthsShortStrictRegex'
+];
+
+/**
+*
+*
+*
+ * handleStrictParse.
+ * @param {*} monthName - value
+ * @param {*} formatInner - value
+ * @param {*} strict - value
+ * @returns {*} result
+ */
+handleStrictParse = function (monthName, formatInner, strict) {
+    var i;
+    var ii;
+    var mom;
+    var llc = monthName.toLocaleLowerCase();
+    if (!this[fieldMonthsParse]) {
+        // this is not used
+        this[fieldMonthsParse] = [];
+        this[fieldLongMonthsParse] = [];
+        this[fieldShortMonthsParse] = [];
+        for (i = 0; i < 12; ++i) {
+            mom = createUTC([2000, i]);
+            this[fieldShortMonthsParse][i] = this.monthsShort(
+                mom,
+                ''
+            ).toLocaleLowerCase();
+            this[fieldLongMonthsParse][i] = this.months(mom, '').toLocaleLowerCase();
+        }
+    }
+
+    if (strict) {
+        if (formatInner === 'MMM') {
+            ii = indexOf.call(this[fieldShortMonthsParse], llc);
+            return ii !== -1 ? ii : null;
+        }
+        ii = indexOf.call(this[fieldLongMonthsParse], llc);
+        return ii !== -1 ? ii : null;
+    }
+    if (formatInner === 'MMM') {
+        ii = indexOf.call(this[fieldShortMonthsParse], llc);
+        if (ii !== -1) {
+            return ii;
+        }
+        ii = indexOf.call(this[fieldLongMonthsParse], llc);
+        return ii !== -1 ? ii : null;
+    }
+    ii = indexOf.call(this[fieldLongMonthsParse], llc);
+    if (ii !== -1) {
+        return ii;
+    }
+    ii = indexOf.call(this[fieldShortMonthsParse], llc);
+    return ii !== -1 ? ii : null;
+};
+
+/* MOMENTS */
+
+/**
+ * getSetMonth.
+ * @param {*} value - value
+ * @returns {*} result
+ */
+function getSetMonth(value) {
+    if (value != null) {
+        setMonth(this, value);
+        hooks.updateOffset(this, true);
+        return this;
+    }
+    return get(this, 'Month');
+}
+
+/**
+ * getDaysInMonth.
+ * @returns {*} result
+ */
+function getDaysInMonth() {
+    return daysInMonth(this.year(), this.month());
+}
+
+// MOMENTS
+
+var getSetSecond = makeGetSet('Seconds', false);
+
+// MOMENTS
+
+var getSetYear = makeGetSet('FullYear', true);
+
+/**
+ * getIsLeapYear.
+ * @returns {*} result
+ */
+function getIsLeapYear() {
+    return isLeapYear(this.year());
+}
+
+/* moment/prototype.js */
+
+var proto = Moment.prototype;
+
+/* moment/moment.js */
+
+/**
+ * createUnix.
+ * @param {*} input - value
+ * @returns {*} result
+ */
+function createUnix(input) {
+    return createLocal(input * 1000);
+}
+
+/**
+ * createInZone.
+ * @returns {*} result
+ */
+function createInZone() {
+    return createLocal.apply(null, arguments).parseZone();
+}
+
+/**
+ * Create a duration, loading the duration bundle on first use.
+ * @returns {Object} duration
+ */
+function duration() {
+    return loadDuration().createDuration.apply(null, arguments);
+}
+
+/**
+ * Whether a value is a duration.
+ * @param {*} obj - candidate
+ * @returns {boolean} true for a duration
+ */
+function isDuration(obj) {
+    if (!durationModule) {
+        return false;
+    }
+    return durationModule.isDuration(obj);
+}
+
+/**
+ * Read or set relative-time rounding.
+ * @returns {*} rounding function
+ */
+function relativeTimeRounding() {
+    return loadDuration().getSetRelativeTimeRounding.apply(null, arguments);
+}
+
+/**
+ * Read or set a relative-time threshold.
+ * @returns {*} threshold
+ */
+function relativeTimeThreshold() {
+    return loadDuration().getSetRelativeTimeThreshold.apply(null, arguments);
+}
+
+/**
+ * Choose a calendar format key.
+ * @returns {string} calendar key
+ */
+function calendarFormat() {
+    return loadCalendar().getCalendarFormat.apply(null, arguments);
+}
+
+var formatMomentCore = formatMoment;
+
+/**
+ * Format a moment, loading week tokens when the format needs them.
+ * @param {Object} m - moment
+ * @param {string} formatInner - format string
+ * @returns {string} formatted date
+ */
+formatMoment = function (m, formatInner) {
+    ensureFormatUnits(expandFormat(formatInner, m.localeData()));
+    return formatMomentCore(m, formatInner);
+};
+
+if (Array.prototype.indexOf) {
+    indexOf = Array.prototype.indexOf;
+} else {
+    indexOf = function (o) {
+        // I know
+        var i;
+        for (i = 0; i < this.length; ++i) {
+            if (this[i] === o) {
+                return i;
+            }
+        }
+        return -1;
+    };
+}
+
+if (Object.keys) {
+    keys = Object.keys;
+} else {
+    keys = function (obj) {
+        var i;
+        var res = [];
+        var ownKeys2 = Object.keys(obj);
+        var ownIndex2;
+        for (ownIndex2 = 0; ownIndex2 < ownKeys2.length; ownIndex2++) {
+            i = ownKeys2[ownIndex2];
+            if (hasOwnProp(obj, i)) {
+                res.push(i);
+            }
+        }
+        return res;
+    };
+}
+
+if (Array.prototype.some) {
+    some = Array.prototype.some;
+} else {
+    some = function (fun) {
+        var t = Object(this);
+        var len = t.length >>> 0;
+        var i;
+
+        for (i = 0; i < len; i++) {
+            if (i in t && fun.call(this, t[i], i, t)) {
+                return true;
             }
         }
 
-        locale = this.localeData();
-        output = relativeTime(this, !withSuffix, th, locale);
-
-        if (withSuffix) {
-            output = pastFutureWithoutPostformat.call(locale, +this, output);
-        }
-
-        return locale.postformat(output);
-    }
-
-    var abs = Math.abs;
-
-    function sign(x) {
-        return (x > 0) - (x < 0) || +x;
-    }
-
-    function toISOString() {
-        // for ISO strings we do not use the normal bubbling rules:
-        //  * milliseconds bubble up until they become hours
-        //  * days do not bubble at all
-        //  * months bubble up until they become years
-        // This is because there is no context-free conversion between hours and days
-        // (think of clock changes)
-        // and also not between days and months (28-31 days per month)
-        if (!this.isValid()) {
-            return this.localeData().invalidDate();
-        }
-
-        var seconds = abs(this._milliseconds) / 1000,
-            days = abs(this._days),
-            months = abs(this._months),
-            minutes,
-            hours,
-            years,
-            s,
-            total = this.asSeconds(),
-            totalSign,
-            ymSign,
-            daysSign,
-            hmsSign;
-
-        if (!total) {
-            // this is the same as C#'s (Noda) and python (isodate)...
-            // but not other JS (goog.date)
-            return 'P0D';
-        }
-
-        // 3600 seconds -> 60 minutes -> 1 hour
-        minutes = absFloor(seconds / 60);
-        hours = absFloor(minutes / 60);
-        seconds %= 60;
-        minutes %= 60;
-
-        // 12 months -> 1 year
-        years = absFloor(months / 12);
-        months %= 12;
-
-        // inspired by https://github.com/dordille/moment-isoduration/blob/master/moment.isoduration.js
-        s = seconds ? seconds.toFixed(3).replace(/\.?0+$/, '') : '';
-
-        totalSign = total < 0 ? '-' : '';
-        ymSign = sign(this._months) !== sign(total) ? '-' : '';
-        daysSign = sign(this._days) !== sign(total) ? '-' : '';
-        hmsSign = sign(this._milliseconds) !== sign(total) ? '-' : '';
-
-        return (
-            totalSign +
-            'P' +
-            (years ? ymSign + years + 'Y' : '') +
-            (months ? ymSign + months + 'M' : '') +
-            (days ? daysSign + days + 'D' : '') +
-            (hours || minutes || seconds ? 'T' : '') +
-            (hours ? hmsSign + hours + 'H' : '') +
-            (minutes ? hmsSign + minutes + 'M' : '') +
-            (seconds ? hmsSign + s + 'S' : '')
-        );
-    }
-
-    var proto = Duration.prototype;
-
-    proto.isValid = isValid$1;
-    proto.abs = abs$1;
-    proto.add = add;
-    proto.subtract = subtract;
-    proto.as = as;
-    proto.asMilliseconds = asMilliseconds;
-    proto.asSeconds = asSeconds;
-    proto.asMinutes = asMinutes;
-    proto.asHours = asHours;
-    proto.asDays = asDays;
-    proto.asWeeks = asWeeks;
-    proto.asMonths = asMonths;
-    proto.asQuarters = asQuarters;
-    proto.asYears = asYears;
-    proto.valueOf = valueOf;
-    proto._bubble = bubble;
-    proto.clone = clone;
-    proto.get = get;
-    proto.milliseconds = milliseconds;
-    proto.seconds = seconds;
-    proto.minutes = minutes;
-    proto.hours = hours;
-    proto.days = days;
-    proto.weeks = weeks;
-    proto.months = months;
-    proto.years = years;
-    proto.humanize = humanize;
-    proto.toISOString = toISOString;
-    proto.toString = toISOString;
-    proto.toJSON = toISOString;
-    proto.locale = locale;
-    proto.localeData = localeData;
-
-    proto.toIsoString = deprecate(
-        'toIsoString() is deprecated. Please use toISOString() instead (notice the capitals)',
-        toISOString
-    );
-    proto.lang = lang;
-
-    // FORMATTING
-
-    addFormatToken('X', 0, 0, 'unix');
-    addFormatToken('x', 0, 0, 'valueOf');
-
-    // PARSING
-
-    addRegexToken('x', matchSigned);
-    addRegexToken('X', matchTimestamp);
-    addParseToken('X', function (input, array, config) {
-        config._d = new Date(parseFloat(input) * 1000);
-    });
-    addParseToken('x', function (input, array, config) {
-        config._d = new Date(toInt(input));
-    });
-
-    //! moment.js
-
-    hooks.version = '2.31.0';
-
-    setHookCallback(createLocal);
-
-    hooks.fn = proto$2;
-    hooks.min = min;
-    hooks.max = max;
-    hooks.now = now;
-    hooks.utc = createUTC;
-    hooks.unix = createUnix;
-    hooks.months = listMonths;
-    hooks.isDate = isDate;
-    hooks.locale = getSetGlobalLocale;
-    hooks.invalid = createInvalid$1;
-    hooks.duration = createDuration;
-    hooks.isMoment = isMoment;
-    hooks.weekdays = listWeekdays;
-    hooks.parseZone = createInZone;
-    hooks.localeData = getLocale;
-    hooks.isDuration = isDuration;
-    hooks.monthsShort = listMonthsShort;
-    hooks.weekdaysMin = listWeekdaysMin;
-    hooks.defineLocale = defineLocale;
-    hooks.updateLocale = updateLocale;
-    hooks.locales = listLocales;
-    hooks.weekdaysShort = listWeekdaysShort;
-    hooks.normalizeUnits = normalizeUnits;
-    hooks.relativeTimeRounding = getSetRelativeTimeRounding;
-    hooks.relativeTimeThreshold = getSetRelativeTimeThreshold;
-    hooks.calendarFormat = getCalendarFormat;
-    hooks.prototype = proto$2;
-
-    // currently HTML5 input type only supports 24-hour formats
-    hooks.HTML5_FMT = {
-        DATETIME_LOCAL: 'YYYY-MM-DDTHH:mm', // <input type="datetime-local" />
-        DATETIME_LOCAL_SECONDS: 'YYYY-MM-DDTHH:mm:ss', // <input type="datetime-local" step="1" />
-        DATETIME_LOCAL_MS: 'YYYY-MM-DDTHH:mm:ss.SSS', // <input type="datetime-local" step="0.001" />
-        DATE: 'YYYY-MM-DD', // <input type="date" />
-        TIME: 'HH:mm', // <input type="time" />
-        TIME_SECONDS: 'HH:mm:ss', // <input type="time" step="1" />
-        TIME_MS: 'HH:mm:ss.SSS', // <input type="time" step="0.001" />
-        WEEK: 'GGGG-[W]WW', // <input type="week" />
-        MONTH: 'YYYY-MM', // <input type="month" />
+        return false;
     };
+}
 
-    return hooks;
+var momentInternals = {
+    hooks: hooks,
+    formatMoment: formatMoment,
+    expandFormat: expandFormat,
+    addFormatToken: addFormatToken,
+    formatTokenFunctions: formatTokenFunctions,
+    formattingTokens: formattingTokens,
+    addRegexToken: addRegexToken,
+    getParseRegexForToken: getParseRegexForToken,
+    addParseToken: addParseToken,
+    addWeekParseToken: addWeekParseToken,
+    addTimeToArrayFromToken: addTimeToArrayFromToken,
+    regexEscape: regexEscape,
+    matchWord: matchWord,
+    zeroFill: zeroFill,
+    toInt: toInt,
+    hasOwnProp: hasOwnProp,
+    isArray: isArray,
+    indexOf: indexOf,
+    isFunction: isFunction,
+    isNumber: isNumber,
+    isUndefined: isUndefined,
+    extend: extend,
+    get: get,
+    set: set,
+    createUTC: createUTC,
+    createLocal: createLocal,
+    createUTCDate: createUTCDate,
+    createDate: createDate,
+    getParsingFlags: getParsingFlags,
+    configFromArray: configFromArray,
+    configFromISO: configFromISO,
+    configFromRFC2822: configFromRFC2822,
+    checkOverflow: checkOverflow,
+    daysInYear: daysInYear,
+    normalizeUnits: normalizeUnits,
+    normalizeObjectUnits: normalizeObjectUnits,
+    getLocale: getLocale,
+    Locale: Locale,
+    deprecate: deprecate,
+    deprecateSimple: deprecateSimple,
+    absFloor: absFloor,
+    absCeil: absCeil,
+    absRound: absRound,
+    isMoment: isMoment,
+    copyConfig: copyConfig,
+    Moment: Moment,
+    isValid: isValid,
+    createInvalid: createInvalid,
+    YEAR: YEAR,
+    MONTH: MONTH,
+    DATE: DATE,
+    HOUR: HOUR,
+    MINUTE: MINUTE,
+    SECOND: SECOND,
+    MILLISECOND: MILLISECOND,
+    isCalendarSpec: isCalendarSpec,
+    isMomentInput: isMomentInput,
+    cloneWithOffset: cloneWithOffset,
+    loadWeek: loadWeek,
+    loadCustom: loadCustom,
+    ensureFormatUnits: ensureFormatUnits,
+    warnSink: warnSink,
+    locale: locale,
+    localeData: localeData,
+    lang: lang,
+    relativeTimeWithoutPostformat: relativeTimeWithoutPostformat,
+    pastFutureWithoutPostformat: pastFutureWithoutPostformat,
+    match1: match1,
+    match2: match2,
+    match3: match3,
+    match4: match4,
+    match6: match6,
+    match1to2: match1to2,
+    match3to4: match3to4,
+    match5to6: match5to6,
+    match1to3: match1to3,
+    match1to4: match1to4,
+    match1to6: match1to6,
+    matchUnsigned: matchUnsigned,
+    matchSigned: matchSigned,
+    matchOffset: matchOffset,
+    matchShortOffset: matchShortOffset,
+    matchTimestamp: matchTimestamp,
+    match1to2NoLeadingZero: match1to2NoLeadingZero,
+    match1to2HasZero: match1to2HasZero
+};
 
-})));
+/* moment/format.js */
+
+hooks.defaultFormat = 'YYYY-MM-DDTHH:mm:ssZ';
+
+hooks.defaultFormatUtc = 'YYYY-MM-DDTHH:mm:ss[Z]';
+
+regexes = {};
+
+/* units/day-of-year.js */
+
+// FORMATTING
+
+addFormatToken('DDD', ['DDDD', 3], 'DDDo', 'dayOfYear');
+
+// PARSING
+
+addRegexToken('DDD', match1to3);
+
+addRegexToken('DDDD', match3);
+
+addParseToken(['DDD', 'DDDD'], function (input, array, config) {
+    var configLocal = config;
+    configLocal[fieldDayOfYear] = toInt(input);
+});
+
+/* units/quarter.js */
+
+// FORMATTING
+
+addFormatToken('Q', 0, 'Qo', 'quarter');
+
+// PARSING
+
+addRegexToken('Q', match1);
+
+addParseToken('Q', function (input, array) {
+    var arrayLocal = array;
+    arrayLocal[MONTH] = (toInt(input) - 1) * 3;
+});
+
+/* units/timestamp.js */
+
+// FORMATTING
+
+addFormatToken('X', 0, 0, 'unix');
+
+addFormatToken('x', 0, 0, 'valueOf');
+
+// PARSING
+
+addRegexToken('x', matchSigned);
+
+addRegexToken('X', matchTimestamp);
+
+addParseToken('X', function (input, array, config) {
+    var configLocal = config;
+    configLocal[fieldD] = new Date(parseFloat(input) * 1000);
+});
+
+addParseToken('x', function (input, array, config) {
+    var configLocal = config;
+    configLocal[fieldD] = new Date(toInt(input));
+});
+
+/* units/timezone.js */
+
+// FORMATTING
+
+addFormatToken('z', 0, 0, 'zoneAbbr');
+
+addFormatToken('zz', 0, 0, 'zoneName');
+
+hooks.suppressDeprecationWarnings = false;
+
+hooks.deprecationHandler = null;
+
+hooks[fieldGetDefaultDateParts] = getDefaultDateParts;
+
+// date and time from ref 2822 format
+
+// date from 1) ASP.NET, 2) ISO, 3) RFC 2822 formats, or 4) optional fallback if parsing isn't strict
+
+hooks.createFromInputFallback = deprecate(
+    'value provided is not in a recognized RFC2822 or ISO format. moment construction falls back to js Date(), '
+        + 'which is not reliable across all browsers and versions. Non RFC2822/ISO date formats are '
+        + 'discouraged. Please refer to http://momentjs.com/guides/#/warnings/js-date/ for more info.',
+    function (config) {
+        var configLocal = config;
+        configLocal[fieldD] = new Date(configLocal[fieldI] + (configLocal[fieldUseUTC] ? ' UTC' : ''));
+    }
+);
+
+/* locale/locale.js */
+// Side effect imports
+
+hooks.lang = deprecate(
+    'moment.lang is deprecated. Use moment.locale instead.',
+    getSetGlobalLocale
+);
+
+hooks.langData = deprecate(
+    'moment.langData is deprecated. Use moment.localeData instead.',
+    getLocale
+);
+
+localeProto.calendar = calendar;
+
+localeProto.longDateFormat = longDateFormat;
+
+localeProto.invalidDate = invalidDate;
+
+localeProto.ordinal = ordinal;
+
+localeProto.preparse = preParsePostFormat;
+
+localeProto.postformat = preParsePostFormat;
+
+localeProto.relativeTime = relativeTime;
+
+localeProto.pastFuture = pastFuture;
+
+localeProto.set = setLocaleConfig;
+
+// Eras
+
+localeProto.eras = lazyLocaleEras;
+
+localeProto.erasParse = lazyLocaleErasParse;
+
+localeProto.erasConvertYear = lazyLocaleErasConvertYear;
+
+localeProto.erasAbbrRegex = lazyErasAbbrRegex;
+
+localeProto.erasNameRegex = lazyErasNameRegex;
+
+localeProto.erasNarrowRegex = lazyErasNarrowRegex;
+
+// Month
+
+localeProto.months = localeMonths;
+
+localeProto.monthsShort = localeMonthsShort;
+
+localeProto.monthsParse = localeMonthsParse;
+
+localeProto.monthsRegex = monthsRegex;
+
+localeProto.monthsShortRegex = monthsShortRegex;
+
+// Week
+
+localeProto.week = lazyLocaleWeek;
+
+localeProto.firstDayOfYear = lazyFirstDayOfYear;
+
+localeProto.firstDayOfWeek = lazyFirstDayOfWeek;
+
+// Day of Week
+
+localeProto.weekdays = lazyLocaleWeekdays;
+
+localeProto.weekdaysMin = lazyLocaleWeekdaysMin;
+
+localeProto.weekdaysShort = lazyLocaleWeekdaysShort;
+
+localeProto.weekdaysParse = lazyLocaleWeekdaysParse;
+
+localeProto.weekdaysRegex = lazyWeekdaysRegex;
+
+localeProto.weekdaysShortRegex = lazyWeekdaysShortRegex;
+
+localeProto.weekdaysMinRegex = lazyWeekdaysMinRegex;
+
+// Hours
+
+localeProto.isPM = localeIsPM;
+
+localeProto.meridiem = localeMeridiem;
+
+offset('Z', ':');
+
+offset('ZZ', '');
+
+// PARSING
+
+addRegexToken('Z', matchShortOffset);
+
+addRegexToken('ZZ', matchShortOffset);
+
+addParseToken(['Z', 'ZZ'], function (input, array, config) {
+    var configLocal = config;
+    var offsetInner = offsetFromString(matchShortOffset, input);
+    configLocal[fieldUseUTC] = true;
+    configLocal[fieldTzm] = offsetInner;
+    if (offsetInner === null) {
+        getParsingFlags(configLocal).invalidOffset = input;
+    }
+});
+
+// HOOKS
+
+// This function will be called whenever a moment is mutated.
+// It is intended to keep the offset in sync with the timezone.
+hooks.updateOffset = function () {};
+
+/* units/day-of-month.js */
+
+// FORMATTING
+
+addFormatToken('D', ['DD', 2], 'Do', 'date');
+
+// PARSING
+
+addRegexToken('D', match1to2, match1to2NoLeadingZero);
+
+addRegexToken('DD', match1to2, match2);
+
+addRegexToken('Do', function (isStrict, localeInner) {
+    // TODO: Remove "ordinalParse" fallback in next major release.
+    return isStrict
+        ? localeInner[fieldDayOfMonthOrdinalParse] || localeInner[fieldOrdinalParse]
+        : localeInner[fieldDayOfMonthOrdinalParseLenient];
+});
+
+addParseToken(['D', 'DD'], DATE);
+
+addParseToken('Do', function (input, array) {
+    var arrayLocal = array;
+    arrayLocal[DATE] = toInt(input.match(match1to2)[0]);
+});
+
+addFormatToken('H', ['HH', 2], 0, 'hour');
+
+addFormatToken('h', ['hh', 2], 0, hFormat);
+
+addFormatToken('k', ['kk', 2], 0, kFormat);
+
+addFormatToken('hmm', 0, 0, function () {
+    return '' + hFormat.apply(this) + zeroFill(this.minutes(), 2);
+});
+
+addFormatToken('hmmss', 0, 0, function () {
+    return (
+        ''
+        + hFormat.apply(this)
+        + zeroFill(this.minutes(), 2)
+        + zeroFill(this.seconds(), 2)
+    );
+});
+
+addFormatToken('Hmm', 0, 0, function () {
+    return '' + this.hours() + zeroFill(this.minutes(), 2);
+});
+
+addFormatToken('Hmmss', 0, 0, function () {
+    return (
+        ''
+        + this.hours()
+        + zeroFill(this.minutes(), 2)
+        + zeroFill(this.seconds(), 2)
+    );
+});
+
+meridiem('a', true);
+
+meridiem('A', false);
+
+addRegexToken('a', matchMeridiem);
+
+addRegexToken('A', matchMeridiem);
+
+addRegexToken('H', match1to2, match1to2HasZero);
+
+addRegexToken('h', match1to2, match1to2NoLeadingZero);
+
+addRegexToken('k', match1to2, match1to2NoLeadingZero);
+
+addRegexToken('HH', match1to2, match2);
+
+addRegexToken('hh', match1to2, match2);
+
+addRegexToken('kk', match1to2, match2);
+
+addRegexToken('hmm', match3to4);
+
+addRegexToken('hmmss', match5to6);
+
+addRegexToken('Hmm', match3to4);
+
+addRegexToken('Hmmss', match5to6);
+
+addParseToken(['H', 'HH'], HOUR);
+
+addParseToken(['k', 'kk'], function (input, array) {
+    var arrayLocal = array;
+    var kInput = toInt(input);
+    arrayLocal[HOUR] = kInput === 24 ? 0 : kInput;
+});
+
+addParseToken(['a', 'A'], function (input, array, config) {
+    var configLocal = config;
+    configLocal[fieldIsPm] = configLocal[fieldLocale].isPM(input);
+    configLocal[fieldMeridiem] = input;
+});
+
+addParseToken(['h', 'hh'], function (input, array, config) {
+    var arrayLocal = array;
+    arrayLocal[HOUR] = toInt(input);
+    getParsingFlags(config).bigHour = true;
+});
+
+addParseToken('hmm', function (input, array, config) {
+    var arrayLocal = array;
+    var pos = input.length - 2;
+    arrayLocal[HOUR] = toInt(input.substr(0, pos));
+    arrayLocal[MINUTE] = toInt(input.substr(pos));
+    getParsingFlags(config).bigHour = true;
+});
+
+addParseToken('hmmss', function (input, array, config) {
+    var arrayLocal = array;
+    var pos1 = input.length - 4;
+    var pos2 = input.length - 2;
+    arrayLocal[HOUR] = toInt(input.substr(0, pos1));
+    arrayLocal[MINUTE] = toInt(input.substr(pos1, 2));
+    arrayLocal[SECOND] = toInt(input.substr(pos2));
+    getParsingFlags(config).bigHour = true;
+});
+
+addParseToken('Hmm', function (input, array) {
+    var arrayLocal = array;
+    var pos = input.length - 2;
+    arrayLocal[HOUR] = toInt(input.substr(0, pos));
+    arrayLocal[MINUTE] = toInt(input.substr(pos));
+});
+
+addParseToken('Hmmss', function (input, array) {
+    var arrayLocal = array;
+    var pos1 = input.length - 4;
+    var pos2 = input.length - 2;
+    arrayLocal[HOUR] = toInt(input.substr(0, pos1));
+    arrayLocal[MINUTE] = toInt(input.substr(pos1, 2));
+    arrayLocal[SECOND] = toInt(input.substr(pos2));
+});
+
+/* units/millisecond.js */
+
+// FORMATTING
+
+addFormatToken('S', 0, 0, function () {
+    return ~~(this.millisecond() / 100);
+});
+
+addFormatToken(0, ['SS', 2], 0, function () {
+    return ~~(this.millisecond() / 10);
+});
+
+addFormatToken(0, ['SSS', 3], 0, 'millisecond');
+
+addFormatToken(0, ['SSSS', 4], 0, function () {
+    return this.millisecond() * 10;
+});
+
+addFormatToken(0, ['SSSSS', 5], 0, function () {
+    return this.millisecond() * 100;
+});
+
+addFormatToken(0, ['SSSSSS', 6], 0, function () {
+    return this.millisecond() * 1000;
+});
+
+addFormatToken(0, ['SSSSSSS', 7], 0, function () {
+    return this.millisecond() * 10000;
+});
+
+addFormatToken(0, ['SSSSSSSS', 8], 0, function () {
+    return this.millisecond() * 100000;
+});
+
+addFormatToken(0, ['SSSSSSSSS', 9], 0, function () {
+    return this.millisecond() * 1000000;
+});
+
+// PARSING
+
+addRegexToken('S', match1to3, match1);
+
+addRegexToken('SS', match1to3, match2);
+
+addRegexToken('SSS', match1to3, match3);
+
+for (token = 'SSSS'; token.length <= 9; token += 'S') {
+    addRegexToken(token, matchUnsigned);
+}
+
+for (token = 'S'; token.length <= 9; token += 'S') {
+    addParseToken(token, parseMs);
+}
+
+getSetMillisecond = makeGetSet('Milliseconds', false);
+
+/* units/minute.js */
+
+// FORMATTING
+
+addFormatToken('m', ['mm', 2], 0, 'minute');
+
+// PARSING
+
+addRegexToken('m', match1to2, match1to2HasZero);
+
+addRegexToken('mm', match1to2, match2);
+
+addParseToken(['m', 'mm'], MINUTE);
+
+/* units/month.js */
+
+// FORMATTING
+
+addFormatToken('M', ['MM', 2], 'Mo', function () {
+    return this.month() + 1;
+});
+
+addFormatToken('MMM', 0, 0, function (formatInner) {
+    return this.localeData().monthsShort(this, formatInner);
+});
+
+addFormatToken('MMMM', 0, 0, function (formatInner) {
+    return this.localeData().months(this, formatInner);
+});
+
+// PARSING
+
+addRegexToken('M', match1to2, match1to2NoLeadingZero);
+
+addRegexToken('MM', match1to2, match2);
+
+addRegexToken('MMM', function (isStrict, localeInner) {
+    return localeInner.monthsShortRegex(isStrict);
+});
+
+addRegexToken('MMMM', function (isStrict, localeInner) {
+    return localeInner.monthsRegex(isStrict);
+});
+
+addParseToken(['M', 'MM'], function (input, array) {
+    var arrayLocal = array;
+    arrayLocal[MONTH] = toInt(input) - 1;
+});
+
+addParseToken(['MMM', 'MMMM'], function (input, array, config, tokenInner) {
+    var arrayLocal = array;
+    var month = config[fieldLocale].monthsParse(input, tokenInner, config[fieldStrict]);
+    // if we didn't find a month name, mark the date as invalid.
+    if (month != null) {
+        arrayLocal[MONTH] = month;
+    } else {
+        getParsingFlags(config).invalidMonth = input;
+    }
+});
+
+defaultLocaleMonthsShort = 'Jan_Feb_Mar_Apr_May_Jun_Jul_Aug_Sep_Oct_Nov_Dec'.split('_');
+
+/* units/second.js */
+
+// FORMATTING
+
+addFormatToken('s', ['ss', 2], 0, 'second');
+
+// PARSING
+
+addRegexToken('s', match1to2, match1to2HasZero);
+
+addRegexToken('ss', match1to2, match2);
+
+addParseToken(['s', 'ss'], SECOND);
+
+/* units/year.js */
+
+// FORMATTING
+
+addFormatToken('Y', 0, 0, function () {
+    var y = this.year();
+    return y <= 9999 ? zeroFill(y, 4) : '+' + y;
+});
+
+addFormatToken(0, ['YY', 2], 0, function () {
+    return this.year() % 100;
+});
+
+addFormatToken(0, ['YYYY', 4], 0, 'year');
+
+addFormatToken(0, ['YYYYY', 5], 0, 'year');
+
+addFormatToken(0, ['YYYYYY', 6, true], 0, 'year');
+
+// PARSING
+
+addRegexToken('Y', matchSigned);
+
+addRegexToken('YY', match1to2, match2);
+
+addRegexToken('YYYY', match1to4, match4);
+
+addRegexToken('YYYYY', match1to6, match6);
+
+addRegexToken('YYYYYY', match1to6, match6);
+
+addParseToken(['YYYYY', 'YYYYYY'], YEAR);
+
+addParseToken('YYYY', function (input, array) {
+    var arrayLocal = array;
+    arrayLocal[YEAR] = input.length === 2 ? hooks.parseTwoDigitYear(input) : toInt(input);
+});
+
+addParseToken('YY', function (input, array) {
+    var arrayLocal = array;
+    arrayLocal[YEAR] = hooks.parseTwoDigitYear(input);
+});
+
+addParseToken('Y', function (input, array) {
+    var arrayLocal = array;
+    arrayLocal[YEAR] = parseInt(input, 10);
+});
+
+// HELPERS
+
+/* HOOKS */
+
+hooks.parseTwoDigitYear = function (input) {
+    return toInt(input) + (toInt(input) > 68 ? 1900 : 2000);
+};
+
+proto.add = add;
+
+proto.calendar = lazyCalendar;
+
+proto.clone = clone;
+
+proto.diff = diff;
+
+proto.endOf = endOf;
+
+proto.format = format;
+
+proto.from = lazyFrom;
+
+proto.fromNow = lazyFromNow;
+
+proto.to = lazyTo;
+
+proto.toNow = lazyToNow;
+
+proto.get = stringGet;
+
+proto.invalidAt = invalidAt;
+
+proto.isAfter = isAfter;
+
+proto.isBefore = isBefore;
+
+proto.isBetween = isBetween;
+
+proto.isSame = isSame;
+
+proto.isSameOrAfter = isSameOrAfter;
+
+proto.isSameOrBefore = isSameOrBefore;
+
+proto.isValid = momentIsValid;
+
+proto.lang = lang;
+
+proto.locale = locale;
+
+proto.localeData = localeData;
+
+proto.max = prototypeMax;
+
+proto.min = prototypeMin;
+
+proto.parsingFlags = parsingFlags;
+
+proto.set = stringSet;
+
+proto.startOf = startOf;
+
+proto.subtract = subtract;
+
+proto.toArray = toArray;
+
+proto.toObject = toObject;
+
+proto.toDate = toDate;
+
+proto.toISOString = toISOString;
+
+proto.inspect = inspect;
+
+if (typeof Symbol !== 'undefined' && Symbol.for != null) {
+    proto[Symbol.for('nodejs.util.inspect.custom')] = function () {
+        return 'Moment<' + this.format() + '>';
+    };
+}
+
+proto.toJSON = toJSON;
+
+proto.toString = toString;
+
+proto.unix = unix;
+
+proto.valueOf = valueOf;
+
+proto.creationData = creationData;
+
+// Era
+
+proto.eraName = lazyEraName;
+
+proto.eraNarrow = lazyEraNarrow;
+
+proto.eraAbbr = lazyEraAbbr;
+
+proto.eraYear = lazyEraYear;
+
+// Year
+
+proto.year = getSetYear;
+
+proto.isLeapYear = getIsLeapYear;
+
+// Week Year
+
+proto.weekYear = lazyWeekYear;
+
+proto.isoWeekYear = lazyIsoWeekYear;
+
+// Quarter
+
+proto.quarter = proto.quarters = getSetQuarter;
+
+// Month
+
+proto.month = getSetMonth;
+
+proto.daysInMonth = getDaysInMonth;
+
+// Week
+
+proto.week = proto.weeks = lazyWeek;
+
+proto.isoWeek = proto.isoWeeks = lazyIsoWeek;
+
+proto.weeksInYear = lazyWeeksInYear;
+
+proto.weeksInWeekYear = lazyWeeksInWeekYear;
+
+proto.isoWeeksInYear = lazyIsoWeeksInYear;
+
+proto.isoWeeksInISOWeekYear = lazyIsoWeeksInISOWeekYear;
+
+// Day
+
+proto.date = getSetDayOfMonth;
+
+proto.day = proto.days = lazyDay;
+
+proto.weekday = lazyWeekday;
+
+proto.isoWeekday = lazyIsoWeekday;
+
+proto.dayOfYear = getSetDayOfYear;
+
+// Hour
+
+proto.hour = proto.hours = getSetHour;
+
+// Minute
+
+proto.minute = proto.minutes = getSetMinute;
+
+// Second
+
+proto.second = proto.seconds = getSetSecond;
+
+// Millisecond
+
+proto.millisecond = proto.milliseconds = getSetMillisecond;
+
+// Offset
+
+proto.utcOffset = getSetOffset;
+
+proto.utc = setOffsetToUTC;
+
+proto.local = setOffsetToLocal;
+
+proto.parseZone = setOffsetToParsedOffset;
+
+proto.hasAlignedHourOffset = hasAlignedHourOffset;
+
+proto.isDST = isDaylightSavingTime;
+
+proto.isLocal = isLocal;
+
+proto.isUtcOffset = isUtcOffset;
+
+proto.isUtc = isUtc;
+
+proto.isUTC = isUtc;
+
+// Timezone
+
+proto.zoneAbbr = getZoneAbbr;
+
+proto.zoneName = getZoneName;
+
+// Deprecations
+
+proto.dates = deprecate(
+    'dates accessor is deprecated. Use date instead.',
+    getSetDayOfMonth
+);
+
+proto.months = deprecate(
+    'months accessor is deprecated. Use month instead',
+    getSetMonth
+);
+
+proto.years = deprecate(
+    'years accessor is deprecated. Use year instead',
+    getSetYear
+);
+
+proto.zone = deprecate(
+    'moment().zone is deprecated, use moment().utcOffset instead. http://momentjs.com/guides/#/warnings/zone/',
+    getSetZone
+);
+
+proto.isDSTShifted = deprecate(
+    'isDSTShifted is deprecated. See http://momentjs.com/guides/#/warnings/dst-shifted/ for more information',
+    isDaylightSavingTimeShifted
+);
+
+/* locale/base-config.js */
+
+// months
+
+// week
+
+// weekdays
+
+// meridiem
+
+baseConfig = {
+    calendar: defaultCalendar,
+    longDateFormat: defaultLongDateFormat,
+    invalidDate: defaultInvalidDate,
+    ordinal: defaultOrdinal,
+    dayOfMonthOrdinalParse: defaultDayOfMonthOrdinalParse,
+    relativeTime: defaultRelativeTime,
+
+    months: defaultLocaleMonths,
+    monthsShort: defaultLocaleMonthsShort,
+
+    week: defaultLocaleWeek,
+
+    weekdays: defaultLocaleWeekdays,
+    weekdaysMin: defaultLocaleWeekdaysMin,
+    weekdaysShort: defaultLocaleWeekdaysShort,
+
+    meridiemParse: defaultLocaleMeridiemParse
+};
+
+/* locale/en.js */
+
+getSetGlobalLocale('en', {
+    eras: [
+        {
+            since: '0001-01-01',
+            until: +Infinity,
+            offset: 1,
+            name: 'Anno Domini',
+            narrow: 'AD',
+            abbr: 'AD'
+        },
+        {
+            since: '0000-12-31',
+            until: -Infinity,
+            offset: 1,
+            name: 'Before Christ',
+            narrow: 'BC',
+            abbr: 'BC'
+        }
+    ],
+    dayOfMonthOrdinalParse: /\d{1,2}(th|st|nd|rd)/,
+    ordinal: function (number) {
+        var b = number % 10;
+        var output = (function () {
+            if (toInt((number % 100) / 10) === 1) {
+                return ('th');
+            }
+            return ((function () {
+                if (b === 1) {
+                    return ('st');
+                }
+                return ((function () {
+                    if (b === 2) {
+                        return ('nd');
+                    }
+                    return (b === 3
+                        ? 'rd'
+                        : 'th');
+                }.call(this)));
+            }.call(this)));
+        }.call(this));
+        return number + output;
+    }
+});
+
+/**
+ * Apply a matched ISO-8601 string without the custom-format parser.
+ * @param {Object} config - creation config
+ * @returns {void}
+ */
+configIsValid = isValid;
+
+hooks.ISO_8601 = function () {};
+
+hooks.RFC_2822 = function () {};
+
+setHookCallback(createLocal);
+
+hooks.version = '2.31.0';
+
+hooks.fn = proto;
+
+hooks.min = min;
+
+hooks.max = max;
+
+hooks.now = now;
+
+hooks.utc = createUTC;
+
+hooks.unix = createUnix;
+
+hooks.months = listMonths;
+
+hooks.isDate = isDate;
+
+hooks.locale = getSetGlobalLocale;
+
+hooks.invalid = createInvalid;
+
+hooks.isMoment = isMoment;
+
+hooks.weekdays = listWeekdays;
+
+hooks.parseZone = createInZone;
+
+hooks.localeData = getLocale;
+
+hooks.monthsShort = listMonthsShort;
+
+hooks.weekdaysMin = listWeekdaysMin;
+
+hooks.defineLocale = defineLocale;
+
+hooks.updateLocale = updateLocale;
+
+hooks.locales = listLocales;
+
+hooks.weekdaysShort = listWeekdaysShort;
+
+hooks.normalizeUnits = normalizeUnits;
+
+hooks.prototype = proto;
+
+hooks.HTML5_FMT = {
+    DATETIME_LOCAL: 'YYYY-MM-DDTHH:mm',
+    DATETIME_LOCAL_SECONDS: 'YYYY-MM-DDTHH:mm:ss',
+    DATETIME_LOCAL_MS: 'YYYY-MM-DDTHH:mm:ss.SSS',
+    DATE: 'YYYY-MM-DD',
+    TIME: 'HH:mm',
+    TIME_SECONDS: 'HH:mm:ss',
+    TIME_MS: 'HH:mm:ss.SSS',
+    WEEK: 'GGGG-[W]WW',
+    MONTH: 'YYYY-MM'
+};
+
+hooks.duration = duration;
+
+hooks.isDuration = isDuration;
+
+hooks.relativeTimeRounding = relativeTimeRounding;
+
+hooks.relativeTimeThreshold = relativeTimeThreshold;
+
+hooks.calendarFormat = calendarFormat;
+
+Object.defineProperty(hooks, 'momentInternals', {
+    value: momentInternals,
+    enumerable: false
+});
+
+module.exports = hooks;
