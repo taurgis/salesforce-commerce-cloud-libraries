@@ -66,6 +66,12 @@ describe('jsonpath-plus', function () {
             JSONPath({ path: '$[?(@.prototype)]', json: [{ a: 1 }] });
         }).toThrow(/prototype/);
         expect(function () {
+            JSONPath({ path: '$..[?(@.__defineGetter__)]', json: store });
+        }).toThrow(/__defineGetter__/);
+        expect(function () {
+            JSONPath({ path: '$..[?(@.__lookupGetter__)]', json: store });
+        }).toThrow(/__lookupGetter__/);
+        expect(function () {
             JSONPath({
                 path: '$[?(blocked("return 1"))]',
                 json: [1],
@@ -73,6 +79,46 @@ describe('jsonpath-plus', function () {
             });
         }).toThrow(/Function constructor is disabled/);
         expect(Object.prototype.jsonpathPolluted).toBeUndefined();
+    });
+
+    test('safe eval allows inherited Object.prototype methods', function () {
+        expect(JSONPath({ path: '$..book[?(@.title.toString())].title', json: store })).toEqual([
+            'Sayings of the Century',
+            'Sword of Honour',
+            'Moby Dick'
+        ]);
+        expect(JSONPath({ path: '$..book[?(@.title.valueOf())].title', json: store })).toEqual([
+            'Sayings of the Century',
+            'Sword of Honour',
+            'Moby Dick'
+        ]);
+        expect(JSONPath({ path: '$..book[?(@.hasOwnProperty("isbn"))].title', json: store })).toEqual([
+            'Moby Dick'
+        ]);
+        expect(JSONPath({ path: '$..book[?(@.title.toLocaleString())].title', json: store })).toEqual([
+            'Sayings of the Century',
+            'Sword of Honour',
+            'Moby Dick'
+        ]);
+        expect(JSONPath({
+            path: '$..book[?(@.propertyIsEnumerable("title"))].title',
+            json: store
+        })).toEqual([
+            'Sayings of the Century',
+            'Sword of Honour',
+            'Moby Dick'
+        ]);
+        expect(JSONPath({
+            path: '$[?(@.isPrototypeOf(child))]',
+            json: [Object.prototype],
+            sandbox: { child: {} }
+        })).toEqual([Object.prototype]);
+    });
+
+    test('safe eval evaluates exponentiation', function () {
+        expect(JSONPath({ path: '$..book[?(@.price ** 2 > 100)].title', json: store })).toEqual([
+            'Sword of Honour'
+        ]);
     });
 
     test('eval native throws and does not fall back', function () {

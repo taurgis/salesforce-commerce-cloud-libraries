@@ -265,7 +265,43 @@ function cases() {
                 wrap: false,
                 otherTypeCallback: function (value) { return value && value.category === 'reference'; }
             });
-        }, store.store.book[0])
+        }, store.store.book[0]),
+        queryCase('inheritedToString', 'allows inherited toString in a filter', '$..book[?(@.title.toString())]', function (JSONPath) {
+            return JSONPath({ path: '$..book[?(@.title.toString())].title', json: store });
+        }, ['Sayings of the Century', 'Sword of Honour', 'Moby Dick', 'The Lord of the Rings']),
+        queryCase('inheritedValueOf', 'allows inherited valueOf in a filter', '$..book[?(@.title.valueOf())]', function (JSONPath) {
+            return JSONPath({ path: '$..book[?(@.title.valueOf())].title', json: store });
+        }, ['Sayings of the Century', 'Sword of Honour', 'Moby Dick', 'The Lord of the Rings']),
+        queryCase('inheritedHasOwnProperty', 'allows inherited hasOwnProperty in a filter', '$..book[?(@.hasOwnProperty("isbn"))]', function (JSONPath) {
+            return JSONPath({ path: '$..book[?(@.hasOwnProperty("isbn"))].title', json: store });
+        }, ['Moby Dick', 'The Lord of the Rings']),
+        queryCase('inheritedToLocaleString', 'allows inherited toLocaleString in a filter', '$..book[?(@.title.toLocaleString())]', function (JSONPath) {
+            return JSONPath({ path: '$..book[?(@.title.toLocaleString())].title', json: store });
+        }, ['Sayings of the Century', 'Sword of Honour', 'Moby Dick', 'The Lord of the Rings']),
+        queryCase('inheritedPropertyIsEnumerable', 'allows inherited propertyIsEnumerable in a filter', '$..book[?(@.propertyIsEnumerable("title"))]', function (JSONPath) {
+            return JSONPath({ path: '$..book[?(@.propertyIsEnumerable("title"))].title', json: store });
+        }, ['Sayings of the Century', 'Sword of Honour', 'Moby Dick', 'The Lord of the Rings']),
+        queryCase('exponent', 'evaluates the exponent operator in a filter', '$..book[?(@.price ** 2 > 100)]', function (JSONPath) {
+            return JSONPath({ path: '$..book[?(@.price ** 2 > 100)].title', json: store });
+        }, ['Sword of Honour', 'The Lord of the Rings']),
+        {
+            name: 'blockDefineGetter',
+            label: 'blocks inherited __defineGetter__ access',
+            input: '@.__defineGetter__',
+            throws: '__defineGetter__',
+            run: function (JSONPath) {
+                JSONPath({ path: '$..[?(@.__defineGetter__)]', json: store });
+            }
+        },
+        {
+            name: 'blockLookupGetter',
+            label: 'blocks inherited __lookupGetter__ access',
+            input: '@.__lookupGetter__',
+            throws: '__lookupGetter__',
+            run: function (JSONPath) {
+                JSONPath({ path: '$..[?(@.__lookupGetter__)]', json: store });
+            }
+        }
     ];
 }
 

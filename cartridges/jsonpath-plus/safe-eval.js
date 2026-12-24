@@ -12,15 +12,20 @@
 var jsep = require('./jsep.js');
 var hasOwn = Object.prototype.hasOwnProperty;
 
-var BLOCKED_PROTO_PROPERTIES = {
-    constructor: true,
-    prototype: true,
-    __proto__: true,
-    __defineGetter__: true,
-    __defineSetter__: true,
-    __lookupGetter__: true,
-    __lookupSetter__: true
-};
+var BLOCKED_PROTO_PROPERTIES = Object.create(null);
+var blockedProtoNames = [
+    'constructor',
+    'prototype',
+    '__proto__',
+    '__defineGetter__',
+    '__defineSetter__',
+    '__lookupGetter__',
+    '__lookupSetter__'
+];
+var blockedProtoIndex;
+for (blockedProtoIndex = 0; blockedProtoIndex < blockedProtoNames.length; blockedProtoIndex += 1) {
+    BLOCKED_PROTO_PROPERTIES[blockedProtoNames[blockedProtoIndex]] = true;
+}
 
 /**
  * Collect function values that must not be invoked from a filter.
@@ -82,7 +87,7 @@ function getSafeProperty(obj, prop) {
             'Cannot read properties of ' + obj + ' (reading \'' + prop + '\')'
         );
     }
-    if (!hasOwn.call(obj, prop) && BLOCKED_PROTO_PROPERTIES[prop]) {
+    if (!hasOwn.call(obj, prop) && hasOwn.call(BLOCKED_PROTO_PROPERTIES, prop)) {
         throw new TypeError(
             'Cannot read properties of ' + obj + ' (reading \'' + prop + '\')'
         );
@@ -122,6 +127,79 @@ function looseEqual(left, right) {
 }
 
 /**
+ * Whether value is a finite integer.
+ * @param {number} value - candidate
+ * @returns {boolean} true when value is an integer
+ */
+function isIntegerValue(value) {
+    return typeof value === 'number' && isFinite(value) && Math.floor(value) === value;
+}
+
+/**
+ * Raise base to a non-negative integer exponent by squaring.
+ * @param {number} base - base
+ * @param {number} exponent - non-negative integer exponent
+ * @returns {number} power
+ */
+function integerPower(base, exponent) {
+    var result = 1;
+    var factor = base;
+    var exp = exponent;
+    while (exp > 0) {
+        if (exp % 2 === 1) result *= factor;
+        factor *= factor;
+        exp = Math.floor(exp / 2);
+    }
+    return result;
+}
+
+/**
+ * Raise left to the power of right in ES5, matching the ** operator.
+ * @param {*} left - base
+ * @param {*} right - exponent
+ * @returns {number} power
+ */
+function raiseToPower(left, right) {
+    var base = Number(left);
+    var exponent = Number(right);
+    var absBase;
+    var odd;
+    var powered;
+    if (isNaN(exponent)) return NaN;
+    if (exponent === 0) return 1;
+    if (isNaN(base)) return NaN;
+    absBase = Math.abs(base);
+    odd = isIntegerValue(exponent) && Math.abs(exponent % 2) === 1;
+    if (base === Infinity) return exponent > 0 ? Infinity : 0;
+    if (base === -Infinity) {
+        if (exponent > 0) return odd ? -Infinity : Infinity;
+        return odd ? -0 : 0;
+    }
+    if (base === 0) {
+        if ((1 / base) === Infinity) return exponent > 0 ? 0 : Infinity;
+        if (exponent > 0) return odd ? -0 : 0;
+        return odd ? -Infinity : Infinity;
+    }
+    if (exponent === Infinity) {
+        if (absBase > 1) return Infinity;
+        if (absBase === 1) return NaN;
+        return 0;
+    }
+    if (exponent === -Infinity) {
+        if (absBase > 1) return 0;
+        if (absBase === 1) return NaN;
+        return Infinity;
+    }
+    if (isIntegerValue(exponent)) {
+        powered = integerPower(base, Math.abs(exponent));
+        if (exponent < 0) return 1 / powered;
+        return powered;
+    }
+    if (base < 0) return NaN;
+    return Math.exp(exponent * Math.log(base));
+}
+
+/**
  * Apply a binary operator. The right side is a thunk so ||, &&, and ?? can short-circuit.
  * @param {string} operator - operator
  * @param {*} left - left value
@@ -155,7 +233,7 @@ function applyBinary(operator, left, rightThunk) {
     if (operator === '*') return left * right;
     if (operator === '/') return left / right;
     if (operator === '%') return left % right;
-    if (operator === '**') return left ** right;
+    if (operator === '**') return raiseToPower(left, right);
     throw new SyntaxError('Unknown binary operator: ' + operator);
 }
 
