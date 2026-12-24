@@ -36,6 +36,7 @@ Adaptations to keep:
 - **slugify.** `require('slugify/slugify')`. `charMap.js` and `locales.js` hold the tables. `extend.js` merges into the shared charMap.
 - **json-logic-js.** `require('json-logic-js/logic')`. Public methods are one module each. Built-in operations live in `ops/`.
 - **fast-json-patch.** `require('fast-json-patch/index')` loads the entry and `core.js`. Apply, validate, compare, `JsonPatchError`, and the path helpers live in `core.js`. `observe`, `unobserve`, and `generate` live in `duplex.js` and load on first use. SFCC has no timers, so `generate` is called explicitly.
+- **jsonpath-plus.** `require('jsonpath-plus/index')` loads the entry and `core.js`. Path helpers live in `path.js` and load on the first evaluate. Filter and script expressions load `safe-eval.js` and `jsep.js`. The default evaluator is safe. `eval: "native"` throws on SFCC.
 
 ## Testing on SFCC Kite
 
@@ -50,7 +51,7 @@ pnpm -s kite run \
   --json
 ```
 
-Suites are `lodash`, `moment`, `dateFns`, `fastXml`, `chance`, `ramda`, `jsPDF`, `validator`, `semver`, `bigJs`, `slugify`, `jsonLogic`, `fastJsonPatch`, and `rhinodb`. Lodash's Jest files run through `test/kite/cartridge/scripts/lodashSuite.js`; pass `--param start=` and `--param count=`. Put one library cartridge on the path at a time, because `add.js` exists in both lodash and ramda.
+Suites are `lodash`, `moment`, `dateFns`, `fastXml`, `chance`, `ramda`, `jsPDF`, `validator`, `semver`, `bigJs`, `slugify`, `jsonLogic`, `fastJsonPatch`, `jsonPathPlus`, and `rhinodb`. Lodash's Jest files run through `test/kite/cartridge/scripts/lodashSuite.js`; pass `--param start=` and `--param count=`. Put one library cartridge on the path at a time, because `add.js` exists in both lodash and ramda.
 
 ## Rhino limits
 

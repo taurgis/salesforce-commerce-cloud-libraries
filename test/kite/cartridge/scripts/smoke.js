@@ -452,6 +452,35 @@ var suites = {
             named: attempt('fast-json-patch/index', function () { return typeof require('fast-json-patch/index').applyPatch; })
         };
     },
+    jsonPathPlus: function () {
+        var JSONPath = require('*/index').JSONPath;
+        var store = {
+            store: {
+                book: [
+                    { category: 'reference', author: 'Nigel Rees', price: 8.95 },
+                    { category: 'fiction', author: 'Evelyn Waugh', price: 12.99 }
+                ],
+                bicycle: { color: 'red', price: 19.95 }
+            }
+        };
+        return {
+            authors: JSONPath({ path: '$..author', json: store }).join(',') === 'Nigel Rees,Evelyn Waugh',
+            filter: JSONPath({ path: '$..book[?(@.price<10)].author', json: store }).join(',') === 'Nigel Rees',
+            pointer: JSONPath({
+                path: '$.store.bicycle.color',
+                json: store,
+                resultType: 'pointer',
+                wrap: false
+            }) === '/store/bicycle/color',
+            protoBlocked: attempt('proto', function () {
+                JSONPath({ path: '$..[?(@.constructor)]', json: store });
+            }).ok === false,
+            nativeBlocked: attempt('native', function () {
+                JSONPath({ path: '$..[?(@.price)]', json: store, eval: 'native' });
+            }).ok === false,
+            named: attempt('jsonpath-plus/index', function () { return typeof require('jsonpath-plus/index').JSONPath; })
+        };
+    },
     rhinodb: function () {
         var RhinoDB = require('*/db');
         var db = new RhinoDB({
