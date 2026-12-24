@@ -29,7 +29,7 @@ Adaptations to keep:
 - **date-fns.** Flat modules (`addDays.js`, not `addDays/index.js`) and `serverOffSet.js`, which calls `dw/system/Site`. No `@babel/runtime`.
 - **fast-xml-parser.** The 3.x sources, with default parameters already rewritten out.
 - **chance.** One module per function. `wp8ANID2.js` calls `dw/crypto/Encoding` and `dw/util/Bytes`. There is no `chance.js`.
-- **jsPDF.** The console-to-`dw/system/Logger` shim, the plugin files, and `dw/crypto/Encoding.fromBase64` in `plugins/addImage.js`.
+- **jsPDF.** The console-to-`dw/system/Logger` shim, the plugin files, and `dw/crypto/Encoding.fromBase64` in `plugins/addImage.js`. AutoTable 3.5.6 lives in `autotable/` and loads from `main.js`. The `html` option is not supported: SFCC has no DOM table.
 - **validator.** One module per function at the cartridge root, for example `require('validator/isEmail')`. Internals live in `lib/`.
 - **semver.** One module per function at the cartridge root, for example `require('semver/valid')` and `require('semver/satisfies')`. `SemVer`, `Range`, and `Comparator` are constructor functions. Internals live in `internal/`.
 - **big.js.** `require('big.js/Big')` returns the constructor. Prototype methods are one file each (`plus.js`, `div.js`, `toFixed.js`). Parse, round, and stringify live in `internal/`.

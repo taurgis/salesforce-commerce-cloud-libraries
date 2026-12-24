@@ -4,7 +4,8 @@ var assertCases = require('../assertCases/run');
 
 var groups = [
     require('./groups/core'),
-    require('./groups/plugins')
+    require('./groups/plugins'),
+    require('./groups/autotable')
 ];
 
 var LEGACY_ORDER = [
