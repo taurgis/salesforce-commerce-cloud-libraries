@@ -356,6 +356,27 @@ var suites = {
         var packed = packedInvoice.doc;
         var packedOutput = packedInvoice.output;
         var plainPackedOutput = invoiceDoc(false).output;
+        var outputHelper = require('*/output');
+        var bytes = outputHelper.toBytes(plain);
+        var encoded = outputHelper.toBase64(plain);
+        var File = require('dw/io/File');
+        var Encoding = require('dw/crypto/Encoding');
+        var Bytes = require('dw/util/Bytes');
+        var outFile = new File('/' + File.TEMP + File.SEPARATOR + 'jspdf-smoke-output.pdf');
+        outputHelper.writeToFile(plain, outFile);
+        var roundTrip = outputHelper.readFromFile(outFile);
+        var attachment = outputHelper.toAttachment(plain, 'smoke.pdf');
+        var decoded = Encoding.fromBase64(encoded);
+        var high = 'PDF' + String.fromCharCode(0xe9);
+        var printed = '';
+        var headers = {};
+        outputHelper.streamToResponse(plain, {
+            setContentType: function (value) { headers.contentType = value; },
+            setHttpHeader: function (name, value) { headers[name] = value; },
+            getWriter: function () {
+                return { print: function (text) { printed = text; } };
+            }
+        }, 'smoke.pdf', false);
 
         return {
             version: jsPDF.version,
@@ -391,7 +412,24 @@ var suites = {
             compressHidesText: packedOutput.indexOf('Compressed invoice line') === -1,
             compressSmaller: packedOutput.length < plainPackedOutput.length,
             compressPages: packed.internal.getNumberOfPages() === 2,
-            defaultUncompressed: plainOutput.indexOf('/FlateDecode') === -1
+            defaultUncompressed: plainOutput.indexOf('/FlateDecode') === -1,
+            namedOutput: attempt('jsPDF/output', function () { return typeof require('jsPDF/output').toBytes; }),
+            bytesLength: bytes.getLength() === plainOutput.length,
+            bytesHeader: bytes.byteAt(0) === 0x25,
+            bytesString: bytes.toString('ISO-8859-1') === plainOutput,
+            base64: encoded.length > 0,
+            base64RoundTrip: decoded.getLength() === plainOutput.length
+                && decoded.toString('ISO-8859-1') === plainOutput,
+            fileRoundTrip: roundTrip === plainOutput,
+            fileExists: outFile.exists(),
+            latinKeepsByte: new Bytes(high, 'ISO-8859-1').getLength() === high.length,
+            utf8ExpandsByte: new Bytes(high).getLength() > high.length,
+            attachmentName: attachment.filename === 'smoke.pdf',
+            attachmentType: attachment.contentType === 'application/pdf',
+            attachmentBody: Encoding.fromBase64(attachment.content).toString('ISO-8859-1') === plainOutput,
+            streamType: headers.contentType === 'application/pdf; charset=iso-8859-1',
+            streamDisposition: headers['Content-Disposition'] === 'attachment; filename="smoke.pdf"',
+            streamBody: printed === plainOutput
         };
     },
     jsPDFMain: function () {
