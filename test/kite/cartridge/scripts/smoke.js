@@ -323,6 +323,17 @@ var suites = {
         secondDoc.autoTable({ body: [['first-table']] });
         var firstFinalY = secondDoc.lastAutoTable.finalY;
         secondDoc.autoTable({ body: [['second-table']] });
+        var label = new bundled();
+        label.qrCode('INV-1042', 14, 14, 36, { ecc: 'M', quietZone: 4 });
+        label.qrCode('https://example.test/ticket', 60, 14, 36, { ecc: 'H' });
+        label.barcode('CODE128', 'INV-1042', 14, 60, { height: 14, displayValue: true });
+        label.barcode('EAN13', '590123412345', 14, 90, { height: 14, displayValue: true });
+        label.barcode('EAN8', '9638507', 110, 90, { height: 12, displayValue: true });
+        var labelOutput = label.output();
+        var qr = require('*/barcodes/qr').encode('INV-1042', { ecc: 'L' });
+        var code128 = require('*/barcodes/code128').encode('123456');
+        var ean13 = require('*/barcodes/ean').encode13('590123412345');
+        var ean8 = require('*/barcodes/ean').encode8('9638507');
 
         return {
             version: jsPDF.version,
@@ -344,7 +355,15 @@ var suites = {
             htmlIgnored: htmlDoc.output().indexOf('kept-html') > 0,
             grid: gridDoc.output().indexOf('G-1') > 0,
             stacked: secondDoc.lastAutoTable.finalY > firstFinalY,
-            parseApi: typeof require('*/autotable/index').createTable === 'function'
+            parseApi: typeof require('*/autotable/index').createTable === 'function',
+            labelPdf: labelOutput.indexOf('%PDF') === 0,
+            labelQr: labelOutput.indexOf(' re') > 0,
+            labelCode: labelOutput.indexOf('INV-1042') > 0,
+            labelEan: labelOutput.indexOf('5901234123457') > 0,
+            qrVersion: qr.version === 1 && qr.moduleCount === 21 && qr.modules[0][0] === true,
+            code128: code128.codes[0] === 105 && code128.bits.length === 68,
+            ean13: ean13.text === '5901234123457' && ean13.bits.length === 95,
+            ean8: ean8.text === '96385074' && ean8.bits.length === 67
         };
     },
     jsPDFMain: function () {
