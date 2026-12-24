@@ -133,7 +133,7 @@ var atob = require('dw/crypto/Encoding').fromBase64;
             , putStream = this.internal.putStream
             , getFilters = this.internal.getFilters
 
-        var filters = getFilters();
+        var filters = getFilters().slice();
         while (filters.indexOf('FlateEncode') !== -1) {
             filters.splice( filters.indexOf('FlateEncode'), 1 );
         }

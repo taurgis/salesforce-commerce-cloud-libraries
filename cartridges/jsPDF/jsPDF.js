@@ -772,6 +772,9 @@ var jsPDF = (function (global) {
                 filters = ['FlateEncode'];
             }
             var keyValues = options.additionalKeyValues || [];
+            if (typeof jsPDF.API.processDataByFilters === 'undefined' && filters && filters.length) {
+                require('./plugins/filters')(jsPDF.API);
+            }
             if (typeof jsPDF.API.processDataByFilters !== 'undefined') {
                 processedData = jsPDF.API.processDataByFilters(data, filters);
             } else {
