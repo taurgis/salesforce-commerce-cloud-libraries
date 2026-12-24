@@ -20,6 +20,7 @@ require('./plugins/vfs')(jsPDF.API);
 require('./plugins/ttfsupport')(jsPDF.API);
 require('./plugins/utf8')(jsPDF.API);
 require('./autotable/index')(jsPDF);
+require('./barcodes/index')(jsPDF);
 
 // Custom Fonts
 require('./fonts/angin-senja-normal')(jsPDF.API);
