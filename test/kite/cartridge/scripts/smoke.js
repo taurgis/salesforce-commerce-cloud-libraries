@@ -277,6 +277,53 @@ var suites = {
         slip.text(20, 20, 'Page two');
         var slipOutput = slip.output();
 
+        var bundled = require('*/main');
+        var tableDoc = new bundled();
+        var body = [];
+        var row;
+        for (row = 0; row < 70; row += 1) {
+            body.push(['SKU-' + row, 'Line ' + row, String(row + 1), '4.50']);
+        }
+        tableDoc.autoTable({
+            head: [['SKU', 'Name', 'Qty', 'Price']],
+            body: body,
+            foot: [['', '', 'Total', '315.00']],
+            theme: 'striped',
+            styles: { fontSize: 9 },
+            headStyles: { fillColor: [41, 128, 185] },
+            columnStyles: { 2: { halign: 'right' } },
+            margin: { top: 18, left: 14, right: 14 },
+            showHead: 'everyPage',
+            pageBreak: 'auto',
+            rowPageBreak: 'auto',
+            tableWidth: 'auto'
+        });
+        var tableOutput = tableDoc.output();
+        var hookHits = 0;
+        var hookDoc = new bundled();
+        hookDoc.autoTable({
+            startY: 24,
+            head: [['Col']],
+            body: [['alpha'], ['beta']],
+            didParseCell: function () { hookHits += 1; },
+            willDrawCell: function () { hookHits += 1; },
+            didDrawCell: function () { hookHits += 1; },
+            didDrawPage: function () { hookHits += 1; }
+        });
+        var htmlDoc = new bundled();
+        htmlDoc.autoTable({ html: '#no-dom', body: [['kept-html']] });
+        var gridDoc = new bundled();
+        gridDoc.autoTable({
+            theme: 'grid',
+            columns: [{ header: 'SKU', dataKey: 'sku' }, { header: 'Qty', dataKey: 'qty' }],
+            body: [{ sku: 'G-1', qty: 2 }],
+            bodyStyles: { textColor: 20 }
+        });
+        var secondDoc = new bundled();
+        secondDoc.autoTable({ body: [['first-table']] });
+        var firstFinalY = secondDoc.lastAutoTable.finalY;
+        secondDoc.autoTable({ body: [['second-table']] });
+
         return {
             version: jsPDF.version,
             pdf: plainOutput.indexOf('%PDF') === 0,
@@ -285,7 +332,19 @@ var suites = {
             slip: slipOutput,
             pages: slip.internal.getNumberOfPages(),
             lineWidth: slip.getLineWidth() === 0.4,
-            named: attempt('jsPDF', function () { return typeof require('jsPDF'); })
+            named: attempt('jsPDF', function () { return typeof require('jsPDF'); }),
+            tablePdf: tableOutput.indexOf('%PDF') === 0,
+            tablePages: tableDoc.internal.getNumberOfPages() >= 3,
+            tableFinalY: tableDoc.lastAutoTable.finalY > 0,
+            tablePrev: tableDoc.previousAutoTable.finalY === tableDoc.lastAutoTable.finalY,
+            tableSku: tableOutput.indexOf('SKU-69') > 0,
+            tableHead: tableOutput.indexOf('SKU') > 0,
+            hooks: hookHits >= 7,
+            hookFinalY: hookDoc.lastAutoTable.finalY > 24,
+            htmlIgnored: htmlDoc.output().indexOf('kept-html') > 0,
+            grid: gridDoc.output().indexOf('G-1') > 0,
+            stacked: secondDoc.lastAutoTable.finalY > firstFinalY,
+            parseApi: typeof require('*/autotable/index').createTable === 'function'
         };
     },
     jsPDFMain: function () {
