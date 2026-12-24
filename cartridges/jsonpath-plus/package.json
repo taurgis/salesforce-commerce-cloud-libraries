@@ -1,0 +1,7 @@
+{
+  "name": "jsonpath-plus",
+  "version": "11.3.0",
+  "description": "JSONPath queries ported for Salesforce B2C Commerce Rhino",
+  "license": "MIT",
+  "main": "index.js"
+}

@@ -16,6 +16,7 @@ var libraries = [
     ['slugify', 'slugifyCases'],
     ['jsonLogic', 'jsonLogicCases'],
     ['fastJsonPatch', 'fastJsonPatchCases'],
+    ['jsonPathPlus', 'jsonPathPlusCases'],
     ['rhinodb', 'rhinoDbCases']
 ];
 

@@ -25,6 +25,7 @@ With this project I hope to convert some of these libraries to work with Salesfo
 - slugify
 - json-logic-js
 - fast-json-patch
+- jsonpath-plus
 
 ## Setting up the libraries in your project ##
 
@@ -66,6 +67,7 @@ _____
 | slugify | https://github.com/simov/slugify | 1.6.9 | Use `require('slugify/slugify')`. The charMap and locale tables are separate modules. `extend` updates the shared charMap. `Object.assign` is rewritten. When `String.prototype.normalize` is missing, a Latin combining-mark composer runs first. The TypeScript declarations are not included. |
 | json-logic-js | https://github.com/jwadhams/json-logic-js | 2.0.5 | Use `require('json-logic-js/logic')`. `apply`, `add_operation`, `rm_operation`, `is_logic`, `truthy`, `get_operator`, `get_values`, `uses_data`, and `rule_like` are separate modules. Each built-in operation is its own file. The `==` and `!=` operators use a local loose-equality helper. The UMD wrapper and the remote test downloader are not included. |
 | fast-json-patch | https://github.com/Starcounter-Jack/JSON-Patch | 3.2.0 | Use `require('fast-json-patch/index')`. The common path loads the entry and `core.js`: apply, validate, compare, and the path helpers. `observe`, `unobserve`, and `generate` load `duplex.js` on first use. On SFCC the observe callback only runs inside `generate()`. There are no timers or DOM events. |
+| jsonpath-plus | https://github.com/JSONPath-Plus/JSONPath | 11.3.0 | Use `require('jsonpath-plus/index').JSONPath`. The common path loads the entry and `core.js`. Path helpers load on the first evaluate. Filter and script expressions load the safe evaluator and jsep. `eval: "native"` is unavailable on SFCC. Inherited `constructor`, `prototype`, and `__proto__` reads are blocked. |
 
 ## Version notes
 
@@ -183,6 +185,13 @@ var jsonpatch = require('fast-json-patch/index');
 jsonpatch.applyPatch({ firstName: 'Albert' }, [
     { op: 'replace', path: '/firstName', value: 'Joachim' }
 ]);
+```
+___
+
+``` javascript
+var JSONPath = require('jsonpath-plus/index').JSONPath;
+
+JSONPath({ path: '$.store.book[*].author', json: store });
 ```
 ___
 
