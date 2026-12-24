@@ -20,12 +20,11 @@ function publish(target, name, fn) {
  * PDF predictor 15 reads the PNG filter byte on each row, so the reader
  * inflates the original stream and no second deflate runs in the script.
  *
- * Alpha and Adam7 images are decoded here and stored as raw samples. The
- * 1.5.3 plugin recompressed those with Deflater.js. That pass is omitted:
- * a B2C script timeout is spent better on the page than on a second deflate,
- * and the cartridge does not vendor Deflater.js. An SMask is still written
- * for alpha. A palette with a single fully transparent index uses a PDF Mask.
- * A palette with several partial alpha values is embedded as opaque indexes.
+ * Alpha and Adam7 images are decoded here and stored as raw samples. When
+ * the document was created with compress: true, those samples are written
+ * as FlateDecode streams. An SMask is still written for alpha. A palette
+ * with a single fully transparent index uses a PDF Mask. A palette with
+ * several partial alpha values is embedded as opaque indexes.
  *
  * @param {Object} api jsPDF API object. addImage must already be loaded.
  * @returns {Object} The same API object.
@@ -108,6 +107,8 @@ function pngSupport(api) {
         var smask = null;
         var pixels;
         var parts;
+        var filters;
+        var compressRaw = false;
 
         if (!(imageData instanceof Uint8Array)) {
             throw new Error('Unsupported PNG image data, try using JPEG instead.');
@@ -134,6 +135,20 @@ function pngSupport(api) {
                 colorSpace = api.color_spaces.INDEXED;
                 pal = img.palette;
                 colors = 1;
+            }
+            filters = this.internal && this.internal.getFilters ? this.internal.getFilters() : [];
+            if (filters.indexOf('FlateEncode') !== -1) {
+                compressRaw = true;
+            }
+            if (compressRaw) {
+                if (typeof api.flateEncode !== 'function') {
+                    require('./filters')(api);
+                }
+                data = api.flateEncode(data);
+                decode = api.decode.FLATE_DECODE;
+                if (smask) {
+                    smask = api.flateEncode(smask);
+                }
             }
         } else {
             data = asBinary(img.imgData);

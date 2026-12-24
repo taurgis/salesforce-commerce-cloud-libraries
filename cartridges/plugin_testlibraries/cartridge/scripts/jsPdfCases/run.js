@@ -6,7 +6,8 @@ var groups = [
     require('./groups/core'),
     require('./groups/plugins'),
     require('./groups/autotable'),
-    require('./groups/barcodes')
+    require('./groups/barcodes'),
+    require('./groups/compress')
 ];
 
 var LEGACY_ORDER = [

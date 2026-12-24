@@ -334,6 +334,28 @@ var suites = {
         var code128 = require('*/barcodes/code128').encode('123456');
         var ean13 = require('*/barcodes/ean').encode13('590123412345');
         var ean8 = require('*/barcodes/ean').encode8('9638507');
+        /**
+         * @param {boolean} compress - whether to compress streams
+         * @returns {Object} document and output
+         */
+        function invoiceDoc(compress) {
+            var doc = new jsPDF({ compress: compress });
+            var line;
+            doc.text(20, 20, 'Compressed invoice line');
+            for (line = 0; line < 30; line += 1) {
+                doc.text(20, 28 + line * 6, 'SKU-100 holiday gift card sleeve and packing insert');
+            }
+            doc.addPage();
+            doc.text(20, 20, 'Compressed page two');
+            for (line = 0; line < 30; line += 1) {
+                doc.text(20, 28 + line * 6, 'SKU-200 holiday gift card sleeve and packing insert');
+            }
+            return { doc: doc, output: doc.output() };
+        }
+        var packedInvoice = invoiceDoc(true);
+        var packed = packedInvoice.doc;
+        var packedOutput = packedInvoice.output;
+        var plainPackedOutput = invoiceDoc(false).output;
 
         return {
             version: jsPDF.version,
@@ -363,7 +385,13 @@ var suites = {
             qrVersion: qr.version === 1 && qr.moduleCount === 21 && qr.modules[0][0] === true,
             code128: code128.codes[0] === 105 && code128.bits.length === 68,
             ean13: ean13.text === '5901234123457' && ean13.bits.length === 95,
-            ean8: ean8.text === '96385074' && ean8.bits.length === 67
+            ean8: ean8.text === '96385074' && ean8.bits.length === 67,
+            compressHeader: packedOutput.indexOf('%PDF') === 0,
+            compressFilter: packedOutput.indexOf('/FlateDecode') > 0,
+            compressHidesText: packedOutput.indexOf('Compressed invoice line') === -1,
+            compressSmaller: packedOutput.length < plainPackedOutput.length,
+            compressPages: packed.internal.getNumberOfPages() === 2,
+            defaultUncompressed: plainOutput.indexOf('/FlateDecode') === -1
         };
     },
     jsPDFMain: function () {
