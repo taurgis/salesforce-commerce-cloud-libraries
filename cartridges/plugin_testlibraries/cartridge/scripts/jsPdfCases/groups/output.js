@@ -46,22 +46,6 @@ function cases() {
         },
         {
             name: 'output',
-            label: 'writeToFile and readFromFile round-trip the bytes',
-            input: 'writeToFile TEMP',
-            run: function () {
-                var File = require('dw/io/File');
-                var pdf = doc();
-                var output = require('jsPDF/output');
-                var file = new File('/' + File.TEMP + '/jspdf-output-case.pdf');
-                output.writeToFile(pdf, file);
-                return output.readFromFile(file) === pdf.output();
-            },
-            expected: function () {
-                return true;
-            }
-        },
-        {
-            name: 'output',
             label: 'UTF-8 Bytes would change the length, ISO-8859-1 does not',
             input: 'Bytes encoding',
             run: function () {

@@ -177,4 +177,14 @@ server.get('Assert', function (req, res, next) {
     next();
 });
 
+/**
+ * Stream a tiny PDF through the output helper. Storefront-safe: no FileWriter.
+ */
+server.get('Download', function () {
+    var output = require('jsPDF/output');
+    var doc = new JSPDF();
+    doc.text(20, 20, 'jsPDF download');
+    output.streamToResponse(doc, response, 'jspdf-download.pdf', false);
+});
+
 module.exports = server.exports();

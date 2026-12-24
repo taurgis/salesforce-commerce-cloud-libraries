@@ -166,4 +166,23 @@ describe('jsPDF output helper', function () {
         assert.equal(attachment.contentType, 'application/pdf');
         assert.equal(Buffer.from(attachment.content, 'base64').toString('latin1'), pdf.output());
     });
+
+    it('attaches a file when Mail.addAttachment exists', function () {
+        var attached = null;
+        var mail = {
+            addAttachment: function (file) {
+                attached = file;
+                return this;
+            }
+        };
+        var file = { path: '/IMPEX/src/invoice.pdf' };
+        assert.equal(output.attachFile(mail, file), mail);
+        assert.equal(attached, file);
+    });
+
+    it('throws when Mail.addAttachment is missing', function () {
+        assert.throws(function () {
+            output.attachFile({}, { path: '/IMPEX/src/invoice.pdf' });
+        }, /25\.9/);
+    });
 });

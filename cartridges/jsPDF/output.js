@@ -8,9 +8,17 @@
  * rewrite bytes above 0x7F. Every conversion here uses ISO-8859-1 so one
  * character stays one byte.
  *
- * dw.net.Mail.addAttachment(File) exists and is restricted to job context.
- * Storefront scripts should send toAttachment() through an email service
- * (dw.svc) instead. There is no dw.io.RandomAccessFileWriter.
+ * dw.io.FileWriter is forbidden in a storefront request. The quota
+ * api.dw.io.FileWriter(File,String) has limit 0, so writeToFile,
+ * readFromFile, and any other dw.io file writing work only in a job
+ * or another non-storefront context. A storefront controller should
+ * stream the PDF with streamToResponse.
+ *
+ * dw.net.Mail.addAttachment(File) exists from B2C Commerce 25.9 and is
+ * restricted to job context. Storefront scripts should send
+ * toAttachment() through an email service (dw.svc) instead. There is
+ * no dw.io.RandomAccessFileWriter.
+ * https://developer.salesforce.com/docs/commerce/b2c-commerce/references/b2c-script-api/dw.net.Mail.html
  */
 
 var ENCODING = 'ISO-8859-1';
@@ -59,6 +67,7 @@ function toBase64(doc) {
 
 /**
  * Write the PDF to a dw.io.File with ISO-8859-1 so the bytes stay intact.
+ * Job or other non-storefront context only: storefront FileWriter quota is 0.
  * @param {Object} doc - jsPDF document
  * @param {dw.io.File} file - destination
  * @returns {dw.io.File} the same file
@@ -76,6 +85,8 @@ function writeToFile(doc, file) {
 
 /**
  * Read a file written by writeToFile.
+ * Job or other non-storefront context only: this path uses dw.io.FileReader
+ * after a FileWriter write, and storefront file writing is quota-blocked.
  * @param {dw.io.File} file - source
  * @returns {string} PDF binary string
  */
@@ -123,11 +134,15 @@ function toAttachment(doc, filename) {
 
 /**
  * Attach the PDF to a dw.net.Mail. Restricted to job context, matching Mail.addAttachment.
+ * Mail.addAttachment was added in B2C Commerce 25.9. Older instances do not have it.
  * @param {dw.net.Mail} mail - mail message
  * @param {dw.io.File} file - file already written with writeToFile
  * @returns {dw.net.Mail} the same mail
  */
 function attachFile(mail, file) {
+    if (!mail || typeof mail.addAttachment !== 'function') {
+        throw new Error('dw.net.Mail.addAttachment requires B2C Commerce 25.9 or later and job context');
+    }
     return mail.addAttachment(file);
 }
 

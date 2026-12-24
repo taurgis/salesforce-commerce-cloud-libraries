@@ -1,5 +1,7 @@
 #jsPDF
 
+B2C Commerce: `require('jsPDF/output')` converts `output()` with ISO-8859-1. `streamToResponse` is safe in a storefront controller. `writeToFile` and `readFromFile` use `dw.io.FileWriter` and `FileReader`. Storefront quota `api.dw.io.FileWriter(File,String)` is 0, so those calls work only in a job or another non-storefront context. `dw.net.Mail.addAttachment(File)` exists from B2C Commerce 25.9 and is job-only: https://developer.salesforce.com/docs/commerce/b2c-commerce/references/b2c-script-api/dw.net.Mail.html
+
 [![Inline docs](http://inch-ci.org/github/MrRio/jsPDF.svg?branch=master)](http://inch-ci.org/github/MrRio/jsPDF)
 
 **Generate PDF files in client-side JavaScript.**

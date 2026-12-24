@@ -25,6 +25,44 @@
                 }
             },
             {
+                "@type-id": "custom.TestLibraries.JsPdfMail",
+                "@supports-parallel-execution": "false",
+                "@supports-site-context": "true",
+                "@supports-organization-context": "false",
+                "module": "plugin_testlibraries/cartridge/scripts/jobsteps/jsPdfMail.js",
+                "description": "Write a jsPDF file under IMPEX and mail it as an attachment. Job context only. Mail.addAttachment needs B2C Commerce 25.9 or later.",
+                "function": "Run",
+                "timeout-in-seconds": 900,
+                "parameters": {
+                    "parameter": [
+                        {
+                            "@name": "to",
+                            "@type": "string",
+                            "@required": "false",
+                            "description": "Recipient email address. Required unless writeOnly is true."
+                        },
+                        {
+                            "@name": "writeOnly",
+                            "@type": "boolean",
+                            "@required": "false",
+                            "default-value": "false",
+                            "description": "When true, write and check the PDF and skip sending mail."
+                        }
+                    ]
+                },
+                "status-codes": {
+                    "status": [{
+                            "@code": "ERROR",
+                            "description": "Used when an error occurred."
+                        },
+                        {
+                            "@code": "OK",
+                            "description": "Used when execution was successful."
+                        }
+                    ]
+                }
+            },
+            {
                 "@type-id": "custom.libraries.test.rhinodb.addUser",
                 "module": "plugin_testlibraries/cartridge/scripts/jobsteps/addUser.js",
                 "description": "Add a user to the RhinoDB.",
